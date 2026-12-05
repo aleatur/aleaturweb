@@ -21,12 +21,15 @@ function Site() {
   const positions = useRef(new Map());
   const pendingPosition = useRef(null);
   const { ids, persistent, notifyNavigationBlocked } = useSelection();
+  // Keep this document alive after recovery so Back cannot revive an older fallback list.
+  const inMemoryNavigation = useRef(false);
+  if (!persistent) inMemoryNavigation.current = true;
   const currentPath = getCurrentPath();
   const productId = /^\/producto\/(ALE-\d{4})$/.exec(currentPath)?.[1];
   const product = products.find((item) => item.id === productId);
   useEffect(() => {
     const restore = () => {
-      if (!persistent) rememberSelection(ids, false, window);
+      if (inMemoryNavigation.current) rememberSelection(ids, persistent, window);
       pendingPosition.current ??= positions.current.get(location.pathname + location.search) ?? history.state?.aleaturPosition;
       setRoute(location.href);
     };
@@ -34,7 +37,7 @@ function Site() {
     return () => window.removeEventListener("popstate", restore);
   }, [ids, persistent]);
   useEffect(() => {
-    if (persistent) return;
+    if (!inMemoryNavigation.current) return;
     const navigate = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest("a[href]");
@@ -49,7 +52,7 @@ function Site() {
       const nextPosition = positions.current.get(url.pathname + url.search) ?? { y: 0 };
       try {
         history.replaceState({ ...history.state, aleaturPosition: position }, "");
-        history.pushState({ [SELECTION_KEY]: ids, aleaturPosition: nextPosition }, "", url);
+        history.pushState({ [SELECTION_KEY]: persistent ? undefined : ids, aleaturPosition: nextPosition }, "", url);
       } catch {
         if (ids.length > 0) {
           event.preventDefault();
