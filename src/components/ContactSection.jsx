@@ -10,7 +10,7 @@ export function ContactSection() {
           <p>Contanos qué estás buscando.</p>
         </div>
         <a className="button button-primary contact-button" href={whatsappUrl} target="_blank" rel="noreferrer">
-          Escribinos
+          Escribinos por WhatsApp
           <ArrowRight size={22} aria-hidden="true" />
         </a>
       </div>

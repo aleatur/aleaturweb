@@ -13,8 +13,9 @@ import gallery from "../src/data/product-gallery.json" with { type: "json" };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-for (const published of [true, false]) {
-  test(`home page renders with ${published ? "published" : "unpublished"} products`, async () => {
+for (const scenario of ["highlights", "no highlights", "unpublished"]) {
+  const published = scenario !== "unpublished";
+  test(`home page renders the ${scenario} catalog`, async () => {
     const cacheDir = await mkdtemp(path.join(tmpdir(), "aleatur-home-test-"));
     let server;
     try {
@@ -30,7 +31,9 @@ for (const published of [true, false]) {
             enforce: "pre",
             load(id) {
               if (id.endsWith("/src/data/catalog.generated.json")) {
-                return JSON.stringify(catalog.map((product) => ({ ...product, publish: published })));
+                return JSON.stringify(catalog.map((product) => ({
+                  ...product, publish: published, priority: scenario === "no highlights" ? null : product.priority,
+                })));
               }
             },
           },
@@ -45,8 +48,15 @@ for (const published of [true, false]) {
       assert.match(html, /https:\/\/wa\.me\//);
       if (published) {
         assert.match(html, /id="hero-title"/);
-        assert.equal((html.match(/class="product-card"/g) ?? []).length, Math.min(6, catalog.filter((product) => product.priority !== null).length));
-        assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="featured-title"'));
+        const { featuredProducts } = await server.ssrLoadModule("/src/data/products.js");
+        const cardIds = [...html.matchAll(/class="product-card" id="producto-(ALE-\d{4})"/g)].map((match) => match[1]);
+        assert.deepEqual(cardIds, featuredProducts.slice(1, 6).map((product) => product.id));
+        if (cardIds.length) {
+          assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="featured-title"'));
+          assert.ok(!cardIds.includes(featuredProducts[0].id));
+        } else {
+          assert.doesNotMatch(html, /id="featured-title"/);
+        }
         assert.doesNotMatch(html, /id="empty-catalog-title"/);
         const { categories } = await server.ssrLoadModule("/src/data/products.js");
         assert.equal(categories.length, new Set(catalog.map((product) => product.category)).size);

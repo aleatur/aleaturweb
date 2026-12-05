@@ -28,6 +28,9 @@ La aplicación queda disponible en la URL informada por Vite.
 npm audit --audit-level=high
 npm run validate:catalog
 npm run test:catalog
+npm run validate:images
+npm run test:images
+npm run validate:gallery
 npm run build
 npm run test:sites
 npm run test:metadata

@@ -13,7 +13,7 @@ export function SelectionPage() {
   return (
     <section className="selection-page shell" aria-labelledby="selection-title">
       <header className="selection-heading">
-        <h1 id="selection-title">Mi selección</h1>
+        <h1 id="selection-title" tabIndex={-1}>Mi selección</h1>
         {ids.length > 0 && <span role="status">{selected.length} {selected.length === 1 ? "producto" : "productos"}</span>}
       </header>
 
@@ -31,21 +31,21 @@ export function SelectionPage() {
               {selected.map((product) => {
                 const href = `/producto/${product.id}?desde=%2Fseleccion`;
                 return (
-                  <li className="selection-item" id={`producto-${product.id}`} key={product.id}>
+                  <li className="selection-item" id={`producto-${product.id}`} data-selection-item key={product.id}>
                     <a className="selection-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
                     <div className="selection-item-copy"><p>{product.brand}</p><h2><a href={href}>{product.name}</a></h2></div>
-                    <button className="selection-remove" type="button" aria-label={`Quitar ${product.name} de mi selección`} onClick={() => toggle(product.id, product.name)}><X size={20} aria-hidden="true" /></button>
+                    <button className="selection-remove" type="button" data-selection-remove aria-label={`Quitar ${product.name} de mi selección`} onClick={(event) => toggle(product.id, product.name, event.currentTarget)}><X size={20} aria-hidden="true" /></button>
                   </li>
                 );
               })}
             </ul>
-            {unavailable.length > 0 && <div className="unavailable-products"><h2>Ya no disponibles</h2>{unavailable.map((id) => <div key={id}><span>{id}</span><button className="text-button" type="button" onClick={() => toggle(id)}>Quitar {id}</button></div>)}</div>}
+            {unavailable.length > 0 && <div className="unavailable-products"><h2>Fuera del catálogo actual</h2>{unavailable.map((id) => <div id={`producto-${id}`} data-selection-item key={id}><span>{id}</span><button className="text-button" type="button" data-selection-remove onClick={(event) => toggle(id, id, event.currentTarget)}>Quitar {id}</button></div>)}</div>}
             <a className="text-link selection-continue" href="/catalogo">Seguir explorando<ArrowRight size={18} aria-hidden="true" /></a>
           </div>
           {selected.length > 0 && (
             <aside className="selection-checkout" aria-label="Consultar selección">
-              <h2>¿Lo vemos juntos?</h2>
-              <p>Consultá precios y disponibilidad por WhatsApp.</p>
+              <h2>Consultar por WhatsApp</h2>
+              <p>Preguntanos por el precio y la disponibilidad de tus elegidos.</p>
               {links.length > 1 && <p className="selection-batches">Tu selección se envía en {links.length} mensajes.</p>}
               {links.map((link, index) => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{links.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}<ArrowRight size={18} aria-hidden="true" /></a>)}
             </aside>

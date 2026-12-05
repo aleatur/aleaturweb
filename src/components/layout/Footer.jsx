@@ -7,7 +7,6 @@ export function Footer() {
     <footer className="site-footer">
       <div className="shell footer-grid">
         <a className="brand-link" href="/" aria-label="Aleatur, volver al inicio"><Brand /></a>
-        <p>Perfumes y cuidado personal, elegidos con tiempo.</p>
         <div className="footer-links">
           <a href="tel:+541140302499">11 4030-2499</a>
           <a

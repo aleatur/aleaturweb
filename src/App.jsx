@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
@@ -6,38 +6,129 @@ import { HomePage } from "./pages/HomePage.jsx";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { ProductPage } from "./pages/ProductPage.jsx";
 import { SelectionPage } from "./pages/SelectionPage.jsx";
-import { SelectionProvider } from "./components/SelectionProvider.jsx";
+import { SelectionProvider, useSelection } from "./components/SelectionProvider.jsx";
 import { products } from "./data/products.js";
+import { rememberSelection, SELECTION_KEY } from "./data/selection.js";
+import { pageMetadata } from "./data/page-metadata.js";
 
 function getCurrentPath() {
   const path = window.location.pathname.replace(/\/+$/, "");
   return path || "/";
 }
 
-export function App() {
+function Site() {
+  const [route, setRoute] = useState(() => location.href);
+  const positions = useRef(new Map());
+  const pendingPosition = useRef(null);
+  const { ids, persistent, notifyNavigationBlocked } = useSelection();
   const currentPath = getCurrentPath();
   const productId = /^\/producto\/(ALE-\d{4})$/.exec(currentPath)?.[1];
   const product = products.find((item) => item.id === productId);
   useEffect(() => {
-    document.title = product ? `${product.name} · ${product.brand} | Aleatur` : currentPath === "/seleccion" ? "Mi selección | Aleatur" : currentPath === "/catalogo"
-      ? "Catálogo | Aleatur"
-      : currentPath === "/"
-        ? "Aleatur | Perfumería y cuidado personal"
-        : "Página no encontrada | Aleatur";
+    const restore = () => {
+      if (!persistent) rememberSelection(ids, false, window);
+      pendingPosition.current ??= positions.current.get(location.pathname + location.search) ?? history.state?.aleaturPosition;
+      setRoute(location.href);
+    };
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [ids, persistent]);
+  useEffect(() => {
+    if (persistent) return;
+    const navigate = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href]");
+      if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.href === location.href) { event.preventDefault(); return; }
+
+      const position = { y: scrollY, productId: link.closest("[id^='producto-']")?.id };
+      positions.current.set(location.pathname + location.search, position);
+      const nextPosition = positions.current.get(url.pathname + url.search) ?? { y: 0 };
+      try {
+        history.replaceState({ ...history.state, aleaturPosition: position }, "");
+        history.pushState({ [SELECTION_KEY]: ids, aleaturPosition: nextPosition }, "", url);
+      } catch {
+        if (ids.length > 0) {
+          event.preventDefault();
+          notifyNavigationBlocked(link);
+        }
+        return;
+      }
+      event.preventDefault();
+      pendingPosition.current = { ...nextPosition, hash: url.hash };
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    };
+    document.addEventListener("click", navigate);
+    return () => document.removeEventListener("click", navigate);
+  }, [ids, persistent, notifyNavigationBlocked]);
+  useEffect(() => {
+    const position = pendingPosition.current;
+    pendingPosition.current = null;
+    if (!position) return;
+    const frame = requestAnimationFrame(() => {
+      const anchor = position.hash && document.getElementById(decodeURIComponent(position.hash.slice(1)));
+      if (anchor) {
+        anchor.tabIndex = -1;
+        anchor.focus({ preventScroll: true });
+        anchor.scrollIntoView();
+        return;
+      }
+      const target = document.getElementById(position.productId)?.querySelector("a") ?? document.getElementById("contenido");
+      target?.focus({ preventScroll: true });
+      window.scrollTo({ top: Number(position.y) || 0, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [route]);
+  useEffect(() => {
+    const { title, description, route: canonicalPath, image, noindex } = pageMetadata(currentPath, product);
+    document.title = title;
+    // In-memory navigation must update the document head as a normal page load does.
+    const canonical = document.querySelector('link[rel="canonical"]') ?? document.createElement("link");
+    const origin = canonical.href ? new URL(canonical.href).origin : location.origin;
+    canonical.rel = "canonical";
+    canonical.href = `${origin}${canonicalPath}`;
+    document.head.append(canonical);
+    const tags = [
+      ["name", "description", description],
+      ["property", "og:title", title],
+      ["property", "og:description", description],
+      ["property", "og:url", canonical.href],
+      ["property", "og:image", image && `${origin}${image}`],
+      ["property", "og:image:alt", image && title],
+      ["name", "twitter:card", image ? "summary_large_image" : "summary"],
+      ["name", "robots", noindex ? "noindex, follow" : null],
+    ];
+    for (const [attribute, key, content] of tags) {
+      const tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
+      if (!content) tag?.remove();
+      else {
+        const element = tag ?? document.createElement("meta");
+        element.setAttribute(attribute, key);
+        element.content = content;
+        document.head.append(element);
+      }
+    }
   }, [currentPath, product]);
 
   const page = currentPath === "/"
     ? <HomePage />
     : currentPath === "/catalogo"
       ? <CatalogPage />
-      : currentPath === "/seleccion" ? <SelectionPage /> : productId ? <ProductPage id={productId} /> : <NotFoundPage />;
+      : currentPath === "/seleccion" ? <SelectionPage /> : productId ? <ProductPage key={productId} id={productId} /> : <NotFoundPage />;
 
   return (
-    <SelectionProvider>
+    <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header currentPath={currentPath} />
-      <main id="contenido">{page}</main>
+      <main id="contenido" tabIndex={-1}>{page}</main>
       <Footer />
-    </SelectionProvider>
+    </>
   );
+}
+
+export function App() {
+  return <SelectionProvider><Site /></SelectionProvider>;
 }

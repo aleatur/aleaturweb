@@ -2,15 +2,15 @@
 
 ## Routes and state
 
-The home page is editorial: hero, category shortcuts, up to six highlights, purchase guidance and contact. The complete inventory lives at `/catalogo`.
+The home page leads with one product and a category index. The next five editorial priorities can appear below the index. The opening product appears only once, and the highlights section is omitted if there are no additional priorities. Purchase guidance and contact close the page. The complete inventory lives at `/catalogo`.
 
 The visual system uses restrained dark neutrals, sans-serif headings, natural line breaks and subtle warm accents. The serif is reserved for the brand wordmark. Selection uses compact product rows, an unboxed empty state and one primary consultation action. Routine storage/account/reservation explanations belong in technical documentation; storage failures still receive contextual feedback. Image source improvements are covered in [the image plan](image-optimization-plan.md).
 
 Catalog results contain at most 24 products per page. URL parameters are `q`, `categoria`, `marca`, `orden` and `pagina`. Search is submitted with Enter or Buscar, so typing does not create history entries or repeatedly announce result counts. Search handles accents, reversed word order, compact names such as `9pm`, and catalog IDs. Exact names rank first under relevance sorting. Brand/name is the explicit default without a search. Invalid filters are discarded and stale page numbers are clamped. Changing filters resets page 1.
 
-Product routes use `/producto/ALE-####`. The `desde` parameter accepts only internal catalog or selection destinations. Catalog card navigation records the position and focused product in session storage, allowing the return link to restore the same result batch and position. Native history supports back/forward navigation.
+Product routes use `/producto/ALE-####`. On mobile, the brand and full name precede the documentary photo, followed by the WhatsApp consultation and secondary actions. The image can be enlarged to the available source detail. The `desde` parameter accepts only internal catalog or selection destinations. Catalog card navigation records the position and focused product in session storage, allowing the return link to restore the same result batch and position. Native history supports back/forward navigation.
 
-`/seleccion` stores only catalog IDs in browser local storage under `aleatur.selection.v1`. It requires no account and does not reserve stock. Changes synchronize between tabs. Corrupt storage is ignored, unknown IDs remain visible as unavailable, and removal offers Undo. If storage is blocked, an in-page notice explains that saving cannot persist. WhatsApp consultation links split long selections into messages below 1,800 URL characters; the site never sends a message automatically.
+`/seleccion` stores catalog IDs under `aleatur.selection.v1` and synchronizes changes between tabs when local storage works. If a write fails, the open tab keeps the list in memory across internal navigation and records its IDs in browser history when possible. If the browser also blocks history updates, the selection can be consulted on the current page. Removing a product offers Undo and restores focus when the notice is dismissed. Unknown IDs are identified as outside the current catalog and can be removed. WhatsApp links split long selections into groups below 1,800 URL characters.
 
 ## Editorial source
 
@@ -46,6 +46,9 @@ Vite development and the Sites fallback still resolve application routes. Vercel
 npm audit --audit-level=high
 npm run validate:catalog
 npm run test:catalog
+npm run validate:images
+npm run test:images
+npm run validate:gallery
 npm run build
 npm run test:sites
 npm run test:metadata
