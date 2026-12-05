@@ -14,6 +14,7 @@ export function Header({ currentPath }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef(null);
   const { ids } = useSelection();
+  useEffect(() => { setMenuOpen(false); }, [currentPath]);
   useEffect(() => {
     const close = (event) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); toggle.current?.focus(); } };
     document.addEventListener("keydown", close);
@@ -45,7 +46,7 @@ export function Header({ currentPath }) {
           ))}
         </nav>
 
-        <a className="header-selection" href="/seleccion" aria-label={`Mi selección, ${ids.length} productos`} aria-current={currentPath === "/seleccion" ? "page" : undefined}>
+        <a className="header-selection" href="/seleccion" aria-label={`Mi selección, ${ids.length} ${ids.length === 1 ? "producto" : "productos"}`} aria-current={currentPath === "/seleccion" ? "page" : undefined} onClick={closeMenu}>
           <ShoppingBag size={21} aria-hidden="true" />
           <span className="selection-label">Mi selección</span>
           <span className="selection-count">{ids.length}</span>

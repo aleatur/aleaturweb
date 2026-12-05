@@ -5,7 +5,7 @@ export function PurchaseSection() {
     <section className="purchase section" id="como-comprar" aria-labelledby="purchase-title">
       <div className="shell purchase-grid">
         <div className="purchase-heading">
-          <h2 id="purchase-title">Así de simple</h2>
+          <h2 id="purchase-title">Cómo comprar</h2>
         </div>
 
         <ol className="purchase-steps">

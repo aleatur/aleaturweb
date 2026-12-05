@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogUrl, defaultFilters, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
-import { parseSelection } from "../src/data/selection.js";
+import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
 import { createSelectionWhatsAppLinks } from "../src/site.js";
 
 const fixtures = [
@@ -62,6 +62,61 @@ test("saved selections tolerate corrupt data and retain unknown valid IDs", () =
   assert.deepEqual(parseSelection("broken"), []);
   assert.deepEqual(parseSelection('{"id":"ALE-0001"}'), []);
   assert.deepEqual(parseSelection('["ALE-0001","ALE-0001",3,"bad","ALE-9999"]'), ["ALE-0001", "ALE-9999"]);
+});
+test("blocked selection writes recover the latest list instead of readable stale storage", () => {
+  const browser = {
+    localStorage: {
+      getItem: () => '["ALE-0001"]',
+      setItem: () => { throw new Error("Storage blocked"); },
+    },
+    history: {
+      state: { filter: "Lattafa" },
+      replaceState(state) { this.state = state; },
+    },
+  };
+  const selected = ["ALE-0001", "ALE-0002"];
+  assert.equal(saveSelection(selected, browser), false);
+  assert.deepEqual(restoreSelection(browser), { ids: selected, persistent: false });
+  assert.equal(browser.history.state.filter, "Lattafa");
+
+  // Traversing an older entry must retain the current list before a reload.
+  browser.history.state = { [SELECTION_KEY]: ["ALE-0001"], page: 2 };
+  assert.equal(rememberSelection(selected, false, browser), true);
+  assert.deepEqual(restoreSelection(browser).ids, selected);
+  assert.equal(browser.history.state.page, 2);
+});
+test("selection history recovery works when storage reads are blocked and clears after a successful save", () => {
+  let stored = null;
+  const browser = {
+    get localStorage() { throw new Error("Storage blocked"); },
+    history: {
+      state: null,
+      replaceState(state) { this.state = state; },
+    },
+  };
+  assert.deepEqual(restoreSelection(browser), { ids: [], persistent: false });
+  assert.equal(saveSelection(["ALE-9999"], browser), false);
+  assert.deepEqual(restoreSelection(browser), { ids: ["ALE-9999"], persistent: false });
+
+  const writable = {
+    localStorage: { getItem: () => stored, setItem: (key, value) => { stored = value; } },
+    history: browser.history,
+  };
+  assert.equal(saveSelection(["ALE-0002"], writable), true);
+  assert.equal(Object.hasOwn(writable.history.state, SELECTION_KEY), false);
+  assert.deepEqual(restoreSelection(writable), { ids: ["ALE-0002"], persistent: true });
+});
+test("unavailable history never prevents selection persistence or causes a thrown storage failure", () => {
+  let stored = null;
+  const browser = {
+    localStorage: { getItem: () => stored, setItem: (key, value) => { stored = value; } },
+    get history() { throw new Error("History blocked"); },
+  };
+  assert.equal(saveSelection(["ALE-0001"], browser), true);
+  assert.deepEqual(restoreSelection(browser), { ids: ["ALE-0001"], persistent: true });
+  Object.defineProperty(browser, "localStorage", { get() { throw new Error("Storage blocked"); } });
+  assert.equal(saveSelection(["ALE-0002"], browser), false);
+  assert.deepEqual(restoreSelection(browser), { ids: [], persistent: false });
 });
 test("WhatsApp batches include each chosen product once and bound message URLs", () => {
   assert.deepEqual(createSelectionWhatsAppLinks([]), []);

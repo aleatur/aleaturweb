@@ -8,6 +8,7 @@ export function CatalogPage() {
   const [filters, setFilters] = useState(() => readFilters(window.location.search, products));
   const [draftQuery, setDraftQuery] = useState(filters.query);
   const dialog = useRef(null);
+  const filterToggle = useRef(null);
   const resultsHeading = useRef(null);
   const result = queryCatalog(products, filters);
   const current = { ...filters, page: result.page };
@@ -15,7 +16,10 @@ export function CatalogPage() {
   const suggestions = result.total ? [] : suggestProducts(products, filters);
   const brands = [...new Set(products.filter((item) => !filters.category || item.category === filters.category).map((item) => item.brand))];
 
-  useEffect(() => { history.replaceState(history.state, "", url); }, [url]);
+  useEffect(() => {
+    try { history.replaceState(history.state, "", url); }
+    catch { /* Filters remain usable when the browser blocks URL updates. */ }
+  }, [url]);
   useEffect(() => {
     const restore = () => {
       const next = readFilters(location.search, products);
@@ -41,7 +45,9 @@ export function CatalogPage() {
     const next = { ...current, page: 1, ...patch };
     next.page = queryCatalog(products, next).page;
     const nextUrl = catalogUrl(next);
-    if (nextUrl !== location.pathname + location.search) history.pushState({}, "", nextUrl);
+    try {
+      if (nextUrl !== location.pathname + location.search) history.pushState({ ...history.state }, "", nextUrl);
+    } catch { /* The current filter state still updates without history access. */ }
     setFilters(next);
     setDraftQuery(next.query);
     if (focusResults) requestAnimationFrame(() => {
@@ -77,32 +83,31 @@ export function CatalogPage() {
   ].filter(Boolean);
   return <>
     <section className="discovery-intro shell" aria-labelledby="catalog-title">
-      <h1 className="sr-only" id="catalog-title">Catálogo</h1>
-      <p>Perfumes y cuidado personal.</p>
+      <h1 id="catalog-title">Catálogo</h1>
+      <p>Perfumes y cuidado personal</p>
     </section>
     <section className="catalog discovery-catalog" aria-label="Productos">
-      <div className="discovery-toolbar"><div className="shell">
+      <div className="discovery-toolbar"><div className="shell discovery-controls">
         <div className="discovery-search-row">
           <form role="search" className="discovery-search" onSubmit={(event) => { event.preventDefault(); update({ query: draftQuery.trim(), order: draftQuery.trim() ? "relevancia" : "marca" }); }}>
             <label className="sr-only" htmlFor="catalog-search">Buscar por producto, marca o código</label>
-            <MagnifyingGlass size={21} aria-hidden="true" />
             <input id="catalog-search" type="search" maxLength={120} value={draftQuery} placeholder="Producto, marca o código" onChange={(event) => setDraftQuery(event.target.value)} />
             {draftQuery && <button type="button" aria-label="Limpiar búsqueda" onClick={() => update({ query: "", order: "marca" })}><X size={18} aria-hidden="true" /></button>}
-            <button type="submit">Buscar</button>
+            <button type="submit" aria-label="Buscar"><MagnifyingGlass size={21} aria-hidden="true" /></button>
           </form>
-          <button className="mobile-filters" type="button" onClick={() => dialog.current.showModal()}><SlidersHorizontal size={20} aria-hidden="true" />Filtros{active.length ? ` (${active.length})` : ""}</button>
+          <button ref={filterToggle} className="mobile-filters" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}><SlidersHorizontal size={20} aria-hidden="true" />Filtros{active.length ? ` (${active.length})` : ""}</button>
         </div>
         <div className="desktop-filters">{filterFields("desktop")}</div>
       </div></div>
-      <dialog ref={dialog} className="filter-dialog" aria-labelledby="filters-title">
+      <dialog ref={dialog} className="filter-dialog" aria-labelledby="filters-title" onClose={() => filterToggle.current?.focus()}>
         <div className="dialog-heading"><h2 id="filters-title">Filtrar y ordenar</h2><button type="button" aria-label="Cerrar filtros" onClick={() => dialog.current.close()}><X size={24} aria-hidden="true" /></button></div>
         {filterFields("mobile")}
-        <button className="button button-primary" type="button" onClick={() => dialog.current.close()}>Ver {result.total} productos</button>
+        <button className="button button-primary" type="button" onClick={() => dialog.current.close()}>{result.total ? `Ver ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Ver resultados"}</button>
         <button className="text-button" type="button" onClick={() => update(defaultFilters)}>Limpiar filtros</button>
       </dialog>
       <div className="shell">
         {active.length > 0 && <div className="filter-chips" aria-label="Filtros activos">{active.map((item) => <button key={item.label} type="button" aria-label={`Quitar filtro ${item.label}`} onClick={() => update(item.patch)}>{item.label}<X size={16} aria-hidden="true" /></button>)}<button type="button" onClick={() => update(defaultFilters)}>Limpiar todo</button></div>}
-        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite">{result.total ? `${(result.page - 1) * PAGE_SIZE + 1}–${Math.min(result.page * PAGE_SIZE, result.total)} de ${result.total} productos` : "Sin resultados"}</h2><span>Página {result.page} de {result.pages}</span></div>
+        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite">{result.total ? `${(result.page - 1) * PAGE_SIZE + 1}–${Math.min(result.page * PAGE_SIZE, result.total)} de ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Sin resultados"}</h2>{result.total > 0 && <span>Página {result.page} de {result.pages}</span>}</div>
         {result.total > 0 ? <>
           <div className="product-grid catalog-grid">{result.items.map((product, index) => <ProductCard key={product.id} product={product} returnUrl={url} priority={index === 0} />)}</div>
           <nav className="catalog-pagination" aria-label="Páginas del catálogo">

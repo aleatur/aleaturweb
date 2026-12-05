@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { ContactSection } from "../components/ContactSection.jsx";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
@@ -7,7 +7,7 @@ import { categories, featuredProducts, products } from "../data/products.js";
 
 export function HomePage() {
   const featuredProduct = featuredProducts[0] ?? products[0];
-  const homeFeatured = featuredProducts.slice(0, 6);
+  const homeFeatured = featuredProducts.slice(1, 6);
 
   if (!featuredProduct) {
     return (
@@ -32,10 +32,10 @@ export function HomePage() {
         <div className="shell hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">Perfumería y cuidado personal</p>
-            <h1 id="hero-title">Encontrá algo que vaya con vos.</h1>
-            <p className="hero-intro">Perfumes y cuidado personal para todos los días.</p>
+            <h1 id="hero-title">Encontrá tu próxima fragancia.</h1>
+            <p className="hero-intro">Guardá tus favoritos y consultanos precio y disponibilidad por WhatsApp.</p>
             <a className="button button-primary hero-button" href="/catalogo">
-              Ver catálogo
+              Explorar catálogo
               <ArrowRight size={22} aria-hidden="true" />
             </a>
           </div>
@@ -45,8 +45,10 @@ export function HomePage() {
               <ProductImage product={featuredProduct} context="hero" priority />
             </a>
             <figcaption>
-              <span>{featuredProduct.brand}</span>
-              <a href={`/producto/${featuredProduct.id}`}>{featuredProduct.name}<ArrowRight size={18} aria-hidden="true" /></a>
+              <a href={`/producto/${featuredProduct.id}`}>
+                <span><small>{featuredProduct.brand}</small>{featuredProduct.name}</span>
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </a>
             </figcaption>
           </figure>
         </div>
@@ -54,36 +56,32 @@ export function HomePage() {
 
       <section className="category-section section" aria-labelledby="category-title">
         <div className="shell">
-          <header className="section-heading compact-heading">
-            <div>
-              <h2 id="category-title">Explorá por categoría</h2>
-            </div>
-          </header>
+          <h2 id="category-title">Explorá por categoría</h2>
           <div className="category-grid">
             {categories.map((category) => (
               <a className="category-card" href={`/catalogo?categoria=${category.code}`} key={category.code}>
                 <strong>{category.label}</strong>
-                <span>{category.count} productos</span>
-                <ArrowRight size={24} aria-hidden="true" />
+                <span>{category.count} {category.count === 1 ? "producto" : "productos"}</span>
+                <ArrowUpRight size={20} aria-hidden="true" />
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="featured section" aria-labelledby="featured-title">
-        <div className="shell">
-          <header className="section-heading">
-            <div>
+      {homeFeatured.length > 0 && (
+        <section className="featured section" aria-labelledby="featured-title">
+          <div className="shell">
+            <header className="section-heading">
               <h2 id="featured-title">Para descubrir</h2>
+              <a className="text-link" href="/catalogo">Ver catálogo<ArrowRight size={18} aria-hidden="true" /></a>
+            </header>
+            <div className="product-grid featured-grid">
+              {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
             </div>
-            <a className="text-link" href="/catalogo">Ver todo<ArrowRight size={18} aria-hidden="true" /></a>
-          </header>
-          <div className="product-grid featured-grid">
-            {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <PurchaseSection />
       <ContactSection />

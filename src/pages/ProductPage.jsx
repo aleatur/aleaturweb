@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
@@ -5,6 +6,7 @@ import { ProductImage } from "../components/ProductImage.jsx";
 import { SaveButton } from "../components/SaveButton.jsx";
 import { createWhatsAppUrl } from "../site.js";
 import { NotFoundPage } from "./NotFoundPage.jsx";
+import "../product-detail.css";
 
 export function ProductPage({ id }) {
   const product = products.find((item) => item.id === id);
@@ -15,30 +17,90 @@ export function ProductPage({ id }) {
   if (!product) return <NotFoundPage />;
   const returnUrl = safeReturnUrl(new URLSearchParams(location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
+  const attributes = [
+    ["Presentación", product.presentation],
+    ["Concentración", product.concentration],
+    ["Familia olfativa", product.olfactoryFamily],
+    ["Notas", product.notes],
+  ].filter(([, value]) => value);
   async function share() {
     const url = `${location.origin}/producto/${product.id}`;
     try {
-      if (navigator.share) await navigator.share({ title: `${product.name} · ${product.brand}`, url });
-      else { await navigator.clipboard.writeText(url); setShareStatus("Enlace copiado."); }
+      if (navigator.share) {
+        await navigator.share({ title: `${product.name} · ${product.brand}`, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        setShareStatus("Enlace copiado.");
+      }
     } catch (error) {
       if (error.name !== "AbortError") setShareStatus(`Podés copiar este enlace: ${url}`);
     }
   }
-  return <section className="product-detail shell">
-    <a className="back-link" href={returnUrl}>← Volver {returnUrl.startsWith("/seleccion") ? "a mi selección" : "al catálogo"}</a>
-    <div className="detail-grid">
-      <button ref={imageButton} className="detail-image" type="button" onClick={() => { setZoomLoaded(true); zoom.current.showModal(); }} aria-label={`Ampliar imagen de ${product.name}`}><ProductImage product={product} context="detail" priority /><span>Ampliar imagen</span></button>
-      <div className="detail-copy">
-        <a className="eyebrow" href={`/catalogo?categoria=${product.category}`}>{category?.label}</a>
-        <p className="detail-brand">{product.brand}</p><h1>{product.name}</h1><p className="product-code">Código {product.id}</p>
-        {product.description && <p>{product.description}</p>}
-        <dl className="product-attributes">{[["Presentación", product.presentation], ["Concentración", product.concentration], ["Familia olfativa", product.olfactoryFamily], ["Notas", product.notes]].filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        <p>Consultanos el precio y la disponibilidad antes de coordinar tu compra.</p>
-        <a className="button button-primary" href={createWhatsAppUrl(product)} target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
-        <div className="detail-actions"><SaveButton product={product} /><button className="text-button" type="button" onClick={share}>Compartir producto</button></div>
-        <p role="status">{shareStatus}</p>
+  return (
+    <section className="product-detail shell" aria-labelledby="product-title">
+      <a className="back-link" href={returnUrl}>
+        <ArrowLeft size={18} aria-hidden="true" />
+        Volver {returnUrl.startsWith("/seleccion") ? "a mi selección" : "al catálogo"}
+      </a>
+
+      <div className="detail-grid">
+        <header className="detail-heading">
+          <div className="detail-meta">
+            <a className="detail-category" href={`/catalogo?categoria=${product.category}`}>{category?.label}</a>
+            <span className="product-code">{product.id}</span>
+          </div>
+          <p className="detail-brand">{product.brand}</p>
+          <h1 id="product-title">{product.name}</h1>
+        </header>
+
+        <button
+          ref={imageButton}
+          className="detail-image"
+          type="button"
+          onClick={() => { setZoomLoaded(true); zoom.current.showModal(); }}
+          aria-label={`Ampliar imagen de ${product.name}`}
+        >
+          <ProductImage product={product} context="detail" priority />
+          <span><ArrowsOutSimple size={16} aria-hidden="true" />Ampliar imagen</span>
+        </button>
+
+        <div className="detail-copy">
+          <div className="detail-consultation">
+            <p>Consultá precio y disponibilidad.</p>
+            <a className="button button-primary" href={createWhatsAppUrl(product)} target="_blank" rel="noreferrer">
+              Consultar por WhatsApp<ArrowUpRight size={20} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="detail-actions">
+            <SaveButton product={product} />
+            <button className="text-button" type="button" onClick={share}>
+              <ShareNetwork size={18} aria-hidden="true" />Compartir
+            </button>
+          </div>
+          <p className="detail-share-status" role="status">{shareStatus}</p>
+
+          {(product.description || attributes.length > 0) && (
+            <div className="detail-information">
+              {product.description && <p>{product.description}</p>}
+              {attributes.length > 0 && (
+                <dl className="product-attributes">
+                  {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+              )}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
-    <dialog className="image-dialog" ref={zoom} onClose={() => imageButton.current?.focus()} aria-label={`Imagen ampliada de ${product.name}`}><button className="text-button" type="button" onClick={() => zoom.current.close()}>Cerrar imagen</button>{zoomLoaded && <ProductImage product={product} context="zoom" priority />}</dialog>
-  </section>;
+
+      <dialog
+        className="image-dialog"
+        ref={zoom}
+        onClose={() => imageButton.current?.focus()}
+        aria-label={`Imagen ampliada de ${product.name}`}
+      >
+        <button className="text-button" type="button" onClick={() => zoom.current.close()}>Cerrar imagen</button>
+        {zoomLoaded && <ProductImage product={product} context="zoom" priority />}
+      </dialog>
+    </section>
+  );
 }
