@@ -4,15 +4,15 @@ Implemented on 2026-09-21 against baseline `700fd6adf08d5afb89b4f911862f1ea2ffe4
 
 ## Aleatur supplier photographs, 2026-12-05
 
-The supplier's Google Drive folder `Aleatur - Fotos de fragancias` contains 60 JPEGs. Its photographs cover 51 existing product pages and six confirmed additions. The six new IDs are ALE-0327, ALE-0364, ALE-0366, ALE-0410, ALE-0414 and ALE-0430. Each has a published row in the master sheet's Web tab. The site snapshot assigns each new image its product ID. The two source manifests record the original filenames, checksums and previous source references.
+All 60 JPEGs in the supplier's Google Drive folder `Aleatur - Fotos de fragancias` are used on the site. They cover 51 existing product pages and nine additions. The first six additions were ALE-0327, ALE-0364, ALE-0366, ALE-0410, ALE-0414 and ALE-0430. The remaining three are listed below. Each addition has a published row in the master sheet's Web tab. The two source manifests record the original filenames, checksums and previous source references.
 
 The untitled photograph shows Rose Mystery Intense (ALE-0033). The new photographs also identify the two Club de Nuit Intense presentations (ALE-0039 and ALE-0040), the pink Rave Now Women bottle (ALE-0260), and Khair Confection (ALE-0239). The full supplier frames are used for the gallery. The canonical and responsive pairs use the existing white-canvas recipe.
 
-| Supplied photograph | Decision |
+| Supplied photograph | Published product |
 | --- | --- |
-| Victoria Secret Pure Seduction.jpg | The bottle reads Pure Seduction Shimmer. ALE-0274 is the regular mist. Retain its existing photograph. |
-| Toro Pour Homme.jpg | ALE-0513 is Toro Pour Homme and its publication flag is NO. The published ALE-0230 is the Glace variant. |
-| Nuevo - Lattafa Badee al Oud Amethyst Vision.jpg | The bottle reads Amethyst Vision. The master and [Lattafa's product page](https://lattafa.com/product/badee-al-oud-amethyst-fusion/) identify ALE-0409 as Amethyst Fusion. Identity remains unconfirmed. |
+| Victoria Secret Pure Seduction.jpg | ALE-0550, Pure Seduction Shimmer. The bottle label identifies the Shimmer variant. |
+| Toro Pour Homme.jpg | ALE-0513, Toro Pour Homme. Aleatur enabled publication of its existing master record. |
+| Nuevo - Lattafa Badee al Oud Amethyst Vision.jpg | ALE-0551, Badee Al Oud Amethyst Vision. Aleatur lists this supplier presentation under the name on the bottle. |
 
 To reproduce this batch, download the accepted JPEGs under their original filenames in one directory. Pass that directory as `--acquired-dir` to both generators with the matching `--ids`. The output manifests record the exact Sharp 0.35.4 encoder used for this subset.
 

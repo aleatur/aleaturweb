@@ -7428,6 +7428,84 @@
       "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
       "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0513",
+      "collection": "acquired",
+      "file": "Toro Pour Homme.jpg",
+      "sha256": "4c7e1fa8952859bc05a487f813c9e9f0644d8218003a5562d1795d64cf48f218",
+      "width": 806,
+      "height": 1674,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 806,
+        "height": 1674
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The bottle reads Toro Pour Homme and Maison Alhambra, matching the master reference enabled for publication by Aleatur."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0550",
+      "collection": "acquired",
+      "file": "Victoria Secret Pure Seduction.jpg",
+      "sha256": "49097e142ffb2ad65f52d7fd5a5ffbd3cc94e244731059e85889bc8977ee727f",
+      "width": 568,
+      "height": 2016,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 568,
+        "height": 2016
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The bottle explicitly reads Pure Seduction Shimmer and Shimmer Fragrance Mist. Aleatur authorized publication of this separately identified variant."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0551",
+      "collection": "acquired",
+      "file": "Nuevo - Lattafa Badee al Oud Amethyst Vision.jpg",
+      "sha256": "1e5c0834f38ab526fa375803e94feda5930ae966d2d6b52fe10e2f88511db8ca",
+      "width": 789,
+      "height": 1319,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 789,
+        "height": 1319
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The bottle explicitly reads Badee Al Oud Amethyst Vision. Aleatur authorized publication under this observed name as a separate catalog reference."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     }
   ]
 }

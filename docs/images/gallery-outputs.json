@@ -30117,6 +30117,405 @@
           "alpha": false
         }
       ]
+    },
+    {
+      "id": "ALE-0513",
+      "sourceSha256": "4c7e1fa8952859bc05a487f813c9e9f0644d8218003a5562d1795d64cf48f218",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 806,
+        "height": 1674
+      },
+      "alpha": false,
+      "files": [
+        {
+          "path": "products/gallery/ALE-0513-144.avif",
+          "edge": 144,
+          "width": 69,
+          "height": 144,
+          "format": "avif",
+          "bytes": 1469,
+          "sha256": "aad3d5e86ff94f14f856f4e1328c569a5ff22e1c678fae356f5011e35e0e80b1",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-144.webp",
+          "edge": 144,
+          "width": 69,
+          "height": 144,
+          "format": "webp",
+          "bytes": 2310,
+          "sha256": "5a63f6f6a2cdde6eb5e11aba97aa7e5839d9cd893bf036198f8108e2d4632ad6",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-280.avif",
+          "edge": 280,
+          "width": 135,
+          "height": 280,
+          "format": "avif",
+          "bytes": 3612,
+          "sha256": "a04e7fa2a84068da77839f00947e77b1ddab4d614b1bead8438d82d85d3b6b4b",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-280.webp",
+          "edge": 280,
+          "width": 135,
+          "height": 280,
+          "format": "webp",
+          "bytes": 6312,
+          "sha256": "566c7a7f7e855d781356bd1e8cd38138345358ab4e817be5e50abc703a728510",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-420.avif",
+          "edge": 420,
+          "width": 202,
+          "height": 420,
+          "format": "avif",
+          "bytes": 6594,
+          "sha256": "c3e92b0ab3268b2139eba5706968d38626cd1a6db742e356a5b110607e1d06aa",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-420.webp",
+          "edge": 420,
+          "width": 202,
+          "height": 420,
+          "format": "webp",
+          "bytes": 11748,
+          "sha256": "0188dad0ab92cc27501d4b0a7055d0b66e1f870e21e5b421184fdf6037f145f7",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-704.avif",
+          "edge": 704,
+          "width": 339,
+          "height": 704,
+          "format": "avif",
+          "bytes": 13371,
+          "sha256": "f8bac75b978fc7dff41abf15c6946680923bc678e3f7297e3548997fd9daf778",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-704.webp",
+          "edge": 704,
+          "width": 339,
+          "height": 704,
+          "format": "webp",
+          "bytes": 25866,
+          "sha256": "649caad1041d621819a607e15561fad01ba19094a04ec53a141788fc0e07211a",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-1056.avif",
+          "edge": 1056,
+          "width": 508,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 22924,
+          "sha256": "677ebc4712b1e9900903025608f0a1d0bf730fc8237483f4e9d28e2ba7a34a72",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-1056.webp",
+          "edge": 1056,
+          "width": 508,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 47600,
+          "sha256": "2f76a3f4b0611c4cd5342b67f31aa5c4c9a0411c9115141a7e0fd99ac1978f51",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-1200.avif",
+          "edge": 1200,
+          "width": 578,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 28440,
+          "sha256": "3a24598065d2b11e8bc7b28c25aa688131756cf527be05793a745529983f62e2",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0513-1200.webp",
+          "edge": 1200,
+          "width": 578,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 58492,
+          "sha256": "4a8dcc68c955f72a4ca756d82a15184da74ceeabe94c4937b5d3a5c0abf63227",
+          "alpha": false
+        }
+      ]
+    },
+    {
+      "id": "ALE-0550",
+      "sourceSha256": "49097e142ffb2ad65f52d7fd5a5ffbd3cc94e244731059e85889bc8977ee727f",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 568,
+        "height": 2016
+      },
+      "alpha": false,
+      "files": [
+        {
+          "path": "products/gallery/ALE-0550-144.avif",
+          "edge": 144,
+          "width": 41,
+          "height": 144,
+          "format": "avif",
+          "bytes": 945,
+          "sha256": "682d511451bf8dd095a2cf439267c69b1faede0621496a9f49616a8bf9abacff",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-144.webp",
+          "edge": 144,
+          "width": 41,
+          "height": 144,
+          "format": "webp",
+          "bytes": 1188,
+          "sha256": "6ec6e5ef56d57753c7b3d3846a1cb3f397a9d3c7a3824fa7b257bdd2f5df650e",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-280.avif",
+          "edge": 280,
+          "width": 79,
+          "height": 280,
+          "format": "avif",
+          "bytes": 2195,
+          "sha256": "29f535fbdc7fae1a4dd09c7f66a50e32b8ac49dd2504c3c9ed73601f2c057f21",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-280.webp",
+          "edge": 280,
+          "width": 79,
+          "height": 280,
+          "format": "webp",
+          "bytes": 3400,
+          "sha256": "481f67527e67925f78e16610d185c618d0063ba50e7ecee267c27f21ce0703d4",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-420.avif",
+          "edge": 420,
+          "width": 118,
+          "height": 420,
+          "format": "avif",
+          "bytes": 3738,
+          "sha256": "8596f5b6e00063eba3ec80fb4f5a561dc40dcd5075ad8f7444f9017783e6317d",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-420.webp",
+          "edge": 420,
+          "width": 118,
+          "height": 420,
+          "format": "webp",
+          "bytes": 6672,
+          "sha256": "e92cefefdabbdcefca2a59ef0a7990cc83d638276a299f62059c84b91ba41f90",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-704.avif",
+          "edge": 704,
+          "width": 198,
+          "height": 704,
+          "format": "avif",
+          "bytes": 7875,
+          "sha256": "40de47eab20b20475b163d22e962b286fda9aef9558f453349b060ab57e8fb0f",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-704.webp",
+          "edge": 704,
+          "width": 198,
+          "height": 704,
+          "format": "webp",
+          "bytes": 14550,
+          "sha256": "b148048ca5359cb9b4363cd83df2a98cba4d8ae0a6c448bba3450844f0989c58",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-1056.avif",
+          "edge": 1056,
+          "width": 298,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 14110,
+          "sha256": "67fce398898f55c0d019cf96bdc979653c68ac2f4dc6578a8e19564fbf09158d",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-1056.webp",
+          "edge": 1056,
+          "width": 298,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 27282,
+          "sha256": "1189921c506112d6ba9e892fe77cc5a538f6d49670fdd7f080d8f7a0bd678ea5",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-1200.avif",
+          "edge": 1200,
+          "width": 338,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 17166,
+          "sha256": "255b125a92738505fa13eca7df83a0e3a6f63c630a3b6ca9192f4644ca2dc14f",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0550-1200.webp",
+          "edge": 1200,
+          "width": 338,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 34408,
+          "sha256": "7b443dfe784a8f00db5f442c7390ccb813b055ca021927829c9ab364fc6f9137",
+          "alpha": false
+        }
+      ]
+    },
+    {
+      "id": "ALE-0551",
+      "sourceSha256": "1e5c0834f38ab526fa375803e94feda5930ae966d2d6b52fe10e2f88511db8ca",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 789,
+        "height": 1319
+      },
+      "alpha": false,
+      "files": [
+        {
+          "path": "products/gallery/ALE-0551-144.avif",
+          "edge": 144,
+          "width": 86,
+          "height": 144,
+          "format": "avif",
+          "bytes": 1864,
+          "sha256": "b630cb71c4bc1cedd8169670ee3f3646b82d03e82775c9d0c8409c103d080788",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-144.webp",
+          "edge": 144,
+          "width": 86,
+          "height": 144,
+          "format": "webp",
+          "bytes": 3278,
+          "sha256": "c868def416bf5d70cd30a293c7d8bf83a1d8f463b06fa8e2fe8bc79dadefcc73",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-280.avif",
+          "edge": 280,
+          "width": 167,
+          "height": 280,
+          "format": "avif",
+          "bytes": 5382,
+          "sha256": "d82d64ff9149c0f003acfc7540cf50ef0ee81aabe84a5dfa9dcfd50352e122d7",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-280.webp",
+          "edge": 280,
+          "width": 167,
+          "height": 280,
+          "format": "webp",
+          "bytes": 10804,
+          "sha256": "73142abaea88f0881f81df76c7d7f4bc30b5640652c2ff601396951c8526064d",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-420.avif",
+          "edge": 420,
+          "width": 251,
+          "height": 420,
+          "format": "avif",
+          "bytes": 11350,
+          "sha256": "ba3702d8f6b28c9e21368a0f89f203b4ed313c2eebf0a5bdb318e4dd03eff1bd",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-420.webp",
+          "edge": 420,
+          "width": 251,
+          "height": 420,
+          "format": "webp",
+          "bytes": 23196,
+          "sha256": "26961c2b98c15666149297dde6d3962d069348ed1148615bddf76f9a742ef566",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-704.avif",
+          "edge": 704,
+          "width": 421,
+          "height": 704,
+          "format": "avif",
+          "bytes": 27176,
+          "sha256": "659a2fde27ce39b794308c7d1a1428ea7c11d0f06ed55243c8b04ce5b02b0e08",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-704.webp",
+          "edge": 704,
+          "width": 421,
+          "height": 704,
+          "format": "webp",
+          "bytes": 56776,
+          "sha256": "e7f21befbdd5092b68d9792df538328b22bd7a4fdf99adf3f0e71f23bd0c8ea9",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-1056.avif",
+          "edge": 1056,
+          "width": 632,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 49895,
+          "sha256": "512a1278cb8f5fc23d50124727fa3412a34d7c68f0320fdefe59228d0b6cdf84",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-1056.webp",
+          "edge": 1056,
+          "width": 632,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 115612,
+          "sha256": "ee72bc6208bc5b6e3d2f5a3e500a57c864118e1973d42499ddcf464a15a3c3f1",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-1200.avif",
+          "edge": 1200,
+          "width": 718,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 61540,
+          "sha256": "241071a9c9d54786e9260b19ea3eeebd15913006245659669b80aa6c7f9f3789",
+          "alpha": false
+        },
+        {
+          "path": "products/gallery/ALE-0551-1200.webp",
+          "edge": 1200,
+          "width": 718,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 144474,
+          "sha256": "80cbc4c6a5f77abc194af8b9b7c40a979be87b1490799284a49673d80d7ae2fb",
+          "alpha": false
+        }
+      ]
     }
   ]
 }
