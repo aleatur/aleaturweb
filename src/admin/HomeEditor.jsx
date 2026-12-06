@@ -35,7 +35,7 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
   const previewProducts = enabled.map((product) => {
     const photo = photos.find((item) => item.id === product.id);
     return { ...product, priority: selected.includes(product.id) ? (selected.indexOf(product.id) + 1) * 10 : null, avif: `/products/${product.id}.avif`, webp: `/products/${product.id}.webp`, ...(photo ? { previewSrc: photoUrl(photo.fileId) } : {}) };
-  });
+  }).sort((left, right) => left.brand.localeCompare(right.brand, "es", { sensitivity: "base" }) || left.name.localeCompare(right.name, "es", { sensitivity: "base" }));
   const previewCategories = categoryOptions.map(([code, label]) => ({ code, label, count: previewProducts.filter((product) => product.category === code).length })).filter((category) => category.count > 0);
   const sendPreview = () => frame.current?.contentWindow?.postMessage({ type: "aleatur-admin-preview", content: { config: value, products: previewProducts, categories: previewCategories, error: projectionError } }, location.origin);
   useEffect(() => {

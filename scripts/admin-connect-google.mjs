@@ -83,7 +83,7 @@ export async function authorizeGoogle(client, { redirectUri, open = true } = {})
   }
 }
 
-export async function verifyGoogle(credentials) {
+export async function verifyGoogle(credentials, { expectedAccount = credentials.accountEmail } = {}) {
   const response = await tokenRequest({ grant_type: "refresh_token", client_id: credentials.clientId, client_secret: credentials.clientSecret, refresh_token: credentials.refreshToken });
   if (!response.access_token) throw new Error("Google did not renew the access token.");
   const urls = [
@@ -99,15 +99,20 @@ export async function verifyGoogle(credentials) {
   if (records[0].spreadsheetId !== GOOGLE_RESOURCES.spreadsheetId || !["Web", "Catálogo"].every((name) => records[0].sheets.some((sheet) => sheet.properties.title === name))) throw new Error("The master does not contain the expected tabs.");
   if (records[1].id !== GOOGLE_RESOURCES.spreadsheetId || !records[1].capabilities?.canEdit) throw new Error("The authorized Google account needs editing access to the master spreadsheet.");
   for (const folder of records.slice(2)) if (folder.mimeType !== "application/vnd.google-apps.folder" || !folder.capabilities?.canAddChildren || !folder.capabilities?.canEdit) throw new Error("The authorized Google account needs editing access to both photo folders.");
+  const account = await fetch("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)", { headers: { Authorization: `Bearer ${response.access_token}` }, signal: AbortSignal.timeout(20000) });
+  if (!account.ok) throw new Error("Google could not confirm the authorized account.");
+  const email = (await account.json()).user?.emailAddress;
+  if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error("Google did not return the authorized account identity.");
+  if (expectedAccount && expectedAccount.toLowerCase() !== email.toLowerCase()) throw new Error("The authorized Google account differs from --account-email or the saved connection.");
   // Read permissions are checked above. The release worker performs cell-level
   // conflict checks when it writes an explicitly approved publication.
-  return true;
+  return { accountEmail: email };
 }
 
 export async function main(args = process.argv.slice(2)) {
-  const flags = parseFlags(args, { "--credentials-file": "value", "--redirect-uri": "value", "--no-open": "boolean", "--apply": "boolean", "--rotate-google": "boolean", "--rotate-job-secret": "boolean", "--import-job-secret-file": "value", "--help": "boolean" });
+  const flags = parseFlags(args, { "--credentials-file": "value", "--redirect-uri": "value", "--account-email": "value", "--no-open": "boolean", "--apply": "boolean", "--rotate-google": "boolean", "--rotate-job-secret": "boolean", "--import-job-secret-file": "value", "--help": "boolean" });
   if (flags["--help"]) {
-    console.log("node scripts/admin-connect-google.mjs --credentials-file <client.json> [--redirect-uri <loopback>] [--apply] [--rotate-google] [--no-open]\nRerun with --apply to reuse the local encrypted checkpoint. Rotation needs --rotate-google or --rotate-job-secret.");
+    console.log("node scripts/admin-connect-google.mjs --credentials-file <client.json> [--account-email <perfumery-email>] [--redirect-uri <loopback>] [--apply] [--rotate-google] [--no-open]\nRerun with --apply to reuse the local encrypted checkpoint. Rotation needs --rotate-google or --rotate-job-secret.");
     return;
   }
   const state = await loadState();
@@ -120,11 +125,15 @@ export async function main(args = process.argv.slice(2)) {
     try { document = JSON.parse(await readFile(path.resolve(flags["--credentials-file"]), "utf8")); }
     catch { throw new Error("The selected Google OAuth client file could not be read as JSON."); }
     const credentials = await authorizeGoogle(googleClient(document), { redirectUri: flags["--redirect-uri"], open: !flags["--no-open"] });
-    await verifyGoogle(credentials);
-    state.google = credentials;
+    const identity = await verifyGoogle(credentials, { expectedAccount: flags["--account-email"] });
+    state.google = { ...credentials, ...identity };
     await saveState(state);
-  } else await verifyGoogle(state.google);
-  console.log("Google refresh and access to the Aleatur master and both photo folders verified.");
+  } else {
+    const identity = await verifyGoogle(state.google, { expectedAccount: flags["--account-email"] ?? state.google.accountEmail });
+    state.google = { ...state.google, ...identity };
+    await saveState(state);
+  }
+  console.log(`Google refresh and access to the Aleatur resources verified for ${state.google.accountEmail}.`);
   if (!flags["--apply"]) { console.log("Credentials are stored locally with Windows CurrentUser DPAPI. Rerun with --apply to configure production."); return; }
   const jobSecret = await ensureJobSecret(state, remote, { rotate: flags["--rotate-job-secret"], importFile: flags["--import-job-secret-file"] });
   await installSecrets({ GOOGLE_CLIENT_ID: state.google.clientId, GOOGLE_CLIENT_SECRET: state.google.clientSecret, GOOGLE_REFRESH_TOKEN: state.google.refreshToken, ALEATUR_JOB_SECRET: jobSecret, ADMIN_ORIGIN: target.origin }, { remote: await preflight() });

@@ -17,7 +17,7 @@ function CropPreview({ image, crop, background }) {
   return <div className="admin-photo-surface" style={{ background }}><canvas ref={canvas} aria-label="Vista previa del encuadre" /></div>;
 }
 
-export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave }) {
+export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave, onRemove }) {
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -129,7 +129,7 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
             <button type="button" className="button" disabled={!confirmed || !cropValid || busy || uploading || (kind === "photograph" && !reason.trim())} onClick={save}>{busy ? "Guardando…" : "Guardar foto en borrador"}</button>
             <dialog className="admin-photo-zoom" ref={zoom}><button className="text-button" onClick={() => zoom.current.close()}>Cerrar imagen</button><CropPreview image={image} crop={cropValid ? crop : null} background="#1c1b1f" /></dialog>
           </>}
-          {staged && <p className="admin-hint">Este producto tiene una foto guardada en el borrador.</p>}
+          {staged && <div><p className="admin-hint">Este producto tiene una foto guardada en el borrador.</p><button className="text-button" disabled={busy} onClick={() => onRemove(productId).then(() => setMessage("Foto retirada del borrador.")).catch((failure) => setError(failure.message))}>Quitar foto del borrador</button></div>}
           {error && <p className="admin-error" role="alert">{error}</p>}
           {message && <p className="admin-success" role="status">{message}</p>}
         </div>

@@ -163,7 +163,12 @@ function AdminWorkspace() {
           <nav className="admin-pagination" aria-label="Páginas del catálogo"><p>{visible.length ? `${(currentPage - 1) * 24 + 1}–${Math.min(currentPage * 24, visible.length)} de ${visible.length}` : "0 productos"}</p><button className="text-button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Anterior</button><span>{currentPage} / {totalPages}</span><button className="text-button" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Siguiente</button></nav>
         </section>}
         {tab === "home" && <HomeEditor key={draft.version} config={draft.home ?? data.home} products={projectedProducts} projectionError={projectionError} photos={draft.photos} onDirty={setUnsaved} busy={busy} onSave={async (home, selected, selectionChanged) => { let next = selectionChanged ? updateHomeSelection(draft, data.products, selected, projectedProducts) : draft; next = { ...next, home: sameValue(home, data.home) ? null : home }; await saveDraft(next, "Portada guardada en el borrador."); }} />}
-        {tab === "photos" && <PhotoEditor products={products} photos={draft.photos} liveProducts={data.liveProducts} csrf={session.csrf} busy={busy} onSave={(photo) => {
+        {tab === "photos" && <PhotoEditor products={products} photos={draft.photos} liveProducts={data.liveProducts} csrf={session.csrf} busy={busy} onRemove={(id) => {
+          const product = products.find((item) => item.id === id);
+          const original = data.products.find((item) => item.id === id);
+          const next = live.has(id) ? draft : updateProduct(draft, data.products, { ...product, image: original?.image ?? "" });
+          return saveDraft({ ...next, photos: next.photos.filter((item) => item.id !== id) }, "Foto retirada del borrador.");
+        }} onSave={(photo) => {
           const product = products.find((item) => item.id === photo.id);
           const next = updateProduct(draft, data.products, { ...product, image: photo.id });
           return saveDraft({ ...next, photos: [...next.photos.filter((item) => item.id !== photo.id), photo] }, "Foto guardada en el borrador.");

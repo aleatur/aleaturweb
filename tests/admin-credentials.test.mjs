@@ -3,7 +3,7 @@ import { generateKeyPairSync } from "node:crypto";
 import test from "node:test";
 import { authorizationUrl, callbackSettings, googleClient, verifyGoogle } from "../scripts/admin-connect-google.mjs";
 import { appManifest, validateGitHubCredentials } from "../scripts/admin-connect-github.mjs";
-import { credentialCommands, parseFlags, target } from "../scripts/lib/admin-credentials.mjs";
+import { credentialCommands, ensureProviderOverwrite, parseFlags, target } from "../scripts/lib/admin-credentials.mjs";
 import { GOOGLE_RESOURCES } from "../server/admin/google.mjs";
 
 const client = { client_id: "123-test.apps.googleusercontent.com", client_secret: "private-client-value", redirect_uris: ["http://127.0.0.1:53682/oauth2/callback"] };
@@ -33,12 +33,14 @@ test("Google verification checks refresh, writable master and writable folders w
       return Response.json({ access_token: "short-lived-value" });
     }
     assert.equal(options.headers.Authorization, "Bearer short-lived-value");
+    if (url.includes("/drive/v3/about")) return Response.json({ user: { emailAddress: "perfumery@example.test" } });
     if (url.startsWith("https://sheets.googleapis.com/")) return Response.json({ spreadsheetId: GOOGLE_RESOURCES.spreadsheetId, sheets: [{ properties: { title: "Web" } }, { properties: { title: "Catálogo" } }] });
     if (url.includes(GOOGLE_RESOURCES.spreadsheetId)) return Response.json({ id: GOOGLE_RESOURCES.spreadsheetId, capabilities: { canEdit: !readOnly } });
     return Response.json({ mimeType: "application/vnd.google-apps.folder", capabilities: { canAddChildren: true, canEdit: true } });
   };
   try {
-    assert.equal(await verifyGoogle(credentials), true);
+    assert.deepEqual(await verifyGoogle(credentials), { accountEmail: "perfumery@example.test" });
+    await assert.rejects(verifyGoogle(credentials, { expectedAccount: "another@example.test" }), /authorized Google account differs/);
     readOnly = true;
     await assert.rejects(verifyGoogle(credentials), /editing access to the master/);
     globalThis.fetch = async () => Response.json({ error: credentials.refreshToken }, { status: 400 });
@@ -64,8 +66,17 @@ test("CLI credential commands contain identifiers only and reject unknown flags"
   assert.ok(commands.vercel.includes("--sensitive"));
   assert.ok(!commands.vercel.includes("--value"));
   assert.ok(!commands.vercel.includes("--token"));
+  assert.ok(credentialCommands("ADMIN_ORIGIN").vercel.includes("--no-sensitive"));
   assert.throws(() => credentialCommands("INVALID;VALUE"));
   assert.deepEqual(parseFlags(["--apply", "--file", "C:/private/client.json"], { "--apply": "boolean", "--file": "value" }), { "--apply": true, "--file": "C:/private/client.json" });
   assert.throws(() => parseFlags(["--file", "--apply"], { "--apply": "boolean", "--file": "value" }), /Provide a value/);
   assert.throws(() => parseFlags(["--apply", "--apply"], { "--apply": "boolean" }), /repeated/);
+});
+
+test("a new workstation requires explicit provider replacement when credentials already exist", () => {
+  const remote = { vercelNames: new Set(["GOOGLE_CLIENT_ID"]), githubNames: new Set(["ALEATUR_GITHUB_APP_PRIVATE_KEY"]) };
+  assert.throws(() => ensureProviderOverwrite({}, remote, "google", false), /rotate-google/);
+  assert.throws(() => ensureProviderOverwrite({}, remote, "github", false), /rotate-github/);
+  assert.doesNotThrow(() => ensureProviderOverwrite({ google: { clientId: "saved" } }, remote, "google", false));
+  assert.doesNotThrow(() => ensureProviderOverwrite({}, remote, "github", true));
 });

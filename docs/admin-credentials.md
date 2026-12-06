@@ -35,6 +35,8 @@ node scripts/admin-connect-google.mjs --credentials-file 'C:/Users/OWNER/Downloa
 
 The helper opens a local page. Continue to Google and choose the perfumery account that can edit the master and both photo folders. Grant the displayed Drive and Sheets permissions. The helper exchanges the authorization code with PKCE, verifies refresh-token renewal and checks the exact spreadsheet and folder IDs before installing the connection.
 
+Add `--account-email <perfumery-email>` to require that exact Google account. The helper confirms and displays the authorized email after verification, saves it in the encrypted checkpoint, and checks it again during retries.
+
 For an existing OAuth Web client, add this exact callback to the client's authorized redirect URIs, download the updated JSON, and run:
 
 ```powershell
@@ -82,12 +84,11 @@ Omit `--installation-id` to discover the App installation for `aleatur/aleaturwe
 The helper configures these values in Vercel production and Actions:
 
 - `ALEATUR_GITHUB_APP_ID`
-- `ALEATUR_GITHUB_INSTALLATION_ID`
 - `ALEATUR_GITHUB_APP_PRIVATE_KEY`
 - `ALEATUR_JOB_SECRET`
 - `ADMIN_ORIGIN`
 
-The release workflow uses the App ID and PEM to obtain a short-lived repository installation token. The server additionally uses the installation ID. [Release permissions and behavior](admin-release.md)
+`ALEATUR_GITHUB_INSTALLATION_ID` is configured in Vercel production only. The release workflow uses the App ID and PEM to obtain a short-lived repository installation token. The server additionally uses the installation ID. Existing `ADMIN_ORIGIN` entries are preserved. [Release permissions and behavior](admin-release.md)
 
 ## Retry and local checkpoint
 
@@ -102,11 +103,13 @@ node scripts/admin-connect-google.mjs --apply
 node scripts/admin-connect-github.mjs --apply
 ```
 
-The same stored values are written again to both destinations. A failure after one platform succeeds is recoverable by rerunning the same command. CLI errors print a generic message and exit status so that their diagnostics cannot echo a submitted secret. Check account access and the platform status, then retry.
+The same stored values are written again to their destinations. Existing `ADMIN_ORIGIN` entries are preserved. A failure after one platform succeeds is recoverable by rerunning the same command. CLI errors print a generic message and exit status so that their diagnostics cannot echo a submitted secret. Check account access and the platform status, then retry.
 
 To authorize and verify locally without installing values on either platform, omit `--apply`. That mode still performs the selected Google consent or GitHub App creation and saves its encrypted checkpoint. A manifest creates an actual GitHub App even without `--apply`.
 
 If a remote `ALEATUR_JOB_SECRET` already exists while the local checkpoint is missing, the helper stops before replacing it. Restore the checkpoint. Alternatively, import the existing job credential from a private local file with `--import-job-secret-file <absolute-path>`. The file must contain a base64url value of at least 32 bytes. The helper never reads a secret value back from a hosting provider.
+
+Existing Google or GitHub credentials also require the matching local checkpoint. On a new workstation, restore it first. Replacing the existing provider connection requires `--rotate-google` or `--rotate-github` with the new credential source. The helper checks this before beginning an authorization or manifest creation when `--apply` is selected.
 
 ## Explicit rotation
 
