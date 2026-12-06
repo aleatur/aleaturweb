@@ -21,6 +21,15 @@ jobs:
     name: Build and test
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: aleatur_test
+          POSTGRES_PASSWORD: local_ci_only
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
 
     steps:
       - name: Check out repository
@@ -43,6 +52,11 @@ jobs:
 
       - name: Run catalog tests
         run: npm run test:catalog
+
+      - name: Test administration and private storage
+        run: npm run test:admin
+        env:
+          ADMIN_TEST_DATABASE_URL: postgres://postgres:local_ci_only@127.0.0.1:5432/aleatur_test
 
       - name: Validate responsive images
         run: npm run validate:images

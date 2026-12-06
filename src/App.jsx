@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
@@ -10,6 +10,8 @@ import { SelectionProvider, useSelection } from "./components/SelectionProvider.
 import { products } from "./data/products.js";
 import { rememberSelection, SELECTION_KEY } from "./data/selection.js";
 import { pageMetadata } from "./data/page-metadata.js";
+
+const AdminPage = lazy(() => import("./admin/AdminPage.jsx"));
 
 function getCurrentPath() {
   const path = window.location.pathname.replace(/\/+$/, "");
@@ -133,5 +135,8 @@ function Site() {
 }
 
 export function App() {
+  if (/^\/admin(?:\/|$)/.test(window.location.pathname)) {
+    return <SelectionProvider><Suspense fallback={<main className="shell section" role="status">Abriendo administración…</main>}><AdminPage /></Suspense></SelectionProvider>;
+  }
   return <SelectionProvider><Site /></SelectionProvider>;
 }

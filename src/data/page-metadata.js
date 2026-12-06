@@ -1,4 +1,9 @@
 const pages = {
+  "/admin": {
+    title: "Administración | Aleatur",
+    description: "Administración del catálogo y la portada de Aleatur.",
+    noindex: true,
+  },
   "/": {
     title: "Aleatur | Perfumería y cuidado personal",
     description: "Descubrí perfumes y cuidado personal. Explorá el catálogo, guardá tus elegidos y consultanos por WhatsApp.",

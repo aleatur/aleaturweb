@@ -1,0 +1,274 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import test from "node:test";
+import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+
+const valueCell = (value) => ({ userEnteredValue: typeof value === "number" ? { numberValue: value } : { stringValue: value } });
+const columns = {
+  web: ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB"],
+  master: ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB", "ML", "PÚBLICO", "FAMILIA", "REFERENCIA", "NOTAS", "CODIGO_MARCA", "CONCENTRACION", "PRESENTACION"],
+};
+
+function fixture() {
+  return {
+    sheets: [
+      {
+        properties: { title: "Web", sheetId: 12, gridProperties: { rowCount: 2, columnCount: 7 } },
+        data: [{ rowData: [
+          { values: columns.web.map(valueCell) },
+          { values: [valueCell("ALE-0001"), { userEnteredValue: { formulaValue: "=VLOOKUP(A2;'Catálogo'!A:C;2;FALSE)" }, effectiveValue: { stringValue: "BRAND" } }, valueCell("Visible name"), valueCell("SÍ"), valueCell(10), valueCell("ALE-0001"), valueCell("PERFUMES")] },
+        ] }],
+      },
+      {
+        properties: { title: "Catálogo", sheetId: 0, gridProperties: { rowCount: 3, columnCount: 12 } },
+        data: [{ rowData: [
+          { values: columns.master.map(valueCell) },
+          { values: ["ALE-0001", "BRAND", "Master name", "Perfume", 100, "Mujer", "Floral", "Reference", "Rose", "B-1", "EDP", "Bottle"].map(valueCell) },
+          { values: ["ALE-0002", "SECOND", "Unpublished master", "Perfume"].map(valueCell) },
+        ] }],
+      },
+    ],
+  };
+}
+
+function installGoogleMock(t, extra = () => undefined) {
+  const book = fixture();
+  const requests = [];
+  const previous = globalThis.fetch;
+  const old = Object.fromEntries(["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"].map((key) => [key, process.env[key]]));
+  process.env.GOOGLE_CLIENT_ID = "client";
+  process.env.GOOGLE_CLIENT_SECRET = "secret";
+  process.env.GOOGLE_REFRESH_TOKEN = t.name;
+  globalThis.fetch = async (input, options = {}) => {
+    const url = new URL(input);
+    if (url.hostname === "oauth2.googleapis.com") return Response.json({ access_token: "private-token", expires_in: 3600 });
+    assert.equal(options.headers.Authorization, "Bearer private-token");
+    const custom = await extra(url, options);
+    if (custom) return custom;
+    if (url.hostname !== "sheets.googleapis.com") throw new Error("Unexpected Google endpoint " + url);
+    if (url.pathname.endsWith(":batchUpdate")) {
+      const batch = JSON.parse(options.body).requests;
+      requests.push(...batch);
+      for (const request of batch) {
+        if (request.updateCells) {
+          const update = request.updateCells, sheet = book.sheets.find((item) => item.properties.sheetId === update.range.sheetId);
+          const rows = sheet.data[0].rowData;
+          rows[update.range.startRowIndex] ??= { values: [] };
+          rows[update.range.startRowIndex].values[update.range.startColumnIndex] = update.rows[0].values[0];
+        }
+        if (request.appendDimension) {
+          const s = book.sheets.find((item) => item.properties.sheetId === request.appendDimension.sheetId).properties.gridProperties;
+          s[request.appendDimension.dimension === "ROWS" ? "rowCount" : "columnCount"] += request.appendDimension.length;
+        }
+      }
+      // Sheets recalculates the existing lookup after a brand update.
+      const masterBrand = book.sheets[1].data[0].rowData[1].values[1].userEnteredValue;
+      const firstWebBrand = book.sheets[0].data[0].rowData[1].values[1];
+      if (firstWebBrand.userEnteredValue?.formulaValue) firstWebBrand.effectiveValue = structuredClone(masterBrand);
+      return Response.json({ replies: batch.map(() => ({})) });
+    }
+    if (url.searchParams.has("ranges")) return Response.json(book);
+    return Response.json({ sheets: book.sheets.map(({ properties }) => ({ properties })) });
+  };
+  t.after(() => {
+    globalThis.fetch = previous;
+    for (const [key, value] of Object.entries(old)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  return { book, requests };
+}
+
+test("Google master joins visible values and complete private records without conflating names", async (t) => {
+  installGoogleMock(t);
+  const products = await readMaster();
+  assert.equal(products.length, 2);
+  assert.deepEqual(products.map((p) => [p.id, p.name, p.masterName, p.publish, p.category]), [
+    ["ALE-0001", "Visible name", "Master name", true, "PERFUMES"],
+    ["ALE-0002", "Unpublished master", "Unpublished master", false, ""],
+  ]);
+  assert.equal(products[0].notes, "Rose");
+  assert.equal(products[0].olfactoryFamily, "Floral");
+});
+
+test("Master patch preserves lookup formulas, unrelated changes and literal leading equals", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const [before] = await readMaster();
+  book.sheets[1].data[0].rowData[1].values[8] = valueCell("Changed directly in Sheets");
+  const result = await writeMasterChanges([{ id: before.id, before, after: { ...before, brand: "Updated Brand", name: "=literal product" } }]);
+  assert.equal(result.products[0].brand, "Updated Brand");
+  assert.equal(result.products[0].name, "=literal product");
+  assert.equal(result.products[0].notes, "Changed directly in Sheets");
+  assert.equal(result.products[0].masterName, "Master name");
+  assert.equal(requests.length, 2);
+  assert.ok(book.sheets[0].data[0].rowData[1].values[1].userEnteredValue.formulaValue);
+  assert.equal(requests.find((r) => r.updateCells?.range.sheetId === 12).updateCells.rows[0].values[0].userEnteredValue.stringValue, "=literal product");
+});
+
+test("A conflicting field aborts the complete batch and an already-applied patch is idempotent", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const [before] = await readMaster();
+  book.sheets[0].data[0].rowData[1].values[2] = valueCell("Other editor");
+  await assert.rejects(writeMasterChanges([{ id: before.id, before, after: { ...before, name: "My edit", publish: false } }]), (error) => error.status === 409 && error.details.field === "name");
+  assert.equal(requests.length, 0);
+  const live = (await readMaster())[0];
+  const patch = { id: live.id, before: live, after: { ...live, name: "My edit" } };
+  await writeMasterChanges([patch]);
+  const count = requests.length;
+  const retry = await writeMasterChanges([patch]);
+  assert.equal(requests.length, count);
+  assert.equal(retry.changedCells, 0);
+});
+
+test("A live dropdown restriction prevents an incompatible edit before writing", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const before = (await readMaster())[0];
+  book.sheets[0].data[0].rowData[1].values[6].dataValidation = { strict: true, condition: { type: "ONE_OF_LIST", values: [{ userEnteredValue: "PERFUMES" }] } };
+  await assert.rejects(writeMasterChanges([{ id: before.id, before, after: { ...before, category: "BODY_MISTS" } }]), (error) => error.status === 409);
+  assert.equal(requests.length, 0);
+});
+
+test("The publication enters its write phase only after successful preflight", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const [before] = await readMaster();
+  let called = 0;
+  const beforeWrite = async () => {
+    assert.equal(requests.length, 0);
+    called++;
+  };
+  const patch = { id: before.id, before, after: { ...before, name: "Approved name" } };
+  book.sheets[0].data[0].rowData[1].values[2] = valueCell("Concurrent name");
+  await assert.rejects(writeMasterChanges([patch], { beforeWrite }), (error) => error.status === 409);
+  assert.equal(called, 0);
+  assert.equal(requests.length, 0);
+  book.sheets[0].data[0].rowData[1].values[2] = valueCell(before.name);
+  await writeMasterChanges([patch], { beforeWrite });
+  assert.equal(called, 1);
+  const count = requests.length;
+  await writeMasterChanges([patch], { beforeWrite: () => { throw new Error("A replay must not enter the write phase"); } });
+  await writeMasterChanges([], { beforeWrite: () => { throw new Error("An empty change must not enter the write phase"); } });
+  assert.equal(requests.length, count);
+});
+
+test("A failed durable pre-write confirmation prevents the Google batch", async (t) => {
+  const { requests } = installGoogleMock(t);
+  const [before] = await readMaster();
+  await assert.rejects(writeMasterChanges([{ id: before.id, before, after: { ...before, name: "Approved name" } }], {
+    beforeWrite: () => { throw new Error("Publication store unavailable"); },
+  }), /Publication store unavailable/);
+  assert.equal(requests.length, 0);
+});
+
+test("A master-only item gains its own Web row while append preserves peer metadata", async (t) => {
+  const { requests } = installGoogleMock(t);
+  const before = (await readMaster())[1];
+  const result = await writeMasterChanges([{ id: before.id, before, after: { ...before, category: "PERFUMES", image: before.id, publish: true } }]);
+  assert.equal(result.products[1].publish, true);
+  assert.equal(result.products[1].category, "PERFUMES");
+  assert.ok(requests.some((r) => r.appendDimension?.dimension === "ROWS"));
+  assert.ok(requests.some((r) => r.copyPaste?.pasteType === "PASTE_FORMAT"));
+  assert.ok(requests.some((r) => r.copyPaste?.pasteType === "PASTE_DATA_VALIDATION"));
+  const brandFormula = requests.find((r) => r.updateCells?.rows[0].values[0].userEnteredValue?.formulaValue)?.updateCells.rows[0].values[0].userEnteredValue.formulaValue;
+  assert.ok(brandFormula.includes("$A:$C"));
+  assert.ok(requests.some((r) => r.setDataValidation?.rule.condition.values[0].userEnteredValue.includes("$A$2:$A")));
+});
+
+test("New products create both rows and optional columns without replacing existing headers", async (t) => {
+  const { requests } = installGoogleMock(t);
+  const result = await writeMasterChanges([{ id: "ALE-0999", before: null, after: { id: "ALE-0999", brand: "New brand", name: "New name", category: "PERFUMES", publish: false, priority: null, image: "", description: "Description" } }]);
+  const product = result.products.find((item) => item.id === "ALE-0999");
+  assert.equal(product.name, "New name");
+  assert.equal(product.masterName, "New name");
+  assert.equal(product.description, "Description");
+  assert.equal(requests.filter((r) => r.updateCells?.range.startRowIndex === 0).length, 1);
+  assert.ok(requests.some((r) => r.appendDimension?.dimension === "COLUMNS"));
+});
+
+function mockPhoto(overrides = {}) {
+  return { id: "drive_file_0001", name: "ALE-0001 - Photo.png", mimeType: "image/png", size: "4", sha256Checksum: createHash("sha256").update("data").digest("hex"), parents: [GOOGLE_RESOURCES.pendingFolderId], ...overrides };
+}
+
+test("Photo operations reject files outside the allowed library and check the downloaded bytes", async (t) => {
+  let outside = true, broken = false;
+  installGoogleMock(t, (url) => {
+    if (url.searchParams.get("alt") === "media") return new Response(broken ? "oops" : "data");
+    return Response.json(mockPhoto({ parents: outside ? ["unrelated_folder"] : [GOOGLE_RESOURCES.pendingFolderId] }));
+  });
+  await assert.rejects(getPhotoMetadata("drive_file_0001"), (error) => error.code === "PHOTO_OUTSIDE_LIBRARY");
+  outside = false;
+  const photo = await readPhoto("drive_file_0001");
+  assert.equal(photo.bytes.toString(), "data");
+  broken = true;
+  await assert.rejects(readPhoto("drive_file_0001"), (error) => error.status === 409);
+});
+
+test("Resumable upload returns only the scoped session and reserves a stable file ID", async (t) => {
+  const calls = [];
+  installGoogleMock(t, (url, options) => {
+    calls.push([url, options]);
+    if (url.pathname.endsWith("generateIds")) return Response.json({ ids: ["drive_file_0001"] });
+    return new Response("", { status: 200, headers: { Location: "https://www.googleapis.com/upload/drive/v3/files?upload_id=opaque" } });
+  });
+  const result = await startUpload({ id: "ALE-0001", name: "ALE 0001 - Photo.png", mimeType: "image/png", bytes: 4 });
+  assert.equal(result.fileId, "drive_file_0001");
+  assert.equal(result.name, "ALE-0001 - Photo.png");
+  assert.ok(!JSON.stringify(result).includes("private-token"));
+  const payload = JSON.parse(calls[1][1].body);
+  assert.deepEqual(payload.parents, [GOOGLE_RESOURCES.pendingFolderId]);
+  assert.deepEqual(payload.appProperties, { aleaturId: "ALE-0001" });
+});
+
+test("Archive operation retains the same file and is idempotent after verification", async (t) => {
+  let inArchive = false, moved = 0;
+  installGoogleMock(t, (url, options) => {
+    if (options.method === "PATCH") {
+      assert.equal(url.searchParams.get("addParents"), GOOGLE_RESOURCES.photosFolderId);
+      assert.equal(url.searchParams.get("removeParents"), GOOGLE_RESOURCES.pendingFolderId);
+      assert.equal(options.body, "{}");
+      inArchive = true;
+      moved++;
+    }
+    return Response.json(mockPhoto({ parents: [inArchive ? GOOGLE_RESOURCES.photosFolderId : GOOGLE_RESOURCES.pendingFolderId] }));
+  });
+  assert.equal((await archivePhoto("drive_file_0001")).id, "drive_file_0001");
+  await archivePhoto("drive_file_0001");
+  assert.equal(moved, 1);
+});
+
+test("Library listing follows pagination and identifies codes from names and application metadata", async (t) => {
+  installGoogleMock(t, (url) => {
+    const pending = url.searchParams.get("q").includes(GOOGLE_RESOURCES.pendingFolderId);
+    if (pending) return Response.json({ files: [mockPhoto({ appProperties: { aleaturId: "ALE-0002" } })] });
+    if (!url.searchParams.has("pageToken")) return Response.json({ files: [mockPhoto()], nextPageToken: "page2" });
+    return Response.json({ files: [mockPhoto({ id: "drive_file_0003", name: "ALE 0003 - Old photo.jpg" })] });
+  });
+  const photos = await listPhotos();
+  assert.deepEqual(photos.map((item) => item.productId), ["ALE-0001", "ALE-0003", "ALE-0002"]);
+});
+
+test("A preview fails closed until spreadsheet and both folders are isolated", async (t) => {
+  installGoogleMock(t);
+  const keys = ["VERCEL_ENV", "GOOGLE_SPREADSHEET_ID", "GOOGLE_PHOTOS_FOLDER_ID", "GOOGLE_PENDING_FOLDER_ID"];
+  const old = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  t.after(() => {
+    for (const [key, value] of Object.entries(old)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  process.env.VERCEL_ENV = "preview";
+  delete process.env.GOOGLE_SPREADSHEET_ID;
+  delete process.env.GOOGLE_PHOTOS_FOLDER_ID;
+  delete process.env.GOOGLE_PENDING_FOLDER_ID;
+  await assert.rejects(readMaster(), (error) => error.code === "GOOGLE_PREVIEW_NOT_ISOLATED");
+  process.env.GOOGLE_SPREADSHEET_ID = "test_spreadsheet";
+  process.env.GOOGLE_PHOTOS_FOLDER_ID = GOOGLE_RESOURCES.pendingFolderId;
+  process.env.GOOGLE_PENDING_FOLDER_ID = GOOGLE_RESOURCES.photosFolderId;
+  await assert.rejects(readMaster(), (error) => error.code === "GOOGLE_PREVIEW_NOT_ISOLATED");
+  process.env.GOOGLE_SPREADSHEET_ID = "test_spreadsheet";
+  process.env.GOOGLE_PHOTOS_FOLDER_ID = "test_photos_folder";
+  process.env.GOOGLE_PENDING_FOLDER_ID = "test_pending_folder";
+  assert.deepEqual(getGoogleResources(), { spreadsheetId: "test_spreadsheet", photosFolderId: "test_photos_folder", pendingFolderId: "test_pending_folder" });
+  assert.equal((await readMaster()).length, 2);
+});

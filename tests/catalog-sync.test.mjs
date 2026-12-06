@@ -10,6 +10,7 @@ import { categories, featuredProducts, normalizeForSearch, products } from "../s
 import { optionalFields } from "../src/data/catalog-fields.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const sample = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", image: "ALE-0001", category: "PERFUMES" };
 
 function csvCell(value) {
   const text = value === null || value === undefined ? "" : String(value);
@@ -42,6 +43,7 @@ test("CSV sync reproduces the committed catalog snapshot", async () => {
     product.category,
     ...optionalHeaders.map((header) => product[optionalFields[header].key]),
   ]);
+  if (!rows.length) rows.push([sample.id, sample.brand, sample.name, "NO", "", "", sample.category]);
   const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
 
   try {
@@ -62,7 +64,7 @@ test("optional editorial fields import without accepting malformed rows or overw
   const directory = await mkdtemp(path.join(tmpdir(), "aleatur-editorial-"));
   const source = path.join(directory, "source.csv");
   const output = path.join(directory, "output.json");
-  const item = catalog[0];
+  const item = sample;
   const headers = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB", "DESCRIPCION", "PRESENTACION"];
   const row = [item.id, item.brand, item.name, "SI", "", item.image, item.category, 'Texto editorial, con "comillas"\ny una segunda línea.', "100 ml"];
   const run = () => spawnSync(process.execPath, ["scripts/sync-catalog.mjs", source, output], { cwd: root, encoding: "utf8" });
@@ -109,7 +111,7 @@ test("CSV sync preserves the master GIFT SET category code", async () => {
   const directory = await mkdtemp(path.join(tmpdir(), "aleatur-gift-set-"));
   const source = path.join(directory, "source.csv");
   const output = path.join(directory, "output.json");
-  const item = catalog[0];
+  const item = sample;
   const headers = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB"];
   const row = [item.id, item.brand, item.name, "SI", "", item.image, "GIFT SET"];
   try {
@@ -120,4 +122,23 @@ test("CSV sync preserves the master GIFT SET category code", async () => {
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("CSV sync keeps hidden records without photos out of the public snapshot", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "aleatur-private-catalog-"));
+  const source = path.join(directory, "source.csv");
+  const output = path.join(directory, "output.json");
+  const headers = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB"];
+  const hidden = ["ALE-9999", "Marca", "Borrador privado", "NO", "", "", "PERFUMES"];
+  try {
+    await writeFile(source, [headers, hidden].map((row) => row.map(csvCell).join(",")).join("\n"));
+    const run = () => spawnSync(process.execPath, ["scripts/sync-catalog.mjs", source, output], { cwd: root, encoding: "utf8" });
+    assert.equal(run().status, 0);
+    assert.deepEqual(JSON.parse(await readFile(output, "utf8")), []);
+    const previous = await readFile(output);
+    hidden[3] = "SÍ";
+    await writeFile(source, [headers, hidden].map((row) => row.map(csvCell).join(",")).join("\n"));
+    assert.equal(run().status, 1);
+    assert.deepEqual(await readFile(output), previous);
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });

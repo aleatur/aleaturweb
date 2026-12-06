@@ -5,7 +5,21 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
   "cleanUrls": true,
+  "functions": {
+    "api/admin.js": { "includeFiles": "server/admin/schema.sql" }
+  },
+  "rewrites": [
+    { "source": "/api/admin/callback", "destination": "/api/admin?action=callback" },
+    { "source": "/admin/:section+", "destination": "/admin" }
+  ],
   "headers": [
+    {
+      "source": "/admin/:section*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -24,10 +38,17 @@
       ]
     },
     {
-      "source": "/((?!$|(?:catalogo|seleccion)/?$|producto/ALE-[0-9]{4}/?$).*)",
+      "source": "/((?!$|(?:catalogo|seleccion)/?$|producto/ALE-[0-9]{4}/?$|admin/preview/?$).*)",
       "headers": [
         { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
         { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    },
+    {
+      "source": "/admin/preview",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
       ]
     },
     {

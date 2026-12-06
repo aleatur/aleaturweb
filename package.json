@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/prepare-sites-build.mjs && node scripts/prepare-product-pages.mjs",
     "preview": "vite preview",
+    "test:admin": "node --test \"tests/admin-*.test.mjs\"",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "validate:catalog": "node scripts/validate-catalog-assets.mjs",
     "test:catalog": "node --test tests/catalog-sync.test.mjs tests/home-page.test.mjs tests/catalog-query.test.mjs",
@@ -26,6 +27,8 @@
     "@fontsource/manrope": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@vitejs/plugin-react": "5.2.0",
+    "jose": "6.3.0",
+    "postgres": "4.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "vite": "6.4.6"

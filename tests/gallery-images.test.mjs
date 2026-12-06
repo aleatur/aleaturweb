@@ -137,7 +137,7 @@ test("gallery command preflights all masks and promotes matching provenance", as
   const fixture = await mkdtemp(path.join(tmpdir(), "aleatur-gallery-command-test-"));
   try {
     for (const directory of ["scripts/lib", "docs/images", "src/data", "originals", "masks"]) await mkdir(path.join(fixture, directory), { recursive: true });
-    for (const file of ["generate-gallery-images.mjs", "validate-gallery-images.mjs", "lib/gallery-images.mjs", "lib/product-images.mjs", "lib/image-source-paths.mjs"]) {
+    for (const file of ["generate-gallery-images.mjs", "validate-gallery-images.mjs", "lib/gallery-images.mjs", "lib/product-images.mjs", "lib/image-source-paths.mjs", "lib/catalog-inventory.mjs"]) {
       await copyFile(new URL(`../scripts/${file}`, import.meta.url), path.join(fixture, "scripts", file));
     }
     await symlink(fileURLToPath(new URL("../node_modules", import.meta.url)), path.join(fixture, "node_modules"), process.platform === "win32" ? "junction" : "dir");

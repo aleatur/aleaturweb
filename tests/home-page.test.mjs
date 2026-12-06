@@ -8,10 +8,14 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
-import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import gallery from "../src/data/product-gallery.json" with { type: "json" };
+import { DEFAULT_HOME } from "../src/data/admin-content.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const catalog = Object.keys(gallery).slice(0, 2).map((id, i) => ({
+  id, name: `Perfume ${i + 1}`, brand: "Aleatur", image: id, publish: true,
+  category: i ? "INFANTIL" : "PERFUMES", priority: i + 1,
+}));
 
 for (const scenario of ["highlights", "no highlights", "unpublished"]) {
   const published = scenario !== "unpublished";
@@ -42,7 +46,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
         server: { middlewareMode: true, watch: null, hmr: false },
       });
       const { HomePage } = await server.ssrLoadModule("/src/pages/HomePage.jsx");
-      const html = renderToStaticMarkup(createElement(HomePage));
+      const html = renderToStaticMarkup(createElement(HomePage, { config: DEFAULT_HOME }));
 
       assert.match(html, /id="contacto"/);
       assert.match(html, /https:\/\/wa\.me\//);
@@ -77,6 +81,20 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
         const missingVariants = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, image: "ALE-9999" } }));
         assert.doesNotMatch(missingVariants, /responsive\/ALE-9999/);
         assert.match(missingVariants, /\/products\/ALE-9999\.avif 800w/);
+        if (scenario === "highlights") {
+          const preview = renderToStaticMarkup(createElement(HomePage, {
+            config: {
+              ...DEFAULT_HOME,
+              hero: { ...DEFAULT_HOME.hero, title: "Una portada editada" },
+              sections: ["contact", "hero", "categories", "featured", "purchase"],
+              hiddenSections: ["featured"],
+              categories: { ...DEFAULT_HOME.categories, hidden: ["INFANTIL"] },
+            },
+          }));
+          assert.match(preview, /Una portada editada/);
+          assert.ok(preview.indexOf('id="contacto"') < preview.indexOf('id="hero-title"'));
+          assert.doesNotMatch(preview, /id="featured-title"|categoria=INFANTIL/);
+        }
       } else {
         assert.match(html, /Estamos preparando el catálogo/);
         assert.match(html, /href="#contacto"/);

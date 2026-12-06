@@ -1,0 +1,139 @@
+import { useEffect, useRef, useState } from "react";
+import { adminRequest } from "./api.js";
+import { photoUrl } from "./model.js";
+
+function CropPreview({ image, crop, background }) {
+  const canvas = useRef(null);
+  useEffect(() => {
+    if (!image || !crop || crop.width <= 0 || crop.height <= 0) return;
+    const target = canvas.current;
+    const scale = Math.min(1, 800 / Math.max(crop.width, crop.height));
+    target.width = Math.max(1, Math.round(crop.width * scale));
+    target.height = Math.max(1, Math.round(crop.height * scale));
+    const context = target.getContext("2d");
+    context.clearRect(0, 0, target.width, target.height);
+    context.drawImage(image, crop.left, crop.top, crop.width, crop.height, 0, 0, target.width, target.height);
+  }, [image, crop]);
+  return <div className="admin-photo-surface" style={{ background }}><canvas ref={canvas} aria-label="Vista previa del encuadre" /></div>;
+}
+
+export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave }) {
+  const [files, setFiles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [productId, setProductId] = useState(products[0]?.id ?? "");
+  const [fileId, setFileId] = useState("");
+  const [image, setImage] = useState(null);
+  const [crop, setCrop] = useState(null);
+  const [kind, setKind] = useState("photograph");
+  const [reason, setReason] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [sourceLoading, setSourceLoading] = useState(false);
+  const [filter, setFilter] = useState("");
+  const zoom = useRef(null);
+  const uploadInput = useRef(null);
+  const product = products.find((item) => item.id === productId);
+  const selectedFile = files.find((file) => file.id === fileId);
+  const staged = photos.find((photo) => photo.id === productId);
+  const load = async () => {
+    setLoading(true); setError("");
+    try {
+      const data = await adminRequest("photos");
+      setFiles(data.files.map((file) => ({ ...file, id: file.id ?? file.fileId, name: file.name ?? file.title })));
+    } catch (failure) { setError(failure.message); } finally { setLoading(false); }
+  };
+  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    if (!fileId) { setImage(null); setCrop(null); return; }
+    let cancelled = false;
+    const source = new Image();
+    setImage(null); setCrop(null); setConfirmed(false); setSourceLoading(true); setError("");
+    source.onload = () => {
+      if (cancelled) return;
+      setImage(source);
+      setCrop({ left: 0, top: 0, width: source.naturalWidth, height: source.naturalHeight });
+      setSourceLoading(false);
+      const target = document.createElement("canvas");
+      target.width = Math.min(240, source.naturalWidth); target.height = Math.min(240, source.naturalHeight);
+      const context = target.getContext("2d", { willReadFrequently: true });
+      context.drawImage(source, 0, 0, target.width, target.height);
+      const pixels = context.getImageData(0, 0, target.width, target.height).data;
+      let transparent = false;
+      for (let index = 3; index < pixels.length; index += 4) { if (pixels[index] < 250) { transparent = true; break; } }
+      setKind(transparent ? "native" : "photograph");
+    };
+    source.onerror = () => { if (!cancelled) { setSourceLoading(false); setError("No pudimos abrir el original. Volvé a elegirlo o recargá la biblioteca."); } };
+    source.src = photoUrl(fileId);
+    return () => { cancelled = true; };
+  }, [fileId]);
+  const upload = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setError(""); setMessage("");
+    if (!product) { setError("Elegí el producto de la foto."); return; }
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) { setError("Elegí una imagen PNG, JPG o WebP."); return; }
+    if (file.size < 1 || file.size > 20 * 1024 * 1024) { setError("Elegí una foto de hasta 20 MB."); return; }
+    setUploading(true);
+    try {
+      const data = await adminRequest("upload", { body: { id: productId, name: file.name, mimeType: file.type, bytes: file.size }, csrf });
+      const response = await fetch(data.uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      if (!response.ok) throw new Error("La carga quedó incompleta. Volvé a intentar con el archivo original.");
+      const uploaded = await response.json();
+      const newId = uploaded.id ?? uploaded.fileId ?? data.fileId;
+      if (!newId) throw new Error("Drive recibió el archivo, pero falta su identificador. Recargá la biblioteca para seleccionarlo.");
+      await load();
+      setFileId(newId);
+      setMessage("Original cargado. Revisá el encuadre antes de guardarlo.");
+    } catch (failure) { setError(failure.message); } finally { setUploading(false); event.target.value = ""; }
+  };
+  const cropValid = image && crop && Object.values(crop).every(Number.isInteger) && crop.left >= 0 && crop.top >= 0 && crop.width > 0 && crop.height > 0 && crop.left + crop.width <= image.naturalWidth && crop.top + crop.height <= image.naturalHeight;
+  const save = async () => {
+    setError(""); setMessage("");
+    if (!cropValid) { setError("El encuadre tiene que quedar dentro de la imagen original."); return; }
+    try {
+      await onSave({ id: productId, fileId, crop, backgroundTreatment: { kind, ...(kind === "photograph" ? { reason: reason.trim() } : {}) } });
+      setMessage(`La foto de ${product.name} quedó en el borrador.`);
+    } catch (failure) { setError(failure.message); }
+  };
+  const available = files.filter((file) => file.name.toLocaleLowerCase("es").includes(filter.toLocaleLowerCase("es")));
+  return (
+    <section className="admin-section" aria-labelledby="admin-photos-title">
+      <header className="admin-section-heading"><div><h1 id="admin-photos-title">Fotos</h1><p>Revisá el original y su encuadre antes de publicar.</p></div><button className="button button-outline" onClick={load} disabled={loading || uploading}>{loading ? "Cargando…" : "Actualizar biblioteca"}</button></header>
+      <div className="admin-photo-layout">
+        <div className="admin-photo-library">
+          <label>Producto<select value={productId} onChange={(event) => { setProductId(event.target.value); setMessage(""); setConfirmed(false); }}>{products.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.brand} · {item.name}</option>)}</select></label>
+          <button type="button" className="button" onClick={() => uploadInput.current.click()} disabled={uploading || busy || !productId}>{uploading ? "Cargando original…" : "Subir una foto"}</button>
+          <input ref={uploadInput} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={upload} tabIndex={-1} />
+          <label>Buscar en Drive<input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Código o nombre del archivo" /></label>
+          <div className="admin-file-list" aria-label="Originales de Drive" aria-busy={loading}>
+            {available.map((file) => <button type="button" className={file.id === fileId ? "admin-file active" : "admin-file"} key={file.id} onClick={() => { setFileId(file.id); setMessage(""); }} aria-pressed={file.id === fileId}><span>{file.name}</span>{file.folderName && <small>{file.folderName}</small>}</button>)}
+            {!loading && !available.length && <p className="admin-empty">No hay archivos para esa búsqueda.</p>}
+          </div>
+        </div>
+        <div className="admin-photo-workspace">
+          <div className="admin-photo-comparison">
+            <figure><figcaption>Foto en línea</figcaption><div className="admin-photo-surface">{liveProducts.some((item) => item.id === productId) ? <img src={`/products/${productId}.webp`} alt={`Foto publicada de ${product?.name}`} /> : <span className="admin-hint">Todavía sin publicar</span>}</div></figure>
+            <figure><figcaption>{sourceLoading ? "Abriendo original…" : "Foto propuesta"}</figcaption><div className="admin-photo-surface">{image && cropValid ? <CropPreview image={image} crop={crop} background="transparent" /> : <span className="admin-hint">Elegí un original de Drive o subí una foto.</span>}</div></figure>
+          </div>
+          {image && <>
+            <div className="admin-section-heading admin-compact-heading"><div><h2>Encuadre</h2><p>{image.naturalWidth} × {image.naturalHeight} px · {selectedFile?.name}</p></div><button className="text-button" onClick={() => { setCrop({ left: 0, top: 0, width: image.naturalWidth, height: image.naturalHeight }); setConfirmed(false); }}>Usar imagen completa</button></div>
+            <div className="admin-crop-fields">{[["left", "Desde la izquierda"], ["top", "Desde arriba"], ["width", "Ancho"], ["height", "Alto"]].map(([key, label]) => <label key={key}>{label}<input type="number" min={key === "width" || key === "height" ? 1 : 0} step={1} value={crop?.[key] ?? ""} onChange={(event) => { setCrop((current) => ({ ...current, [key]: Number(event.target.value) })); setConfirmed(false); }} /></label>)}</div>
+            {!cropValid && <p className="admin-error" role="alert">El encuadre excede el original.</p>}
+            <label>Fondo<select value={kind} onChange={(event) => { setKind(event.target.value); setConfirmed(false); }}><option value="native">Transparencia del original</option><option value="photograph">Conservar fondo de la fotografía</option></select></label>
+            {kind === "photograph" && <label>Motivo para conservar el fondo<textarea rows={2} maxLength={600} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Por ejemplo, conservar reflejos, etiquetas claras o un conjunto completo." required /></label>}
+            <div className="admin-photo-surfaces">{["#1c1b1f", "#808080", "#ffffff"].map((background) => <CropPreview key={background} image={image} crop={cropValid ? crop : null} background={background} />)}</div>
+            <button type="button" className="text-button" onClick={() => zoom.current.showModal()} disabled={!cropValid}>Ampliar vista previa</button>
+            <label className="admin-check"><input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />Confirmo que el código corresponde al perfume y se ven completos el frasco, la tapa, las etiquetas y las piezas del conjunto.</label>
+            <button type="button" className="button" disabled={!confirmed || !cropValid || busy || uploading || (kind === "photograph" && !reason.trim())} onClick={save}>{busy ? "Guardando…" : "Guardar foto en borrador"}</button>
+            <dialog className="admin-photo-zoom" ref={zoom}><button className="text-button" onClick={() => zoom.current.close()}>Cerrar imagen</button><CropPreview image={image} crop={cropValid ? crop : null} background="#1c1b1f" /></dialog>
+          </>}
+          {staged && <p className="admin-hint">Este producto tiene una foto guardada en el borrador.</p>}
+          {error && <p className="admin-error" role="alert">{error}</p>}
+          {message && <p className="admin-success" role="status">{message}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

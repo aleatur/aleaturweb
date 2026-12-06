@@ -3,11 +3,17 @@ import { ContactSection } from "../components/ContactSection.jsx";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { PurchaseSection } from "../components/PurchaseSection.jsx";
-import { categories, featuredProducts, products } from "../data/products.js";
+import { categories, products } from "../data/products.js";
+import home from "../data/home.generated.json";
+import { resolveHomeProducts, validateHome } from "../data/admin-content.js";
 
-export function HomePage() {
-  const featuredProduct = featuredProducts[0] ?? products[0];
-  const homeFeatured = featuredProducts.slice(1, 6);
+export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories } = {}) {
+  const content = validateHome(config);
+  const { hero: featuredProduct, featured: homeFeatured } = resolveHomeProducts(catalogProducts);
+  const visibleCategories = content.categories.order
+    .filter((code) => !content.categories.hidden.includes(code))
+    .map((code) => catalogCategories.find((category) => category.code === code))
+    .filter(Boolean);
 
   if (!featuredProduct) {
     return (
@@ -20,22 +26,22 @@ export function HomePage() {
             <a className="button button-primary" href="#contacto">Contactanos</a>
           </div>
         </section>
-        <PurchaseSection />
-        <ContactSection />
+        {!content.hiddenSections.includes("purchase") && <PurchaseSection content={content.purchase} />}
+        {!content.hiddenSections.includes("contact") && <ContactSection content={content.contact} />}
       </>
     );
   }
 
-  return (
-    <>
-      <section className="hero" id="inicio" aria-labelledby="hero-title">
+  const sections = {
+    hero: (
+      <section className="hero" id="inicio" aria-labelledby="hero-title" key="hero">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Perfumería y cuidado personal</p>
-            <h1 id="hero-title">Encontrá tu próxima fragancia.</h1>
-            <p className="hero-intro">Guardá tus favoritos y consultanos precio y disponibilidad por WhatsApp.</p>
-            <a className="button button-primary hero-button" href="/catalogo">
-              Explorar catálogo
+            <p className="eyebrow">{content.hero.eyebrow}</p>
+            <h1 id="hero-title">{content.hero.title}</h1>
+            <p className="hero-intro">{content.hero.description}</p>
+            <a className="button button-primary hero-button" href={content.hero.buttonHref}>
+              {content.hero.buttonLabel}
               <ArrowRight size={22} aria-hidden="true" />
             </a>
           </div>
@@ -53,12 +59,13 @@ export function HomePage() {
           </figure>
         </div>
       </section>
-
-      <section className="category-section section" aria-labelledby="category-title">
+    ),
+    categories: visibleCategories.length > 0 && (
+      <section className="category-section section" aria-labelledby="category-title" key="categories">
         <div className="shell">
-          <h2 id="category-title">Explorá por categoría</h2>
+          <h2 id="category-title">{content.categories.title}</h2>
           <div className="category-grid">
-            {categories.map((category) => (
+            {visibleCategories.map((category) => (
               <a className="category-card" href={`/catalogo?categoria=${category.code}`} key={category.code}>
                 <strong>{category.label}</strong>
                 <span>{category.count} {category.count === 1 ? "producto" : "productos"}</span>
@@ -68,23 +75,24 @@ export function HomePage() {
           </div>
         </div>
       </section>
-
-      {homeFeatured.length > 0 && (
-        <section className="featured section" aria-labelledby="featured-title">
-          <div className="shell">
-            <header className="section-heading">
-              <h2 id="featured-title">Para descubrir</h2>
-              <a className="text-link" href="/catalogo">Ver catálogo<ArrowRight size={18} aria-hidden="true" /></a>
-            </header>
-            <div className="product-grid featured-grid">
-              {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
-            </div>
+    ),
+    featured: homeFeatured.length > 0 && (
+      <section className="featured section" aria-labelledby="featured-title" key="featured">
+        <div className="shell">
+          <header className="section-heading">
+            <h2 id="featured-title">{content.featured.title}</h2>
+            <a className="text-link" href="/catalogo">{content.featured.linkLabel}<ArrowRight size={18} aria-hidden="true" /></a>
+          </header>
+          <div className="product-grid featured-grid">
+            {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
           </div>
-        </section>
-      )}
-
-      <PurchaseSection />
-      <ContactSection />
-    </>
+        </div>
+      </section>
+    ),
+    purchase: <PurchaseSection content={content.purchase} key="purchase" />,
+    contact: <ContactSection content={content.contact} key="contact" />,
+  };
+  return (
+    <>{content.sections.filter((section) => !content.hiddenSections.includes(section)).map((section) => sections[section])}</>
   );
 }

@@ -12,6 +12,16 @@ const imageSizes = {
 };
 
 export function ProductImage({ product, priority = false, context = "catalog" }) {
+  if (typeof product.previewSrc === "string" && /^\/api\/admin\?action=photo&fileId=[A-Za-z0-9_-]{10,128}$/.test(product.previewSrc)) {
+    const width = Number.isInteger(product.previewWidth) && product.previewWidth > 0 ? product.previewWidth : 800;
+    const height = Number.isInteger(product.previewHeight) && product.previewHeight > 0 ? product.previewHeight : 800;
+    const alpha = product.previewAlpha !== false;
+    return (
+      <picture className={`gallery-picture gallery-${context}`} data-alpha={alpha || undefined} style={{ backgroundColor: alpha ? "transparent" : "#ffffff", "--source-width": `${width}px`, "--source-height": `${height}px`, "--detail-height": `${Math.min(500, height)}px` }}>
+        <img src={product.previewSrc} alt={`${product.name} de ${product.brand}`} width={width} height={height} loading={priority ? "eager" : "lazy"} decoding="async" />
+      </picture>
+    );
+  }
   const slotContext = context === "featured" ? "catalog" : context;
   const image = gallery[product.image];
   if (image) {

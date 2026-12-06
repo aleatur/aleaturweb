@@ -5,14 +5,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { IMAGE_RECIPE, sha256, variantPath } from "./lib/product-images.mjs";
+import { validateInventoryCoverage } from "./lib/catalog-inventory.mjs";
 
 export async function validateProductImages({ catalog, inventory, manifest, availability, publicDir, allowPartial = false }) {
-  const ids = catalog.map((p) => p.id).sort();
-  assert.deepEqual(inventory.products.map((p) => p.id).sort(), ids, "Source inventory must match catalog IDs exactly");
-  const outputIds = manifest.products.map((p) => p.id).sort();
-  assert.equal(new Set(outputIds).size, outputIds.length, "Duplicate output IDs");
-  if (!allowPartial) assert.deepEqual(outputIds, ids, "Responsive output inventory is incomplete");
-  assert.deepEqual(Object.keys(availability).sort(), outputIds, "Browser availability is stale");
+  const outputIds = validateInventoryCoverage({ catalog, inventory, manifest, availability, allowPartial });
   assert.deepEqual(manifest.recipe, IMAGE_RECIPE, "Encoder recipe is stale");
   const expected = [];
   for (const product of manifest.products) {

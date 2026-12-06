@@ -6,6 +6,7 @@ import sharp from "sharp";
 import { sha256 } from "./lib/product-images.mjs";
 import { GALLERY_RECIPE, gallerySizes, galleryPath, validateBackgroundTreatment, validateGalleryMask, validateGalleryAlpha } from "./lib/gallery-images.mjs";
 import { isPathInside } from "./lib/image-source-paths.mjs";
+import { validateInventoryCoverage } from "./lib/catalog-inventory.mjs";
 
 export async function validateGalleryMasks({ inventory, maskDir }) {
   const sources = inventory.products.filter((source) => source.backgroundTreatment?.kind === "mask");
@@ -32,10 +33,7 @@ export async function validateGalleryMasks({ inventory, maskDir }) {
 }
 
 export async function validateGallery({ catalog, inventory, manifest, availability, publicDir, maskDir }) {
-  const ids = catalog.map((p) => p.id).sort();
-  assert.deepEqual(inventory.products.map((p) => p.id).sort(), ids, "Gallery source IDs must match catalog");
-  assert.deepEqual(manifest.products.map((p) => p.id).sort(), ids, "Gallery outputs must match catalog");
-  assert.deepEqual(Object.keys(availability).sort(), ids, "Gallery availability must match catalog");
+  const ids = validateInventoryCoverage({ catalog, inventory, manifest, availability });
   assert.deepEqual(manifest.recipe, GALLERY_RECIPE, "Gallery recipe changed");
   await validateGalleryMasks({ inventory, maskDir });
   const expected = [];

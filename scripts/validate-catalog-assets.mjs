@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateOptionalFields } from "../src/data/catalog-fields.js";
+import { validateHome } from "../src/data/admin-content.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalogPath = path.join(root, "src", "data", "catalog.generated.json");
@@ -18,7 +19,7 @@ const ids = catalog.map((product) => product.id);
 const uniqueIds = new Set(ids);
 const priorities = catalog.filter((product) => Number.isFinite(product.priority)).map((product) => product.priority);
 
-if (!catalog.length || uniqueIds.size !== catalog.length) {
+if (uniqueIds.size !== catalog.length) {
   throw new Error(`Catalog IDs must be present and unique: ${catalog.length}/${uniqueIds.size}`);
 }
 
@@ -36,7 +37,9 @@ for (const product of catalog) {
 
 if (new Set(priorities).size !== priorities.length) throw new Error("Featured product priorities must be unique");
 
-const expected = new Set(ids.flatMap((id) => [`${id}.avif`, `${id}.webp`]));
+const imageIds = JSON.parse(readFileSync(path.join(root, "docs/images/sources.json"), "utf8")).products.map((product) => product.id);
+if (new Set(imageIds).size !== imageIds.length || ids.some((id) => !imageIds.includes(id))) throw new Error("Published catalog must have a unique reviewed source for every product");
+const expected = new Set(imageIds.flatMap((id) => [`${id}.avif`, `${id}.webp`]));
 const actual = readdirSync(assetsPath).filter((name) => /^ALE-\d{4}\.(?:avif|webp)$/.test(name));
 const missing = [...expected].filter((name) => !actual.includes(name));
 const unexpected = actual.filter((name) => !expected.has(name));
@@ -45,4 +48,5 @@ if (missing.length || unexpected.length || actual.length !== expected.size) {
   throw new Error(`Invalid product assets: missing=${missing.length}, unexpected=${unexpected.length}, total=${actual.length}`);
 }
 
+validateHome(JSON.parse(readFileSync(path.join(root, "src/data/home.generated.json"), "utf8")));
 console.log(`Validated ${catalog.length} products, ${priorities.length} featured products and ${actual.length} product image files.`);

@@ -1,0 +1,108 @@
+export const categoryOptions = [
+  ["PERFUMES", "Perfumes"],
+  ["BODY_MISTS", "Body mists"],
+  ["INFANTIL", "Infantil"],
+  ["CUIDADO_CAPILAR", "Cuidado capilar"],
+  ["GIFT SET", "Sets de regalo"],
+];
+
+export function emptyDraft(version = 0) {
+  return { version, products: [], home: null, photos: [] };
+}
+
+export function sameValue(left, right) {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
+  const keys = [...new Set([...Object.keys(left), ...Object.keys(right)])];
+  return keys.every((key) => sameValue(left[key], right[key]));
+}
+
+export function effectiveProducts(products, draft) {
+  const byId = new Map(products.map((product) => [product.id, product]));
+  for (const change of draft.products) byId.set(change.id, change.after);
+  return [...byId.values()].sort((left, right) => (
+    left.brand.localeCompare(right.brand, "es", { sensitivity: "base" })
+    || left.name.localeCompare(right.name, "es", { sensitivity: "base" })
+    || left.id.localeCompare(right.id)
+  ));
+}
+
+export function updateProduct(draft, products, product, { reconcilePublish = false } = {}) {
+  const existing = draft.products.find((change) => change.id === product.id);
+  const before = existing?.before ?? products.find((item) => item.id === product.id) ?? null;
+  const changes = draft.products.filter((change) => change.id !== product.id);
+  const reconcile = reconcilePublish || existing?.reconcilePublish;
+  if (!sameValue(before, product) || reconcile) {
+    changes.push({ id: product.id, before, after: product, ...(reconcile ? { reconcilePublish: true } : {}) });
+  }
+  return { ...draft, products: changes };
+}
+
+export function updateHomeSelection(draft, products, selectedIds, publicProducts = effectiveProducts(products, draft).filter((product) => product.publish)) {
+  const selected = selectedIds.filter(Boolean);
+  if (new Set(selected).size !== selected.length) throw new Error("Elegí cada perfume una sola vez en la portada.");
+  const effective = effectiveProducts(products, draft);
+  const index = new Map(publicProducts.map((product) => [product.id, product]));
+  for (const id of selected) {
+    if (!index.has(id)) throw new Error("La portada necesita productos disponibles en la publicación.");
+  }
+  let next = draft;
+  for (const product of effective) {
+    const rank = selected.indexOf(product.id);
+    if (rank >= 0 || product.priority != null) {
+      next = updateProduct(next, products, { ...product, priority: rank >= 0 ? (rank + 1) * 10 : null });
+    }
+  }
+  return next;
+}
+
+export function nextProductId(products) {
+  return `ALE-${String(Math.max(0, ...products.map((product) => Number(product.id.slice(4)) || 0)) + 1).padStart(4, "0")}`;
+}
+
+export function photoUrl(fileId) {
+  return `/api/admin?action=photo&fileId=${encodeURIComponent(fileId)}`;
+}
+
+export function filterProducts(products, { query = "", status = "all", category = "all" }, liveProducts, draft) {
+  const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
+  const words = normalize(query).trim().split(/\s+/).filter(Boolean);
+  const live = new Set(liveProducts.map((product) => product.id));
+  const photos = new Set(draft.photos.map((photo) => photo.id));
+  const changed = new Set(draft.products.map((change) => change.id));
+  return products.filter((product) => {
+    const text = normalize(`${product.id} ${product.brand} ${product.name} ${product.masterName ?? ""}`);
+    if (!words.every((word) => text.includes(word))) return false;
+    if (category !== "all" && product.category !== category) return false;
+    if (status === "publish" && !product.publish) return false;
+    if (status === "hidden" && product.publish) return false;
+    if (status === "missing-photo" && (live.has(product.id) || photos.has(product.id))) return false;
+    if (status === "differences" && product.publish === live.has(product.id)) return false;
+    if (status === "draft" && !changed.has(product.id) && !photos.has(product.id)) return false;
+    return true;
+  });
+}
+
+export const releaseLabels = {
+  queued: "En espera",
+  pending: "En espera",
+  preparing: "Preparando fotos",
+  processing: "Preparando publicación",
+  syncing: "Actualizando catálogo",
+  committed: "Cambio guardado",
+  building: "Construyendo sitio",
+  deploying: "Publicando",
+  verifying: "Verificando producción",
+  validating: "Validando cambios",
+  complete: "En línea",
+  live: "En línea",
+  published: "En línea",
+  succeeded: "En línea",
+  completed: "En línea",
+  failed: "Requiere atención",
+  error: "Requiere atención",
+};
+
+export function releaseRunning(release) {
+  return !["complete", "live", "published", "succeeded", "completed", "failed", "error", "cancelled"].includes(release.status);
+}

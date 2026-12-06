@@ -70,10 +70,10 @@ const catalog = rows.map((row, index) => {
   if (!brand || !name) throw new Error(`Missing brand or product on CSV row ${index + 2}`);
   if (!new Set(["SI", "NO"]).has(publishKey)) throw new Error(`Invalid PUBLICAR value for ${id}: ${publishValue}`);
   if (priority !== null && (!Number.isInteger(priority) || priority < 1)) throw new Error(`Invalid priority for ${id}: ${priorityValue}`);
-  if (image !== id) throw new Error(`Image key must match ID for ${id}: ${image}`);
+  if (image !== id && (publishKey === "SI" || image !== "")) throw new Error(`Image key must match ID for ${id}: ${image}`);
   if (!allowedCategories.has(category)) throw new Error(`Invalid category for ${id}: ${category}`);
 
-  for (const extension of ["avif", "webp"]) {
+  for (const extension of publishKey === "SI" ? ["avif", "webp"] : []) {
     const asset = path.join(assetsPath, `${image}.${extension}`);
     if (!existsSync(asset)) throw new Error(`Missing product image: ${asset}`);
   }
@@ -88,9 +88,10 @@ const catalog = rows.map((row, index) => {
 });
 
 const ids = catalog.map((product) => product.id);
-const priorities = catalog.filter((product) => product.priority !== null).map((product) => product.priority);
+const published = catalog.filter((product) => product.publish);
+const priorities = published.filter((product) => product.priority !== null).map((product) => product.priority);
 if (new Set(ids).size !== ids.length) throw new Error("Catalog IDs must be unique");
 if (new Set(priorities).size !== priorities.length) throw new Error("Featured priorities must be unique");
 
-writeFileSync(outputPath, `${JSON.stringify(catalog, null, 2)}\n`, "utf8");
-console.log(`Generated ${path.relative(root, outputPath)} from ${catalog.length} CSV rows.`);
+writeFileSync(outputPath, `${JSON.stringify(published, null, 2)}\n`, "utf8");
+console.log(`Generated ${path.relative(root, outputPath)} from ${published.length} published products in ${catalog.length} CSV rows.`);

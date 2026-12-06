@@ -1,0 +1,70 @@
+name: Admin publication
+run-name: Admin publication ${{ inputs.release_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Private publication ID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aleatur-admin-publication-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'aleatur/aleaturweb' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALEATUR_RELEASE_ID: ${{ inputs.release_id }}
+    steps:
+      - name: Check out current production source
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Create repository installation token
+        id: app
+        uses: actions/create-github-app-token@7e473efe3cb98aa54f8d4bac15400b15fad77d94 # v2.2.0
+        with:
+          app-id: ${{ secrets.ALEATUR_GITHUB_APP_ID }}
+          private-key: ${{ secrets.ALEATUR_GITHUB_APP_PRIVATE_KEY }}
+          owner: aleatur
+          repositories: aleaturweb
+          permission-contents: write
+          permission-actions: write
+
+      - name: Prepare, validate and publish the approved change
+        id: publish
+        run: node scripts/admin-release.mjs
+        env:
+          ADMIN_ORIGIN: ${{ secrets.ADMIN_ORIGIN }}
+          ALEATUR_JOB_SECRET: ${{ secrets.ALEATUR_JOB_SECRET }}
+          ALEATUR_GITHUB_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+
+      - name: Report an interrupted publication
+        if: failure() && steps.publish.outcome != 'success'
+        run: node scripts/admin-release-failure.mjs
+        env:
+          ADMIN_ORIGIN: ${{ secrets.ADMIN_ORIGIN }}
+          ALEATUR_JOB_SECRET: ${{ secrets.ALEATUR_JOB_SECRET }}

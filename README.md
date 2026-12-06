@@ -8,7 +8,7 @@ Sitio web de Aleatur, construido a partir del material disponible en la bibliote
 - Catálogo con búsqueda, categorías, marcas, orden y páginas de 24 productos.
 - Fichas compartibles y selección guardada en el navegador.
 - Consultas individuales o conjuntas por WhatsApp.
-- Sin carrito, pagos, backend ni administración de productos.
+- Panel en `/admin` con ingreso mediante Vercel para gestionar perfumes, fotos y portada. La tienda sigue sirviendo la última publicación estática.
 - Publicada en [aleatur.vercel.app](https://aleatur.vercel.app), con previews de los pull requests en Vercel.
 
 ## Desarrollo local
@@ -28,6 +28,7 @@ La aplicación queda disponible en la URL informada por Vite.
 npm audit --audit-level=high
 npm run validate:catalog
 npm run test:catalog
+npm run test:admin
 npm run validate:images
 npm run test:images
 npm run validate:gallery
@@ -47,6 +48,10 @@ npm run test:metadata
 - `worker/`, `scripts/` y `tests/`: soporte del starter para hosting estático.
 
 El número y los mensajes de WhatsApp están centralizados en `src/site.js`.
+
+## Administración
+
+Consultá la [guía del panel](docs/admin.md) para conectar las cuentas, asignar accesos y verificar una publicación.
 
 ## Actualización del catálogo
 

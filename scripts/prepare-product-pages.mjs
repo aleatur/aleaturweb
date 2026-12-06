@@ -32,6 +32,7 @@ async function page(file, { route, title, description, image, noindex = false })
 
 await mkdir(path.join(output, "producto"), { recursive: true });
 await page("index.html", pageMetadata("/"));
+await page("admin.html", pageMetadata("/admin"));
 await page("catalogo.html", pageMetadata("/catalogo"));
 await page("seleccion.html", pageMetadata("/seleccion"));
 await page("404.html", pageMetadata("/404"));

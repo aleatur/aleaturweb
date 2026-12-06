@@ -1,0 +1,271 @@
+import assert from "node:assert/strict";
+import { readFile, writeFile, mkdir, rm, mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { createHash } from "node:crypto";
+import { applyProductChanges, validateHome } from "../src/data/admin-content.js";
+import { prepareReleasePhotos } from "./admin-release-images.mjs";
+
+const execute = promisify(execFile);
+const revisionPattern = /^[a-f0-9]{40}$/;
+const releasePattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const generatedFiles = new Set([
+  "src/data/catalog.generated.json", "src/data/home.generated.json", "src/data/product-gallery.json", "src/data/product-image-widths.json",
+  "docs/images/sources.json", "docs/images/outputs.json", "docs/images/gallery-sources.json", "docs/images/gallery-outputs.json", "public/admin-release.json",
+]);
+
+export function allowedReleasePath(file) {
+  if (typeof file !== "string" || /[\u0000-\u001f\u007f]/.test(file)) return false;
+  return generatedFiles.has(file)
+    || /^public\/products\/(?:gallery\/|responsive\/)?ALE-\d{4}(?:-\d+)?\.(?:avif|webp)$/.test(file)
+    || /^docs\/images\/gallery-masks\/ALE-\d{4}\.png$/.test(file);
+}
+
+function requireOrigin(value) {
+  const url = new URL(value);
+  assert.equal(url.protocol, "https:", "The administration origin must use HTTPS");
+  assert.equal(url.origin, value.replace(/\/$/, ""), "Use only the administration origin");
+  return url.origin;
+}
+
+export function validateReleaseJob(job, expectedId) {
+  assert.ok(typeof expectedId === "string" && expectedId.length === 36 && releasePattern.test(expectedId), "Invalid release ID");
+  assert.equal(job?.id, expectedId, "Release ID mismatch");
+  assert.match(job.baseCommit, revisionPattern, "Invalid source revision");
+  assert.equal(job.baseCommit.length, 40, "Invalid source revision length");
+  assert.ok(Array.isArray(job.products) && Array.isArray(job.photos), "Missing release changes");
+  for (const key of ["previousCommit", "restoreCommit", "restoreFromCommit"]) {
+    if (job[key]) {
+      assert.match(job[key], revisionPattern, `Invalid ${key}`);
+      assert.equal(job[key].length, 40, `Invalid ${key} length`);
+    }
+  }
+  if (job.restoreCommit) assert.ok(job.restoreFromCommit, "Restore needs the publication being reversed");
+  return job;
+}
+
+async function privateRequest(origin, id, secret, payload) {
+  const response = await fetch(`${origin}/api/admin?action=job&id=${encodeURIComponent(id)}`, {
+    method: payload ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${secret}`, ...(payload ? { "Content-Type": "application/json" } : {}) },
+    body: payload ? JSON.stringify(payload) : undefined,
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`El panel no pudo confirmar la publicación (${response.status}).`);
+  return response.json();
+}
+
+async function git(root, args, { binary = false } = {}) {
+  const { stdout } = await execute("git", args, { cwd: root, maxBuffer: 32 * 1024 * 1024, encoding: binary ? "buffer" : "utf8", env: process.env });
+  return binary ? stdout : stdout.trim();
+}
+
+async function readJson(root, file) {
+  return JSON.parse(await readFile(path.join(root, file), "utf8"));
+}
+
+async function saveJson(root, file, value) {
+  await writeFile(path.join(root, file), JSON.stringify(value, null, 2) + "\n");
+}
+
+async function validateWorkspace(root) {
+  const scripts = ["validate:catalog", "test:catalog", "validate:images", "validate:gallery", "test:images", "build", "test:sites", "test:metadata"];
+  const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL)/i.test(key)));
+  for (const script of scripts) {
+    try {
+      await execute(process.platform === "win32" ? "npm.cmd" : "npm", ["run", script], { cwd: root, maxBuffer: 8 * 1024 * 1024, env: environment });
+    } catch {
+      throw new Error(`Falló la verificación ${script}. La versión pública anterior sigue disponible.`);
+    }
+    console.log(`Verified ${script}`);
+  }
+}
+
+async function pushPublication(root) {
+  assert.ok(process.env.ALEATUR_GITHUB_PUSH_TOKEN, "Missing publication installation token");
+  assert.match(await git(root, ["remote", "get-url", "origin"]), /^https:\/\/github\.com\/aleatur\/aleaturweb(?:\.git)?$/, "Unexpected publication repository");
+  const directory = await mkdtemp(path.join(tmpdir(), "aleatur-git-credential-"));
+  const askpass = path.join(directory, "askpass.sh");
+  try {
+    await writeFile(askpass, '#!/bin/sh\ncase "$1" in\n  *Username*) printf "%s" "x-access-token" ;;\n  *) printf "%s" "$ALEATUR_GITHUB_PUSH_TOKEN" ;;\nesac\n', { mode: 0o700 });
+    await execute("git", ["push", "origin", "HEAD:main"], {
+      cwd: root, maxBuffer: 1024 * 1024,
+      env: { ...process.env, GIT_ASKPASS: askpass, GIT_TERMINAL_PROMPT: "0" },
+    });
+  } finally { await rm(directory, { recursive: true, force: true }); }
+}
+
+async function blobAt(root, commit, file) {
+  try { return await git(root, ["rev-parse", `${commit}:${file}`]); } catch { return null; }
+}
+
+async function assertUnchangedInputs(root, job, head) {
+  if (head === job.baseCommit) return;
+  const files = ["src/data/catalog.generated.json", "src/data/home.generated.json"];
+  if (job.photos.length) files.push("docs/images/sources.json", "docs/images/gallery-sources.json", "docs/images/outputs.json", "docs/images/gallery-outputs.json");
+  for (const file of files) {
+    assert.equal(await blobAt(root, job.baseCommit, file), await blobAt(root, head, file), "El contenido publicado cambió desde que se preparó esta publicación. Revisá los cambios y volvé a publicar.");
+  }
+}
+
+export async function restorePublicationFiles(root, job) {
+  const diff = await git(root, ["diff", "--name-only", "--no-renames", job.restoreCommit, job.restoreFromCommit]);
+  const files = diff.split("\n").filter(Boolean);
+  assert.ok(files.length, "The selected publication has no restorable files");
+  assert.ok(files.every(allowedReleasePath), "The selected publication contains application code");
+  for (const file of files) {
+    if (file === "public/admin-release.json") continue;
+    assert.equal(await blobAt(root, "HEAD", file), await blobAt(root, job.restoreFromCommit, file), "Hay cambios posteriores en los archivos de esta publicación. Revisalos antes de restaurar.");
+  }
+  for (const file of files) {
+    if (file === "public/admin-release.json") continue;
+    const destination = path.resolve(root, file);
+    assert.ok(destination.startsWith(path.resolve(root) + path.sep), "Restore path escaped the checkout");
+    if (await blobAt(root, job.restoreCommit, file)) {
+      await mkdir(path.dirname(destination), { recursive: true });
+      await writeFile(destination, await git(root, ["show", `${job.restoreCommit}:${file}`], { binary: true }));
+    } else {
+      await rm(destination, { force: true });
+    }
+  }
+  return files;
+}
+
+async function productionResponse(origin, file, releaseId) {
+  const url = new URL(file, origin);
+  url.searchParams.set("release", releaseId);
+  return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+}
+
+export async function verifyProduction({ root, origin, id, photoIds = [], productIds = [], timeoutMs = 12 * 60 * 1000, intervalMs = 10000 }) {
+  const marker = await readJson(root, "public/admin-release.json");
+  const until = Date.now() + timeoutMs;
+  let markerMatched = false;
+  while (Date.now() < until) {
+    try {
+      const response = await productionResponse(origin, "/admin-release.json", id);
+      if (response.ok && (await response.json()).id === id) { markerMatched = true; break; }
+    } catch { /* The previous deployment can remain active while Vercel builds. */ }
+    await pause(intervalMs);
+  }
+  assert.ok(markerMatched, "Vercel todavía no sirve esta versión. Podés reintentar la verificación desde el panel.");
+  const actualMarker = await (await productionResponse(origin, "/admin-release.json", id)).json();
+  assert.equal(actualMarker.catalogSha256, marker.catalogSha256, "The production catalog revision differs");
+  assert.equal(actualMarker.homeSha256, marker.homeSha256, "The production home revision differs");
+  const catalog = await readJson(root, "src/data/catalog.generated.json");
+  const current = new Map(catalog.map((product) => [product.id, product]));
+  for (const productId of new Set(productIds)) {
+    const response = await productionResponse(origin, `/producto/${productId}`, id);
+    if (current.has(productId)) {
+      assert.equal(response.status, 200, `La ficha ${productId} no está disponible.`);
+      assert.ok((await response.text()).includes(`/products/${productId}.webp`), `La ficha ${productId} tiene otra foto social.`);
+    } else assert.equal(response.status, 404, `La ficha ${productId} todavía sigue pública.`);
+  }
+  let verifiedFiles = 0;
+  for (const manifest of ["docs/images/outputs.json", "docs/images/gallery-outputs.json"]) {
+    const records = (await readJson(root, manifest)).products.filter((product) => photoIds.includes(product.id));
+    for (const record of records) {
+      for (const file of record.files) {
+        const response = await productionResponse(origin, `/${file.path}`, id);
+        assert.equal(response.status, 200, `Falta la foto ${record.id}.`);
+        assert.match(response.headers.get("content-type") ?? "", /^image\//, `La foto ${record.id} tiene un formato incorrecto.`);
+        assert.equal(hash(Buffer.from(await response.arrayBuffer())), file.sha256, `La foto ${record.id} todavía muestra otra versión.`);
+        verifiedFiles++;
+      }
+    }
+  }
+  return { products: new Set(productIds).size, photos: photoIds.length, verifiedFiles };
+}
+
+function safeFailure(error) {
+  if (error?.code === "ERR_ASSERTION") return String(error.message).split("\n")[0].slice(0,400);
+  if (error instanceof Error && !error.cmd && !error.stdout && !error.stderr) return error.message.slice(0,400);
+  return "La publicación se interrumpió. Reintentá desde el panel para recuperar el estado.";
+}
+
+export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORIGIN, publicOrigin = "https://aleatur.vercel.app", secret = process.env.ALEATUR_JOB_SECRET }) {
+  assert.ok(secret && secret.length >= 32, "Missing publication callback secret");
+  const origin = requireOrigin(adminOrigin);
+  requireOrigin(publicOrigin);
+  assert.ok(typeof id === "string" && id.length === 36 && releasePattern.test(id), "Invalid release ID");
+  const notify = (body) => privateRequest(origin, id, secret, body);
+  let pushedCommit;
+  let synced = false;
+  try {
+    const job = validateReleaseJob(await privateRequest(origin, id, secret), id);
+    if (job.status === "complete") return;
+    let photoIds = job.photos.map((photo) => photo.id);
+    if (job.restoreCommit) {
+      // The published commit can follow a code-only update since the draft was reviewed.
+      job.restoreCommit = await git(root, ["rev-parse", `${job.restoreFromCommit}^1`]);
+      const restoredFiles = (await git(root, ["diff", "--name-only", "--no-renames", job.restoreCommit, job.restoreFromCommit])).split("\n");
+      photoIds = [...new Set(restoredFiles.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
+    }
+    const { readMaster, writeMasterChanges, readPhoto, archivePhoto } = await import("../server/admin/google.mjs");
+    await git(root, ["fetch", "origin", "main"]);
+    const head = await git(root, ["rev-parse", "HEAD"]);
+    assert.equal(head, await git(root, ["rev-parse", "origin/main"]), "La rama principal cambió al iniciar. Reintentá la publicación.");
+    const trailer = `Aleatur-Release: ${id}`;
+    const found = await git(root, ["log", "-1", "--format=%H", "--fixed-strings", `--grep=${trailer}`, "origin/main"]);
+    if (job.previousCommit || found) {
+      pushedCommit = job.previousCommit ?? found;
+      assert.equal(pushedCommit, head, "La versión pública avanzó después de esta publicación. Revisá el historial.");
+      assert.ok((await git(root, ["show", "-s", "--format=%B", pushedCommit])).split("\n").includes(trailer), "La revisión no pertenece a esta publicación.");
+    } else {
+      await notify({ status: "processing" });
+      await assertUnchangedInputs(root, job, head);
+      const baseline = await readJson(root, "src/data/catalog.generated.json");
+      const beforeHome = await readJson(root, "src/data/home.generated.json");
+      // Read access and scope are checked before encoding or changing the master sheet.
+      await readMaster();
+      if (job.restoreCommit) {
+        const restored = await restorePublicationFiles(root, job);
+        photoIds = [...new Set(restored.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
+      } else {
+        const products = applyProductChanges(baseline, job.products);
+        await prepareReleasePhotos({ root, photos: job.photos, products, readPhoto, releaseId: id });
+        await saveJson(root, "src/data/catalog.generated.json", products);
+        await saveJson(root, "src/data/home.generated.json", validateHome(job.home ?? beforeHome));
+      }
+      const catalogBytes = await readFile(path.join(root, "src/data/catalog.generated.json"));
+      const homeBytes = await readFile(path.join(root, "src/data/home.generated.json"));
+      await saveJson(root, "public/admin-release.json", { id, catalogSha256: hash(catalogBytes), homeSha256: hash(homeBytes) });
+      await notify({ status: "validating" });
+      await validateWorkspace(root);
+      const files = [...new Set([
+        ...(await git(root, ["diff", "--name-only"])).split("\n"),
+        ...(await git(root, ["ls-files", "--others", "--exclude-standard"])).split("\n"),
+      ].filter(Boolean))];
+      assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
+      await writeMasterChanges(job.products, { beforeWrite: () => notify({ status: "syncing" }) });
+      synced = true;
+      await git(root, ["add", "--", ...files]);
+      await git(root, ["diff", "--cached", "--check"]);
+      await git(root, ["-c", "user.name=Aleatur Admin", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", job.restoreCommit ? "fix: restore catalog publication" : "feat: publish catalog changes", "-m", trailer]);
+      const preparedCommit = await git(root, ["rev-parse", "HEAD"]);
+      await pushPublication(root);
+      pushedCommit = preparedCommit;
+    }
+    await notify({ status: "deploying", commit: pushedCommit, synced: true });
+    await notify({ status: "verifying", commit: pushedCommit, synced: true });
+    const result = await verifyProduction({ root, origin: publicOrigin, id, photoIds, productIds: job.products.map((change) => change.id) });
+    const archiveErrors = [];
+    for (const photo of job.photos) {
+      try { await archivePhoto(photo.fileId); } catch { archiveErrors.push(photo.id); }
+    }
+    await notify({ status: "complete", commit: pushedCommit, synced: true, verification: result, archivePending: archiveErrors });
+  } catch (error) {
+    try { await notify({ status: "failed", ...(pushedCommit ? { commit: pushedCommit } : {}), synced, error: safeFailure(error) }); } catch { /* The original failure remains the job result if callback delivery also fails. */ }
+    throw new Error(safeFailure(error));
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runRelease({ root: path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), id: process.env.ALEATUR_RELEASE_ID })
+    .catch((error) => { console.error(error.message); process.exitCode = 1; });
+}

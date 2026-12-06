@@ -16,9 +16,12 @@ test("every published product has a shareable static page and sitemap entry", as
   }
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 2);
   assert.ok(!sitemap.includes("/seleccion"));
+  assert.ok(!sitemap.includes("/admin"));
 });
 test("public routes have distinct titles and private selection is not indexed", async () => {
   assert.match(await read("catalogo.html"), /<title>Catálogo \| Aleatur<\/title>/);
+  assert.match(await read("admin.html"), /Administración \| Aleatur/);
+  assert.match(await read("admin.html"), /name="robots" content="noindex/);
   assert.match(await read("seleccion.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("404.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/aleatur.vercel.app\/sitemap.xml/);
