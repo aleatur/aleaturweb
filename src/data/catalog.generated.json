@@ -2509,5 +2509,59 @@
     "priority": null,
     "image": "ALE-0279",
     "category": "BODY_MISTS"
+  },
+  {
+    "id": "ALE-0327",
+    "brand": "Armaf",
+    "name": "Odyssey Pink Pop",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0327",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0364",
+    "brand": "Bharara",
+    "name": "Bharara Pharaoh Ramesses I",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0364",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0366",
+    "brand": "Bharara",
+    "name": "Bharara Rey de Reyes",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0366",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0410",
+    "brand": "Lattafa",
+    "name": "Badee Al Oud Black Exposed",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0410",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0414",
+    "brand": "Lattafa",
+    "name": "Fire On Ice",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0414",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0430",
+    "brand": "Lattafa",
+    "name": "Musamam White",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0430",
+    "category": "PERFUMES"
   }
 ]

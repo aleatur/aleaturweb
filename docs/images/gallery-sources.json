@@ -4,7 +4,8 @@
   "baselineCommit": "700fd6adf08d5afb89b4f911862f1ea2ffe4e896",
   "collections": {
     "archive": "90 Archivo/Imagenes de productos/2026-09-19 originales referenciales",
-    "verified": "04 Media/01 Productos/2026-09-21 fuentes verificadas galeria"
+    "verified": "04 Media/01 Productos/2026-09-21 fuentes verificadas galeria",
+    "acquired": "Aleatur - Fotos de fragancias (Google Drive)"
   },
   "products": [
     {
@@ -849,103 +850,119 @@
     },
     {
       "id": "ALE-0033",
-      "collection": "archive",
-      "file": "ALE-0033__Al-Wataniah__Rose-Mystery-Intense.webp",
-      "sha256": "2bf2036090738ca85d3ad01c5bae20599fb6b5f5bf8da760798b98fcdfa41a04",
-      "width": 500,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Sin título-2.jpg",
+      "sha256": "3b3b380d2cfb621ad51d2fe857b1ba19f08847184060d5ad46de478ad6feb290",
+      "width": 694,
+      "height": 1383,
       "crop": {
-        "left": 49,
-        "top": 52,
-        "width": 398,
-        "height": 443
+        "left": 0,
+        "top": 0,
+        "width": 694,
+        "height": 1383
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0033",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Retain photographic background and complete artwork; review replacement evidence separately.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
-    },
-    {
-      "id": "ALE-0034",
-      "collection": "archive",
-      "file": "ALE-0034__Al-Wataniah__Sabah-Al-Ward-Sugar.webp",
-      "sha256": "e2a653bf4823d8c193a91f8170e26ab8cbe54d3534972ca118ca5929bc9dfd0e",
-      "width": 1024,
-      "height": 1024,
-      "crop": {
-        "left": 294,
-        "top": 21,
-        "width": 434,
-        "height": 993
-      },
-      "alpha": false,
-      "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0034",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The untitled source shows ROSEMYSTERY INTENSE and AL WATANIAH in gold on the plum bottle.",
+        "previousSha256": "2bf2036090738ca85d3ad01c5bae20599fb6b5f5bf8da760798b98fcdfa41a04",
+        "previousFile": "ALE-0033__Al-Wataniah__Rose-Mystery-Intense.webp",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0034",
+      "collection": "acquired",
+      "file": "Al Wataniah Sabah al Ward Sugar.jpg",
+      "sha256": "f56be34638f28505b8b378ee311518da9697392f90ae18116d0f01319bd14050",
+      "width": 663,
+      "height": 1682,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 663,
+        "height": 1682
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Sabah Al Ward Sugar.",
+        "previousSha256": "e2a653bf4823d8c193a91f8170e26ab8cbe54d3534972ca118ca5929bc9dfd0e",
+        "previousFile": "ALE-0034__Al-Wataniah__Sabah-Al-Ward-Sugar.webp",
+        "previousCollection": "archive"
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0035",
-      "collection": "archive",
-      "file": "ALE-0035__Al-Wataniah__Sabah-Al-Ward-Woman.webp",
-      "sha256": "47b790d6fc53838cd4426b85b60c6bdd92963f5fc4a4a734c762dc8ae48a14d4",
-      "width": 640,
-      "height": 640,
+      "collection": "acquired",
+      "file": "Al Wataniah Sabah al Ward.jpg",
+      "sha256": "84f04dc00f14b4251faa303ff29ff4b157ed3ad158008afbeb54b825d2eee9b3",
+      "width": 517,
+      "height": 1293,
       "crop": {
-        "left": 120,
-        "top": 156,
-        "width": 407,
-        "height": 461
+        "left": 0,
+        "top": 0,
+        "width": 517,
+        "height": 1293
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0035",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Sabah Al Ward Woman.",
+        "previousSha256": "47b790d6fc53838cd4426b85b60c6bdd92963f5fc4a4a734c762dc8ae48a14d4",
+        "previousFile": "ALE-0035__Al-Wataniah__Sabah-Al-Ward-Woman.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0036",
-      "collection": "archive",
-      "file": "ALE-0036__Anfar__Pistachio-Kunafa-Dubai-Chocolate.webp",
-      "sha256": "98111ed662dd556e1c029a23c6945094b34a5495f1ca8ca8ece35d9336860b23",
-      "width": 549,
-      "height": 549,
+      "collection": "acquired",
+      "file": "Pistacho Kunafa Anfar.jpg",
+      "sha256": "c05030ad9300c7693f5d7c98a0a4b6ae0b5c51517dcf6e3570563730df0159e0",
+      "width": 664,
+      "height": 1362,
       "crop": {
-        "left": 61,
-        "top": 57,
-        "width": 430,
-        "height": 478
+        "left": 0,
+        "top": 0,
+        "width": 664,
+        "height": 1362
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0036",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Pistachio Kunafa Dubai Chocolate.",
+        "previousSha256": "98111ed662dd556e1c029a23c6945094b34a5495f1ca8ca8ece35d9336860b23",
+        "previousFile": "ALE-0036__Anfar__Pistachio-Kunafa-Dubai-Chocolate.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0037",
@@ -999,53 +1016,61 @@
     },
     {
       "id": "ALE-0039",
-      "collection": "archive",
-      "file": "ALE-0039__Armaf__Club-de-Nuit-Intense.jpg",
-      "sha256": "0aa54f8f143cebe5f42ddaa17ccd9bc640ebf631c3d529ded3ef9823710e5fc9",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "CDN Intense.jpg",
+      "sha256": "a1d7173a3c3973e460a5ce02d5e53cbf140d954ac2c45acd5fadf2bf13a85ec0",
+      "width": 971,
+      "height": 1555,
       "crop": {
-        "left": 46,
-        "top": 12,
-        "width": 282,
-        "height": 477
+        "left": 0,
+        "top": 0,
+        "width": 971,
+        "height": 1555
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0039",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The black Armaf bottle reads Club de Nuit Intense Man. The master specifies the original masculine edition at ALE-0039.",
+        "previousSha256": "0aa54f8f143cebe5f42ddaa17ccd9bc640ebf631c3d529ded3ef9823710e5fc9",
+        "previousFile": "ALE-0039__Armaf__Club-de-Nuit-Intense.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "identity-pending",
-      "action": "Retain current image. Confirm catalog variant before any replacement.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0040",
-      "collection": "archive",
-      "file": "ALE-0040__Armaf__Club-de-Nuit-Intense-Concentrated.jpg",
-      "sha256": "f96063d3330d22b3fe3f6f2c20e26be526b719da6144fdebbbe875ee69a8b6cf",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "CDN Intense Concentrado.jpg",
+      "sha256": "8de4bb31e2d25445b8ffef014e896f3d4abaa2df4f8a27f7b5b8f4937226c259",
+      "width": 763,
+      "height": 1361,
       "crop": {
-        "left": 40,
-        "top": 12,
-        "width": 294,
-        "height": 476
+        "left": 0,
+        "top": 0,
+        "width": 763,
+        "height": 1361
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0040",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The black bottle reads Club de Nuit Intense Man, Extrait de Parfum, the concentrated edition in the master.",
+        "previousSha256": "f96063d3330d22b3fe3f6f2c20e26be526b719da6144fdebbbe875ee69a8b6cf",
+        "previousFile": "ALE-0040__Armaf__Club-de-Nuit-Intense-Concentrated.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0041",
@@ -1349,28 +1374,32 @@
     },
     {
       "id": "ALE-0053",
-      "collection": "archive",
-      "file": "ALE-0053__Armaf__Eter-Desert-Rose.webp",
-      "sha256": "e6cedab4b9ed2c43ce5ba454de0ec2ad390002d8088c63048bbb7bf36c8daa95",
-      "width": 600,
-      "height": 600,
+      "collection": "acquired",
+      "file": "Eter Desert Rose.jpeg",
+      "sha256": "4ec1a90c6c0a815ee017f229887ac35ad017957b87873e7598fd399ec9ebead2",
+      "width": 513,
+      "height": 1387,
       "crop": {
-        "left": 100,
-        "top": 110,
-        "width": 380,
-        "height": 427
+        "left": 0,
+        "top": 0,
+        "width": 513,
+        "height": 1387
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0053",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Eter Desert Rose.",
+        "previousSha256": "e6cedab4b9ed2c43ce5ba454de0ec2ad390002d8088c63048bbb7bf36c8daa95",
+        "previousFile": "ALE-0053__Armaf__Eter-Desert-Rose.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0054",
@@ -1399,28 +1428,32 @@
     },
     {
       "id": "ALE-0055",
-      "collection": "archive",
-      "file": "ALE-0055__Armaf__Infinity-Gold.webp",
-      "sha256": "97fd9a17d60bdeedf533b2477b50ee0efa3fedd85d80f5db2278ebad14a3eb64",
-      "width": 1200,
-      "height": 1200,
+      "collection": "acquired",
+      "file": "Infinity Gold.jpg",
+      "sha256": "1e3aba42e1aa74c2f67601973631688e3df44d64630367e4351a83653f177a27",
+      "width": 733,
+      "height": 1202,
       "crop": {
-        "left": 264,
-        "top": 325,
-        "width": 670,
-        "height": 546
+        "left": 0,
+        "top": 0,
+        "width": 733,
+        "height": 1202
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0055",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Infinity Gold.",
+        "previousSha256": "97fd9a17d60bdeedf533b2477b50ee0efa3fedd85d80f5db2278ebad14a3eb64",
+        "previousFile": "ALE-0055__Armaf__Infinity-Gold.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0056",
@@ -1449,28 +1482,32 @@
     },
     {
       "id": "ALE-0057",
-      "collection": "archive",
-      "file": "ALE-0057__Armaf__Island-Bliss.png",
-      "sha256": "0ac97a6ef99bdbf98efb8ca9ea98b812697b0da37def8dcfd550468d2be63b12",
-      "width": 1280,
-      "height": 1280,
+      "collection": "acquired",
+      "file": "Island Bliss.jpg",
+      "sha256": "1de6fb4e2d10ea0ac613a10fb9959b58897a4fc9158b17a742a05165b59e2b20",
+      "width": 728,
+      "height": 1482,
       "crop": {
-        "left": 95,
-        "top": 146,
-        "width": 1120,
-        "height": 1032
+        "left": 0,
+        "top": 0,
+        "width": 728,
+        "height": 1482
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0057",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Island Bliss.",
+        "previousSha256": "0ac97a6ef99bdbf98efb8ca9ea98b812697b0da37def8dcfd550468d2be63b12",
+        "previousFile": "ALE-0057__Armaf__Island-Bliss.png",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0058",
@@ -1649,28 +1686,32 @@
     },
     {
       "id": "ALE-0065",
-      "collection": "archive",
-      "file": "ALE-0065__Armaf__Odyssey-Chocolate.webp",
-      "sha256": "c91e1ed2583da3f252d9bb7f2253f8a35d814104662092a840fd3d3419e22304",
-      "width": 500,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Odyssey Dubai Chcolate.jpg",
+      "sha256": "d3fbd14b72ab3e4be4c86735fe6558dd1a4bf9fa230a5b1e590805358c6552eb",
+      "width": 936,
+      "height": 1389,
       "crop": {
-        "left": 23,
-        "top": 132,
-        "width": 444,
-        "height": 368
+        "left": 0,
+        "top": 0,
+        "width": 936,
+        "height": 1389
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0065",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The green and brown Armaf bottle reads Odyssey Dubai Chocolat.",
+        "previousSha256": "c91e1ed2583da3f252d9bb7f2253f8a35d814104662092a840fd3d3419e22304",
+        "previousFile": "ALE-0065__Armaf__Odyssey-Chocolate.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0066",
@@ -1699,28 +1740,32 @@
     },
     {
       "id": "ALE-0067",
-      "collection": "archive",
-      "file": "ALE-0067__Armaf__Odyssey-Go-Mango.webp",
-      "sha256": "db7b17486c31f521b51cc050a3600572eae9a907c59570bf6842d543681c5c0d",
-      "width": 500,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Odyssey Go Mango.jpg",
+      "sha256": "252e7b225690a86ead11ace494334c7eacc3cc12fa5358b58524954c33213728",
+      "width": 962,
+      "height": 1362,
       "crop": {
-        "left": 20,
-        "top": 81,
-        "width": 454,
-        "height": 354
+        "left": 0,
+        "top": 0,
+        "width": 962,
+        "height": 1362
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0067",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Odyssey Go Mango.",
+        "previousSha256": "db7b17486c31f521b51cc050a3600572eae9a907c59570bf6842d543681c5c0d",
+        "previousFile": "ALE-0067__Armaf__Odyssey-Go-Mango.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0068",
@@ -1799,28 +1844,32 @@
     },
     {
       "id": "ALE-0071",
-      "collection": "archive",
-      "file": "ALE-0071__Armaf__Odyssey-Mandarin-Elixir.webp",
-      "sha256": "cbb5d70f65de6233c58d09291588b5c591dfce3f72f9e1df832038e1d321c29c",
-      "width": 1024,
-      "height": 1024,
+      "collection": "acquired",
+      "file": "Odyssey Mandarine Elixir.jpg",
+      "sha256": "4be51d0ae7b66b97b791bbd3b34bdb5b0bdbf6f35aa0ee716beaf7fa2d023a25",
+      "width": 809,
+      "height": 1181,
       "crop": {
-        "left": 117,
-        "top": 169,
-        "width": 797,
-        "height": 791
+        "left": 0,
+        "top": 0,
+        "width": 809,
+        "height": 1181
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0071",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Odyssey Mandarin Elixir.",
+        "previousSha256": "cbb5d70f65de6233c58d09291588b5c591dfce3f72f9e1df832038e1d321c29c",
+        "previousFile": "ALE-0071__Armaf__Odyssey-Mandarin-Elixir.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0072",
@@ -1999,28 +2048,32 @@
     },
     {
       "id": "ALE-0079",
-      "collection": "archive",
-      "file": "ALE-0079__Armaf__Odyssey-Wild-One.jpg",
-      "sha256": "71687f362affd60cb6645cfc39b98f275467238f6fa7f7121547d002b8bae5c3",
-      "width": 1080,
-      "height": 1016,
+      "collection": "acquired",
+      "file": "Odyssey Wild One.jpg",
+      "sha256": "70cd02a6def0da47d21eaa983262ef3235f181cd2e8f7840490eef2cea8a1584",
+      "width": 917,
+      "height": 1353,
       "crop": {
-        "left": 52,
-        "top": 99,
-        "width": 970,
-        "height": 811
+        "left": 0,
+        "top": 0,
+        "width": 917,
+        "height": 1353
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0079",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Odyssey Wild One Gold Edition, with lion emblem and gold lid, matches the previous bottle and box.",
+        "previousSha256": "71687f362affd60cb6645cfc39b98f275467238f6fa7f7121547d002b8bae5c3",
+        "previousFile": "ALE-0079__Armaf__Odyssey-Wild-One.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Low detail visible in bottle and box. Retain only until an exact verified replacement is found.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0080",
@@ -2074,28 +2127,32 @@
     },
     {
       "id": "ALE-0082",
-      "collection": "archive",
-      "file": "ALE-0082__Bharara__Bharara-Goddess.webp",
-      "sha256": "a66b250677c2830d7ed4014fa61237b1fb9bec5c485bf99032944db1effdc5a5",
-      "width": 800,
-      "height": 800,
+      "collection": "acquired",
+      "file": "Bharara Goddes.jpg",
+      "sha256": "ae80802901fa324670c63d27fb91badf82037a6cc2e1cf637dbec6c1b4c94fa5",
+      "width": 677,
+      "height": 1723,
       "crop": {
-        "left": 75,
-        "top": 75,
-        "width": 631,
-        "height": 676
+        "left": 0,
+        "top": 0,
+        "width": 677,
+        "height": 1723
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0082",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Bharara Goddess.",
+        "previousSha256": "a66b250677c2830d7ed4014fa61237b1fb9bec5c485bf99032944db1effdc5a5",
+        "previousFile": "ALE-0082__Bharara__Bharara-Goddess.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0083",
@@ -2199,28 +2256,32 @@
     },
     {
       "id": "ALE-0087",
-      "collection": "archive",
-      "file": "ALE-0087__Bharara__Bharara-Viking-Kashmir.jpg",
-      "sha256": "bddc46a80d22a7706560f292178fac98773ebb42a8f4d63d5da80d3fe359ad85",
-      "width": 900,
-      "height": 900,
+      "collection": "acquired",
+      "file": "Bharara Viking Cashmir.jpg",
+      "sha256": "fabc94a45ad197ad3339790082926fc76aa7301094dadd2c4760808a1308dac0",
+      "width": 912,
+      "height": 1355,
       "crop": {
-        "left": 41,
-        "top": 141,
-        "width": 824,
-        "height": 594
+        "left": 0,
+        "top": 0,
+        "width": 912,
+        "height": 1355
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0087",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The red and gold horned bottle matches the Viking Kashmir presentation in the catalog.",
+        "previousSha256": "bddc46a80d22a7706560f292178fac98773ebb42a8f4d63d5da80d3fe359ad85",
+        "previousFile": "ALE-0087__Bharara__Bharara-Viking-Kashmir.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0088",
@@ -2299,153 +2360,177 @@
     },
     {
       "id": "ALE-0091",
-      "collection": "archive",
-      "file": "ALE-0091__French-Avenue__Genesis-Aquarius.png",
-      "sha256": "6ef8f6101a8c16e107cf762b50ab9d1e877ac3cb8dbd03f365121388998f2a54",
-      "width": 500,
-      "height": 500,
-      "crop": {
-        "left": 11,
-        "top": 35,
-        "width": 475,
-        "height": 423
-      },
-      "alpha": false,
-      "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0091",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
-    },
-    {
-      "id": "ALE-0092",
-      "collection": "archive",
-      "file": "reemplazos verificados/ALE-0092-genesis-aries.png",
-      "sha256": "3473710b9fa1c115e9544112a3f3aa10a6d16720d6b7c4445ded552611918e1c",
-      "width": 800,
-      "height": 800,
-      "crop": {
-        "left": 119,
-        "top": 110,
-        "width": 556,
-        "height": 581
-      },
-      "alpha": false,
-      "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0092",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
-    },
-    {
-      "id": "ALE-0093",
-      "collection": "archive",
-      "file": "ALE-0093__French-Avenue__Genesis-Cancer.webp",
-      "sha256": "646d8102eaa8f3c1e4aa03dca1c71ea986a1d8c7424b8ac245026ff067f54c48",
-      "width": 940,
-      "height": 1000,
+      "collection": "acquired",
+      "file": "Genesis aquarius.jpg",
+      "sha256": "a66185bdea9fc909706fad9bb7bc00815c4eadf6200b1014d0f09720de9fd1d0",
+      "width": 895,
+      "height": 1362,
       "crop": {
         "left": 0,
         "top": 0,
-        "width": 940,
-        "height": 997
+        "width": 895,
+        "height": 1362
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0093",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Aquarius.",
+        "previousSha256": "6ef8f6101a8c16e107cf762b50ab9d1e877ac3cb8dbd03f365121388998f2a54",
+        "previousFile": "ALE-0091__French-Avenue__Genesis-Aquarius.png",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0092",
+      "collection": "acquired",
+      "file": "Genesis aries.jpg",
+      "sha256": "940b3dabb31e715eb5934fbe6f5defaa78ac4c4717b6dabdc4fe7485903972fc",
+      "width": 895,
+      "height": 1359,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 895,
+        "height": 1359
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Aries.",
+        "previousSha256": "3473710b9fa1c115e9544112a3f3aa10a6d16720d6b7c4445ded552611918e1c",
+        "previousFile": "reemplazos verificados/ALE-0092-genesis-aries.png",
+        "previousCollection": "archive"
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0093",
+      "collection": "acquired",
+      "file": "Genesis cancer.jpg",
+      "sha256": "997dfa3257d48e6167b550511999b66fde6916f6e320c4607c78071dedc29ba3",
+      "width": 895,
+      "height": 1359,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 895,
+        "height": 1359
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Cancer.",
+        "previousSha256": "646d8102eaa8f3c1e4aa03dca1c71ea986a1d8c7424b8ac245026ff067f54c48",
+        "previousFile": "ALE-0093__French-Avenue__Genesis-Cancer.webp",
+        "previousCollection": "archive"
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0094",
-      "collection": "archive",
-      "file": "ALE-0094__French-Avenue__Genesis-Capricorn.webp",
-      "sha256": "7e485d9f3995473922d25eb52446423fb98fef6cbcd2bda6215050f444000706",
-      "width": 900,
-      "height": 900,
+      "collection": "acquired",
+      "file": "Genesis capricorn.jpg",
+      "sha256": "d94ef0660937ec1a030e0b99d4e076040d658b26b8b4bbbeea7d0441512a1d49",
+      "width": 909,
+      "height": 1385,
       "crop": {
-        "left": 85,
-        "top": 92,
-        "width": 670,
-        "height": 799
+        "left": 0,
+        "top": 0,
+        "width": 909,
+        "height": 1385
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0094",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Capricorn.",
+        "previousSha256": "7e485d9f3995473922d25eb52446423fb98fef6cbcd2bda6215050f444000706",
+        "previousFile": "ALE-0094__French-Avenue__Genesis-Capricorn.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0095",
-      "collection": "archive",
-      "file": "ALE-0095__French-Avenue__Genesis-Gemini.jpg",
-      "sha256": "234812b7b664ce2b749fdd696b22a4d051ff5e229af7fa601721485712a73324",
-      "width": 1160,
-      "height": 1160,
+      "collection": "acquired",
+      "file": "Genesis gemini.jpg",
+      "sha256": "d37cd3ee298650250e1e7ff535a412a5dee2b65b551a99889ec6fd4b59c117d0",
+      "width": 896,
+      "height": 1360,
       "crop": {
-        "left": 66,
-        "top": 86,
-        "width": 1046,
-        "height": 1027
+        "left": 0,
+        "top": 0,
+        "width": 896,
+        "height": 1360
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0095",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Gemini.",
+        "previousSha256": "234812b7b664ce2b749fdd696b22a4d051ff5e229af7fa601721485712a73324",
+        "previousFile": "ALE-0095__French-Avenue__Genesis-Gemini.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Pre-existing retailer watermark across original photograph. Do not erase it; obtain a verified clean source.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0096",
-      "collection": "archive",
-      "file": "ALE-0096__French-Avenue__Genesis-Leo.webp",
-      "sha256": "59eb5dceed5a612f3091f676f5f0a0fcd520f458d77b50d20751b686dc60be5d",
-      "width": 1100,
-      "height": 1422,
+      "collection": "acquired",
+      "file": "Genesis leo.jpg",
+      "sha256": "9665f9e0aa5a147b8036adbcdd17c2179dc135b89e1616c94fd512780cc8326d",
+      "width": 829,
+      "height": 1259,
       "crop": {
-        "left": 256,
-        "top": 402,
-        "width": 586,
-        "height": 648
+        "left": 0,
+        "top": 0,
+        "width": 829,
+        "height": 1259
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0096",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Leo.",
+        "previousSha256": "59eb5dceed5a612f3091f676f5f0a0fcd520f458d77b50d20751b686dc60be5d",
+        "previousFile": "ALE-0096__French-Avenue__Genesis-Leo.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0097",
@@ -2474,28 +2559,32 @@
     },
     {
       "id": "ALE-0098",
-      "collection": "archive",
-      "file": "ALE-0098__French-Avenue__Genesis-Pisces.jpg",
-      "sha256": "0ee6589f24d85d70ce1a6c26714d8a8b8cbebe9256bc8e027309522edfc0a4f0",
-      "width": 1159,
-      "height": 1159,
+      "collection": "acquired",
+      "file": "Genesis piscis.jpg",
+      "sha256": "d0afaff760d7d078beac6c4cfbf6063ed838eb249a009d72eabeade71e811d13",
+      "width": 768,
+      "height": 1190,
       "crop": {
-        "left": 67,
-        "top": 106,
-        "width": 1042,
-        "height": 1023
+        "left": 0,
+        "top": 0,
+        "width": 768,
+        "height": 1190
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0098",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Pisces.",
+        "previousSha256": "0ee6589f24d85d70ce1a6c26714d8a8b8cbebe9256bc8e027309522edfc0a4f0",
+        "previousFile": "ALE-0098__French-Avenue__Genesis-Pisces.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Pre-existing retailer watermark across original photograph. Do not erase it; obtain a verified clean source.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0099",
@@ -2524,78 +2613,90 @@
     },
     {
       "id": "ALE-0100",
-      "collection": "archive",
-      "file": "ALE-0100__French-Avenue__Genesis-Scorpio.webp",
-      "sha256": "da7144c7c1c90d7e68aec7195c6fe74aae5a03b0b7bb83305ae795cda0b54a05",
-      "width": 900,
-      "height": 900,
+      "collection": "acquired",
+      "file": "Genesis scorpio.jpg",
+      "sha256": "f8109f31091ff00d0e098246383ca1668818f87cc86a1bf665f0d94e074ccc2d",
+      "width": 905,
+      "height": 1373,
       "crop": {
-        "left": 95,
-        "top": 67,
-        "width": 677,
-        "height": 819
+        "left": 0,
+        "top": 0,
+        "width": 905,
+        "height": 1373
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0100",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Scorpio.",
+        "previousSha256": "da7144c7c1c90d7e68aec7195c6fe74aae5a03b0b7bb83305ae795cda0b54a05",
+        "previousFile": "ALE-0100__French-Avenue__Genesis-Scorpio.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0101",
-      "collection": "archive",
-      "file": "ALE-0101__French-Avenue__Genesis-Taurus.webp",
-      "sha256": "e2a27403254f30f2bedc2c4c97d69360b38b8f74944747910729d47a359a1740",
-      "width": 900,
-      "height": 900,
+      "collection": "acquired",
+      "file": "Genesis taurus.jpg",
+      "sha256": "e025be688ce4bcd6d1c009ac0ed132d69b3df5b9e79789d17da91cc1fd60e360",
+      "width": 893,
+      "height": 1362,
       "crop": {
-        "left": 96,
-        "top": 83,
-        "width": 685,
-        "height": 785
+        "left": 0,
+        "top": 0,
+        "width": 893,
+        "height": 1362
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0101",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Taurus.",
+        "previousSha256": "e2a27403254f30f2bedc2c4c97d69360b38b8f74944747910729d47a359a1740",
+        "previousFile": "ALE-0101__French-Avenue__Genesis-Taurus.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0102",
-      "collection": "archive",
-      "file": "ALE-0102__French-Avenue__Genesis-Virgo.jpg",
-      "sha256": "2263d5da918f156c0c1cb258b2b3a7f888acf867bf3ff37f0c2985e896fa3066",
-      "width": 1200,
-      "height": 1200,
+      "collection": "acquired",
+      "file": "Genesis virgo.jpg",
+      "sha256": "07c2c3454b797c7642804e13efa39054e21979069ed68cf250a6bb7acddf051d",
+      "width": 896,
+      "height": 1359,
       "crop": {
-        "left": 52,
-        "top": 210,
-        "width": 1096,
-        "height": 878
+        "left": 0,
+        "top": 0,
+        "width": 896,
+        "height": 1359
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0102",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Genesis Virgo.",
+        "previousSha256": "2263d5da918f156c0c1cb258b2b3a7f888acf867bf3ff37f0c2985e896fa3066",
+        "previousFile": "ALE-0102__French-Avenue__Genesis-Virgo.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Existing crop already fits complete product. Preserve photograph and reflections; no replacement needed for card display.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0103",
@@ -2774,28 +2875,32 @@
     },
     {
       "id": "ALE-0110",
-      "collection": "archive",
-      "file": "ALE-0110__Tubbees__Berry-Blast.jpg",
-      "sha256": "97dcdbfffe498e1fa658df729c9d8606f18bc294d4cd9424abf44ec37c84af74",
-      "width": 375,
-      "height": 375,
+      "collection": "acquired",
+      "file": "Tubbees Berry Blast.jpg",
+      "sha256": "d46aa985af5978ac6d13e1d4f0ceeed503008fe12a278a4162e4d98998edec2c",
+      "width": 745,
+      "height": 1619,
       "crop": {
-        "left": 41,
-        "top": 74,
-        "width": 292,
-        "height": 249
+        "left": 0,
+        "top": 0,
+        "width": 745,
+        "height": 1619
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0110",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Berry Blast.",
+        "previousSha256": "97dcdbfffe498e1fa658df729c9d8606f18bc294d4cd9424abf44ec37c84af74",
+        "previousFile": "ALE-0110__Tubbees__Berry-Blast.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0111",
@@ -4071,34 +4176,32 @@
     },
     {
       "id": "ALE-0161",
-      "collection": "verified",
-      "file": "ALE-0161.jpg",
-      "sha256": "dce2143317fedde91c31d717b047b9487615a211ba6bfa48c1beb4e339b30490",
-      "width": 2560,
-      "height": 2560,
+      "collection": "acquired",
+      "file": "Lattafa Khamrah.jpg",
+      "sha256": "2174fbb8be376e8629085b696c6a5c4890e07b3569a0ca11d2bb33b43a6708e6",
+      "width": 876,
+      "height": 1146,
       "crop": {
-        "left": 902,
-        "top": 767,
-        "width": 774,
-        "height": 1344
+        "left": 0,
+        "top": 0,
+        "width": 876,
+        "height": 1146
       },
       "alpha": false,
       "provenance": {
-        "pageUrl": "https://lattafa.com/product/khamrah/",
-        "assetUrl": "https://lattafa.com/wp-content/uploads/2024/05/2-60.jpg",
-        "retrievedAt": "2026-09-21",
-        "usagePermission": "No explicit redistribution license supplied; manufacturer product photography used to identify the advertised product.",
-        "match": "Manufacturer name and existing documentary image match: bottle shape, cap facets, front label, logo and liquid color. Bottle-only photograph; no invented packaging or catalog attributes.",
-        "presentation": "Manufacturer page identifies 100 ml; catalog has no independently supplied GTIN or volume. No new catalog attribute is inferred.",
+        "retrievedAt": "2026-12-05",
         "decision": "accepted",
-        "previousSha256": "6d09bb65c4f35920718ffed61325a12beafb0f98fd6f2ecd713c6e63aaa81814",
-        "result": "higher-resolution-replacement"
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Khamrah.",
+        "previousSha256": "dce2143317fedde91c31d717b047b9487615a211ba6bfa48c1beb4e339b30490",
+        "previousFile": "ALE-0161.jpg",
+        "previousCollection": "verified"
       },
       "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0162",
@@ -4408,28 +4511,32 @@
     },
     {
       "id": "ALE-0174",
-      "collection": "archive",
-      "file": "ALE-0174__Lattafa__Malik-Al-Taylor.webp",
-      "sha256": "e8af6d0d9d7da4e16dc065f4e901a5a8f872d178b1cfc4cd0c1adc5f82d8146f",
-      "width": 848,
-      "height": 848,
+      "collection": "acquired",
+      "file": "Malik Al Taylor.jpg",
+      "sha256": "7c995aa200c0309b482ccab0d9f0c94000d570c89bf8868582604189fad257fc",
+      "width": 796,
+      "height": 1472,
       "crop": {
         "left": 0,
-        "top": 98,
-        "width": 848,
-        "height": 655
+        "top": 0,
+        "width": 796,
+        "height": 1472
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0174",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Malik Al Taylor.",
+        "previousSha256": "e8af6d0d9d7da4e16dc065f4e901a5a8f872d178b1cfc4cd0c1adc5f82d8146f",
+        "previousFile": "ALE-0174__Lattafa__Malik-Al-Taylor.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0175",
@@ -4514,28 +4621,32 @@
     },
     {
       "id": "ALE-0178",
-      "collection": "archive",
-      "file": "ALE-0178__Lattafa__Mayar-Rose.webp",
-      "sha256": "2e4e763b9057cefc046157c1fd4760b57aa7308d41dc0d26016aead951c982c2",
-      "width": 1080,
-      "height": 1080,
+      "collection": "acquired",
+      "file": "Mayar Rosa.jpg",
+      "sha256": "7b6089dad980eb88cb24c36f8c5663263ac12088801c94dc6a6ce86d4e7e344c",
+      "width": 679,
+      "height": 1738,
       "crop": {
-        "left": 234,
-        "top": 86,
-        "width": 663,
-        "height": 918
+        "left": 0,
+        "top": 0,
+        "width": 679,
+        "height": 1738
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0178",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Mayar Rose.",
+        "previousSha256": "2e4e763b9057cefc046157c1fd4760b57aa7308d41dc0d26016aead951c982c2",
+        "previousFile": "ALE-0178__Lattafa__Mayar-Rose.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0179",
@@ -4689,28 +4800,32 @@
     },
     {
       "id": "ALE-0185",
-      "collection": "archive",
-      "file": "ALE-0185__Lattafa__Qaed-Al-Fursan-Brown-Untamed.webp",
-      "sha256": "81a2105dfc80ab08f250ee789d6fb3d5b9776fea4770c951a4f343c928023f08",
-      "width": 2048,
-      "height": 2048,
+      "collection": "acquired",
+      "file": "Qaed al fursan brown.jpg",
+      "sha256": "64e1ea3aed67281e117efd76a77be24be13fe9e22c6e4e115d8f98f07241d7f8",
+      "width": 933,
+      "height": 1268,
       "crop": {
-        "left": 185,
-        "top": 266,
-        "width": 1706,
-        "height": 1649
+        "left": 0,
+        "top": 0,
+        "width": 933,
+        "height": 1268
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0185",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Qaed Al Fursan Brown Untamed.",
+        "previousSha256": "81a2105dfc80ab08f250ee789d6fb3d5b9776fea4770c951a4f343c928023f08",
+        "previousFile": "ALE-0185__Lattafa__Qaed-Al-Fursan-Brown-Untamed.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0186",
@@ -4939,53 +5054,61 @@
     },
     {
       "id": "ALE-0195",
-      "collection": "archive",
-      "file": "ALE-0195__Lattafa__Velvet-Rose.jpg",
-      "sha256": "db90e3053d193b0b99b02638996ab843f86775578498750dea5ca25955a13377",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Lattafa Velvet Rose.jpg",
+      "sha256": "dd51e0ef8b07b910d29723311d8437119cd20cc09c7f3925a458608e7e2553cf",
+      "width": 560,
+      "height": 1756,
       "crop": {
-        "left": 12,
-        "top": 30,
-        "width": 351,
-        "height": 440
+        "left": 0,
+        "top": 0,
+        "width": 560,
+        "height": 1756
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0195",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Velvet Rose.",
+        "previousSha256": "db90e3053d193b0b99b02638996ab843f86775578498750dea5ca25955a13377",
+        "previousFile": "ALE-0195__Lattafa__Velvet-Rose.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0196",
-      "collection": "archive",
-      "file": "ALE-0196__Lattafa__Victoria.webp",
-      "sha256": "cd31d8c7641a219f7954c0dc410a1bdeecc9d1c2dba90e1070108ac6d26c9f03",
-      "width": 1168,
-      "height": 1168,
+      "collection": "acquired",
+      "file": "victoria lattafa.jpg",
+      "sha256": "b9f8bb1a70dbdee335972bb8030e68dcecfaaa3544d90b2be5d947ac8442b088",
+      "width": 940,
+      "height": 1395,
       "crop": {
-        "left": 223,
-        "top": 258,
-        "width": 723,
-        "height": 651
+        "left": 0,
+        "top": 0,
+        "width": 940,
+        "height": 1395
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0196",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Victoria.",
+        "previousSha256": "cd31d8c7641a219f7954c0dc410a1bdeecc9d1c2dba90e1070108ac6d26c9f03",
+        "previousFile": "ALE-0196__Lattafa__Victoria.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0197",
@@ -5014,28 +5137,32 @@
     },
     {
       "id": "ALE-0198",
-      "collection": "archive",
-      "file": "ALE-0198__Lattafa__Yara-Elixir.webp",
-      "sha256": "631a8fa85f25cf43aa7571a4c4ac3ad51e6c15a21eb431bd7615f3fde70c4532",
-      "width": 1200,
-      "height": 1200,
+      "collection": "acquired",
+      "file": "Lattafa Yara Elixir.jpg",
+      "sha256": "5642442ee811aade06d44b262d4950b26222f63d5f5e01c7cbe5ad2183282121",
+      "width": 731,
+      "height": 1645,
       "crop": {
-        "left": 375,
-        "top": 96,
-        "width": 446,
-        "height": 1004
+        "left": 0,
+        "top": 0,
+        "width": 731,
+        "height": 1645
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0198",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Yara Elixir.",
+        "previousSha256": "631a8fa85f25cf43aa7571a4c4ac3ad51e6c15a21eb431bd7615f3fde70c4532",
+        "previousFile": "ALE-0198__Lattafa__Yara-Elixir.webp",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0199",
@@ -5089,28 +5216,32 @@
     },
     {
       "id": "ALE-0201",
-      "collection": "archive",
-      "file": "ALE-0201__Lattafa__Yara-Rosa.jpg",
-      "sha256": "ef02ceba8ab24f1ad7e53b1a36ef6dc315e5eb38dd58c86dd882d598a2d899da",
-      "width": 520,
-      "height": 507,
+      "collection": "acquired",
+      "file": "Yara Rosa.jpg",
+      "sha256": "8d239b45c795a041a9ebca6c135ba2512a50dc467fe44c16e3000f0c56a45cd7",
+      "width": 804,
+      "height": 1751,
       "crop": {
-        "left": 37,
-        "top": 47,
-        "width": 429,
-        "height": 422
+        "left": 0,
+        "top": 0,
+        "width": 804,
+        "height": 1751
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0201",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Yara Rosa.",
+        "previousSha256": "ef02ceba8ab24f1ad7e53b1a36ef6dc315e5eb38dd58c86dd882d598a2d899da",
+        "previousFile": "ALE-0201__Lattafa__Yara-Rosa.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0202",
@@ -5314,28 +5445,33 @@
     },
     {
       "id": "ALE-0210",
-      "collection": "archive",
-      "file": "ALE-0210__Maison-Alhambra__Baroque-Rouge-Extreme.webp",
-      "sha256": "b1944e61361bbe8052b736579796f5df0ed228dda9f130906b43f66b418babe9",
-      "width": 1024,
-      "height": 1024,
+      "collection": "acquired",
+      "file": "Baroque Rouge Extrait.jpg",
+      "sha256": "f324201bfba22e5b4c7eff8556c07ff276a7924fc58547254f7483be6a24e877",
+      "width": 869,
+      "height": 1364,
       "crop": {
-        "left": 130,
-        "top": 73,
-        "width": 764,
-        "height": 883
+        "left": 0,
+        "top": 0,
+        "width": 869,
+        "height": 1364
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0210",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Baroque Rouge Extrait is the earlier name of La Rouge Baroque Extreme. The supplied bottle shows the Extrait label.",
+        "identityReference": "https://olvio.co.uk/products/la-rouge-baroque-extreme-100ml-edp-by-maison-alhambra",
+        "previousSha256": "b1944e61361bbe8052b736579796f5df0ed228dda9f130906b43f66b418babe9",
+        "previousFile": "ALE-0210__Maison-Alhambra__Baroque-Rouge-Extreme.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0211",
@@ -5389,28 +5525,32 @@
     },
     {
       "id": "ALE-0213",
-      "collection": "archive",
-      "file": "ALE-0213__Maison-Alhambra__Como-Moiselle.jpg",
-      "sha256": "6d48783a868291773a40c4fde106a7c25377dc3e69d6f7f223f6913ca0b0dcb5",
-      "width": 1174,
-      "height": 1174,
+      "collection": "acquired",
+      "file": "Como Moiselle.jpeg",
+      "sha256": "d61c0a5a6d706e090b6fcc0d8e6bc0586e143c8fce59440fcfda4356f1423b00",
+      "width": 730,
+      "height": 1377,
       "crop": {
-        "left": 105,
-        "top": 243,
-        "width": 978,
-        "height": 906
+        "left": 0,
+        "top": 0,
+        "width": 730,
+        "height": 1377
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0213",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Como Moiselle.",
+        "previousSha256": "6d48783a868291773a40c4fde106a7c25377dc3e69d6f7f223f6913ca0b0dcb5",
+        "previousFile": "ALE-0213__Maison-Alhambra__Como-Moiselle.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0214",
@@ -5439,28 +5579,32 @@
     },
     {
       "id": "ALE-0215",
-      "collection": "archive",
-      "file": "ALE-0215__Maison-Alhambra__Glacier-Bella.png",
-      "sha256": "ae62e44ef1dd8fa95cd11343f78629003f2034679b3ac95deff41247d53318fb",
-      "width": 500,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Glacier Bella.jpg",
+      "sha256": "fb1ac9d6ff24e004fd1940de9346c0f1e4526b3c0d078d16308f99d6cb87b579",
+      "width": 698,
+      "height": 1568,
       "crop": {
-        "left": 136,
-        "top": 106,
-        "width": 233,
-        "height": 320
+        "left": 0,
+        "top": 0,
+        "width": 698,
+        "height": 1568
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0215",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Glacier Bella.",
+        "previousSha256": "ae62e44ef1dd8fa95cd11343f78629003f2034679b3ac95deff41247d53318fb",
+        "previousFile": "ALE-0215__Maison-Alhambra__Glacier-Bella.png",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0216",
@@ -5564,28 +5708,32 @@
     },
     {
       "id": "ALE-0220",
-      "collection": "archive",
-      "file": "ALE-0220__Maison-Alhambra__Jean-Lowe-Fraiche.jpg",
-      "sha256": "1d34b92b61628958a879bc9c680bedef1aed37eb7d4570527c1ff382ec4e3f25",
-      "width": 1600,
-      "height": 1600,
+      "collection": "acquired",
+      "file": "Jean lowe fraiche.jpg",
+      "sha256": "5c20a089617b4977336784d06bf88a20cb0cc1940add737df891091ec10d9d9b",
+      "width": 543,
+      "height": 1473,
       "crop": {
-        "left": 15,
+        "left": 0,
         "top": 0,
-        "width": 1569,
-        "height": 1600
+        "width": 543,
+        "height": 1473
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0220",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Jean Lowe Fraiche.",
+        "previousSha256": "1d34b92b61628958a879bc9c680bedef1aed37eb7d4570527c1ff382ec4e3f25",
+        "previousFile": "ALE-0220__Maison-Alhambra__Jean-Lowe-Fraiche.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0221",
@@ -5764,28 +5912,32 @@
     },
     {
       "id": "ALE-0228",
-      "collection": "archive",
-      "file": "ALE-0228__Maison-Alhambra__So-Candid-Fem.webp",
-      "sha256": "f784d7f03bf4147a3b90db2f6fd9c3f120481829c52f3077805e882e71b74e6a",
-      "width": 550,
-      "height": 550,
+      "collection": "acquired",
+      "file": "So Candid.jpg",
+      "sha256": "8d71df5197588e667343a5aa1cfbd24f3662204245286756b58d102abe9f776c",
+      "width": 525,
+      "height": 1360,
       "crop": {
-        "left": 101,
-        "top": 78,
-        "width": 347,
-        "height": 443
+        "left": 0,
+        "top": 0,
+        "width": 525,
+        "height": 1360
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0228",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The pink bottle, round clear stopper and gold So Candid plaque identify the feminine presentation.",
+        "previousSha256": "f784d7f03bf4147a3b90db2f6fd9c3f120481829c52f3077805e882e71b74e6a",
+        "previousFile": "ALE-0228__Maison-Alhambra__So-Candid-Fem.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Retain photographic background and complete artwork; review replacement evidence separately.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0229",
@@ -5900,39 +6052,32 @@
     },
     {
       "id": "ALE-0233",
-      "collection": "archive",
-      "file": "ALE-0233__Orientica__Amber-Rouge.jpg",
-      "sha256": "903f49208016c3aca56dc279b1eb58a0e7d576a4fe828925d2275875f3782e34",
-      "width": 600,
-      "height": 600,
+      "collection": "acquired",
+      "file": "Orientica Amber Rouge.jpg",
+      "sha256": "e5a8ae9f9e19a8a533cd5af18700455dfa7118e4de7d810d9a7bddbde9667165",
+      "width": 732,
+      "height": 1507,
       "crop": {
-        "left": 168,
-        "top": 40,
-        "width": 267,
-        "height": 521
+        "left": 0,
+        "top": 0,
+        "width": 732,
+        "height": 1507
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0233",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Amber Rouge.",
+        "previousSha256": "903f49208016c3aca56dc279b1eb58a0e7d576a4fe828925d2275875f3782e34",
+        "previousFile": "ALE-0233__Orientica__Amber-Rouge.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Use reviewed tight crop; preserve complete cap, bottle, label and photographic background.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "cropReview": {
-        "method": "Reviewed tight rectangle; uniform photographic surround retained. No pixel recoloring or segmentation.",
-        "previous": {
-          "left": 0,
-          "top": 0,
-          "width": 600,
-          "height": 600
-        },
-        "date": "2026-09-21"
-      },
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "background": "#f6f4e7"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0234",
@@ -6011,28 +6156,32 @@
     },
     {
       "id": "ALE-0237",
-      "collection": "archive",
-      "file": "ALE-0237__Paris-Corner__Emir-Voux-Turquoise.webp",
-      "sha256": "0ec2eab4cb7d6755dc66c766e4adb8f08169c3b079afe04bc3bd44217f27fcd4",
-      "width": 640,
-      "height": 640,
+      "collection": "acquired",
+      "file": "emir voux turquoise.jpg",
+      "sha256": "52cfdc5f6a2235f71d47dfd4caf9873b4555f764f13220928eb198daba791fcd",
+      "width": 709,
+      "height": 1363,
       "crop": {
-        "left": 36,
-        "top": 108,
-        "width": 566,
-        "height": 508
+        "left": 0,
+        "top": 0,
+        "width": 709,
+        "height": 1363
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0237",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Emir Voux Turquoise.",
+        "previousSha256": "0ec2eab4cb7d6755dc66c766e4adb8f08169c3b079afe04bc3bd44217f27fcd4",
+        "previousFile": "ALE-0237__Paris-Corner__Emir-Voux-Turquoise.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0238",
@@ -6061,28 +6210,32 @@
     },
     {
       "id": "ALE-0239",
-      "collection": "archive",
-      "file": "ALE-0239__Paris-Corner__Khair-Confection.jpg",
-      "sha256": "5768e019ad449fb000734f93fe91fabac538a2362539a9358585e7d671430233",
-      "width": 800,
-      "height": 1000,
+      "collection": "acquired",
+      "file": "Khair Confection.jpg",
+      "sha256": "37e585105db4d2f8f25af5dbb62e76c12fc021e5065ec39f5ae31697e0880507",
+      "width": 533,
+      "height": 1446,
       "crop": {
-        "left": 4,
-        "top": 7,
-        "width": 793,
-        "height": 989
+        "left": 0,
+        "top": 0,
+        "width": 533,
+        "height": 1446
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0239",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The bottle reads Khair Confection and Paris Corner, correcting the Jawla artwork previously shown.",
+        "previousSha256": "5768e019ad449fb000734f93fe91fabac538a2362539a9358585e7d671430233",
+        "previousFile": "ALE-0239__Paris-Corner__Khair-Confection.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "replacement-pending",
-      "action": "Retain photographic background and complete artwork; review replacement evidence separately.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0240",
@@ -6236,28 +6389,32 @@
     },
     {
       "id": "ALE-0246",
-      "collection": "archive",
-      "file": "ALE-0246__Rasasi__Hawas-Eclat-Fem.webp",
-      "sha256": "da7f34e7702b6f9da6711c095a964121a784a2e29a23efd88f1d3bf65eaca3a0",
-      "width": 1654,
-      "height": 1654,
+      "collection": "acquired",
+      "file": "Hawas Eclat.jpg",
+      "sha256": "23403bb9d1d1721782fc6fe5538806eac8cd295e5bc812bbb78d9aec644982e0",
+      "width": 544,
+      "height": 946,
       "crop": {
-        "left": 147,
-        "top": 249,
-        "width": 1350,
-        "height": 1160
+        "left": 0,
+        "top": 0,
+        "width": 544,
+        "height": 946
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0246",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The pink bottle reads Hawas For Her Eclat; the original photographic inscription is retained.",
+        "previousSha256": "da7f34e7702b6f9da6711c095a964121a784a2e29a23efd88f1d3bf65eaca3a0",
+        "previousFile": "ALE-0246__Rasasi__Hawas-Eclat-Fem.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0247",
@@ -6411,28 +6568,32 @@
     },
     {
       "id": "ALE-0253",
-      "collection": "archive",
-      "file": "ALE-0253__Rasasi__Hawas-London.webp",
-      "sha256": "95ea19fac3be482a701ee054aa0c23739e695e48bc846215a99f766bc225b2a1",
-      "width": 1080,
-      "height": 1080,
+      "collection": "acquired",
+      "file": "Hawas london.jpg",
+      "sha256": "5d2b65a63c8bb3677ab59be3b2c142c52c8368d14a2a7086c2e961e63804c6c0",
+      "width": 717,
+      "height": 1249,
       "crop": {
-        "left": 70,
-        "top": 174,
-        "width": 937,
-        "height": 732
+        "left": 0,
+        "top": 0,
+        "width": 717,
+        "height": 1249
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0253",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Hawas London.",
+        "previousSha256": "95ea19fac3be482a701ee054aa0c23739e695e48bc846215a99f766bc225b2a1",
+        "previousFile": "ALE-0253__Rasasi__Hawas-London.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0254",
@@ -6536,28 +6697,32 @@
     },
     {
       "id": "ALE-0258",
-      "collection": "archive",
-      "file": "ALE-0258__Rave__Rave-Now-Black.jpg",
-      "sha256": "19540ff711457ae9f7c1ccf69466aac34215d76ab256c2071182847be66a3cc9",
-      "width": 1600,
-      "height": 1600,
+      "collection": "acquired",
+      "file": "Rave now Black.jpg",
+      "sha256": "54c5d8c3d8d0dd2d039da1d5505d8e47d872db87dc7982600ddb3be881b1ed8b",
+      "width": 893,
+      "height": 1420,
       "crop": {
-        "left": 28,
-        "top": 221,
-        "width": 1549,
-        "height": 1160
+        "left": 0,
+        "top": 0,
+        "width": 893,
+        "height": 1420
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0258",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The black lattice bottle reads NOW and matches the original black presentation.",
+        "previousSha256": "19540ff711457ae9f7c1ccf69466aac34215d76ab256c2071182847be66a3cc9",
+        "previousFile": "ALE-0258__Rave__Rave-Now-Black.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
+      "composition": "vertical",
       "quality": "ready",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0259",
@@ -6586,28 +6751,32 @@
     },
     {
       "id": "ALE-0260",
-      "collection": "archive",
-      "file": "ALE-0260__Rave__Rave-Now-Women.webp",
-      "sha256": "a68d7d8512b78570e71a38f1ad1efc45a32b686c331d02c73d5f6ef4909552db",
-      "width": 800,
-      "height": 1010,
+      "collection": "acquired",
+      "file": "Rave now Women.jpg",
+      "sha256": "3df06d238f3758eee4613a9e867da8daf749888bcbfc8b8a95291a4970ac3040",
+      "width": 555,
+      "height": 1397,
       "crop": {
-        "left": 85,
-        "top": 272,
-        "width": 631,
-        "height": 473
+        "left": 0,
+        "top": 0,
+        "width": 555,
+        "height": 1397
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0260",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The pink lattice bottle explicitly reads NOW WOMEN and corrects the black bottle previously pictured for this ID.",
+        "previousSha256": "a68d7d8512b78570e71a38f1ad1efc45a32b686c331d02c73d5f6ef4909552db",
+        "previousFile": "ALE-0260__Rave__Rave-Now-Women.webp",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "identity-pending",
-      "action": "Retain current image. Confirm catalog variant before any replacement.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0261",
@@ -6636,28 +6805,32 @@
     },
     {
       "id": "ALE-0262",
-      "collection": "archive",
-      "file": "ALE-0262__Rayhaan__Ayka.jpg",
-      "sha256": "ccd645b96aefcd37d105181599f051910088db18b4e0d81cad851b1daa9d1d1f",
-      "width": 1000,
-      "height": 1000,
+      "collection": "acquired",
+      "file": "Rayhaan Ayka.jpg",
+      "sha256": "b8ef05eb21e924b813086e014236aa978d97c74a17b45a83ca6c28757a698622",
+      "width": 501,
+      "height": 823,
       "crop": {
-        "left": 179,
-        "top": 191,
-        "width": 670,
-        "height": 567
+        "left": 0,
+        "top": 0,
+        "width": 501,
+        "height": 823
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0262",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Ayka.",
+        "previousSha256": "ccd645b96aefcd37d105181599f051910088db18b4e0d81cad851b1daa9d1d1f",
+        "previousFile": "ALE-0262__Rayhaan__Ayka.jpg",
+        "previousCollection": "archive"
       },
-      "composition": "set-or-packaging",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0263",
@@ -6786,28 +6959,32 @@
     },
     {
       "id": "ALE-0268",
-      "collection": "archive",
-      "file": "ALE-0268__Victoria-s-Secret__Aqua-Kiss.jpg",
-      "sha256": "26faf8141933a6c9314eef40a6452cb98ea781e3f0cd518f4792513ced005870",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Victoria Secret Aqua kiss.jpg",
+      "sha256": "631cff1051ef7ba46232c7eb353cc812ee4f7c79a44c6c8fe73d362a85f9bb51",
+      "width": 595,
+      "height": 1980,
       "crop": {
-        "left": 104,
-        "top": 12,
-        "width": 170,
-        "height": 480
+        "left": 0,
+        "top": 0,
+        "width": 595,
+        "height": 1980
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0268",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Aqua Kiss.",
+        "previousSha256": "26faf8141933a6c9314eef40a6452cb98ea781e3f0cd518f4792513ced005870",
+        "previousFile": "ALE-0268__Victoria-s-Secret__Aqua-Kiss.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0269",
@@ -6836,53 +7013,61 @@
     },
     {
       "id": "ALE-0270",
-      "collection": "archive",
-      "file": "ALE-0270__Victoria-s-Secret__Coconut.jpg",
-      "sha256": "d895366a51f05f81601d4b4d7c3bbe128e9054f9a40cb53b56c7672b53841333",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Victoria Secret Coconut passion.jpg",
+      "sha256": "d5045cf1559b96d422f771f184e6faba607fb7f7155483c6a04ad937072431d6",
+      "width": 642,
+      "height": 2188,
       "crop": {
-        "left": 120,
-        "top": 12,
-        "width": 134,
-        "height": 476
+        "left": 0,
+        "top": 0,
+        "width": 642,
+        "height": 2188
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0270",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The catalog abbreviation Coconut and the previous bottle both identify Coconut Passion.",
+        "previousSha256": "d895366a51f05f81601d4b4d7c3bbe128e9054f9a40cb53b56c7672b53841333",
+        "previousFile": "ALE-0270__Victoria-s-Secret__Coconut.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0271",
-      "collection": "archive",
-      "file": "ALE-0271__Victoria-s-Secret__Love-Spell.jpg",
-      "sha256": "f4d91771ffa3faeb0da9082d80820d0c489f83959ba857a21891b7d4d1770f52",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Victoria Secret Love Spell.jpg",
+      "sha256": "006cab44ea9cb666f36cca04a030acaf10ea4253bb358a90d9041d5aec24cecb",
+      "width": 328,
+      "height": 1093,
       "crop": {
-        "left": 98,
-        "top": 12,
-        "width": 178,
-        "height": 477
+        "left": 0,
+        "top": 0,
+        "width": 328,
+        "height": 1093
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0271",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Love Spell.",
+        "previousSha256": "f4d91771ffa3faeb0da9082d80820d0c489f83959ba857a21891b7d4d1770f52",
+        "previousFile": "ALE-0271__Victoria-s-Secret__Love-Spell.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0272",
@@ -7011,28 +7196,32 @@
     },
     {
       "id": "ALE-0277",
-      "collection": "archive",
-      "file": "ALE-0277__Victoria-s-Secret__Strawberries-Champagne.jpg",
-      "sha256": "b7b7e0b6125eb70d9e2b23d6c89e508ff8c78a12ac9b44749031ebcd1ec0c5e2",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "Victoria Secret Strawberry & Champagne.jpg",
+      "sha256": "fb02df59f8fa70635ad7486b947ab1fc144d98f2f109c91c733f47d2eb8c4116",
+      "width": 400,
+      "height": 1368,
       "crop": {
-        "left": 120,
-        "top": 12,
-        "width": 134,
-        "height": 476
+        "left": 0,
+        "top": 0,
+        "width": 400,
+        "height": 1368
       },
       "alpha": false,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0277",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "The gold label reads Strawberries & Champagne, Archives Collection.",
+        "previousSha256": "b7b7e0b6125eb70d9e2b23d6c89e508ff8c78a12ac9b44749031ebcd1ec0c5e2",
+        "previousFile": "ALE-0277__Victoria-s-Secret__Strawberries-Champagne.jpg",
+        "previousCollection": "archive"
       },
       "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Tight framing, photographic light background and source-limited zoom.",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp"
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     },
     {
       "id": "ALE-0278",
@@ -7083,6 +7272,162 @@
       "action": "Tight framing, photographic light background and source-limited zoom.",
       "reviewed": true,
       "reviewEvidence": "gallery-review/batch-6.webp"
+    },
+    {
+      "id": "ALE-0327",
+      "collection": "acquired",
+      "file": "Nuevo - Odyssey pink Pop.jpg",
+      "sha256": "d6d9fec3381a2c9a1a001e24da5804496535894e3f40bf992f715ca088dc9e50",
+      "width": 783,
+      "height": 1226,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 783,
+        "height": 1226
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Odyssey Pink Pop."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0364",
+      "collection": "acquired",
+      "file": "Nuevo - Bharara Pharaon ramesses.jpg",
+      "sha256": "2582c4db6af2978a39a82f63bbe7af618bd5d54f9dce5da76a6ad459e9d831ba",
+      "width": 962,
+      "height": 1602,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 962,
+        "height": 1602
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Bharara Pharaoh Ramesses I."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0366",
+      "collection": "acquired",
+      "file": "Nuevo - Bharara rey de Reyes.jpg",
+      "sha256": "57b482244ec9dc3411be7fd6b2cb21664371bb99be192aeedb0e0e1745515c18",
+      "width": 557,
+      "height": 1528,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 557,
+        "height": 1528
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Bharara Rey de Reyes."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0410",
+      "collection": "acquired",
+      "file": "Nuevo - Lattafa Badee al Oud Black Exposed.jpg",
+      "sha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
+      "width": 884,
+      "height": 1458,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 884,
+        "height": 1458
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Badee Al Oud Black Exposed."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0414",
+      "collection": "acquired",
+      "file": "Nuevo - Lattafa Fire On Ice.jpg",
+      "sha256": "8ab94dc0d362ca4c3e3a01928775613c3fe14be2674c6a3fc90116b58154bade",
+      "width": 669,
+      "height": 1185,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 669,
+        "height": 1185
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Fire On Ice."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
+    },
+    {
+      "id": "ALE-0430",
+      "collection": "acquired",
+      "file": "Nuevo - Lattafa Musamam White Intense.jpg",
+      "sha256": "25410b9a9091aaede975ddb5169f0ed79660bdf8fbd0c7303180b7f714eb28a9",
+      "width": 450,
+      "height": 1011,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 450,
+        "height": 1011
+      },
+      "alpha": false,
+      "provenance": {
+        "retrievedAt": "2026-12-05",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename and bottle presentation match Musamam White Intense."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Use the complete supplier photograph with its original light background.",
+      "reviewed": true,
+      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05."
     }
   ]
 }
