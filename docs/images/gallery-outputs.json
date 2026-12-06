@@ -32296,1530 +32296,1427 @@
       "id": "ALE-0280",
       "sourceSha256": "030614f96de03eb4d96da18419eca27e06ce9a8f0e0653567eb2fdbf51c26491",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 939,
+        "top": 402,
+        "width": 1006,
+        "height": 2192
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0280.png",
+          "sha256": "46b6cdb8b63f6ac79e3121f17f3760ff1d44debed9b32418344139f94e8e062d",
+          "sourceSha256": "030614f96de03eb4d96da18419eca27e06ce9a8f0e0653567eb2fdbf51c26491",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0280.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0280-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 66,
           "height": 144,
           "format": "avif",
-          "bytes": 1222,
-          "sha256": "14ae570078d3a32c1a9634fa6088ac0d7087fad16fea6669e22a4e569cade190",
-          "alpha": false
+          "bytes": 2297,
+          "sha256": "dd6c5132c99e8461d77534d620bd38e4c90b7a48b52542ba84f8f407be565ca5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 66,
           "height": 144,
           "format": "webp",
-          "bytes": 1386,
-          "sha256": "82e1a099001c29a918f234663298bdcc34949d9320e194557f8c29b5419fa570",
-          "alpha": false
+          "bytes": 4070,
+          "sha256": "e24874fe2e6b5e3d58497fbf58e257a5b317c1cf4a9522e62f33e319f4244e24",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 129,
           "height": 280,
           "format": "avif",
-          "bytes": 2430,
-          "sha256": "1693238a4bac990900be274bd1c003a9907bf778a8c30af6bf19a23c3ed0a8f8",
-          "alpha": false
+          "bytes": 4567,
+          "sha256": "ff0de74d4635a99669b3ef1c4c7e8a1e9888082be13a89caea0566c9f282b4bd",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 129,
           "height": 280,
           "format": "webp",
-          "bytes": 3630,
-          "sha256": "b985f610453b760bd755de8a759547847950d89875cd4bf2703e3c6f86873bbf",
-          "alpha": false
+          "bytes": 8958,
+          "sha256": "c01f161945b1382e0cb2e0294a4d10519d2f9757ad15f95abe3e8c9ba58f6cbc",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 193,
           "height": 420,
           "format": "avif",
-          "bytes": 3850,
-          "sha256": "e0a3e82e0e6895c91a04035f257facec3ea9eaa3dc57225ee20feaf54d9196e3",
-          "alpha": false
+          "bytes": 7733,
+          "sha256": "b5bbff54fa27863d49ed2e3650fd081b681e9f37579621a56d91d1dc4a518211",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 193,
           "height": 420,
           "format": "webp",
-          "bytes": 6186,
-          "sha256": "354d42a3ecf5d170acbcedec4259ecca4f3f7b0cc9c38a4a496b5fd4369736c5",
-          "alpha": false
+          "bytes": 15050,
+          "sha256": "59224903a8e569c11b42d3b1962025901190cf28eb878a2c2592f65bd15f7df2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 323,
           "height": 704,
           "format": "avif",
-          "bytes": 7511,
-          "sha256": "fe926d497e03ba650b2d579eeaf13bff0ee07ac0698a3df3e457eedc734f5d1e",
-          "alpha": false
+          "bytes": 14691,
+          "sha256": "1079f47cfefe3fbb6be8505a20be359f9d8d8225ec0afbebb1d9f9227e9dc477",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 323,
           "height": 704,
           "format": "webp",
-          "bytes": 12990,
-          "sha256": "5dbccf1c5f395cc399d39c8fb500c5d30766067c8a2f8a67504344e964d20c91",
-          "alpha": false
+          "bytes": 28446,
+          "sha256": "3c7ce212149f4e737d377c1c392fa6f9299c9b0ecd8e81c34df75b10c09e9c4c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-1056.avif",
           "edge": 1056,
-          "width": 1056,
+          "width": 485,
           "height": 1056,
           "format": "avif",
-          "bytes": 12103,
-          "sha256": "a2042fa3120070ecc0dc31194806cf6fe54ea45a16f706fb378d2f0b0e8e3763",
-          "alpha": false
+          "bytes": 21386,
+          "sha256": "16e574685d20006018addefd8ee9723a2455dc949f9ba56829d4205ee5a11ae6",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-1056.webp",
           "edge": 1056,
-          "width": 1056,
+          "width": 485,
           "height": 1056,
           "format": "webp",
-          "bytes": 23486,
-          "sha256": "526553b35011d8c6b044a0b0c0de634e7b85e311e7d73f617cdca6db383afe11",
-          "alpha": false
+          "bytes": 46280,
+          "sha256": "c6e4830ac9a5e4cd92b51c28dfdf8d018eea5628aa2e86c65ee0e25397a71d0e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-1200.avif",
           "edge": 1200,
-          "width": 1200,
+          "width": 551,
           "height": 1200,
           "format": "avif",
-          "bytes": 14245,
-          "sha256": "5126f4d6a1a120214eb41f20ae00a460cd0f3e06aeece2c113685f8177fe6bd3",
-          "alpha": false
+          "bytes": 24294,
+          "sha256": "66c6ec23cb70bc05a2abe909be20837f1c0dbebe1e9172b32f31a9fbd936e939",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0280-1200.webp",
           "edge": 1200,
-          "width": 1200,
+          "width": 551,
           "height": 1200,
           "format": "webp",
-          "bytes": 27562,
-          "sha256": "23b18d0739bce7b4e6dfa934fe6883afcf3753cbc1912d6fdfd25d0b6a9eed28",
-          "alpha": false
+          "bytes": 55210,
+          "sha256": "00de9d18047e236be9ceec4a0effd2b374d834e6368a0fb4caa1cceaafed9ebb",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0281",
       "sourceSha256": "d242bb03de3074076eaff38aa491305298b21857344b417e6e9a5128ff198747",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2000,
-        "height": 2000
+        "left": 632,
+        "top": 284,
+        "width": 739,
+        "height": 1537
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0281.png",
+          "sha256": "ef3d321a2e58a7872188ad3ca67f4edf790bd86f974fa2d89628be48cd9b8ed6",
+          "sourceSha256": "d242bb03de3074076eaff38aa491305298b21857344b417e6e9a5128ff198747",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0281.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0281-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 69,
           "height": 144,
           "format": "avif",
-          "bytes": 897,
-          "sha256": "e20e54b176bb15ee964762550122f181fb669746c43b552dd38f0a98797e95b7",
-          "alpha": false
+          "bytes": 1774,
+          "sha256": "5b168af19dc0cfc2c278f395f00202e52fe7dd684c00695e022e9937126f4121",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 69,
           "height": 144,
           "format": "webp",
-          "bytes": 962,
-          "sha256": "010f3b88f54dda3c504c4638a4dd04a2669e665101f2b873b476569f4a18a2fe",
-          "alpha": false
+          "bytes": 2710,
+          "sha256": "837586cd877134386e93ebd913d090f3c5efef2dc46a29fc9d53c6631d103f3a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 135,
           "height": 280,
           "format": "avif",
-          "bytes": 1668,
-          "sha256": "17e75db4ce8228a2b405020537f0510b8a162fcec26bd68659e8365d5d90b28e",
-          "alpha": false
+          "bytes": 3517,
+          "sha256": "5243ef65b75d15c11c1e13b97cd21247d7e5f0f5515753a937df1778543d18d8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 135,
           "height": 280,
           "format": "webp",
-          "bytes": 2526,
-          "sha256": "cc6d34b47c35aa2cd9a285c890b8c784368bd4fec19846ac1ab40814c9d233a8",
-          "alpha": false
+          "bytes": 6622,
+          "sha256": "415b357112033af2f31da0a04351f21691cf74da92abb20ec15a86bea903b9ed",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 202,
           "height": 420,
           "format": "avif",
-          "bytes": 2845,
-          "sha256": "2d4d677195032ac863084ae367080ef47f1628188faec3b7e2047b7a98996a0e",
-          "alpha": false
+          "bytes": 5697,
+          "sha256": "c14a8853d0a87423a4daba575c64ef5355ab3a6db28e4e9681157ac4de84742d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 202,
           "height": 420,
           "format": "webp",
-          "bytes": 4788,
-          "sha256": "cf5d3d14fa8a5d2da8471cb828aa5916760f09cde47d58b5ef2361c57b3f2795",
-          "alpha": false
+          "bytes": 11252,
+          "sha256": "db805c736bf0b64afcbcccc45004d29e0b4362de35d1a4a580b80a0a2bff53ce",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 338,
           "height": 704,
           "format": "avif",
-          "bytes": 5346,
-          "sha256": "8746e2990925cbe424bbaa3b83ffa4d3db852252b51980f9bd6ae3a550333e38",
-          "alpha": false
+          "bytes": 10603,
+          "sha256": "cdabc9b3dd019935e3936472325573953f3c5d84230a96d950f1650590cfb43e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 338,
           "height": 704,
           "format": "webp",
-          "bytes": 10432,
-          "sha256": "897fb040851a83ac088a2b4fc2fd105de91041cab7c4704ec88215a468633687",
-          "alpha": false
+          "bytes": 20388,
+          "sha256": "b99a6b1cc794955a3e30cc1fdc5a283d754e9e2c898663b22697b658d2f73d3a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-1056.avif",
           "edge": 1056,
-          "width": 1056,
+          "width": 508,
           "height": 1056,
           "format": "avif",
-          "bytes": 8659,
-          "sha256": "df7299eb7d46486aa40a216b7484a5c8813b4985846d4e75e7b5b51e87275384",
-          "alpha": false
+          "bytes": 16177,
+          "sha256": "ee8e97e2419a94af72b440013b2cabe785da58271c53b58c5f37494f95efc1bc",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-1056.webp",
           "edge": 1056,
-          "width": 1056,
+          "width": 508,
           "height": 1056,
           "format": "webp",
-          "bytes": 18532,
-          "sha256": "041275d4d4978ac30165178339aeb491443ad277477571c29271da36cab2937b",
-          "alpha": false
+          "bytes": 33358,
+          "sha256": "d3f6da8a006a8b3ecf74d328f9ea3fb3592433ae2b5cf8c1d226e394f927356a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-1200.avif",
           "edge": 1200,
-          "width": 1200,
+          "width": 577,
           "height": 1200,
           "format": "avif",
-          "bytes": 9907,
-          "sha256": "6b73b000dd3e0cfce04bd833a1843643ebe0b7bff01e4d1fc74eb386328c7795",
-          "alpha": false
+          "bytes": 18929,
+          "sha256": "6d188c998c30359f7dfb17265f6a5c687649f197216d25e22f4b7a3e1651227f",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0281-1200.webp",
           "edge": 1200,
-          "width": 1200,
+          "width": 577,
           "height": 1200,
           "format": "webp",
-          "bytes": 21564,
-          "sha256": "adf1add9b0d6f1a2ccd52aeea36c69706b8d99aaeccff2a59b078170b3d0c720",
-          "alpha": false
+          "bytes": 40272,
+          "sha256": "78350df2cd8dcc05bd9b5ef4e7c1eddfac036d494bdcefb247092878d7fe6e52",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0282",
       "sourceSha256": "446267add21c094fb8316421d7672c91f9411d16f2f5fd4cd39063a5ab30b9cd",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 1000,
+        "top": 401,
+        "width": 881,
+        "height": 2168
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask retains the bright metallic neck, faceted cap, textured collar and lettering on the original Kiaana bottle.",
+        "mask": {
+          "file": "ALE-0282.png",
+          "sha256": "fc929461b0d4d367a85af6589a85929c0b40590f1a599733bfe3f24c8051637e",
+          "sourceSha256": "446267add21c094fb8316421d7672c91f9411d16f2f5fd4cd39063a5ab30b9cd",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0282.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0282-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 59,
           "height": 144,
           "format": "avif",
-          "bytes": 890,
-          "sha256": "f6080b0202bf9448999d8b426015eeb3fe9ce1b46530c584052dcde16d33a316",
-          "alpha": false
+          "bytes": 2197,
+          "sha256": "9313e29a285e86e27ee0bb6a30cef8c45ba801588595780829c2696081cd4d5d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 59,
           "height": 144,
           "format": "webp",
-          "bytes": 896,
-          "sha256": "cf2482b8dd4cdea8ac71e229591451eb820a7ba3894f8831d2065aed6d651063",
-          "alpha": false
+          "bytes": 3658,
+          "sha256": "16d877fa8909ddac0a39246343b71bc013134130a8ffd8dd1c899ca596ccb3a2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 114,
           "height": 280,
           "format": "avif",
-          "bytes": 1645,
-          "sha256": "9ab36255a1101d96e048fcfdfbd5c08dc058e1c0caaefbf85b2140cd0c169e53",
-          "alpha": false
+          "bytes": 4029,
+          "sha256": "936dc0150c02031e6a6a42c444c4246bd766e9653b1078d134902e9defe2eddb",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 114,
           "height": 280,
           "format": "webp",
-          "bytes": 2202,
-          "sha256": "67a9fd3fb6be477d6cc04d51a4e61f461042327210bc011275eea6e60213c483",
-          "alpha": false
+          "bytes": 7772,
+          "sha256": "1a396a020eeb8e4e0caed6443b61bc962dc7bbfb1e0faa402a8abdf7c1fc4100",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 171,
           "height": 420,
           "format": "avif",
-          "bytes": 2658,
-          "sha256": "3036d86b574ad245ac24e8956c610b257e44fde28f48f4e25357a8c856cbc1d3",
-          "alpha": false
+          "bytes": 6566,
+          "sha256": "379c62613d06d0d96edfcf1b42c26dca8d088b76a18d5e5cd31ebc743bf9c640",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 171,
           "height": 420,
           "format": "webp",
-          "bytes": 4276,
-          "sha256": "6774ef6e35c62b3b29ff4e5a349916dbc6b1e29c5ea15ef40f4989f6b10bc1ed",
-          "alpha": false
+          "bytes": 12930,
+          "sha256": "9ea17d4618c496b036984c7f471003ef272bc2e89f0de4f62a303dc32c0ac2b2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 286,
           "height": 704,
           "format": "avif",
-          "bytes": 5336,
-          "sha256": "200f8dd3fa1c8fcb35471c403577f38d1f2be698c824c742380c33f1227e6be4",
-          "alpha": false
+          "bytes": 11465,
+          "sha256": "21e1c9388f042527cc0c0a3bd7a30a06358565db59ed28cf67923cf3e7a5f39f",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 286,
           "height": 704,
           "format": "webp",
-          "bytes": 9952,
-          "sha256": "37c6266f17dff83651ba47bdcd5eafcd2957a7afa19e2e9ce135f3cf0ddf2acb",
-          "alpha": false
+          "bytes": 26256,
+          "sha256": "a3e1a4ca64dc7d35d0e2ab01343c0dd3080ab5c809fa4a1cd43b6cbdf04cea43",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-1056.avif",
           "edge": 1056,
-          "width": 1056,
+          "width": 429,
           "height": 1056,
           "format": "avif",
-          "bytes": 9212,
-          "sha256": "90437952baa2a3d469f48bafdf72aa80df546c784add1dc44e008e23c0298a7d",
-          "alpha": false
+          "bytes": 18869,
+          "sha256": "2785c83b822fe13b227abfe9672ef0d4c4da64d70430b8350716aac277ee5334",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-1056.webp",
           "edge": 1056,
-          "width": 1056,
+          "width": 429,
           "height": 1056,
           "format": "webp",
-          "bytes": 19784,
-          "sha256": "67a6d0236cacf5c28421fdbee695bdc5a9164372c659e1aee90f40cb67afdc86",
-          "alpha": false
+          "bytes": 45560,
+          "sha256": "baa52e3dabb83a7f93214ed849f41214566d35c6667a5d54da987e9706c49449",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-1200.avif",
           "edge": 1200,
-          "width": 1200,
+          "width": 488,
           "height": 1200,
           "format": "avif",
-          "bytes": 11065,
-          "sha256": "2ea62a383cd630bdf4895e79e83df2c90ebaf21baf97dcb9d3a1bacfe7a29c09",
-          "alpha": false
+          "bytes": 21978,
+          "sha256": "b164a03a03983074a17852a6863c2d983b56ff31119d0f40d9c2441777d639c8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0282-1200.webp",
           "edge": 1200,
-          "width": 1200,
+          "width": 488,
           "height": 1200,
           "format": "webp",
-          "bytes": 24108,
-          "sha256": "1bc03ff86a9e0771ecda260be9226171b8629ab6c00c65a79d57560f67495e5b",
-          "alpha": false
+          "bytes": 54110,
+          "sha256": "0fef470b0625a28bc3099f17f39e3b3c945c746b3779fb9b07d547dd7b976f65",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0283",
       "sourceSha256": "05142880308f2394c94163e595004e07367d69f79e97013a03c1e8b497c62f27",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 1000,
+        "top": 401,
+        "width": 881,
+        "height": 2167
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask retains the bright metallic neck, faceted cap, textured collar and lettering on the original Kiaana bottle.",
+        "mask": {
+          "file": "ALE-0283.png",
+          "sha256": "13e706a9e0a588a87c4393ce6fd028a0d6ca368dcead8d3c5b644b9371caf484",
+          "sourceSha256": "05142880308f2394c94163e595004e07367d69f79e97013a03c1e8b497c62f27",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0283.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0283-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 59,
           "height": 144,
           "format": "avif",
-          "bytes": 946,
-          "sha256": "52a9e68eebc9839f8b03903b655be8aa5aeb8fd6d7a7d48642bbe1d761133671",
-          "alpha": false
+          "bytes": 2299,
+          "sha256": "79c65b0dfa90543fdfa1287a4e42a33f801ec14ac810cbb3de74e1223d85e874",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 59,
           "height": 144,
           "format": "webp",
-          "bytes": 968,
-          "sha256": "392127d64ad6fc878125cff84ea2102a481b6ee027dff72d90ec68d8641b1898",
-          "alpha": false
+          "bytes": 3912,
+          "sha256": "949ce3ce625b5b8be9e0947911903c940025d6a8dc96a468c890ed72868bceb3",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 114,
           "height": 280,
           "format": "avif",
-          "bytes": 1747,
-          "sha256": "739b64225fc266e450c7087cf62de949dc6b8a1ce96921e5d61682da7d03045f",
-          "alpha": false
+          "bytes": 4525,
+          "sha256": "2afbfdb9b3613d52c3cede5a0cbb96e16db2eae925c456aa560a1fb3d5f65e89",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 114,
           "height": 280,
           "format": "webp",
-          "bytes": 2434,
-          "sha256": "686d00fb788e87cbd2149953c011a20c3087cb52d5cfb0fb3528290d0bffad9a",
-          "alpha": false
+          "bytes": 8170,
+          "sha256": "e84f5816b69bdb302d6eaccdd6c656284eced6303732fdbfb833fae3ff57ac37",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 171,
           "height": 420,
           "format": "avif",
-          "bytes": 2880,
-          "sha256": "b9411ed84a5a3217e0c3d1df579daa465d73781755fd8cba7dd69593a8acda0c",
-          "alpha": false
+          "bytes": 7496,
+          "sha256": "1fc805468ea6d421cfc685f842791d0aa76a8f1026170989ac51065a230192c7",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 171,
           "height": 420,
           "format": "webp",
-          "bytes": 4534,
-          "sha256": "b6740d724d7e768adafc631d95f65f106f96c3aa79325a011ca67975863f286b",
-          "alpha": false
+          "bytes": 13898,
+          "sha256": "2a42c5a4508d741478b9e33f9213d9b81a37ac456af700f34247c9e396ff5185",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 286,
           "height": 704,
           "format": "avif",
-          "bytes": 5687,
-          "sha256": "75a451fcb3fafa8e8c257e07f67816dfbaf63ceb1d47cfd53d36c102a7c71be4",
-          "alpha": false
+          "bytes": 12677,
+          "sha256": "5254809ad707478ef1a85bc1dab4225974dfaa4719da57873676e517de0cf6db",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 286,
           "height": 704,
           "format": "webp",
-          "bytes": 10530,
-          "sha256": "dfd421096142c450fc733b484cdf07bbcb1ed2ad67b2693a75a85f64f5dcd241",
-          "alpha": false
+          "bytes": 27244,
+          "sha256": "c1426ab9149a1bacb2e475e4ae3b79dffbc0bdc974e8367a004db40944e602a2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-1056.avif",
           "edge": 1056,
-          "width": 1056,
+          "width": 429,
           "height": 1056,
           "format": "avif",
-          "bytes": 9746,
-          "sha256": "fbc89e7a738d7bcd6ea2053580980cfb2a85a979949be70e6ea524a71684524b",
-          "alpha": false
+          "bytes": 20505,
+          "sha256": "b0f2c97c779e134a4b369907c43e1e483cf2af77eb4672032809dd94b52d5f32",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-1056.webp",
           "edge": 1056,
-          "width": 1056,
+          "width": 429,
           "height": 1056,
           "format": "webp",
-          "bytes": 20702,
-          "sha256": "4d68bcd19bc2f61bcc8862b573cd33483c9699748487080591782aa9017b68d2",
-          "alpha": false
+          "bytes": 47286,
+          "sha256": "9cc60de7f1ef75950117983aa5cf5a6c76981dce52d146c13a88f0a5154c4250",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-1200.avif",
           "edge": 1200,
-          "width": 1200,
+          "width": 488,
           "height": 1200,
           "format": "avif",
-          "bytes": 11706,
-          "sha256": "7e8f69ff76813cb24d5449a0e21f9bfb3561ec3ac5a191312ff0465b3d307d70",
-          "alpha": false
+          "bytes": 23781,
+          "sha256": "82467d8035a06c80cc429df8199248057e91418033e6324ca7ebd90bc655fef8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0283-1200.webp",
           "edge": 1200,
-          "width": 1200,
+          "width": 488,
           "height": 1200,
           "format": "webp",
-          "bytes": 25104,
-          "sha256": "0cc402dc2f6eb3558ce0ab020686122854a479d6b1e04d29eea98be3de8f7461",
-          "alpha": false
+          "bytes": 55502,
+          "sha256": "e301eb056020012022651be688b3bc9b7a962f749661c9c0a4196a6b519ebabb",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0284",
       "sourceSha256": "fb6e725acdb0fb5a4ad5e1f8bf043ecd95af2031e9b727f35c263eb2bc16e669",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 370,
+        "top": 104,
+        "width": 332,
+        "height": 876
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0284.png",
+          "sha256": "f954a545388301f354a4ebcae37ec342589e4b76d1539632576d1938e1e1acf0",
+          "sourceSha256": "fb6e725acdb0fb5a4ad5e1f8bf043ecd95af2031e9b727f35c263eb2bc16e669",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0284.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0284-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 55,
           "height": 144,
           "format": "avif",
-          "bytes": 959,
-          "sha256": "2935d3982a2bf7fcffd6880ad7ba73cf3ec85de5eb5f5b963015fba4542b31d2",
-          "alpha": false
+          "bytes": 1539,
+          "sha256": "b776f89b695380f7493b47c7e07b99555a51bca74a499f10be308a0e1c0531e4",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 55,
           "height": 144,
           "format": "webp",
-          "bytes": 1116,
-          "sha256": "438c348d021b39cd3382f826ed828bfb40bcbc4b0e3d6ec85af76f06c76eebd7",
-          "alpha": false
+          "bytes": 2680,
+          "sha256": "a9a4b5733ab5440088447f6dcf7c086b68ba8b79e401f31436e82802d4cd1e84",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 106,
           "height": 280,
           "format": "avif",
-          "bytes": 1981,
-          "sha256": "1cc56f716e4a17cbfddbfdcc1530a83a7ed0ff2c7b4be42e2715c5954fa0e72e",
-          "alpha": false
+          "bytes": 3194,
+          "sha256": "c4bc6483aefd2677d04b54816ad8ac9e66ee03aa75d53571be29faccee3de996",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 106,
           "height": 280,
           "format": "webp",
-          "bytes": 3018,
-          "sha256": "ee99b3f008cdc49a54f99a08d5c6a1b0ae0da46d698792632cff6cf3d3514682",
-          "alpha": false
+          "bytes": 6376,
+          "sha256": "c52c9525b7d316805f5d3f472fb284537511c399d38f391ce3c0a51b1d769efa",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 159,
           "height": 420,
           "format": "avif",
-          "bytes": 3606,
-          "sha256": "599f577f65846fd5eec14a988b248b374f2bf6b1322be1887c8a4654e6608967",
-          "alpha": false
+          "bytes": 5817,
+          "sha256": "1ed65f07d3ed813e6f3ee02c58689fb1feb2b6a8cc5fde52d96981b980b12868",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 159,
           "height": 420,
           "format": "webp",
-          "bytes": 5678,
-          "sha256": "3b219c253778b2bd1f6f7bb082fd8b51493e4c3c94f6625881c6311a8c2be4b2",
-          "alpha": false
+          "bytes": 11244,
+          "sha256": "bfac96bc4e61403c0cfbbf0fe41904fc76b017e6f4097cfcbaf8454b30169840",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 267,
           "height": 704,
           "format": "avif",
-          "bytes": 7706,
-          "sha256": "4a9965ee0fe9bbaeab447111ed628a026581fe0ef7fa0a5469c823261de6b067",
-          "alpha": false
+          "bytes": 12983,
+          "sha256": "369de87f741b6029d69ce6b7e6e6d3adbb9b3077cb320a22e296f332ea4e4dfe",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0284-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 267,
           "height": 704,
           "format": "webp",
-          "bytes": 13638,
-          "sha256": "afb1b7cf4831af4d46a846db53b60da894f9c9540c56c374ea6d771e290de479",
-          "alpha": false
+          "bytes": 24922,
+          "sha256": "4d0f59c0255e179b270de84c8bc6f3017e792cdca1f1debbad39629239eea1c1",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0284-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0284-876.avif",
+          "edge": 876,
+          "width": 332,
+          "height": 876,
           "format": "avif",
-          "bytes": 14925,
-          "sha256": "1dc931fe29b350a6dca7cc15f8a9c65ca2dd89ba66748281fc7530954a9422c9",
-          "alpha": false
+          "bytes": 18538,
+          "sha256": "8e4f4b680f1cf8b62252b8fceb800f79bb8d8d55d2e479ac1fd077345b06b198",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0284-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0284-876.webp",
+          "edge": 876,
+          "width": 332,
+          "height": 876,
           "format": "webp",
-          "bytes": 27862,
-          "sha256": "0617a89530c73402f33a74c9b57297a09eeb585557dfded1148392c802d1dec3",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0284-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 16343,
-          "sha256": "7e3f2a1104d1209e4a3fbb2d66dc3fd1e028c377afe8487e53f2a80f19a9b69e",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0284-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 31152,
-          "sha256": "a52e4b788be24073ff3f4729e017fce0f184db4bc439620a06f06b70e42003b7",
-          "alpha": false
+          "bytes": 34634,
+          "sha256": "0d8394134cefdeb4daf6dbbe4b91df02e89e6ee3ffb9aee890642406c50b8697",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0285",
       "sourceSha256": "15e0a4673dc9f0cb3687fa84dc77339af58c137d27462f2906123f0d51165f4f",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 288,
+        "top": 151,
+        "width": 506,
+        "height": 811
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0285.png",
+          "sha256": "7f05c5dbbfc4dc483dadbb330d3edbf2ed12d7d357b5b2da49540dcc7bb7f387",
+          "sourceSha256": "15e0a4673dc9f0cb3687fa84dc77339af58c137d27462f2906123f0d51165f4f",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0285.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0285-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 90,
           "height": 144,
           "format": "avif",
-          "bytes": 931,
-          "sha256": "5892bc60fe768288b0e27e0db2249377969636df047e5a92ff04a3784535be64",
-          "alpha": false
+          "bytes": 1973,
+          "sha256": "1450a9e12eff67173ddd27c9d69cae258578f971d7008abacef0a3c61e1e84c4",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 90,
           "height": 144,
           "format": "webp",
-          "bytes": 934,
-          "sha256": "a7a0ab71d4b43847ed24e3d76fb1a577a4a8a0acee31955906bb36e37f86cb52",
-          "alpha": false
+          "bytes": 3170,
+          "sha256": "b2a33203942db10de7cfe14a34b5b46cab3f11b8eaeedfbf6d87d919debbd653",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 175,
           "height": 280,
           "format": "avif",
-          "bytes": 1889,
-          "sha256": "7d5ba1696017772953c5e062fa2ff2be7c6fb776411bd6731ea8cb899ef60a0a",
-          "alpha": false
+          "bytes": 3953,
+          "sha256": "fb5581988c5ea530cd7a354b334c8fa251ac2dd8b2cd73ded3d673064e993f87",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 175,
           "height": 280,
           "format": "webp",
-          "bytes": 2498,
-          "sha256": "a237f8cae9e630bfaf503cc704c0048973f028d6c7dab8022e9c18f153d7bd88",
-          "alpha": false
+          "bytes": 6810,
+          "sha256": "b4682d65179bb06418f877a291d54fce8d173ab945feaf93a394ef0d0441bdc6",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 262,
           "height": 420,
           "format": "avif",
-          "bytes": 3001,
-          "sha256": "39689a0b21c94fbbe565f756a7ca1c4d6da047d5995773433581fa151eae31de",
-          "alpha": false
+          "bytes": 5915,
+          "sha256": "8bcd502ebca0e3c13949ac5ccad1484744a0764fe23f4df94b88f07188ca85a1",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 262,
           "height": 420,
           "format": "webp",
-          "bytes": 4426,
-          "sha256": "3dbca821eb53f4d3f10a4da8199d091f4c4bdd0b00ec5f2f4d3180a84632b9d3",
-          "alpha": false
+          "bytes": 11040,
+          "sha256": "e31af1b3a7d9e3e7f93303fa89658be8d6f91bee984b3637f65114493e9ee691",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 439,
           "height": 704,
           "format": "avif",
-          "bytes": 5596,
-          "sha256": "ff65a8181aef2e55f051eb00a012702a918f309dc53c20b8ef06245fd2a0ec45",
-          "alpha": false
+          "bytes": 10813,
+          "sha256": "cbf6a60806535ad207e01c9e720870fee8b8bfd65df62f613de54bdb6728f1a8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0285-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 439,
           "height": 704,
           "format": "webp",
-          "bytes": 9116,
-          "sha256": "ad6f2334e71af0da9dd30b8c20ba9a6c1e8fda1e8a4ab090c20b68579d26e797",
-          "alpha": false
+          "bytes": 20834,
+          "sha256": "0a39fbd82fb4253cbf3fc7916c029fd45f14a801fc2b2fd1e097afd53a398919",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0285-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0285-811.avif",
+          "edge": 811,
+          "width": 506,
+          "height": 811,
           "format": "avif",
-          "bytes": 9590,
-          "sha256": "5820a5d855e832eac7d8b2d97580f44ea3db6d042c362370b72704ad45783031",
-          "alpha": false
+          "bytes": 11315,
+          "sha256": "46f308098dcf0a85cacb14d40133c04b01fed0c02d269dc577ffffa63a20e36b",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0285-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0285-811.webp",
+          "edge": 811,
+          "width": 506,
+          "height": 811,
           "format": "webp",
-          "bytes": 16104,
-          "sha256": "0d80ce53be046ac58f19b1e7e2f1b933dfa9168fbd3fbc62e4a6015812acd348",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0285-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 9929,
-          "sha256": "b8dd2e929b079b5236fa03d3b19b48befa3128e128505756457428a81e56a597",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0285-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 17458,
-          "sha256": "3d7fbdf9f352b1cf37700a6a61e5c9011afb04a1ce18b5466ba1fd1797cc274c",
-          "alpha": false
+          "bytes": 21744,
+          "sha256": "3e5c108e915f9f6eaddd85b044496c58863c8ef5f5aaf91ffb4780ab50c5bfb9",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0286",
       "sourceSha256": "42b5b6587e68c2b65aef8e6ce2f17cdb38c92abb0d261c4098f88060ad9234b2",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 312,
+        "top": 287,
+        "width": 457,
+        "height": 645
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The source-bound mask preserves the clear dome, its ornament and the complete bottle.",
+        "mask": {
+          "file": "ALE-0286.png",
+          "sha256": "0ca67b4d9c91b54b79e0ed47188189d475bca0984388291eb70369cddb90340b",
+          "sourceSha256": "42b5b6587e68c2b65aef8e6ce2f17cdb38c92abb0d261c4098f88060ad9234b2",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0286.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0286-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 102,
           "height": 144,
           "format": "avif",
-          "bytes": 1015,
-          "sha256": "8b564fe45a4486b0b49bba3783afde8337578df16bc4c4041c31071f94a79b26",
-          "alpha": false
+          "bytes": 3161,
+          "sha256": "15d3298495207ba3d209284f13a4752c4d1bfbe54d29314553834819e13f4453",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0286-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 102,
           "height": 144,
           "format": "webp",
-          "bytes": 1074,
-          "sha256": "d9fad6a980e46d2cef5df69424178bcd76ec8d6c69bde8adeb819bf6005333f3",
-          "alpha": false
+          "bytes": 4858,
+          "sha256": "8f525c6d7a4fcbef3fce3753f3f2c613a450e32c7438c3166f6994f10dba4008",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0286-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 198,
           "height": 280,
           "format": "avif",
-          "bytes": 1973,
-          "sha256": "fe2d96d4c8ada82c2bdba0fa002ceabf62ecf87ad7919b88121a8c286fc63221",
-          "alpha": false
+          "bytes": 6549,
+          "sha256": "867b8865c89b0d2798a8902dfb85a8d743eb28ebab5e2018d5add8631bc3000c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0286-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 198,
           "height": 280,
           "format": "webp",
-          "bytes": 2902,
-          "sha256": "4b68003c6b71e43e8aca0a49b0017cfc4723b9e02d7c172199b063070c050ff7",
-          "alpha": false
+          "bytes": 10516,
+          "sha256": "3aa2e4952995d21ea5fd5ec17233deb01c81da6775a771e0e0b34ec23e66a54f",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0286-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 298,
           "height": 420,
           "format": "avif",
-          "bytes": 3106,
-          "sha256": "f87811c0f4263885be53a2c6a19c562c7366ad8fb487996a7cf20d97c2d95e89",
-          "alpha": false
+          "bytes": 10790,
+          "sha256": "a2d7184bcac676ab3f95e1bbcd1d21a37cc027a2a4bc041ea85d4ab1967b197e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0286-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 298,
           "height": 420,
           "format": "webp",
-          "bytes": 5178,
-          "sha256": "99eaa80f96ee2cf892e91e54f9106908fc4e474083d8dda0ea840894ab872fda",
-          "alpha": false
+          "bytes": 17298,
+          "sha256": "0844636b030434c69c4cc3331a51dfafa09c1abef8c8b8894f5abbf7cb7b0b89",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0286-704.avif",
-          "edge": 704,
-          "width": 704,
-          "height": 704,
+          "path": "products/gallery/ALE-0286-645.avif",
+          "edge": 645,
+          "width": 457,
+          "height": 645,
           "format": "avif",
-          "bytes": 5893,
-          "sha256": "6fb25a49c952f9ae5f10cab809e1b0f4990818067abb7e4766a5b1861014b497",
-          "alpha": false
+          "bytes": 12761,
+          "sha256": "6083dca744536b53ebd88fbe90007b7aab20e2a09c94d63eab59ad9e39d0b11c",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0286-704.webp",
-          "edge": 704,
-          "width": 704,
-          "height": 704,
+          "path": "products/gallery/ALE-0286-645.webp",
+          "edge": 645,
+          "width": 457,
+          "height": 645,
           "format": "webp",
-          "bytes": 10406,
-          "sha256": "add2e43476a0bbc560b14a32a105fe640283276edaa9e4ea3ea008b69a3670ff",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0286-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
-          "format": "avif",
-          "bytes": 9152,
-          "sha256": "4647c34169080b184b85ec51cc2c421916305f8b5eff0307aab53b9c124291e0",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0286-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
-          "format": "webp",
-          "bytes": 18718,
-          "sha256": "4525305423ffab90cfd86a7fcd6232059e90e40860fa9ca7374074b9486bf8c3",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0286-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 9836,
-          "sha256": "c288cb36eed4bd51d3bfb4ce108b9b366b4f0e07659a4e8d7fe395a384ff8fbf",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0286-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 19748,
-          "sha256": "9727ac3521ea75e49868d1783f44591dcf568e6ebbfe5e37b881d2884d2b2d8a",
-          "alpha": false
+          "bytes": 23230,
+          "sha256": "d763033e640d69a8367c80ae434774ff531aa1b65ada4983a4efb86e833b5b09",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0287",
       "sourceSha256": "f723085e34d9782dbaad12f44d0f7a69c54a5bf1c16f0f598e63e4043f91a9f2",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 312,
+        "top": 288,
+        "width": 458,
+        "height": 643
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The source-bound mask preserves the clear dome, its ornament and the complete bottle.",
+        "mask": {
+          "file": "ALE-0287.png",
+          "sha256": "21575cf0e95b0d433c2fe726f257e269b6f26ba6c4977133ef2657797d58b4aa",
+          "sourceSha256": "f723085e34d9782dbaad12f44d0f7a69c54a5bf1c16f0f598e63e4043f91a9f2",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0287.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0287-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 103,
           "height": 144,
           "format": "avif",
-          "bytes": 890,
-          "sha256": "5b1bb9bd3f27bc6504f0e489c52350e8e0819e1b86b498e51c3f7556d80143a4",
-          "alpha": false
+          "bytes": 3056,
+          "sha256": "706f16458008d4b1d76fe8b98fd21ef23aa73b0f5bda2a79479fdf263c5c9c79",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0287-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 103,
           "height": 144,
           "format": "webp",
-          "bytes": 846,
-          "sha256": "e57c917fe176bb7b1541c7b248d52eb4d1e6d40da19e7d4a901def23cb06ae9b",
-          "alpha": false
+          "bytes": 4388,
+          "sha256": "783d9d8d744379b1240a736297141079cd350add163c5b95555a06a388ba58c0",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0287-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 199,
           "height": 280,
           "format": "avif",
-          "bytes": 1662,
-          "sha256": "fd4d1af1e71495551b1d9772e4c1c42b9e93daaeb842d8d4bdd460929104a481",
-          "alpha": false
+          "bytes": 6340,
+          "sha256": "fddf8c6f35740ea25661c0c9bb72f636b5fc48fc2f063eddf757a62c4e9e35ab",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0287-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 199,
           "height": 280,
           "format": "webp",
-          "bytes": 2202,
-          "sha256": "b69331de96de12af40301c4b185dc1996843a60222809a8eb97981d9eae41a31",
-          "alpha": false
+          "bytes": 9776,
+          "sha256": "eb38da6314cb8e8b5da4c19d808512170cef297b348ad9daca7556420ca360ee",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0287-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 299,
           "height": 420,
           "format": "avif",
-          "bytes": 2646,
-          "sha256": "6fa2112722434c13ab91b7e58afc580d576022fe0c192509ec1607636d9228d8",
-          "alpha": false
+          "bytes": 9687,
+          "sha256": "50ee21978da8550d5952f7bc48067164cf016c42e2d83edec66bea95faca6812",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0287-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 299,
           "height": 420,
           "format": "webp",
-          "bytes": 4002,
-          "sha256": "c966b3224c98a24f00e7914979a2a4425287e0d571e85f12adf9dbdd9245c8b6",
-          "alpha": false
+          "bytes": 15598,
+          "sha256": "b6deb707965ff5b5a5d64d81ff04239010ba54e8bf8a23dd075e911a5483f78c",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0287-704.avif",
-          "edge": 704,
-          "width": 704,
-          "height": 704,
+          "path": "products/gallery/ALE-0287-643.avif",
+          "edge": 643,
+          "width": 458,
+          "height": 643,
           "format": "avif",
-          "bytes": 4900,
-          "sha256": "a86b5075eb8a63e59d2539a857f17922bb6fdd149ff4aa1a15e5a516667f7a86",
-          "alpha": false
+          "bytes": 11509,
+          "sha256": "9aba5b451ca230334e4f5ae3a1057bfa5a041f2eeeda3d2665ad29c2e5d0e131",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0287-704.webp",
-          "edge": 704,
-          "width": 704,
-          "height": 704,
+          "path": "products/gallery/ALE-0287-643.webp",
+          "edge": 643,
+          "width": 458,
+          "height": 643,
           "format": "webp",
-          "bytes": 8314,
-          "sha256": "6881dc01dfc389a4fd64584e27d2c009555a9bd1d6a7d409d5e8fae247f7693f",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0287-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
-          "format": "avif",
-          "bytes": 7902,
-          "sha256": "2a241b56009c9337dfd3e37851a4d726a3348aac202fd078dba89caf28543804",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0287-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
-          "format": "webp",
-          "bytes": 15146,
-          "sha256": "5ebcf7830b671878521083f703e5cf6cd239e7276218bb5afd0a5da24dd2fcaa",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0287-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 8554,
-          "sha256": "d1d62851ea59d4add9779feb70319bc1e18eb817d251023548fd71b46e813e4c",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0287-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 16318,
-          "sha256": "0deb19dcbfe7e6515e35fb097e0f7f7d162086eba282a35b98fd1be2c3d00990",
-          "alpha": false
+          "bytes": 20946,
+          "sha256": "ace7b4fd72aecdef7640824099cebd420ec783cda42a3ceeac3e775739b23c43",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0288",
       "sourceSha256": "4af580e242be356b3a674fd16316d8c1ae4182cf921442c6d48abb646f44088b",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0288.png",
+          "sha256": "0fe4fb7ce2ce1ea9f38f9554d311ffd03bec28875d8e14be2b050043566d9e36",
+          "sourceSha256": "4af580e242be356b3a674fd16316d8c1ae4182cf921442c6d48abb646f44088b",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0288.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0288-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "avif",
-          "bytes": 1035,
-          "sha256": "4341d757fb94841c8c1f58db5933cb130eae2aaf6bb8bde947d0e64c96063344",
-          "alpha": false
+          "bytes": 2508,
+          "sha256": "73188bf06f15c5bb48290f9a61f48dd484d0c206ffeb72d62ac30b92f2b9785e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "webp",
-          "bytes": 1134,
-          "sha256": "dbc8595f3884a71166c4b550685d957d4b4a75faf7785023419dfaa8cdabaae3",
-          "alpha": false
+          "bytes": 4228,
+          "sha256": "1929ac2fd0d71a488defc5872b988c2e588c5505bb53875b58f5e22d3a9a6d27",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "avif",
-          "bytes": 1930,
-          "sha256": "0bf55474ac93d19eccf3b142a257e55300bb79367a6231fec7705f912fd3d734",
-          "alpha": false
+          "bytes": 5231,
+          "sha256": "c0b7915e4cab54bf1497fb5be7ab0f28f676a25b0f6bf0535e3113393dd2ed4a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "webp",
-          "bytes": 2772,
-          "sha256": "570e5afc2b83c27bc34b39c2a9f90b1bcc6aff3a45cfebfa2c8e0c87e55eb42d",
-          "alpha": false
+          "bytes": 9492,
+          "sha256": "c7646dac8a52a3b37a8d3380fcfad31c3ac46cf5a593452369342888f8f08f9c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "avif",
-          "bytes": 3216,
-          "sha256": "61b15f73375c6805d4fa7699639287fd518b0b4f1a2b04df3803c494ea65fc9a",
-          "alpha": false
+          "bytes": 8209,
+          "sha256": "2b396183fbf7df47bfd1d6bf70e03907d9888dbde80a658e346f4d7fb22e6380",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "webp",
-          "bytes": 5114,
-          "sha256": "f169bd61545d5200aa0c68aeb8d24715bc2c3be668895198a91ee1de0067b2c4",
-          "alpha": false
+          "bytes": 15314,
+          "sha256": "383f5810ce56a8ffcd6d3c3cab9630d37f1dcb28788d85809945d06af7c88968",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "avif",
-          "bytes": 6190,
-          "sha256": "241eb32d6e21ce7193112b07475f587fcece46800ad48d20512472b83a22baf7",
-          "alpha": false
+          "bytes": 15007,
+          "sha256": "0b2af2b65da48503c237d1c352a16800364ade7b4d3b1d2937410599119e440f",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0288-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "webp",
-          "bytes": 10706,
-          "sha256": "7a38db3f11d3d571acecdd3e93fb10dba8fb1955a96fd321ae8b5406d1f9d7f8",
-          "alpha": false
+          "bytes": 29202,
+          "sha256": "f6cb7e79994a98f169e4a6c8f1667025c529c49c4a61ee51e5f55a1ed6bcbc5b",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0288-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0288-780.avif",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "avif",
-          "bytes": 10867,
-          "sha256": "3be846eac8efcefce44a797d52755ba41174e2b16f737dbec9da3f8285410832",
-          "alpha": false
+          "bytes": 14761,
+          "sha256": "f433f05da0db573b72c8d03c8f1469b516ff137af99076cfc78a903a0d7bb273",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0288-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0288-780.webp",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "webp",
-          "bytes": 20198,
-          "sha256": "d2aca8147d446e2d747fa9c4a02d93c28c9d122b2c76aefdc6d77a6d6eb2982e",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0288-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 12008,
-          "sha256": "5323d24fc3f69cc0cc140928dfa1ad8a2c6ab5ae54cbf6fdc1bb886491020425",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0288-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 22224,
-          "sha256": "2fab53e054f02b53caa4c1bef424994d621130e360a311cdf67a3e5d8e68bbce",
-          "alpha": false
+          "bytes": 27862,
+          "sha256": "cf192dd23c0f3f22450935a9bcaed3ddd034043fa5c7885b66d2ec2fcd5053c6",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0289",
       "sourceSha256": "4413c93e4fae8a7cf8edbacf228037797dac25f90958dfa559697f6a1f82c5b0",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0289.png",
+          "sha256": "9f3f99375e21d82e8b12125734132d22dfddf73b16853bcf37da3053fc5390b0",
+          "sourceSha256": "4413c93e4fae8a7cf8edbacf228037797dac25f90958dfa559697f6a1f82c5b0",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0289.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0289-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "avif",
-          "bytes": 994,
-          "sha256": "3fbab1e875420e742f6438fee69aff877d902045e6f7dd375d6dd90b67337191",
-          "alpha": false
+          "bytes": 2186,
+          "sha256": "921e858ca218d5670dbf1f1848eaebfecacbb546d0eebcc7453f22bc6214a613",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "webp",
-          "bytes": 1024,
-          "sha256": "be3798a0db7a31f32640dadb1b20dd5ce85fb7d597c6b30ad2373364b115c77b",
-          "alpha": false
+          "bytes": 3516,
+          "sha256": "168e199c500936370d4e72cb706d2401a0931d4b630854929a8c0ce27dcb1723",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "avif",
-          "bytes": 1701,
-          "sha256": "d0162ee1db2e2ebd1607b06636127fd58a6d8e6f410e4e067a35f9f0e6abfe77",
-          "alpha": false
+          "bytes": 4407,
+          "sha256": "b83c1daf0ce8affd18bbeba61a106d28104938163757a0fd99e218ff80dc8b0b",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "webp",
-          "bytes": 2450,
-          "sha256": "cdadeb2cfab27e65b8903e554f4b07fbbbd2f1138b8c38f7de7adf13a6c1d872",
-          "alpha": false
+          "bytes": 8212,
+          "sha256": "881955aa29ca52f1c198fac734c13a85db5f91ea9031fcfb6dfe3824a86b9309",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "avif",
-          "bytes": 2797,
-          "sha256": "ed63e311d420d55e925dd678aa741e296c94f2844b7e875023ecd6c1df361d8f",
-          "alpha": false
+          "bytes": 6989,
+          "sha256": "af7317ba1ede86a46cb398cd42d755e7a6a6fb5bb2a2e85ea6e7e60b3d53fa26",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "webp",
-          "bytes": 4358,
-          "sha256": "22b140c0a3a9538619021f34ad010a8f3b6826f552c8a5c33198f54ee1adc983",
-          "alpha": false
+          "bytes": 13146,
+          "sha256": "c5369cd7849919c7ed2ec9d82155b4053f5e0abcb2f1a539a9ce3e3ef88b56f5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "avif",
-          "bytes": 5294,
-          "sha256": "16c543607810b39267af5f9b935fe6e2bf3cbb45750a66c419da0a80fffeb473",
-          "alpha": false
+          "bytes": 12612,
+          "sha256": "0a41bacb382b390db7558ba8fd770dabeadbd8687f816bc0e610cce5145bfcc8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0289-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "webp",
-          "bytes": 8958,
-          "sha256": "1d288b0a7d4b498a3f4aab34c554dbe95e588009a9a1629bd651f4b750a53c74",
-          "alpha": false
+          "bytes": 25376,
+          "sha256": "5bc19902337d49247ddceb04a890aac4142c5ffbfc14929b68fb90455fe3ef9e",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0289-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0289-780.avif",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "avif",
-          "bytes": 9440,
-          "sha256": "a7c9abfb943d7904f180ee2bfd89c7786630f0e37be0e5c065614db74099f19d",
-          "alpha": false
+          "bytes": 13068,
+          "sha256": "e4a561164e86f92cec651407bf60fb4da8000b71c70ec4f4cb350a5ec0b17a3e",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0289-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0289-780.webp",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "webp",
-          "bytes": 17228,
-          "sha256": "692cc6c244164d184ba6fdccaf81cce72957891ed86b8fba03c71c935ee08d63",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0289-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 10551,
-          "sha256": "e148084e6abce23c83afef6209c0b0331f57c785e8de10171fc46475f77eb3ed",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0289-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 18896,
-          "sha256": "69ab080374c409a09293efb5eb62d2fba04d97673a4baf974ad400186e970dfa",
-          "alpha": false
+          "bytes": 23864,
+          "sha256": "d67617b32b1a35933e4af8028fc9f935f1d547c02d8f23c283a1d4bdecc2277d",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0290",
       "sourceSha256": "6ff02729cbb5ac96c168a26a19a44f82e7f0d4ec2c6c6c3d2e59729b06e13f57",
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0290.png",
+          "sha256": "3ffbf3e0ff8535d4d83be46631c1bb2f16a234daff583373fc30efe130cdd4a2",
+          "sourceSha256": "6ff02729cbb5ac96c168a26a19a44f82e7f0d4ec2c6c6c3d2e59729b06e13f57",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0290.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0290-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "avif",
-          "bytes": 862,
-          "sha256": "7ef2e87fb466644dbc37fcb7625af240fcd1453afe9a5a459bab682478999b10",
-          "alpha": false
+          "bytes": 2259,
+          "sha256": "2f94746b72643d88ef742dcc4dcb99044b00c6f88cc45415dd4d6bf65bae8b87",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 80,
           "height": 144,
           "format": "webp",
-          "bytes": 798,
-          "sha256": "d4d614a39bd66b885264f9e6dbd9d03a59334457c3443539cd775137261e721c",
-          "alpha": false
+          "bytes": 3628,
+          "sha256": "d34fb314fc53fd1247d78893ea6451f06c1c2047a20a47483342c26c0658300c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "avif",
-          "bytes": 1556,
-          "sha256": "6c82882a51bfb98253f9e9c097482b33343e90860c5efeafa2e2476910005122",
-          "alpha": false
+          "bytes": 4583,
+          "sha256": "32db0dbdc29a90aa9abcd86f455428aeaec919703838f1169f921e29083d4d34",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 157,
           "height": 280,
           "format": "webp",
-          "bytes": 2174,
-          "sha256": "e122f6c1b3679c463a1edac8a0f5bd830f7b2b063172876ce5df03148aa197bd",
-          "alpha": false
+          "bytes": 8442,
+          "sha256": "7370a87774c6e79a28b43d3e5af3c2ae52327b580efead2c0db6d1b126a423a7",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "avif",
-          "bytes": 2710,
-          "sha256": "ed33b905b706ba71f88aad5106f80ba91f552db16ceb2e27888064174b17a7bb",
-          "alpha": false
+          "bytes": 6949,
+          "sha256": "12093d2a0904d534918e062bbbce6c697576632ca06f0d518d6fa00f7618dd4d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 235,
           "height": 420,
           "format": "webp",
-          "bytes": 4050,
-          "sha256": "a67c2419386df84f63e1c53ee03b664aee0d854ec193e84babaf1e0f7d63699b",
-          "alpha": false
+          "bytes": 13506,
+          "sha256": "4e340b3a5f835e670100e9e602f255e63104befed9964e32f52b5c7f5e48ec6a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "avif",
-          "bytes": 5180,
-          "sha256": "4a971e4a55e8e2f37c5d673a4ec5f83f2d27217e9a940725c1008631dbfd702c",
-          "alpha": false
+          "bytes": 12888,
+          "sha256": "b5c5e961daec579ac645c8e53d3ab22ca3b3c5c9292f775fc3fa6af28c932c78",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0290-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 394,
           "height": 704,
           "format": "webp",
-          "bytes": 8796,
-          "sha256": "11e0c76c91c0c8bc1614756799b8b195f84d3edeb97da803776fc630d6966ced",
-          "alpha": false
+          "bytes": 26708,
+          "sha256": "878608c23016cc8c30c9e279174e23c9149ff25dabe44aaceeb8284b43d05197",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0290-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0290-780.avif",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "avif",
-          "bytes": 9233,
-          "sha256": "aa689441fff8a40c0c4e20b5ca29b1ebeed1036c221ecc01407d50c465365086",
-          "alpha": false
+          "bytes": 13002,
+          "sha256": "883a274ed33a4ab395492634a10df4851e12d43848ab53716bf2547a9e4f3427",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0290-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0290-780.webp",
+          "edge": 780,
+          "width": 436,
+          "height": 780,
           "format": "webp",
-          "bytes": 16936,
-          "sha256": "99ea7fd28bcfb13f4f1966ba5024abcfd2fc3fa19e82b06689368b6b179e6211",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0290-1080.avif",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "avif",
-          "bytes": 10598,
-          "sha256": "0685d995b0f53ad8fa94cc0384410e6425eca1661c4f5ad450498d18cf8ff3cd",
-          "alpha": false
-        },
-        {
-          "path": "products/gallery/ALE-0290-1080.webp",
-          "edge": 1080,
-          "width": 1080,
-          "height": 1080,
-          "format": "webp",
-          "bytes": 18858,
-          "sha256": "2f5814b4c793ea5be8b0190dd3b9a0ef5b40fb329ebe18f1dfa7627d36919765",
-          "alpha": false
+          "bytes": 24766,
+          "sha256": "1a8134a4b262b0fbc436d61d33471ff7ca1f113f69dfa89c1c103d101122618c",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0291",
       "sourceSha256": "5c3ec30c46ea40cdedb0a8b37dd6a0ee70710df97f487239dc218a18a06cb828",
       "crop": {
-        "left": 73,
-        "top": 54,
-        "width": 853,
-        "height": 843
+        "left": 57,
+        "top": 37,
+        "width": 887,
+        "height": 875
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask retains both the complete Black Edition carton and its bottle.",
+        "mask": {
+          "file": "ALE-0291.png",
+          "sha256": "553a7582a23857c73d4ac0359479ea1a88fc3b78542916ebf9dbf4fa09bf853f",
+          "sourceSha256": "5c3ec30c46ea40cdedb0a8b37dd6a0ee70710df97f487239dc218a18a06cb828",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0291.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0291-144.avif",
@@ -33827,9 +33724,9 @@
           "width": 144,
           "height": 142,
           "format": "avif",
-          "bytes": 1667,
-          "sha256": "14910275eb7719c1a52d1de61eed8a4ec6a88d7999c487940d327f18da35d668",
-          "alpha": false
+          "bytes": 2652,
+          "sha256": "ba31434d04df6210dfd00ce94a494fe62e01d293310f4c6db2220021296e32b5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-144.webp",
@@ -33837,214 +33734,215 @@
           "width": 144,
           "height": 142,
           "format": "webp",
-          "bytes": 2722,
-          "sha256": "06f6781640955308363d4c38e3b0b21c88a0425a55c0593ff6972ef60017fed5",
-          "alpha": false
+          "bytes": 4474,
+          "sha256": "ed0dd4ff05504565b051917b6cefa5a6daf75733cfa8de71a4950fa4a5230503",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-280.avif",
           "edge": 280,
           "width": 280,
-          "height": 277,
+          "height": 276,
           "format": "avif",
-          "bytes": 4500,
-          "sha256": "765e5e982f0c9e48d05c8127da085b210481a344ab8d9db9b3b47a03ac17bcff",
-          "alpha": false
+          "bytes": 5925,
+          "sha256": "55d2319abe8718ba47f145d6e203e6018e7e538cb209f6587ba305ce48a79512",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-280.webp",
           "edge": 280,
           "width": 280,
-          "height": 277,
+          "height": 276,
           "format": "webp",
-          "bytes": 7234,
-          "sha256": "aa9e71649c30401a0101cd5c992f638c68d5d38214d7729d726381f87153a955",
-          "alpha": false
+          "bytes": 10402,
+          "sha256": "8821682f7280a1e6b75078669c1292fa88bf7892a2a8d3a1b41764491b2ff4ef",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-420.avif",
           "edge": 420,
           "width": 420,
-          "height": 415,
+          "height": 414,
           "format": "avif",
-          "bytes": 7731,
-          "sha256": "9cee9873a261edcc01632cfde873183fa0c00bed689ad70984bb317f3e624707",
-          "alpha": false
+          "bytes": 10133,
+          "sha256": "b950723e051f078b5bb5db8afb66fc9a8d47754852000a6c0c23bfef8a5d5930",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-420.webp",
           "edge": 420,
           "width": 420,
-          "height": 415,
+          "height": 414,
           "format": "webp",
-          "bytes": 13366,
-          "sha256": "1a5bf97303c16d4db871a2f3c8f1cebab892e451837c8455e6484618d0ebe3e9",
-          "alpha": false
+          "bytes": 18366,
+          "sha256": "79b7c502bd6f3ef79c2650781d9d984e34f0151516f6961ddc5f2c2403079bff",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-704.avif",
           "edge": 704,
           "width": 704,
-          "height": 696,
+          "height": 694,
           "format": "avif",
-          "bytes": 15624,
-          "sha256": "2534e5bcf1c01b126f1a9f6a97742f62fcfbb1efd5b1b229952ce79cf297e3bd",
-          "alpha": false
+          "bytes": 19648,
+          "sha256": "5118011f40e517994f9d536b75553d86f9cc05a13a80c7dcf8a9a2691a9fc94c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0291-704.webp",
           "edge": 704,
           "width": 704,
-          "height": 696,
+          "height": 694,
           "format": "webp",
-          "bytes": 30686,
-          "sha256": "592880630e28a1a4983f7426747678f5aa405f1e777d1d572f3b33ee8d75d9d9",
-          "alpha": false
+          "bytes": 38390,
+          "sha256": "2bcdf32acc6adfb977e59a7465d7806c394aaecef9f3ca496740b9bbd50d9c7d",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0291-853.avif",
-          "edge": 853,
-          "width": 853,
-          "height": 843,
+          "path": "products/gallery/ALE-0291-887.avif",
+          "edge": 887,
+          "width": 887,
+          "height": 875,
           "format": "avif",
-          "bytes": 21288,
-          "sha256": "1dae1c329b2846ec3c7af568bde954ac534aae9a58bc303807b16b9b9285caa0",
-          "alpha": false
+          "bytes": 22769,
+          "sha256": "927f265ed6b7b4abccde0fbf55c5f8a50e2af5b16221426b0b1e8419e2eaaa5c",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0291-853.webp",
-          "edge": 853,
-          "width": 853,
-          "height": 843,
+          "path": "products/gallery/ALE-0291-887.webp",
+          "edge": 887,
+          "width": 887,
+          "height": 875,
           "format": "webp",
-          "bytes": 43618,
-          "sha256": "724b5e2d4585a925c31d5de81b9718fcf4975608c270a0141c676e9e6ae7b08a",
-          "alpha": false
+          "bytes": 47122,
+          "sha256": "697ddfc294a89f9b422a331377afab3567eb6e1108f1bd92bce1086814942fe7",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0292",
       "sourceSha256": "b9512d00a7ce13f558723f40a9efae28d0c1973b26cee7f7dac7a9ae34af70e6",
       "crop": {
-        "left": 210,
-        "top": 74,
-        "width": 581,
-        "height": 853
+        "left": 263,
+        "top": 58,
+        "width": 519,
+        "height": 881
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0292.png",
+          "sha256": "7656d88d1acfc8f33f57f1e8487b856a6926e8431fba183b653107bd31c6b4e6",
+          "sourceSha256": "b9512d00a7ce13f558723f40a9efae28d0c1973b26cee7f7dac7a9ae34af70e6",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0292.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0292-144.avif",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "avif",
-          "bytes": 1565,
-          "sha256": "cac6060dbb768c8191bbf74ad7344edaf884c1e06dd8e449dae8f0c8022c341a",
-          "alpha": false
+          "bytes": 2550,
+          "sha256": "8f1d1b69fe262066fd9b5bc289b2d3751f0d9ce6952f60d989c9a59ab9720aa4",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-144.webp",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "webp",
-          "bytes": 2522,
-          "sha256": "68d5685c48383d741bda6819a28f024ed938828a355d7632bfcf58a1ed379b88",
-          "alpha": false
+          "bytes": 4316,
+          "sha256": "d3a432059b44d8c41b2b19f86c4ccd78f9f1d43202d4557973a25a7aade36dc3",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-280.avif",
           "edge": 280,
-          "width": 191,
+          "width": 165,
           "height": 280,
           "format": "avif",
-          "bytes": 3733,
-          "sha256": "14d73a170518dc08a45fc3722d226c9131ffcd8e233b6ad9767d643d1456c191",
-          "alpha": false
+          "bytes": 5169,
+          "sha256": "1e718d94c9dc2546e58c7503f0d92d7669ce52ff531ef7459c75a3447ff0ab02",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-280.webp",
           "edge": 280,
-          "width": 191,
+          "width": 165,
           "height": 280,
           "format": "webp",
-          "bytes": 6648,
-          "sha256": "42078f6c09f874911c5250316fa05e808e2c0c043173b453243a2ec39dd29974",
-          "alpha": false
+          "bytes": 9996,
+          "sha256": "9f1928da277931dd9db2805c4bdf90b93aec70a18a6a0ef0f68bdf2d40f0541c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-420.avif",
           "edge": 420,
-          "width": 286,
+          "width": 247,
           "height": 420,
           "format": "avif",
-          "bytes": 6872,
-          "sha256": "5d897a1148ea33410d42ce4dca85135babeacb17757e75e11992989756631dca",
-          "alpha": false
+          "bytes": 8727,
+          "sha256": "7a3230d1b51465f03b2c334c9f0c4fea9c77e4a3102d11476b0f6204c919e5b5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-420.webp",
           "edge": 420,
-          "width": 286,
+          "width": 247,
           "height": 420,
           "format": "webp",
-          "bytes": 12848,
-          "sha256": "c2684bc362fe643a7d1af5eb020dcd915b3248884fed1e5af8acc61ad7787158",
-          "alpha": false
+          "bytes": 17014,
+          "sha256": "4abaaa1822d44af0e1118d6c6c2bdef48a61ebb719bacd43b879d693f0a1cf4b",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-704.avif",
           "edge": 704,
-          "width": 480,
+          "width": 415,
           "height": 704,
           "format": "avif",
-          "bytes": 14054,
-          "sha256": "c572516f59f76bc5999a25eff4e8e629b383cd91ea7e788018339ff3b1639413",
-          "alpha": false
+          "bytes": 17774,
+          "sha256": "5eb7dea6cc212335d722e5cf8b7cdf822b3dd494e948aebc3210fed44db51471",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0292-704.webp",
           "edge": 704,
-          "width": 480,
+          "width": 415,
           "height": 704,
           "format": "webp",
-          "bytes": 30012,
-          "sha256": "2379dc600419e45d3d3029e4475a521c9d6589258cd606f6cbd764ee2fd32660",
-          "alpha": false
+          "bytes": 36134,
+          "sha256": "d41e9214c4f0c7647e63f989c3b774366eea8f6924840f24e5bcab6453385191",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0292-853.avif",
-          "edge": 853,
-          "width": 581,
-          "height": 853,
+          "path": "products/gallery/ALE-0292-881.avif",
+          "edge": 881,
+          "width": 519,
+          "height": 881,
           "format": "avif",
-          "bytes": 20330,
-          "sha256": "36e04b6d2fd71f590ebcd57b67fa3c4fd25a71cbf76fefa6fbc190a78ffb2e4e",
-          "alpha": false
+          "bytes": 22152,
+          "sha256": "e8a6040036cd842ddc9e45e52bf3ff1ed97b89cb09b0d1cfa5492e803a822836",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0292-853.webp",
-          "edge": 853,
-          "width": 581,
-          "height": 853,
+          "path": "products/gallery/ALE-0292-881.webp",
+          "edge": 881,
+          "width": 519,
+          "height": 881,
           "format": "webp",
-          "bytes": 42050,
-          "sha256": "97c045b5f705d01c397ca546d2e832afa2d420cb11e7988f8ac39f8934b3d0c8",
-          "alpha": false
+          "bytes": 44904,
+          "sha256": "cafa8ced79477efe954439140c53a7ff50cc7f907f5d663b55caf47bdbea429c",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0293",
@@ -34205,130 +34103,147 @@
       "id": "ALE-0294",
       "sourceSha256": "fe0d3646caf6a9c04924bb74f400a592e939c4344f92a8d2596dcb87dbe160f3",
       "crop": {
-        "left": 297,
-        "top": 94,
-        "width": 487,
-        "height": 900
+        "left": 281,
+        "top": 80,
+        "width": 518,
+        "height": 921
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask protects the gold face, embossed lettering, bright horizontal stripe, crescent and glass base.",
+        "mask": {
+          "file": "ALE-0294.png",
+          "sha256": "7d83aa4406b55018f1968e190349585e61e8af42d471cb01b062bb87e55b1047",
+          "sourceSha256": "fe0d3646caf6a9c04924bb74f400a592e939c4344f92a8d2596dcb87dbe160f3",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0294.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0294-144.avif",
           "edge": 144,
-          "width": 78,
+          "width": 81,
           "height": 144,
           "format": "avif",
-          "bytes": 1680,
-          "sha256": "4c6fed17483aac3588e1658d3395f064ed8f84c7ef03456a6e1f725c4f73aad9",
-          "alpha": false
+          "bytes": 2824,
+          "sha256": "fa94e2b9d9fb00f1146318d669a0c5c01022694fde91101cafd880141792041b",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-144.webp",
           "edge": 144,
-          "width": 78,
+          "width": 81,
           "height": 144,
           "format": "webp",
-          "bytes": 3116,
-          "sha256": "8061f5c8912855d9abe765070d6a31ee87efcc8a63e68bec8e9b9f2affb7a7f4",
-          "alpha": false
+          "bytes": 4850,
+          "sha256": "a74d6399db00c4c00ad4d17bf0c25ca55b8b88adec70b1445704e4be98d6fce8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-280.avif",
           "edge": 280,
-          "width": 152,
+          "width": 157,
           "height": 280,
           "format": "avif",
-          "bytes": 5668,
-          "sha256": "da8c0295a0c306d78448d79d59b65b7441736f0cbefeef8598abcc63f170f03b",
-          "alpha": false
+          "bytes": 7583,
+          "sha256": "e795bd1a03dfd6bfdc638ba1c3f18cf692b48fdeb2d8d1135aef316a36b9e543",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-280.webp",
           "edge": 280,
-          "width": 152,
+          "width": 157,
           "height": 280,
           "format": "webp",
-          "bytes": 11288,
-          "sha256": "344cd155aec62a2b98beb0e108076a84be4dbca51ca71efd530e9a06d7fac033",
-          "alpha": false
+          "bytes": 14898,
+          "sha256": "1440920e04c7066e2fcae0ac01f9fb1c7e565fb4e45d97ebb006811d688034af",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-420.avif",
           "edge": 420,
-          "width": 227,
+          "width": 236,
           "height": 420,
           "format": "avif",
-          "bytes": 11495,
-          "sha256": "203e6a02a474d357094c9cec848460c03b0df3a3949d6661c78e9fb56956d016",
-          "alpha": false
+          "bytes": 14316,
+          "sha256": "b1baf57ac0a0c2de3410327ebd47e2e8160ab76ad5a06f213860c4a6d88fa6dc",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-420.webp",
           "edge": 420,
-          "width": 227,
+          "width": 236,
           "height": 420,
           "format": "webp",
-          "bytes": 23414,
-          "sha256": "e27eb7e22cfe2853abf5f97a658b08def56e333f59007c2c23c12c9ec8b3bd99",
-          "alpha": false
+          "bytes": 28626,
+          "sha256": "408fcc2dd2b50965f9a72590a552d6986ab53de630e27e8a485c2c7bee2bed31",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-704.avif",
           "edge": 704,
-          "width": 381,
+          "width": 396,
           "height": 704,
           "format": "avif",
-          "bytes": 27510,
-          "sha256": "910e8b17e1e1b7d4311c49dc8725cdb97c6aeab12d5aefabebb4ad8f38dd73f2",
-          "alpha": false
+          "bytes": 30959,
+          "sha256": "c275201ecf58c5c20cadab134370b510ed632fc010e33b90b81b9c3a57fa517a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0294-704.webp",
           "edge": 704,
-          "width": 381,
+          "width": 396,
           "height": 704,
           "format": "webp",
-          "bytes": 55652,
-          "sha256": "a3974a4a2018c88c776b1a646cb3fa189d12af902288267e802417dc684cf6a8",
-          "alpha": false
+          "bytes": 63280,
+          "sha256": "8beb787804e4e1a9dc1cceca7b7570b02323a62906faf60b0373c9560cd7db56",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0294-900.avif",
-          "edge": 900,
-          "width": 487,
-          "height": 900,
+          "path": "products/gallery/ALE-0294-921.avif",
+          "edge": 921,
+          "width": 518,
+          "height": 921,
           "format": "avif",
-          "bytes": 40772,
-          "sha256": "2e3557472e358cc2c4cdf1b1004a127cd17bc9ac9cb4710fb1f4b0a444345e5d",
-          "alpha": false
+          "bytes": 43930,
+          "sha256": "ad9694ae7789b8203521dae217a16232040d89b809fd205d65304f47b23485f9",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0294-900.webp",
-          "edge": 900,
-          "width": 487,
-          "height": 900,
+          "path": "products/gallery/ALE-0294-921.webp",
+          "edge": 921,
+          "width": 518,
+          "height": 921,
           "format": "webp",
-          "bytes": 82084,
-          "sha256": "bf16d5535fa36c7adb7965f0ffc241028853ca044c7e718830ec4add35b8b426",
-          "alpha": false
+          "bytes": 83986,
+          "sha256": "82b18f2ccad08ba5fec390846a9f33972077a080207afdf876ec1c8e592daf54",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0295",
       "sourceSha256": "8835153bb9d32090739092ccfd55a7e53446396599623d59cd02c16cfe1cb1c5",
       "crop": {
-        "left": 306,
-        "top": 125,
-        "width": 476,
-        "height": 817
+        "left": 320,
+        "top": 139,
+        "width": 473,
+        "height": 811
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask retains the black front, label, liquid and clear glass along the base.",
+        "mask": {
+          "file": "ALE-0295.png",
+          "sha256": "2e1e2671a72f1ad6497c36158122e34c9bcb8fc47bedc2c1797f1a5e6a7fd724",
+          "sourceSha256": "8835153bb9d32090739092ccfd55a7e53446396599623d59cd02c16cfe1cb1c5",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0295.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0295-144.avif",
@@ -34336,9 +34251,9 @@
           "width": 84,
           "height": 144,
           "format": "avif",
-          "bytes": 1610,
-          "sha256": "e7a785fe879ce1f18f7f186f1160cea5e26a382c39f4342bab8b5b0ff59c2075",
-          "alpha": false
+          "bytes": 2617,
+          "sha256": "8eabd04512efb72494614383ecf375dcade503004653165ecccb5e935b1f4834",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-144.webp",
@@ -34346,9 +34261,9 @@
           "width": 84,
           "height": 144,
           "format": "webp",
-          "bytes": 2652,
-          "sha256": "f1a31ad0b3bbe786f52ddf9462dd430fbf87c1b5470f225b694d112649c06018",
-          "alpha": false
+          "bytes": 4612,
+          "sha256": "58bfd81f309252cbb15cebc3400ea8a4b58155f06a32c70242a5fb1afc6812b0",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-280.avif",
@@ -34356,9 +34271,9 @@
           "width": 163,
           "height": 280,
           "format": "avif",
-          "bytes": 3864,
-          "sha256": "aa06cca25b4da4b57968fc15357f47e76a8876e23fc1f096c61d106f2545f114",
-          "alpha": false
+          "bytes": 5408,
+          "sha256": "6fdd427b81070a4656af161d45f6173b01c08559e6f658003c6e36a6d8714321",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-280.webp",
@@ -34366,9 +34281,9 @@
           "width": 163,
           "height": 280,
           "format": "webp",
-          "bytes": 7364,
-          "sha256": "79d408532670427c61434e89bfa0661ea4e0f04bfafd216815dbd0c1b5db7366",
-          "alpha": false
+          "bytes": 10786,
+          "sha256": "1fddf0bd3e9eefd37d7d3c8e822a89adc6c972198eb0754c784cc366f7d11f19",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-420.avif",
@@ -34376,9 +34291,9 @@
           "width": 245,
           "height": 420,
           "format": "avif",
-          "bytes": 6832,
-          "sha256": "bd9a463aa57d09ccdd3b90e2cf9bd90ef20aa24f0a8d5cfb60fc6da8d8e4ab39",
-          "alpha": false
+          "bytes": 9219,
+          "sha256": "d360a49175e4c66628063ed182e83d7e1d1b04af3c6440ef352d44bcecc1421e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-420.webp",
@@ -34386,646 +34301,671 @@
           "width": 245,
           "height": 420,
           "format": "webp",
-          "bytes": 13248,
-          "sha256": "2822061fea149dbddddebf942b5cd61acc371b40c667d9200960a2187dfa2135",
-          "alpha": false
+          "bytes": 18252,
+          "sha256": "a741c186ae140af46853814dc3f1b37e26b37e0a817b8d785a126c985f2429a4",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-704.avif",
           "edge": 704,
-          "width": 410,
+          "width": 411,
           "height": 704,
           "format": "avif",
-          "bytes": 13122,
-          "sha256": "a4f4960c7ae98c55b109dea1c6284dbc24e428b8b6f638f149f9da7554e1d73b",
-          "alpha": false
+          "bytes": 17252,
+          "sha256": "79f79ac7653537669568d0e97d8374f5aea8dee5d4005538bf4b09eaf47b343a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0295-704.webp",
           "edge": 704,
-          "width": 410,
+          "width": 411,
           "height": 704,
           "format": "webp",
-          "bytes": 25788,
-          "sha256": "19c401d5c7e139d79c9ae0899eb07b761817c368321305b843d0c53b2b14da64",
-          "alpha": false
+          "bytes": 33790,
+          "sha256": "7f1e8e968f7bf2c1e59e6b5b947a6f5725edd29177bf38e61e3124b4e5e1303a",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0295-817.avif",
-          "edge": 817,
-          "width": 476,
-          "height": 817,
+          "path": "products/gallery/ALE-0295-811.avif",
+          "edge": 811,
+          "width": 473,
+          "height": 811,
           "format": "avif",
-          "bytes": 15396,
-          "sha256": "1507cf1384acd79f515b6b776f53cd414854bc0eb6c75d75a20b998aca4c0b87",
-          "alpha": false
+          "bytes": 17578,
+          "sha256": "46e8367827c54215e898bb2bd3a75d13ad9ea3cb65786ed2ce5cd78b2cdef354",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0295-817.webp",
-          "edge": 817,
-          "width": 476,
-          "height": 817,
+          "path": "products/gallery/ALE-0295-811.webp",
+          "edge": 811,
+          "width": 473,
+          "height": 811,
           "format": "webp",
-          "bytes": 30658,
-          "sha256": "40e29236c4dbead0d7013ae764a928e5adbb22da8634e1cab2febd3c3fdbbcf4",
-          "alpha": false
+          "bytes": 33838,
+          "sha256": "ec60d19d82924b5ce6de7436031d2cbd9b3ea913af61eb697c55cfbb4e091da6",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0296",
       "sourceSha256": "e9b11a8992870bc97436bc03432ec9fe12732b3732cd9698adb11a24c972dadd",
       "crop": {
-        "left": 268,
-        "top": 92,
-        "width": 541,
-        "height": 907
+        "left": 272,
+        "top": 75,
+        "width": 550,
+        "height": 932
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0296.png",
+          "sha256": "13923d223a995e5d98c3771078cf640b92711699a5f012913a8b6cb6e2ecb11f",
+          "sourceSha256": "e9b11a8992870bc97436bc03432ec9fe12732b3732cd9698adb11a24c972dadd",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0296.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0296-144.avif",
           "edge": 144,
-          "width": 86,
+          "width": 85,
           "height": 144,
           "format": "avif",
-          "bytes": 1424,
-          "sha256": "faed40fb42d61b4143d137eb07efb24e99098b1cef8efd4f0f42f31f58460c85",
-          "alpha": false
+          "bytes": 2778,
+          "sha256": "f501b6e48310ce68ebef794f57dbebc94beede4de7929fdcee573342907890d2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-144.webp",
           "edge": 144,
-          "width": 86,
+          "width": 85,
           "height": 144,
           "format": "webp",
-          "bytes": 2232,
-          "sha256": "4389983b61bd8f67d7ebe77642d2e5f96fa97f14a3d4242e90acdebdcd62a309",
-          "alpha": false
+          "bytes": 4446,
+          "sha256": "ab46b3a5fd35deb3f52558cbc4c6414bccfaaa05130d9110fa001a46fcaf295e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-280.avif",
           "edge": 280,
-          "width": 167,
+          "width": 165,
           "height": 280,
           "format": "avif",
-          "bytes": 3278,
-          "sha256": "10980ee2d73b485ff863318eadc9b1667e50c87c3a3c424725dd139a988e19b4",
-          "alpha": false
+          "bytes": 5712,
+          "sha256": "96ee33fa5edf01c0ef2a3d7b7e046cad053cd83af7a1f61e993aed9ac3cd70da",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-280.webp",
           "edge": 280,
-          "width": 167,
+          "width": 165,
           "height": 280,
           "format": "webp",
-          "bytes": 5530,
-          "sha256": "db996953c9c75e9c14466172ac196d6c3ecdccc581fc986b82af44945ae26d63",
-          "alpha": false
+          "bytes": 9654,
+          "sha256": "505ccc5c32c00f682dc15199af6c1ef3579acf7e27b91cc323265cea7c5d487b",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-420.avif",
           "edge": 420,
-          "width": 251,
+          "width": 248,
           "height": 420,
           "format": "avif",
-          "bytes": 5598,
-          "sha256": "4464e89f1080f50c3020dbc220a32abf7c2444c411d758b9eb6686d1c71e07f2",
-          "alpha": false
+          "bytes": 8980,
+          "sha256": "a36ab7e40a0d73dc7cdff07898584d1515541f7864414891bd37308874c29cf2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-420.webp",
           "edge": 420,
-          "width": 251,
+          "width": 248,
           "height": 420,
           "format": "webp",
-          "bytes": 9612,
-          "sha256": "7e25ee9eeb01860a8ae09b5df565acdb4c282ae49da1b7a17e7a2589c73dbec5",
-          "alpha": false
+          "bytes": 15284,
+          "sha256": "be14e8d028a63bba40c3379d32a8481f589fc58897537f89a31ca88d688b5f23",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-704.avif",
           "edge": 704,
-          "width": 420,
+          "width": 415,
           "height": 704,
           "format": "avif",
-          "bytes": 10336,
-          "sha256": "284c6b8d3a0d55726282ea0554dc1ac5cd0067d4c9b2e0db0f1c5f73a08c24a2",
-          "alpha": false
+          "bytes": 16757,
+          "sha256": "97b784e4f531256ba5aeabcfb4b712261fdcefaf27725a7da5f285415db43312",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0296-704.webp",
           "edge": 704,
-          "width": 420,
+          "width": 415,
           "height": 704,
           "format": "webp",
-          "bytes": 18096,
-          "sha256": "108ef113c365e209650aea51d07e6b5abf329e139123665677508c64c7ecf470",
-          "alpha": false
+          "bytes": 27878,
+          "sha256": "b78bfe0ab3fb358a4865471b9721e07e1fe8a1ca1cd46b408696091963c3e0a5",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0296-907.avif",
-          "edge": 907,
-          "width": 541,
-          "height": 907,
+          "path": "products/gallery/ALE-0296-932.avif",
+          "edge": 932,
+          "width": 550,
+          "height": 932,
           "format": "avif",
-          "bytes": 14311,
-          "sha256": "65660c051f4c8554e137b73ed364df26af5c5022438e71e846ec8e712713dad2",
-          "alpha": false
+          "bytes": 16720,
+          "sha256": "e7f94566c843c5f6b6c1f5c10f9afc51f68ab490b9facb2e3c50bb25ee7e51bc",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0296-907.webp",
-          "edge": 907,
-          "width": 541,
-          "height": 907,
+          "path": "products/gallery/ALE-0296-932.webp",
+          "edge": 932,
+          "width": 550,
+          "height": 932,
           "format": "webp",
-          "bytes": 25084,
-          "sha256": "8ddbde83eac2489a4cb0fccf9f53cc97c55cd57c174cd43604208eb44b178488",
-          "alpha": false
+          "bytes": 28842,
+          "sha256": "5d0b706789242cf10ddee729d3266ce0fb2147f1df79839d012c82cd5648c03e",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0297",
       "sourceSha256": "98d4969b23cca723ff425b01412ffdba3c090de12d67500fe8578f3c219c3267",
       "crop": {
-        "left": 213,
-        "top": 58,
-        "width": 645,
-        "height": 949
+        "left": 270,
+        "top": 40,
+        "width": 578,
+        "height": 982
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0297.png",
+          "sha256": "c139c2cb07039ca58cde8dd4deb28d0d59fecf24b8c59e140c7aa94e8908b132",
+          "sourceSha256": "98d4969b23cca723ff425b01412ffdba3c090de12d67500fe8578f3c219c3267",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0297.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0297-144.avif",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "avif",
-          "bytes": 1547,
-          "sha256": "4143ef3e1cb3fd80e90bba5bc13ee0d41c6e0945ba372569a14cd32b60aea114",
-          "alpha": false
+          "bytes": 2483,
+          "sha256": "bdcbb04134e05689975b860d234a869573ca41fdede74c15fa610fe47d7fea21",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-144.webp",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "webp",
-          "bytes": 2346,
-          "sha256": "46554a0a24e3157ff1efecca5a9ef0e8f59ea7cb1d1d85c11c1a2cdd995fe637",
-          "alpha": false
+          "bytes": 4124,
+          "sha256": "e63856aef0f9c7b1afec98a0918c54a69ff42545fcbe1e9a3e514ada8c41df6d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-280.avif",
           "edge": 280,
-          "width": 190,
+          "width": 165,
           "height": 280,
           "format": "avif",
-          "bytes": 3562,
-          "sha256": "b39bdada5b6144d10fa6de455011a22a1e88666d4cf10daf387863d9a94b273d",
-          "alpha": false
+          "bytes": 4801,
+          "sha256": "0630e64b0eab17f707b0e2668ed95f3146b224ca5f604784e27580aa653e8f2c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-280.webp",
           "edge": 280,
-          "width": 190,
+          "width": 165,
           "height": 280,
           "format": "webp",
-          "bytes": 6186,
-          "sha256": "4e3e951f3788435614917d9331ae38b92245a3f5c023ddc7150c2f2004cb0955",
-          "alpha": false
+          "bytes": 9154,
+          "sha256": "e9603a25742c29f9d484a1a772711c3b02626e24809221fd28a35a5818cb9ddb",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-420.avif",
           "edge": 420,
-          "width": 285,
+          "width": 247,
           "height": 420,
           "format": "avif",
-          "bytes": 6395,
-          "sha256": "8b394a0c8c554a492ed6844b2b04e9bbaea6e02156523e6920e8ceedf6b5598e",
-          "alpha": false
+          "bytes": 7904,
+          "sha256": "19450d7a130bbda35d37b3c7fd3bd9312ba1fb88de549e6f6cb9cea63b4b6e13",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-420.webp",
           "edge": 420,
-          "width": 285,
+          "width": 247,
           "height": 420,
           "format": "webp",
-          "bytes": 11108,
-          "sha256": "b7074a6ef415299f7672e2ed4577d8ad250ba58a8558c4eb433376e01a40e378",
-          "alpha": false
+          "bytes": 15414,
+          "sha256": "6b393c7bb83ee6a3bf1f8b852e79254ba8c72ed58f952bd36ea936d44d1c46ff",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-704.avif",
           "edge": 704,
-          "width": 478,
+          "width": 414,
           "height": 704,
           "format": "avif",
-          "bytes": 12015,
-          "sha256": "8e597e8e4578e33a5c2d31f6572540897e4e2da258916e241a4a5bc7f12e4d6a",
-          "alpha": false
+          "bytes": 15662,
+          "sha256": "bd9536b4994b37c36002ebbbb46e917fd01056ef2b091ca6016a2d88ad474faf",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0297-704.webp",
           "edge": 704,
-          "width": 478,
+          "width": 414,
           "height": 704,
           "format": "webp",
-          "bytes": 24652,
-          "sha256": "de9a4f047019874022306441ffae4ec193c290589205238b9e504bdaa0c019f0",
-          "alpha": false
+          "bytes": 31354,
+          "sha256": "eb0eb214884a0169fb48781b0425badf419af94bff7941b126122e80f597613f",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0297-949.avif",
-          "edge": 949,
-          "width": 645,
-          "height": 949,
+          "path": "products/gallery/ALE-0297-982.avif",
+          "edge": 982,
+          "width": 578,
+          "height": 982,
           "format": "avif",
-          "bytes": 19882,
-          "sha256": "0ce14c22518013a0a4a6875a6c847981adb20ccfe98323854e8c53d30edd0234",
-          "alpha": false
+          "bytes": 21687,
+          "sha256": "d399bb2c18cbfd1dc209b41c563e80db0d0219682d857045070c67dfce1602ba",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0297-949.webp",
-          "edge": 949,
-          "width": 645,
-          "height": 949,
+          "path": "products/gallery/ALE-0297-982.webp",
+          "edge": 982,
+          "width": 578,
+          "height": 982,
           "format": "webp",
-          "bytes": 41108,
-          "sha256": "6165e1f739c4b91960916b25e861a79f2f117bc7e7ad52f5ac9a9a74938ac408",
-          "alpha": false
+          "bytes": 43866,
+          "sha256": "ebcd6ddf3cce143dcacbf89ad8d704f0e2c971df1b53ce6c0763982b54d399f9",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0298",
       "sourceSha256": "a8c0ba726453c660f8e435cd496c9312002cad41431619f51849259aa58ce9c6",
       "crop": {
-        "left": 185,
-        "top": 51,
-        "width": 662,
-        "height": 970
+        "left": 245,
+        "top": 33,
+        "width": 593,
+        "height": 1005
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0298.png",
+          "sha256": "2b8b63c5d363733dccb710599888652ac2f3cfa0394c11d694469496032d0b8f",
+          "sourceSha256": "a8c0ba726453c660f8e435cd496c9312002cad41431619f51849259aa58ce9c6",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0298.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0298-144.avif",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "avif",
-          "bytes": 1441,
-          "sha256": "8f21cf910a8868c0392842f905cacf41c1e523dd43479243fe27fdd9714b4dcd",
-          "alpha": false
+          "bytes": 2381,
+          "sha256": "28b22bf30585c134dc89af619bfdff613e4788299ab6bf7b1f69e85835bf0fbf",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-144.webp",
           "edge": 144,
-          "width": 98,
+          "width": 85,
           "height": 144,
           "format": "webp",
-          "bytes": 2164,
-          "sha256": "e68cb73ab34ba0b7f8bc817937146b102746cc31b21891a706abeb1d0f9ac536",
-          "alpha": false
+          "bytes": 4234,
+          "sha256": "43747b6131343665617b8356fc0067e14334183603f661dd611f4a383b406a80",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-280.avif",
           "edge": 280,
-          "width": 191,
+          "width": 165,
           "height": 280,
           "format": "avif",
-          "bytes": 3442,
-          "sha256": "a2e2ca04bb332e0f54c58691b755cd47bc074a117010dc2cb83c7171f6a50f4d",
-          "alpha": false
+          "bytes": 4814,
+          "sha256": "ee4f43aef33f059866144600caf99895fb81f3eceb29f6c164b0ff2a570c26b4",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-280.webp",
           "edge": 280,
-          "width": 191,
+          "width": 165,
           "height": 280,
           "format": "webp",
-          "bytes": 6132,
-          "sha256": "f09bc4671b36e24e9d6a42d524f755c78374cb854e48ecc5d48baea087976b3d",
-          "alpha": false
+          "bytes": 10026,
+          "sha256": "c90edc10e183af80844881b68588178329ba07c96b6b8f8b62315b10d4ca038d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-420.avif",
           "edge": 420,
-          "width": 287,
+          "width": 248,
           "height": 420,
           "format": "avif",
-          "bytes": 6627,
-          "sha256": "b9e3f7365a7b29ddcaeca98123f95cef063dbccab6ddc769f50e7915e5c065cc",
-          "alpha": false
+          "bytes": 8314,
+          "sha256": "472a31879ccf6313bce715a664948b26def2aaf4511c8eaaad27f977e29b2e13",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-420.webp",
           "edge": 420,
-          "width": 287,
+          "width": 248,
           "height": 420,
           "format": "webp",
-          "bytes": 11944,
-          "sha256": "c55346d5e708faa9abb550c097c2d65a35603758b3594e82eb3311ff7910db4f",
-          "alpha": false
+          "bytes": 17130,
+          "sha256": "c71ce620e2fb82eba1d5ebbeb5ba50cf7ed8843b902a03333feeb1e3b473aaca",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-704.avif",
           "edge": 704,
-          "width": 480,
+          "width": 415,
           "height": 704,
           "format": "avif",
-          "bytes": 14433,
-          "sha256": "adb96dc1b06115af96af8bd307c0ebb7d68e4cb02460b8ba5eb42a477f50f483",
-          "alpha": false
+          "bytes": 17349,
+          "sha256": "cf4ac19a5833d92dd5663a1e5d5195883a4e96c96a945ce5cc23958983b992a2",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0298-704.webp",
           "edge": 704,
-          "width": 480,
+          "width": 415,
           "height": 704,
           "format": "webp",
-          "bytes": 30002,
-          "sha256": "e307f0486b1acf20cde924f815ca7022491d19d281febe7f5d9ce9d70ccec5ac",
-          "alpha": false
+          "bytes": 38000,
+          "sha256": "d872bc04bdf12703869619ddf814b912ad37d8556693d3bbe22b195f531ceb34",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0298-970.avif",
-          "edge": 970,
-          "width": 662,
-          "height": 970,
+          "path": "products/gallery/ALE-0298-1005.avif",
+          "edge": 1005,
+          "width": 593,
+          "height": 1005,
           "format": "avif",
-          "bytes": 26228,
-          "sha256": "25e0e279cd1cd9946516e6e4ca3772d5b5fd819bc7c490cee4313bd811dc94c0",
-          "alpha": false
+          "bytes": 28449,
+          "sha256": "c14217b4d8a17d109f4d0a99e8a7c1c1f6b9331f9c331df4e40add0843c4f65c",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0298-970.webp",
-          "edge": 970,
-          "width": 662,
-          "height": 970,
+          "path": "products/gallery/ALE-0298-1005.webp",
+          "edge": 1005,
+          "width": 593,
+          "height": 1005,
           "format": "webp",
-          "bytes": 56052,
-          "sha256": "41762e6447738f990e304d2e4114723dc3a98561a1aa20ea87f008402908b728",
-          "alpha": false
+          "bytes": 63646,
+          "sha256": "9ebb38271831ea1b73f107df38be221497b2835b34c8d890d7505b69290b89e7",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0299",
       "sourceSha256": "8462530198f0a650ff20ffc51ed6d62bd99b63e3afce5d5065b781aba6f488f3",
       "crop": {
-        "left": 212,
-        "top": 152,
-        "width": 658,
-        "height": 781
+        "left": 198,
+        "top": 138,
+        "width": 686,
+        "height": 806
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0299.png",
+          "sha256": "dd905e78ec349cb69c487e31715032ecfb1e75079c0432cdf9880041554a0d85",
+          "sourceSha256": "8462530198f0a650ff20ffc51ed6d62bd99b63e3afce5d5065b781aba6f488f3",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0299.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0299-144.avif",
           "edge": 144,
-          "width": 121,
+          "width": 123,
           "height": 144,
           "format": "avif",
-          "bytes": 1912,
-          "sha256": "ef8a5877cc002baabd054273466bed6e7cf3e9a2a614a7eac6123949f77a077f",
-          "alpha": false
+          "bytes": 3466,
+          "sha256": "7a8074f4c22c9b750a7fcd236f33398447db36fbe61346aeff0688ff972676d8",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-144.webp",
           "edge": 144,
-          "width": 121,
+          "width": 123,
           "height": 144,
           "format": "webp",
-          "bytes": 3632,
-          "sha256": "dcdde7208fe4cf172df4e3f4a3d76f2dd20115d33fa5d96ecad6886d38feb7ae",
-          "alpha": false
+          "bytes": 6148,
+          "sha256": "a8ce9519818520e11af10a1b6fc85f90766e7deedbdf22e9b085ae374661c059",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-280.avif",
           "edge": 280,
-          "width": 236,
+          "width": 238,
           "height": 280,
           "format": "avif",
-          "bytes": 5209,
-          "sha256": "4190c4bc15179ab646a3f203a913e7f91c58902bfadf78a02040453d52b7fb57",
-          "alpha": false
+          "bytes": 7750,
+          "sha256": "e07f6db0f29f862fc3d61f46513a5b0988c6c3863ee31c9e31a3c9bd8efaf886",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-280.webp",
           "edge": 280,
-          "width": 236,
+          "width": 238,
           "height": 280,
           "format": "webp",
-          "bytes": 9262,
-          "sha256": "a9002163c3e8621dc953121106f012bde7cbb3a0822ebc22b5cbfb99e85dfc55",
-          "alpha": false
+          "bytes": 13826,
+          "sha256": "412de38080debe056884476b1935d2f57633569926451520d4a3629709a7fb92",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-420.avif",
           "edge": 420,
-          "width": 354,
+          "width": 357,
           "height": 420,
           "format": "avif",
-          "bytes": 9401,
-          "sha256": "a45213fc76239a8387e1cf3060e5848a67d02b76bd413adc12dfc0863a4960a2",
-          "alpha": false
+          "bytes": 13177,
+          "sha256": "9ff9e247c21d5dace4f52befb71581f2e247f969ccc0a0e848d3b0c5ffeb5203",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-420.webp",
           "edge": 420,
-          "width": 354,
+          "width": 357,
           "height": 420,
           "format": "webp",
-          "bytes": 16694,
-          "sha256": "e771899e78e62eb931db68d78a052eacaca501db5f4f0e8654229925a15aa2e0",
-          "alpha": false
+          "bytes": 23634,
+          "sha256": "5452a8f3d42f2e364365044316ca37e225007dd2302bd80b7649fabd9a2b1e79",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-704.avif",
           "edge": 704,
-          "width": 593,
+          "width": 599,
           "height": 704,
           "format": "avif",
-          "bytes": 18130,
-          "sha256": "2e4abf09fef94a9434db838f7fd08315b22ccc3897d9890a584427da4101574d",
-          "alpha": false
+          "bytes": 22681,
+          "sha256": "816eaa6f8c3f3301b89ccc35a41aeb479e1018997bc3b6748cfdc0156d62727e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0299-704.webp",
           "edge": 704,
-          "width": 593,
+          "width": 599,
           "height": 704,
           "format": "webp",
-          "bytes": 36820,
-          "sha256": "668884b68df2be9d80de6442f029dc380bcb6bf15bf363c743be33552ee3e4dc",
-          "alpha": false
+          "bytes": 48504,
+          "sha256": "ba71b42785f65a47644cfe7df9324b3969a27bbffac542faf62b230a40b72279",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0299-781.avif",
-          "edge": 781,
-          "width": 658,
-          "height": 781,
+          "path": "products/gallery/ALE-0299-806.avif",
+          "edge": 806,
+          "width": 686,
+          "height": 806,
           "format": "avif",
-          "bytes": 21766,
-          "sha256": "873210bdd5641fdd9e2961f61c211e99ca807ccc5ddd338398e15d2f1025079a",
-          "alpha": false
+          "bytes": 23951,
+          "sha256": "ca680acf8c8942c2df64448ba07b927f69f176339ef27f465314bc184770c772",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0299-781.webp",
-          "edge": 781,
-          "width": 658,
-          "height": 781,
+          "path": "products/gallery/ALE-0299-806.webp",
+          "edge": 806,
+          "width": 686,
+          "height": 806,
           "format": "webp",
-          "bytes": 44846,
-          "sha256": "457295612f1c953401af6c1a5c6374e9de34b2baeefee756fb6eba751d594761",
-          "alpha": false
+          "bytes": 52960,
+          "sha256": "2befc7c98601c39f737a9166afea3ce79745d0c17ee743a7dc15f10cf69f9b79",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0300",
       "sourceSha256": "e4bcb0e82c987a3324389282969286bb9015214510a59400c14aecc1e144fc74",
       "crop": {
-        "left": 232,
-        "top": 114,
-        "width": 668,
-        "height": 890
+        "left": 216,
+        "top": 98,
+        "width": 702,
+        "height": 885
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0300.png",
+          "sha256": "ba4ef07a20763ce2cbec7b2d59ba124ee2c1fb23c31d47cde5096d7f37ed5b6a",
+          "sourceSha256": "e4bcb0e82c987a3324389282969286bb9015214510a59400c14aecc1e144fc74",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0300.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0300-144.avif",
           "edge": 144,
-          "width": 108,
+          "width": 114,
           "height": 144,
           "format": "avif",
-          "bytes": 1354,
-          "sha256": "f2d7b02d84295f01ac813ee73a86e126d11aa90e9cf472ef6305795cde75e02e",
-          "alpha": false
+          "bytes": 2393,
+          "sha256": "b8008df6721aae47e8a91d7f69e360b4ba06fe2b2cd34e141bf800a8ab143575",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-144.webp",
           "edge": 144,
-          "width": 108,
+          "width": 114,
           "height": 144,
           "format": "webp",
-          "bytes": 2308,
-          "sha256": "00194132a83ad66da09063a3c4b43bc5252fb9ee8d0413d5b479bd0565e5ae39",
-          "alpha": false
+          "bytes": 4616,
+          "sha256": "6b428b98d1022f4333526478b8bea6f2d78fdef76ce9c0cadcd6272f5392ccff",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-280.avif",
           "edge": 280,
-          "width": 210,
+          "width": 222,
           "height": 280,
           "format": "avif",
-          "bytes": 3355,
-          "sha256": "4cf07dc4691ee100a2ca57d63a2a6be22cb428d5d0c56e0e7e75c4c979943269",
-          "alpha": false
+          "bytes": 5315,
+          "sha256": "c1724bdbd52b135db1eec19025d359f5d694da66b15350b76dce5ea6b543e9b6",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-280.webp",
           "edge": 280,
-          "width": 210,
+          "width": 222,
           "height": 280,
           "format": "webp",
-          "bytes": 5898,
-          "sha256": "683e1cd65e6d1c1226f71af3c561f13c1e1f63753cfc541a1785487e57b358e5",
-          "alpha": false
+          "bytes": 10704,
+          "sha256": "b35eb5178d7ddd1839a15e474c05c1a502145d119223c26b1b187df7a74198f5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-420.avif",
           "edge": 420,
-          "width": 315,
+          "width": 333,
           "height": 420,
           "format": "avif",
-          "bytes": 5629,
-          "sha256": "80c8292c275f0c3d36eaa33320f4016813e3f4588ee51e7a5cf25fc6398d6fb7",
-          "alpha": false
+          "bytes": 8249,
+          "sha256": "5eede3853fbceafacc2760d9023361f08496f11d89a72defbf68640a9abae983",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-420.webp",
           "edge": 420,
-          "width": 315,
+          "width": 333,
           "height": 420,
           "format": "webp",
-          "bytes": 10346,
-          "sha256": "4058ecd1dcaf8bda6317276b5c4905545d5bed6568f33082d2a1546d9eccd6e7",
-          "alpha": false
+          "bytes": 17456,
+          "sha256": "b45725582729f2a681424d4115f1f1fca28edd9b4366e6fc351409032c600c4c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-704.avif",
           "edge": 704,
-          "width": 528,
+          "width": 558,
           "height": 704,
           "format": "avif",
-          "bytes": 10140,
-          "sha256": "35d88d10a22eb67e1852f484df215b21957b12ae2d8222770fcbab8a33a198ee",
-          "alpha": false
+          "bytes": 14856,
+          "sha256": "9f82a1dd139f5216ed7639071488e1c76e9a1bde0d89489415f225308c52dd1b",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0300-704.webp",
           "edge": 704,
-          "width": 528,
+          "width": 558,
           "height": 704,
           "format": "webp",
-          "bytes": 20142,
-          "sha256": "f700c10b3df67dfdccbad5e5418b040de30119c4794eb685b338a4b6256d325b",
-          "alpha": false
+          "bytes": 32584,
+          "sha256": "59b1f355a9542a6fc00e41ae0460ef56a76825c13b6cb68ecb613fd4b483b53b",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0300-890.avif",
-          "edge": 890,
-          "width": 668,
-          "height": 890,
+          "path": "products/gallery/ALE-0300-885.avif",
+          "edge": 885,
+          "width": 702,
+          "height": 885,
           "format": "avif",
-          "bytes": 13297,
-          "sha256": "044c20c35033fdc2d7e2b92030165cf85f9f364d78e08da9764ce987b4f7d6be",
-          "alpha": false
+          "bytes": 16053,
+          "sha256": "a206784634d0975e9078824aeb50a70acf58c233c283ae4aa23b3a15f5445131",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0300-890.webp",
-          "edge": 890,
-          "width": 668,
-          "height": 890,
+          "path": "products/gallery/ALE-0300-885.webp",
+          "edge": 885,
+          "width": 702,
+          "height": 885,
           "format": "webp",
-          "bytes": 26766,
-          "sha256": "37740cac2da878ae94582391d0812a465047ba381e77a45f1042545d0fc3c49b",
-          "alpha": false
+          "bytes": 37848,
+          "sha256": "a6f7664f238402c8216101890063a3a5f6934dc0d76e0611152497e2ba68f7dd",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0301",
@@ -35186,355 +35126,373 @@
       "id": "ALE-0302",
       "sourceSha256": "202040896620bcdd5935c7588f7f7f2b06f410baeed7eb87da2c81bfd0ce1118",
       "crop": {
-        "left": 206,
-        "top": 134,
-        "width": 671,
-        "height": 812
+        "left": 191,
+        "top": 118,
+        "width": 702,
+        "height": 844
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask preserves the chromed neck and its bright reflections, dark bottle and printed lettering.",
+        "mask": {
+          "file": "ALE-0302.png",
+          "sha256": "6edd436d6e1f371a0b340603bec40e9e5145b6d138b2f46eadf2c33057413ea8",
+          "sourceSha256": "202040896620bcdd5935c7588f7f7f2b06f410baeed7eb87da2c81bfd0ce1118",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0302.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0302-144.avif",
           "edge": 144,
-          "width": 119,
+          "width": 120,
           "height": 144,
           "format": "avif",
-          "bytes": 1613,
-          "sha256": "e2158f33cfb1109b9ce366cae68f6ef19ff8eb2d081271620d82c12753e58723",
-          "alpha": false
+          "bytes": 3044,
+          "sha256": "7e1d473fb14d45c5c6a068134f94dd5c34f1461649e7a39045fb7e1f4b32246a",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-144.webp",
           "edge": 144,
-          "width": 119,
+          "width": 120,
           "height": 144,
           "format": "webp",
-          "bytes": 2558,
-          "sha256": "12053c91d293080041f38cb975f17dff2022fcdaf12eefd6e37ade6f2407b3de",
-          "alpha": false
+          "bytes": 5044,
+          "sha256": "eeec1e6d29732d164d3cd50b9c89cabc7e4fe822cf9747fd78389e9f80e4a63f",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-280.avif",
           "edge": 280,
-          "width": 231,
+          "width": 233,
           "height": 280,
           "format": "avif",
-          "bytes": 3998,
-          "sha256": "049dfeb59a54e6f170ddc8aecde484f44f11976f059b5fc281fb020da02a102f",
-          "alpha": false
+          "bytes": 6862,
+          "sha256": "c5f6b2d6844b906ab330843b59e28e8edcda0792ac4048e259a371ac7523e7f5",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-280.webp",
           "edge": 280,
-          "width": 231,
+          "width": 233,
           "height": 280,
           "format": "webp",
-          "bytes": 6916,
-          "sha256": "9262a3502bf004f7fe04e21b21076f9388141734f1fb50aa96e77ec4fca1c37e",
-          "alpha": false
+          "bytes": 11712,
+          "sha256": "4b2cbdbe3872d0c05a700235646cf9b48e582461fc0b6da67fa7a905960b5b78",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-420.avif",
           "edge": 420,
-          "width": 347,
+          "width": 349,
           "height": 420,
           "format": "avif",
-          "bytes": 7857,
-          "sha256": "16d9593818baf91d46f0b31ac752a92173c4b41cbb7f2633fb665c8658b3293d",
-          "alpha": false
+          "bytes": 12111,
+          "sha256": "45282d21e88a40b51f3b83e4275defcc3b66c9031c53af56150c012634ac814c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-420.webp",
           "edge": 420,
-          "width": 347,
+          "width": 349,
           "height": 420,
           "format": "webp",
-          "bytes": 13402,
-          "sha256": "c819b6f6fce150d364756c86004549dcb94e41fdfc073a1526bd610728858cef",
-          "alpha": false
+          "bytes": 20808,
+          "sha256": "95ba40c57ea1b8b4d6a455f85358e2aa2350ef128a0f959305462f9beb7d0c7d",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-704.avif",
           "edge": 704,
-          "width": 582,
+          "width": 586,
           "height": 704,
           "format": "avif",
-          "bytes": 18014,
-          "sha256": "5b62dd3605b81e11d8b4067608a2dcead07b31854a76501e85c510a89b18b316",
-          "alpha": false
+          "bytes": 24061,
+          "sha256": "334018cc2a5d7d9136bed96ce686c52c6a1bc5e4c3166df170e2e318480aacb1",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0302-704.webp",
           "edge": 704,
-          "width": 582,
+          "width": 586,
           "height": 704,
           "format": "webp",
-          "bytes": 33150,
-          "sha256": "9b0a6d2b10869ba2ddd80065e689fbae42f72b5df88a28776cd69240a6eb5bea",
-          "alpha": false
+          "bytes": 44716,
+          "sha256": "df32acb8dc246d8e2181da94c0fdbf723014386fe19136455da0f1e026864381",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0302-812.avif",
-          "edge": 812,
-          "width": 671,
-          "height": 812,
+          "path": "products/gallery/ALE-0302-844.avif",
+          "edge": 844,
+          "width": 702,
+          "height": 844,
           "format": "avif",
-          "bytes": 22141,
-          "sha256": "155db4df323964bb901abbc3b9f085b0398ac71b964f7bac35eaa6852a94e48b",
-          "alpha": false
+          "bytes": 25846,
+          "sha256": "d3ef41e3a42c85593360e285a61afa7eb858371639621da159d79bed5d060a4b",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0302-812.webp",
-          "edge": 812,
-          "width": 671,
-          "height": 812,
+          "path": "products/gallery/ALE-0302-844.webp",
+          "edge": 844,
+          "width": 702,
+          "height": 844,
           "format": "webp",
-          "bytes": 42222,
-          "sha256": "bd2f27a3f87aa5b9042f435ce57cd645682b507eaa7ffcfe1e419a411e7b534c",
-          "alpha": false
+          "bytes": 52188,
+          "sha256": "610c530ca2046b9fefad628cca4e1414b34002e26606353fa45875c8fddfe73a",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0303",
       "sourceSha256": "f51bd0e8b9a58ccce6ec842d4bc3c1540751013a96a84b6b5bb10e42d46bae8a",
       "crop": {
-        "left": 293,
-        "top": 121,
-        "width": 494,
-        "height": 855
+        "left": 276,
+        "top": 105,
+        "width": 528,
+        "height": 888
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask preserves the complete bottle, cap and multicolored printed artwork.",
+        "mask": {
+          "file": "ALE-0303.png",
+          "sha256": "d6f2adfa282337b247865c17eae5e62642a8837a4a594c3738eaa633a63565ee",
+          "sourceSha256": "f51bd0e8b9a58ccce6ec842d4bc3c1540751013a96a84b6b5bb10e42d46bae8a",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0303.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0303-144.avif",
           "edge": 144,
-          "width": 83,
+          "width": 86,
           "height": 144,
           "format": "avif",
-          "bytes": 2944,
-          "sha256": "ebb2e5d78e21dd212266afccb9ef7cc81206cc68530fffa29e50a18478ec074c",
-          "alpha": false
+          "bytes": 3962,
+          "sha256": "d78cdb4db1d60bf175188e93aa5540b05e2f822af921e4b5a7031cc2e0899185",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-144.webp",
           "edge": 144,
-          "width": 83,
+          "width": 86,
           "height": 144,
           "format": "webp",
-          "bytes": 4590,
-          "sha256": "a6bcc853321972e1435bf1069fa2a8fafe04e794002a4d2dcce0fd9543f2af57",
-          "alpha": false
+          "bytes": 6740,
+          "sha256": "eb66735262b090d0ecca7f2790b04feac05a2ad4a1a9a46a4c0aa368a03bb089",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-280.avif",
           "edge": 280,
-          "width": 162,
+          "width": 166,
           "height": 280,
           "format": "avif",
-          "bytes": 7778,
-          "sha256": "ec8a58eb673df912b28e915a919924fe3404941719878f3e481a5387fa777af3",
-          "alpha": false
+          "bytes": 9554,
+          "sha256": "75a5d610dfc85d20234e108ff23daf2d9f9b87e5a8fb05f9faffd0c69832d644",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-280.webp",
           "edge": 280,
-          "width": 162,
+          "width": 166,
           "height": 280,
           "format": "webp",
-          "bytes": 15010,
-          "sha256": "4461aee5162808a620c8d982ce9bba4cd3c3aa40b3b8dec50fa71fecba11a5b3",
-          "alpha": false
+          "bytes": 18756,
+          "sha256": "f2a5cdc1e13474affdba229eb81ce08991ace735da1208aa3757ae187e559edf",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-420.avif",
           "edge": 420,
-          "width": 243,
+          "width": 250,
           "height": 420,
           "format": "avif",
-          "bytes": 15423,
-          "sha256": "65cf976dc546eb5a3d18f71ceaa5e584600efdbe5ffda664dc93670b8857829a",
-          "alpha": false
+          "bytes": 17611,
+          "sha256": "971092f6ce84acf0a2f4f6e6ea7d93ac23360353e5d73fb076d784506091fe9e",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-420.webp",
           "edge": 420,
-          "width": 243,
+          "width": 250,
           "height": 420,
           "format": "webp",
-          "bytes": 30916,
-          "sha256": "343a90629db274b437c13fa602e2a09f64312995f591e091869587f0e32e95c4",
-          "alpha": false
+          "bytes": 35624,
+          "sha256": "a463b0591423d3be90dc9ce46b177f3bd830c830fca26f06012ff3d3d16fe760",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-704.avif",
           "edge": 704,
-          "width": 407,
+          "width": 419,
           "height": 704,
           "format": "avif",
-          "bytes": 35240,
-          "sha256": "f5e9b68a0b8061d04438c83e2bfa563d92cf0b4233cd2628a67f1ccea1236cab",
-          "alpha": false
+          "bytes": 37760,
+          "sha256": "e830e11493b747e9e6d6a43f21a6172b292f55484b7b1f0ef95509fd3d5ed4ea",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0303-704.webp",
           "edge": 704,
-          "width": 407,
+          "width": 419,
           "height": 704,
           "format": "webp",
-          "bytes": 76468,
-          "sha256": "37f49b9a010e4899f2858e51d34c076f40ee563b49514ad526411206d449d93a",
-          "alpha": false
+          "bytes": 81820,
+          "sha256": "c42ee35082f8c4e22148aefc85c465d3c80c72881b3caee2062feaf6ef171e98",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0303-855.avif",
-          "edge": 855,
-          "width": 494,
-          "height": 855,
+          "path": "products/gallery/ALE-0303-888.avif",
+          "edge": 888,
+          "width": 528,
+          "height": 888,
           "format": "avif",
-          "bytes": 47531,
-          "sha256": "aa38ef530f6d5fad89582a06e6d6cfdb13cbfc0b3452f9fca320d17d00e0c611",
-          "alpha": false
+          "bytes": 50178,
+          "sha256": "2b5977b1d1e06e2362640f7702cf0bbe2f0f24422fe7ec7c5ed8508262950d31",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0303-855.webp",
-          "edge": 855,
-          "width": 494,
-          "height": 855,
+          "path": "products/gallery/ALE-0303-888.webp",
+          "edge": 888,
+          "width": 528,
+          "height": 888,
           "format": "webp",
-          "bytes": 105520,
-          "sha256": "9c6ea058d16b52173a9ff5275964305a4ce36856952047817f5fcee462726d2e",
-          "alpha": false
+          "bytes": 113640,
+          "sha256": "faf9d654b3280a55774ac0da912ffd28098fa982cbb3db6896fc10c47ac31890",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0304",
       "sourceSha256": "c1429677b32d3c50aea22758a16eb2af6f0e68213cbc32aaf7dcf73bf4895e17",
       "crop": {
-        "left": 284,
-        "top": 106,
-        "width": 513,
-        "height": 853
+        "left": 267,
+        "top": 90,
+        "width": 548,
+        "height": 887
       },
-      "alpha": false,
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "The mask preserves the complete bottle, cap and multicolored printed artwork.",
+        "mask": {
+          "file": "ALE-0304.png",
+          "sha256": "61771ff4b373760c985b68718c6c2a58d175a4bc37447be597bc937e755c8902",
+          "sourceSha256": "c1429677b32d3c50aea22758a16eb2af6f0e68213cbc32aaf7dcf73bf4895e17",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0304.png"
+        }
+      },
       "files": [
         {
           "path": "products/gallery/ALE-0304-144.avif",
           "edge": 144,
-          "width": 87,
+          "width": 89,
           "height": 144,
           "format": "avif",
-          "bytes": 3064,
-          "sha256": "e0332ceea9b6ffcdce1f71772e3e171cbaac1c8cd7e0e268ec12df6d2e213d01",
-          "alpha": false
+          "bytes": 4150,
+          "sha256": "b4e89665ec9e62c20606eee67ad368677c38a0cf4783acd035e5b91a7b7e0508",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-144.webp",
           "edge": 144,
-          "width": 87,
+          "width": 89,
           "height": 144,
           "format": "webp",
-          "bytes": 5126,
-          "sha256": "b4135a1ebb01187a184f4174efc0e9022d80c50404dcf530b359a10954e23f06",
-          "alpha": false
+          "bytes": 7174,
+          "sha256": "cb4557c5dfd0fc30dc3a47e1b105076c0c6aabbcdc2e6c8a492dbdbae8032442",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-280.avif",
           "edge": 280,
-          "width": 168,
+          "width": 173,
           "height": 280,
           "format": "avif",
-          "bytes": 8508,
-          "sha256": "4b4e351eb10ded781a35d37fa487c652321da495b12955e2c5055df97aa94cd6",
-          "alpha": false
+          "bytes": 10052,
+          "sha256": "57c60e6f4f3ef93f7e608001b8af21a5c3c1a86e7da106fbc3b413b62ac759b6",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-280.webp",
           "edge": 280,
-          "width": 168,
+          "width": 173,
           "height": 280,
           "format": "webp",
-          "bytes": 15798,
-          "sha256": "ee75bd5d003e9e2e1cecdee37e70905b5591dd15814f89163fb7783973e86c46",
-          "alpha": false
+          "bytes": 19480,
+          "sha256": "09da7448915cff2d49833a32e0a6acb178ec87103a27d21dd1967b99496d36c3",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-420.avif",
           "edge": 420,
-          "width": 253,
+          "width": 259,
           "height": 420,
           "format": "avif",
-          "bytes": 16854,
-          "sha256": "cec24b0b474afd1bc533760ee7a7fa219a67c63e2c1850f2830670da3aa2ec19",
-          "alpha": false
+          "bytes": 18736,
+          "sha256": "269b534d0987fb5c99e24233ba0c2336d947ac97701ef1276203885a2e41619c",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-420.webp",
           "edge": 420,
-          "width": 253,
+          "width": 259,
           "height": 420,
           "format": "webp",
-          "bytes": 32656,
-          "sha256": "961b74f8089c51d0d8b2049271c96d8e603332ddc679a9bc70c21f2aaed3b46f",
-          "alpha": false
+          "bytes": 36762,
+          "sha256": "7df79603c3955ca35371e7c33099210e10dfacb754e9b03270e571a4ace35d05",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-704.avif",
           "edge": 704,
-          "width": 423,
+          "width": 435,
           "height": 704,
           "format": "avif",
-          "bytes": 33586,
-          "sha256": "63f25eb28dc00a9cccfea43fc0149750e323ee1084d704db3448d323d17b7a5a",
-          "alpha": false
+          "bytes": 37171,
+          "sha256": "4ee783c9107c7ec30247069cb3c42b457b2973b1c813699f9d3ce82ee45898f6",
+          "alpha": true
         },
         {
           "path": "products/gallery/ALE-0304-704.webp",
           "edge": 704,
-          "width": 423,
+          "width": 435,
           "height": 704,
           "format": "webp",
-          "bytes": 70720,
-          "sha256": "59a3829e60e31095bcc0da4afe4e634aeec5289d43bc6cb5bb6bc40fed2bf5ac",
-          "alpha": false
+          "bytes": 78568,
+          "sha256": "91eaaf19d52d08970679ca27ead1316f8dbe64613592b74aa86374226212f566",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0304-853.avif",
-          "edge": 853,
-          "width": 513,
-          "height": 853,
+          "path": "products/gallery/ALE-0304-887.avif",
+          "edge": 887,
+          "width": 548,
+          "height": 887,
           "format": "avif",
-          "bytes": 42264,
-          "sha256": "6d8a9126a2ab4d3b5c852460ee8a998766e3f5f0bc6a871ada990b5099700a90",
-          "alpha": false
+          "bytes": 45263,
+          "sha256": "bbe3568e36adbb438c0ac679555077cab0fa6c644cc02a5160a1fbcbab0c13d7",
+          "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0304-853.webp",
-          "edge": 853,
-          "width": 513,
-          "height": 853,
+          "path": "products/gallery/ALE-0304-887.webp",
+          "edge": 887,
+          "width": 548,
+          "height": 887,
           "format": "webp",
-          "bytes": 90104,
-          "sha256": "40f409dc5788403e0c587709fc9ba02a00aceed9d41f9b2384abe02dbc267691",
-          "alpha": false
+          "bytes": 98868,
+          "sha256": "c8c142616e86119d8fc5380ff624b8ba1f2cabb20aff000e7c0d27697bd034a9",
+          "alpha": true
         }
-      ],
-      "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
-      },
-      "preparation": "catalog-expansion-2026-09-28"
+      ]
     },
     {
       "id": "ALE-0305",

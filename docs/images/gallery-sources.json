@@ -10631,10 +10631,10 @@
       "sourceWidth": 2880,
       "sourceHeight": 2880,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 939,
+        "top": 402,
+        "width": 1006,
+        "height": 2192
       },
       "provenance": {
         "pageUrl": "https://us.afnan.com/products/cherry-bouquet",
@@ -10649,15 +10649,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Femme"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0280.png",
+          "sha256": "030614f96de03eb4d96da18419eca27e06ce9a8f0e0653567eb2fdbf51c26491",
+          "fileId": "1wa1QKfT8KJeFuG7DABOKNoIsOUoxwhHZ",
+          "url": "https://drive.google.com/file/d/1wa1QKfT8KJeFuG7DABOKNoIsOUoxwhHZ/view?usp=drivesdk"
+        },
+        "fileId": "1wa1QKfT8KJeFuG7DABOKNoIsOUoxwhHZ",
+        "driveUrl": "https://drive.google.com/file/d/1wa1QKfT8KJeFuG7DABOKNoIsOUoxwhHZ/view?usp=drivesdk",
+        "cutoutFileId": "1KAl9hKsUt2EGg9oKab4H_wQ7iPiAKSKW",
+        "cutoutUrl": "https://drive.google.com/file/d/1KAl9hKsUt2EGg9oKab4H_wQ7iPiAKSKW/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0280.png",
+          "sha256": "46b6cdb8b63f6ac79e3121f17f3760ff1d44debed9b32418344139f94e8e062d",
+          "sourceSha256": "030614f96de03eb4d96da18419eca27e06ce9a8f0e0653567eb2fdbf51c26491",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0280.png"
+        }
       }
     },
     {
@@ -10670,10 +10687,10 @@
       "sourceWidth": 2000,
       "sourceHeight": 2000,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2000,
-        "height": 2000
+        "left": 632,
+        "top": 284,
+        "width": 739,
+        "height": 1537
       },
       "provenance": {
         "pageUrl": "https://fr.afnan.com/products/historic-sahara",
@@ -10688,15 +10705,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Unisex"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0281.png",
+          "sha256": "d242bb03de3074076eaff38aa491305298b21857344b417e6e9a5128ff198747",
+          "fileId": "158nTmDpjeI1Qtdv3RzA9PAOy1h8E8uGK",
+          "url": "https://drive.google.com/file/d/158nTmDpjeI1Qtdv3RzA9PAOy1h8E8uGK/view?usp=drivesdk"
+        },
+        "fileId": "158nTmDpjeI1Qtdv3RzA9PAOy1h8E8uGK",
+        "driveUrl": "https://drive.google.com/file/d/158nTmDpjeI1Qtdv3RzA9PAOy1h8E8uGK/view?usp=drivesdk",
+        "cutoutFileId": "1KQeJLQ4NGs8RTGLkgPRgdfkZyoFEdq-r",
+        "cutoutUrl": "https://drive.google.com/file/d/1KQeJLQ4NGs8RTGLkgPRgdfkZyoFEdq-r/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0281.png",
+          "sha256": "ef3d321a2e58a7872188ad3ca67f4edf790bd86f974fa2d89628be48cd9b8ed6",
+          "sourceSha256": "d242bb03de3074076eaff38aa491305298b21857344b417e6e9a5128ff198747",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0281.png"
+        }
       }
     },
     {
@@ -10709,10 +10743,10 @@
       "sourceWidth": 2880,
       "sourceHeight": 2880,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 1000,
+        "top": 401,
+        "width": 881,
+        "height": 2168
       },
       "provenance": {
         "pageUrl": "https://us.afnan.com/products/kiaana-angel",
@@ -10727,15 +10761,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Femme"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0282.png",
+          "sha256": "446267add21c094fb8316421d7672c91f9411d16f2f5fd4cd39063a5ab30b9cd",
+          "fileId": "1hhEBi2ocCob2-bm_S2vY7GJj4aFM6bQB",
+          "url": "https://drive.google.com/file/d/1hhEBi2ocCob2-bm_S2vY7GJj4aFM6bQB/view?usp=drivesdk"
+        },
+        "fileId": "1hhEBi2ocCob2-bm_S2vY7GJj4aFM6bQB",
+        "driveUrl": "https://drive.google.com/file/d/1hhEBi2ocCob2-bm_S2vY7GJj4aFM6bQB/view?usp=drivesdk",
+        "cutoutFileId": "1VMnZy3QRjFTOHVtlyWZxo7FKEJMj4KD_",
+        "cutoutUrl": "https://drive.google.com/file/d/1VMnZy3QRjFTOHVtlyWZxo7FKEJMj4KD_/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask retains the bright metallic neck, faceted cap, textured collar and lettering on the original Kiaana bottle.",
+        "mask": {
+          "file": "ALE-0282.png",
+          "sha256": "fc929461b0d4d367a85af6589a85929c0b40590f1a599733bfe3f24c8051637e",
+          "sourceSha256": "446267add21c094fb8316421d7672c91f9411d16f2f5fd4cd39063a5ab30b9cd",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0282.png"
+        }
       }
     },
     {
@@ -10748,10 +10799,10 @@
       "sourceWidth": 2880,
       "sourceHeight": 2880,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 2880,
-        "height": 2880
+        "left": 1000,
+        "top": 401,
+        "width": 881,
+        "height": 2167
       },
       "provenance": {
         "pageUrl": "https://www.de.afnan.com/en/products/kiaana-crush",
@@ -10766,15 +10817,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Femme"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0283.png",
+          "sha256": "05142880308f2394c94163e595004e07367d69f79e97013a03c1e8b497c62f27",
+          "fileId": "16MbEvu55cx1pJOK3c0bMtJS-f8Y80jBC",
+          "url": "https://drive.google.com/file/d/16MbEvu55cx1pJOK3c0bMtJS-f8Y80jBC/view?usp=drivesdk"
+        },
+        "fileId": "16MbEvu55cx1pJOK3c0bMtJS-f8Y80jBC",
+        "driveUrl": "https://drive.google.com/file/d/16MbEvu55cx1pJOK3c0bMtJS-f8Y80jBC/view?usp=drivesdk",
+        "cutoutFileId": "1L6gav_mxnqCz04yak66vZFry82_wxs2I",
+        "cutoutUrl": "https://drive.google.com/file/d/1L6gav_mxnqCz04yak66vZFry82_wxs2I/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask retains the bright metallic neck, faceted cap, textured collar and lettering on the original Kiaana bottle.",
+        "mask": {
+          "file": "ALE-0283.png",
+          "sha256": "13e706a9e0a588a87c4393ce6fd028a0d6ca368dcead8d3c5b644b9371caf484",
+          "sourceSha256": "05142880308f2394c94163e595004e07367d69f79e97013a03c1e8b497c62f27",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0283.png"
+        }
       }
     },
     {
@@ -10787,10 +10855,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 370,
+        "top": 104,
+        "width": 332,
+        "height": 876
       },
       "provenance": {
         "pageUrl": "https://afnan.com/products/modest-deux",
@@ -10805,15 +10873,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Women (official product tags)"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0284.jpg",
+          "sha256": "fb6e725acdb0fb5a4ad5e1f8bf043ecd95af2031e9b727f35c263eb2bc16e669",
+          "fileId": "1kkX7Apf7P17fF9EQ4FWfodu5HNr0vsI8",
+          "url": "https://drive.google.com/file/d/1kkX7Apf7P17fF9EQ4FWfodu5HNr0vsI8/view?usp=drivesdk"
+        },
+        "fileId": "1kkX7Apf7P17fF9EQ4FWfodu5HNr0vsI8",
+        "driveUrl": "https://drive.google.com/file/d/1kkX7Apf7P17fF9EQ4FWfodu5HNr0vsI8/view?usp=drivesdk",
+        "cutoutFileId": "1h8lEVhwatv-jFNre4femvZvGXOvCOUad",
+        "cutoutUrl": "https://drive.google.com/file/d/1h8lEVhwatv-jFNre4femvZvGXOvCOUad/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0284.png",
+          "sha256": "f954a545388301f354a4ebcae37ec342589e4b76d1539632576d1938e1e1acf0",
+          "sourceSha256": "fb6e725acdb0fb5a4ad5e1f8bf043ecd95af2031e9b727f35c263eb2bc16e669",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0284.png"
+        }
       }
     },
     {
@@ -10826,10 +10911,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 288,
+        "top": 151,
+        "width": 506,
+        "height": 811
       },
       "provenance": {
         "pageUrl": "https://afnan.com/products/pure-musk",
@@ -10844,15 +10929,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Femme (official; inventory says Unisex)"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0285.jpg",
+          "sha256": "15e0a4673dc9f0cb3687fa84dc77339af58c137d27462f2906123f0d51165f4f",
+          "fileId": "1_Fwb9VJCxcbW0SEGrhA4QY4zKwnVKQUK",
+          "url": "https://drive.google.com/file/d/1_Fwb9VJCxcbW0SEGrhA4QY4zKwnVKQUK/view?usp=drivesdk"
+        },
+        "fileId": "1_Fwb9VJCxcbW0SEGrhA4QY4zKwnVKQUK",
+        "driveUrl": "https://drive.google.com/file/d/1_Fwb9VJCxcbW0SEGrhA4QY4zKwnVKQUK/view?usp=drivesdk",
+        "cutoutFileId": "1wPfFlChSDtNiZLzai_Ixx8LOW0MHeGwi",
+        "cutoutUrl": "https://drive.google.com/file/d/1wPfFlChSDtNiZLzai_Ixx8LOW0MHeGwi/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0285.png",
+          "sha256": "7f05c5dbbfc4dc483dadbb330d3edbf2ed12d7d357b5b2da49540dcc7bb7f387",
+          "sourceSha256": "15e0a4673dc9f0cb3687fa84dc77339af58c137d27462f2906123f0d51165f4f",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0285.png"
+        }
       }
     },
     {
@@ -10865,10 +10967,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 312,
+        "top": 287,
+        "width": 457,
+        "height": 645
       },
       "provenance": {
         "pageUrl": "https://afnan.com/products/souvenir-desert-rose",
@@ -10883,15 +10985,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Unisex (official; inventory says Mujer)"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0286.jpg",
+          "sha256": "42b5b6587e68c2b65aef8e6ce2f17cdb38c92abb0d261c4098f88060ad9234b2",
+          "fileId": "1eQdjKcJsGxnExTpfmE0IjO11ng6T2eJd",
+          "url": "https://drive.google.com/file/d/1eQdjKcJsGxnExTpfmE0IjO11ng6T2eJd/view?usp=drivesdk"
+        },
+        "fileId": "1eQdjKcJsGxnExTpfmE0IjO11ng6T2eJd",
+        "driveUrl": "https://drive.google.com/file/d/1eQdjKcJsGxnExTpfmE0IjO11ng6T2eJd/view?usp=drivesdk",
+        "cutoutFileId": "1WDIH53Wr7lmSx6d8D92tEjsRoWt6Nbqf",
+        "cutoutUrl": "https://drive.google.com/file/d/1WDIH53Wr7lmSx6d8D92tEjsRoWt6Nbqf/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The source-bound mask preserves the clear dome, its ornament and the complete bottle.",
+        "mask": {
+          "file": "ALE-0286.png",
+          "sha256": "0ca67b4d9c91b54b79e0ed47188189d475bca0984388291eb70369cddb90340b",
+          "sourceSha256": "42b5b6587e68c2b65aef8e6ce2f17cdb38c92abb0d261c4098f88060ad9234b2",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0286.png"
+        }
       }
     },
     {
@@ -10904,10 +11023,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 312,
+        "top": 288,
+        "width": 458,
+        "height": 643
       },
       "provenance": {
         "pageUrl": "https://afnan.com/products/souvenir-floral-bouquet",
@@ -10922,15 +11041,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Femme"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0287.jpg",
+          "sha256": "f723085e34d9782dbaad12f44d0f7a69c54a5bf1c16f0f598e63e4043f91a9f2",
+          "fileId": "1dkorY0vwd2ewlWrJfGArsB7BmrbMOv1x",
+          "url": "https://drive.google.com/file/d/1dkorY0vwd2ewlWrJfGArsB7BmrbMOv1x/view?usp=drivesdk"
+        },
+        "fileId": "1dkorY0vwd2ewlWrJfGArsB7BmrbMOv1x",
+        "driveUrl": "https://drive.google.com/file/d/1dkorY0vwd2ewlWrJfGArsB7BmrbMOv1x/view?usp=drivesdk",
+        "cutoutFileId": "1ZYhUOnXDNS8iY_L1A0Xg-b6utG9PLw_H",
+        "cutoutUrl": "https://drive.google.com/file/d/1ZYhUOnXDNS8iY_L1A0Xg-b6utG9PLw_H/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The source-bound mask preserves the clear dome, its ornament and the complete bottle.",
+        "mask": {
+          "file": "ALE-0287.png",
+          "sha256": "21575cf0e95b0d433c2fe726f257e269b6f26ba6c4977133ef2657797d58b4aa",
+          "sourceSha256": "f723085e34d9782dbaad12f44d0f7a69c54a5bf1c16f0f598e63e4043f91a9f2",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0287.png"
+        }
       }
     },
     {
@@ -10943,10 +11079,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
       "provenance": {
         "pageUrl": "https://afnan.com/products/supremacy-incense",
@@ -10961,15 +11097,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Unisex (official; inventory says Hombre)"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0288.jpg",
+          "sha256": "4af580e242be356b3a674fd16316d8c1ae4182cf921442c6d48abb646f44088b",
+          "fileId": "1opJ3QrCzsrKYfcwkm1wN8C9YreepKGs9",
+          "url": "https://drive.google.com/file/d/1opJ3QrCzsrKYfcwkm1wN8C9YreepKGs9/view?usp=drivesdk"
+        },
+        "fileId": "1opJ3QrCzsrKYfcwkm1wN8C9YreepKGs9",
+        "driveUrl": "https://drive.google.com/file/d/1opJ3QrCzsrKYfcwkm1wN8C9YreepKGs9/view?usp=drivesdk",
+        "cutoutFileId": "1nUFvdAnX97DedzEQqvm1XEZfDhmoCHOP",
+        "cutoutUrl": "https://drive.google.com/file/d/1nUFvdAnX97DedzEQqvm1XEZfDhmoCHOP/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0288.png",
+          "sha256": "0fe4fb7ce2ce1ea9f38f9554d311ffd03bec28875d8e14be2b050043566d9e36",
+          "sourceSha256": "4af580e242be356b3a674fd16316d8c1ae4182cf921442c6d48abb646f44088b",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0288.png"
+        }
       }
     },
     {
@@ -10982,10 +11135,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
       "provenance": {
         "pageUrl": "https://fr.afnan.com/products/supremacy-noir",
@@ -11000,15 +11153,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Homme (official; inventory says Unisex)"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0289.jpg",
+          "sha256": "4413c93e4fae8a7cf8edbacf228037797dac25f90958dfa559697f6a1f82c5b0",
+          "fileId": "1hqbHaeAoNsBo0oCmlMF-Ri_sQeFjjrOF",
+          "url": "https://drive.google.com/file/d/1hqbHaeAoNsBo0oCmlMF-Ri_sQeFjjrOF/view?usp=drivesdk"
+        },
+        "fileId": "1hqbHaeAoNsBo0oCmlMF-Ri_sQeFjjrOF",
+        "driveUrl": "https://drive.google.com/file/d/1hqbHaeAoNsBo0oCmlMF-Ri_sQeFjjrOF/view?usp=drivesdk",
+        "cutoutFileId": "1-pBwA4DtGl_fgHQOOWTTREcL04g1byMp",
+        "cutoutUrl": "https://drive.google.com/file/d/1-pBwA4DtGl_fgHQOOWTTREcL04g1byMp/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0289.png",
+          "sha256": "9f3f99375e21d82e8b12125734132d22dfddf73b16853bcf37da3053fc5390b0",
+          "sourceSha256": "4413c93e4fae8a7cf8edbacf228037797dac25f90958dfa559697f6a1f82c5b0",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0289.png"
+        }
       }
     },
     {
@@ -11021,10 +11191,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1080,
-        "height": 1080
+        "left": 327,
+        "top": 179,
+        "width": 436,
+        "height": 780
       },
       "provenance": {
         "pageUrl": "https://us.afnan.com/products/supremacy-silver",
@@ -11039,15 +11209,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Pour Homme"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0290.jpg",
+          "sha256": "6ff02729cbb5ac96c168a26a19a44f82e7f0d4ec2c6c6c3d2e59729b06e13f57",
+          "fileId": "1R6FpHsTWKfVTJ75eW0uZQtUckc_uigSO",
+          "url": "https://drive.google.com/file/d/1R6FpHsTWKfVTJ75eW0uZQtUckc_uigSO/view?usp=drivesdk"
+        },
+        "fileId": "1R6FpHsTWKfVTJ75eW0uZQtUckc_uigSO",
+        "driveUrl": "https://drive.google.com/file/d/1R6FpHsTWKfVTJ75eW0uZQtUckc_uigSO/view?usp=drivesdk",
+        "cutoutFileId": "113YuH3jiLHYxaNVGgIoqPLefR4t71yrk",
+        "cutoutUrl": "https://drive.google.com/file/d/113YuH3jiLHYxaNVGgIoqPLefR4t71yrk/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask keeps the complete neck, reflective cap and printed bottle face while opening the actual hole in the cap ring.",
+        "mask": {
+          "file": "ALE-0290.png",
+          "sha256": "3ffbf3e0ff8535d4d83be46631c1bb2f16a234daff583373fc30efe130cdd4a2",
+          "sourceSha256": "6ff02729cbb5ac96c168a26a19a44f82e7f0d4ec2c6c6c3d2e59729b06e13f57",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0290.png"
+        }
       }
     },
     {
@@ -11060,10 +11247,10 @@
       "sourceWidth": 1000,
       "sourceHeight": 1000,
       "crop": {
-        "left": 73,
-        "top": 54,
-        "width": 853,
-        "height": 843
+        "left": 57,
+        "top": 37,
+        "width": 887,
+        "height": 875
       },
       "provenance": {
         "pageUrl": "https://www.perfumedirect.com/products/al-haramain-amber-oud-black-edition-eau-de-parfum-unisex-fragrance-spray-100ml",
@@ -11078,15 +11265,32 @@
           "sourceEvidence": "Product page or listing linked above.",
           "audience": "Unisex"
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0291.png",
+          "sha256": "5c3ec30c46ea40cdedb0a8b37dd6a0ee70710df97f487239dc218a18a06cb828",
+          "fileId": "1qx0pt34NyYFMdrcPCM080mcB5uwir_im",
+          "url": "https://drive.google.com/file/d/1qx0pt34NyYFMdrcPCM080mcB5uwir_im/view?usp=drivesdk"
+        },
+        "fileId": "1qx0pt34NyYFMdrcPCM080mcB5uwir_im",
+        "driveUrl": "https://drive.google.com/file/d/1qx0pt34NyYFMdrcPCM080mcB5uwir_im/view?usp=drivesdk",
+        "cutoutFileId": "1f5EafhRZzZYrjGTjWk-gS4upokbVdqMM",
+        "cutoutUrl": "https://drive.google.com/file/d/1f5EafhRZzZYrjGTjWk-gS4upokbVdqMM/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask retains both the complete Black Edition carton and its bottle.",
+        "mask": {
+          "file": "ALE-0291.png",
+          "sha256": "553a7582a23857c73d4ac0359479ea1a88fc3b78542916ebf9dbf4fa09bf853f",
+          "sourceSha256": "5c3ec30c46ea40cdedb0a8b37dd6a0ee70710df97f487239dc218a18a06cb828",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0291.png"
+        }
       }
     },
     {
@@ -11099,10 +11303,10 @@
       "sourceWidth": 1000,
       "sourceHeight": 1000,
       "crop": {
-        "left": 210,
-        "top": 74,
-        "width": 581,
-        "height": 853
+        "left": 263,
+        "top": 58,
+        "width": 519,
+        "height": 881
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/amber-oud-blue-edition-100ml.html",
@@ -11116,15 +11320,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0292.jpg",
+          "sha256": "b9512d00a7ce13f558723f40a9efae28d0c1973b26cee7f7dac7a9ae34af70e6",
+          "fileId": "1YXrk_rGsVraTDysTMvaEkOmtZoVrgUm3",
+          "url": "https://drive.google.com/file/d/1YXrk_rGsVraTDysTMvaEkOmtZoVrgUm3/view?usp=drivesdk"
+        },
+        "fileId": "1YXrk_rGsVraTDysTMvaEkOmtZoVrgUm3",
+        "driveUrl": "https://drive.google.com/file/d/1YXrk_rGsVraTDysTMvaEkOmtZoVrgUm3/view?usp=drivesdk",
+        "cutoutFileId": "19DTxaZw6LHJ3ZLNLlJHX79H7PkRwqPr5",
+        "cutoutUrl": "https://drive.google.com/file/d/19DTxaZw6LHJ3ZLNLlJHX79H7PkRwqPr5/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0292.png",
+          "sha256": "7656d88d1acfc8f33f57f1e8487b856a6926e8431fba183b653107bd31c6b4e6",
+          "sourceSha256": "b9512d00a7ce13f558723f40a9efae28d0c1973b26cee7f7dac7a9ae34af70e6",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0292.png"
+        }
       }
     },
     {
@@ -11189,10 +11410,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 297,
-        "top": 94,
-        "width": 487,
-        "height": 900
+        "left": 281,
+        "top": 80,
+        "width": 518,
+        "height": 921
       },
       "provenance": {
         "pageUrl": "https://us.alharamainperfumes.com/en/haramain-amber-oud-gold-dubai-edition-100ml-extrait-de-parfum.html",
@@ -11202,15 +11423,32 @@
         "usagePermission": "No explicit image reuse license or permission was stated on the source page; acquisition records provenance and does not establish reuse rights.",
         "sourceTitle": "Haramain Amber Oud Gold Dubai Edition 100ml Extrait de Parfum",
         "sourceAttributes": "Manufacturer page identifies 100 ml Extrait de Parfum; package image reads GOLD 999.9 DUBAI EDITION and EXTRAIT DE PARFUM 100ML.",
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0294.jpg",
+          "sha256": "fe0d3646caf6a9c04924bb74f400a592e939c4344f92a8d2596dcb87dbe160f3",
+          "fileId": "1UgXjLvxvae-N61rfPrjjwx1F3qdCXRP8",
+          "url": "https://drive.google.com/file/d/1UgXjLvxvae-N61rfPrjjwx1F3qdCXRP8/view?usp=drivesdk"
+        },
+        "fileId": "1UgXjLvxvae-N61rfPrjjwx1F3qdCXRP8",
+        "driveUrl": "https://drive.google.com/file/d/1UgXjLvxvae-N61rfPrjjwx1F3qdCXRP8/view?usp=drivesdk",
+        "cutoutFileId": "183-E4GVTiUyIMDDvePNaWIolhq8WBwBk",
+        "cutoutUrl": "https://drive.google.com/file/d/183-E4GVTiUyIMDDvePNaWIolhq8WBwBk/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/priority/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask protects the gold face, embossed lettering, bright horizontal stripe, crescent and glass base.",
+        "mask": {
+          "file": "ALE-0294.png",
+          "sha256": "7d83aa4406b55018f1968e190349585e61e8af42d471cb01b062bb87e55b1047",
+          "sourceSha256": "fe0d3646caf6a9c04924bb74f400a592e939c4344f92a8d2596dcb87dbe160f3",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0294.png"
+        }
       }
     },
     {
@@ -11223,10 +11461,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 306,
-        "top": 125,
-        "width": 476,
-        "height": 817
+        "left": 320,
+        "top": 139,
+        "width": 473,
+        "height": 811
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-amber-oud-private-edition-100ml.html",
@@ -11240,15 +11478,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0295.jpg",
+          "sha256": "8835153bb9d32090739092ccfd55a7e53446396599623d59cd02c16cfe1cb1c5",
+          "fileId": "1kF6BCYZ-8j5fPaJjm1W2T2Vop4lz2Ov_",
+          "url": "https://drive.google.com/file/d/1kF6BCYZ-8j5fPaJjm1W2T2Vop4lz2Ov_/view?usp=drivesdk"
+        },
+        "fileId": "1kF6BCYZ-8j5fPaJjm1W2T2Vop4lz2Ov_",
+        "driveUrl": "https://drive.google.com/file/d/1kF6BCYZ-8j5fPaJjm1W2T2Vop4lz2Ov_/view?usp=drivesdk",
+        "cutoutFileId": "1cpVYH53cf1ZyUTR7NVO6RaOewEjENr2m",
+        "cutoutUrl": "https://drive.google.com/file/d/1cpVYH53cf1ZyUTR7NVO6RaOewEjENr2m/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask retains the black front, label, liquid and clear glass along the base.",
+        "mask": {
+          "file": "ALE-0295.png",
+          "sha256": "2e1e2671a72f1ad6497c36158122e34c9bcb8fc47bedc2c1797f1a5e6a7fd724",
+          "sourceSha256": "8835153bb9d32090739092ccfd55a7e53446396599623d59cd02c16cfe1cb1c5",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0295.png"
+        }
       }
     },
     {
@@ -11261,10 +11516,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 268,
-        "top": 92,
-        "width": 541,
-        "height": 907
+        "left": 272,
+        "top": 75,
+        "width": 550,
+        "height": 932
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-amber-oud-ruby-edition-60ml.html",
@@ -11278,15 +11533,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0296.jpg",
+          "sha256": "e9b11a8992870bc97436bc03432ec9fe12732b3732cd9698adb11a24c972dadd",
+          "fileId": "1P-ZNX8eoLa7sJVrZ2B0oplAxyG_sa_T2",
+          "url": "https://drive.google.com/file/d/1P-ZNX8eoLa7sJVrZ2B0oplAxyG_sa_T2/view?usp=drivesdk"
+        },
+        "fileId": "1P-ZNX8eoLa7sJVrZ2B0oplAxyG_sa_T2",
+        "driveUrl": "https://drive.google.com/file/d/1P-ZNX8eoLa7sJVrZ2B0oplAxyG_sa_T2/view?usp=drivesdk",
+        "cutoutFileId": "1xy_B7ixvm_w-jv5KItEsmrwOAxH12vT-",
+        "cutoutUrl": "https://drive.google.com/file/d/1xy_B7ixvm_w-jv5KItEsmrwOAxH12vT-/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0296.png",
+          "sha256": "13923d223a995e5d98c3771078cf640b92711699a5f012913a8b6cb6e2ecb11f",
+          "sourceSha256": "e9b11a8992870bc97436bc03432ec9fe12732b3732cd9698adb11a24c972dadd",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0296.png"
+        }
       }
     },
     {
@@ -11299,10 +11571,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 213,
-        "top": 58,
-        "width": 645,
-        "height": 949
+        "left": 270,
+        "top": 40,
+        "width": 578,
+        "height": 982
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-amber-oud-ultra-violet-60ml.html",
@@ -11316,15 +11588,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0297.jpg",
+          "sha256": "98d4969b23cca723ff425b01412ffdba3c090de12d67500fe8578f3c219c3267",
+          "fileId": "1GOZGdyPq9-kPhoqrygZKXrYWbQ3k1AZO",
+          "url": "https://drive.google.com/file/d/1GOZGdyPq9-kPhoqrygZKXrYWbQ3k1AZO/view?usp=drivesdk"
+        },
+        "fileId": "1GOZGdyPq9-kPhoqrygZKXrYWbQ3k1AZO",
+        "driveUrl": "https://drive.google.com/file/d/1GOZGdyPq9-kPhoqrygZKXrYWbQ3k1AZO/view?usp=drivesdk",
+        "cutoutFileId": "16J247MAATaJkqWxgDfsA-__sXncXNzUc",
+        "cutoutUrl": "https://drive.google.com/file/d/16J247MAATaJkqWxgDfsA-__sXncXNzUc/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0297.png",
+          "sha256": "c139c2cb07039ca58cde8dd4deb28d0d59fecf24b8c59e140c7aa94e8908b132",
+          "sourceSha256": "98d4969b23cca723ff425b01412ffdba3c090de12d67500fe8578f3c219c3267",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0297.png"
+        }
       }
     },
     {
@@ -11337,10 +11626,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 185,
-        "top": 51,
-        "width": 662,
-        "height": 970
+        "left": 245,
+        "top": 33,
+        "width": 593,
+        "height": 1005
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/amber-oud-white-edition-100ml.html",
@@ -11354,15 +11643,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0298.jpeg",
+          "sha256": "a8c0ba726453c660f8e435cd496c9312002cad41431619f51849259aa58ce9c6",
+          "fileId": "1gH_gQbtKGebnGF8BGAz8vh5ez0Yy3aMq",
+          "url": "https://drive.google.com/file/d/1gH_gQbtKGebnGF8BGAz8vh5ez0Yy3aMq/view?usp=drivesdk"
+        },
+        "fileId": "1gH_gQbtKGebnGF8BGAz8vh5ez0Yy3aMq",
+        "driveUrl": "https://drive.google.com/file/d/1gH_gQbtKGebnGF8BGAz8vh5ez0Yy3aMq/view?usp=drivesdk",
+        "cutoutFileId": "14f9fk5ZDjUr30OjpkaK-Wq1Y04OTL8sV",
+        "cutoutUrl": "https://drive.google.com/file/d/14f9fk5ZDjUr30OjpkaK-Wq1Y04OTL8sV/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0298.png",
+          "sha256": "2b8b63c5d363733dccb710599888652ac2f3cfa0394c11d694469496032d0b8f",
+          "sourceSha256": "a8c0ba726453c660f8e435cd496c9312002cad41431619f51849259aa58ce9c6",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0298.png"
+        }
       }
     },
     {
@@ -11375,10 +11681,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 212,
-        "top": 152,
-        "width": 658,
-        "height": 781
+        "left": 198,
+        "top": 138,
+        "width": 686,
+        "height": 806
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-l-aventure-grapefruit-spray.html",
@@ -11392,15 +11698,32 @@
           "concentration": "Extrait de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0299.jpg",
+          "sha256": "8462530198f0a650ff20ffc51ed6d62bd99b63e3afce5d5065b781aba6f488f3",
+          "fileId": "113QiqI3beW97oiaM6Dp2Zt1kH14Zx96W",
+          "url": "https://drive.google.com/file/d/113QiqI3beW97oiaM6Dp2Zt1kH14Zx96W/view?usp=drivesdk"
+        },
+        "fileId": "113QiqI3beW97oiaM6Dp2Zt1kH14Zx96W",
+        "driveUrl": "https://drive.google.com/file/d/113QiqI3beW97oiaM6Dp2Zt1kH14Zx96W/view?usp=drivesdk",
+        "cutoutFileId": "1B2esEC8MzGWHYxV7xswG97y3em_iwWxU",
+        "cutoutUrl": "https://drive.google.com/file/d/1B2esEC8MzGWHYxV7xswG97y3em_iwWxU/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0299.png",
+          "sha256": "dd905e78ec349cb69c487e31715032ecfb1e75079c0432cdf9880041554a0d85",
+          "sourceSha256": "8462530198f0a650ff20ffc51ed6d62bd99b63e3afce5d5065b781aba6f488f3",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0299.png"
+        }
       }
     },
     {
@@ -11413,10 +11736,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 232,
-        "top": 114,
-        "width": 668,
-        "height": 890
+        "left": 216,
+        "top": 98,
+        "width": 702,
+        "height": 885
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/laventure-knight.html",
@@ -11430,15 +11753,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0300.jpg",
+          "sha256": "e4bcb0e82c987a3324389282969286bb9015214510a59400c14aecc1e144fc74",
+          "fileId": "17qSvLsZ54zCCGqPGUXzEcUH0ZHxUojfC",
+          "url": "https://drive.google.com/file/d/17qSvLsZ54zCCGqPGUXzEcUH0ZHxUojfC/view?usp=drivesdk"
+        },
+        "fileId": "17qSvLsZ54zCCGqPGUXzEcUH0ZHxUojfC",
+        "driveUrl": "https://drive.google.com/file/d/17qSvLsZ54zCCGqPGUXzEcUH0ZHxUojfC/view?usp=drivesdk",
+        "cutoutFileId": "10rdixw6b24Et-Tq6QfO94pJXfKhrmqzG",
+        "cutoutUrl": "https://drive.google.com/file/d/10rdixw6b24Et-Tq6QfO94pJXfKhrmqzG/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask removes the studio surround and shadow, preserving the full cap, bottle silhouette, label and photographed finish.",
+        "mask": {
+          "file": "ALE-0300.png",
+          "sha256": "ba4ef07a20763ce2cbec7b2d59ba124ee2c1fb23c31d47cde5096d7f37ed5b6a",
+          "sourceSha256": "e4bcb0e82c987a3324389282969286bb9015214510a59400c14aecc1e144fc74",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0300.png"
+        }
       }
     },
     {
@@ -11502,10 +11842,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 206,
-        "top": 134,
-        "width": 671,
-        "height": 812
+        "left": 191,
+        "top": 118,
+        "width": 702,
+        "height": 844
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-detour-noir-exclusif-100ml-eau-de-parfum.html",
@@ -11519,15 +11859,32 @@
           "concentration": "Eau de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0302.jpg",
+          "sha256": "202040896620bcdd5935c7588f7f7f2b06f410baeed7eb87da2c81bfd0ce1118",
+          "fileId": "1WE6O_VIu4xQT15DlPLWWMm51VrQd-zl9",
+          "url": "https://drive.google.com/file/d/1WE6O_VIu4xQT15DlPLWWMm51VrQd-zl9/view?usp=drivesdk"
+        },
+        "fileId": "1WE6O_VIu4xQT15DlPLWWMm51VrQd-zl9",
+        "driveUrl": "https://drive.google.com/file/d/1WE6O_VIu4xQT15DlPLWWMm51VrQd-zl9/view?usp=drivesdk",
+        "cutoutFileId": "18IhRR8EcHGHW_SHTqpcfEd0o4z_OlBuy",
+        "cutoutUrl": "https://drive.google.com/file/d/18IhRR8EcHGHW_SHTqpcfEd0o4z_OlBuy/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask preserves the chromed neck and its bright reflections, dark bottle and printed lettering.",
+        "mask": {
+          "file": "ALE-0302.png",
+          "sha256": "6edd436d6e1f371a0b340603bec40e9e5145b6d138b2f46eadf2c33057413ea8",
+          "sourceSha256": "202040896620bcdd5935c7588f7f7f2b06f410baeed7eb87da2c81bfd0ce1118",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0302.png"
+        }
       }
     },
     {
@@ -11540,10 +11897,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 293,
-        "top": 121,
-        "width": 494,
-        "height": 855
+        "left": 276,
+        "top": 105,
+        "width": 528,
+        "height": 888
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-green-dubai-100ml-extrait-de-parfum.html",
@@ -11557,15 +11914,32 @@
           "concentration": "Extrait de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0303.jpg",
+          "sha256": "f51bd0e8b9a58ccce6ec842d4bc3c1540751013a96a84b6b5bb10e42d46bae8a",
+          "fileId": "150Mfzd3wE8iUAiAWqyQbTltGCb8kvQUP",
+          "url": "https://drive.google.com/file/d/150Mfzd3wE8iUAiAWqyQbTltGCb8kvQUP/view?usp=drivesdk"
+        },
+        "fileId": "150Mfzd3wE8iUAiAWqyQbTltGCb8kvQUP",
+        "driveUrl": "https://drive.google.com/file/d/150Mfzd3wE8iUAiAWqyQbTltGCb8kvQUP/view?usp=drivesdk",
+        "cutoutFileId": "1jbzsTfTtwbNo_JHxqFrcnDdQu_HRPMfs",
+        "cutoutUrl": "https://drive.google.com/file/d/1jbzsTfTtwbNo_JHxqFrcnDdQu_HRPMfs/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask preserves the complete bottle, cap and multicolored printed artwork.",
+        "mask": {
+          "file": "ALE-0303.png",
+          "sha256": "d6f2adfa282337b247865c17eae5e62642a8837a4a594c3738eaa633a63565ee",
+          "sourceSha256": "f51bd0e8b9a58ccce6ec842d4bc3c1540751013a96a84b6b5bb10e42d46bae8a",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0303.png"
+        }
       }
     },
     {
@@ -11578,10 +11952,10 @@
       "sourceWidth": 1080,
       "sourceHeight": 1080,
       "crop": {
-        "left": 284,
-        "top": 106,
-        "width": 513,
-        "height": 853
+        "left": 267,
+        "top": 90,
+        "width": 548,
+        "height": 887
       },
       "provenance": {
         "pageUrl": "https://shop.alharamainperfumes.com/eu/haramain-miracle-dubai-100ml-extrait-de-parfum.html",
@@ -11595,15 +11969,32 @@
           "concentration": "Extrait de Parfum",
           "sourceEvidence": "Product page or listing linked above."
         },
-        "decision": "accepted"
+        "decision": "accepted",
+        "originalDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/brands_a/originals/ALE-0304.jpg",
+          "sha256": "c1429677b32d3c50aea22758a16eb2af6f0e68213cbc32aaf7dcf73bf4895e17",
+          "fileId": "1EjNNn9Nqkn4XErV7dc_YrtIKYZ1UTItN",
+          "url": "https://drive.google.com/file/d/1EjNNn9Nqkn4XErV7dc_YrtIKYZ1UTItN/view?usp=drivesdk"
+        },
+        "fileId": "1EjNNn9Nqkn4XErV7dc_YrtIKYZ1UTItN",
+        "driveUrl": "https://drive.google.com/file/d/1EjNNn9Nqkn4XErV7dc_YrtIKYZ1UTItN/view?usp=drivesdk",
+        "cutoutFileId": "19wrHnMd4UkuehhaYN_JhPauR6cL7J5sa",
+        "cutoutUrl": "https://drive.google.com/file/d/19wrHnMd4UkuehhaYN_JhPauR6cL7J5sa/view?usp=drivesdk"
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-09-28 fuentes catalogo ampliado/brands_a/acquisitions.json",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/review.json",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+        "kind": "mask",
+        "reason": "The mask preserves the complete bottle, cap and multicolored printed artwork.",
+        "mask": {
+          "file": "ALE-0304.png",
+          "sha256": "61771ff4b373760c985b68718c6c2a58d175a4bc37447be597bc937e755c8902",
+          "sourceSha256": "c1429677b32d3c50aea22758a16eb2af6f0e68213cbc32aaf7dcf73bf4895e17",
+          "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0304.png"
+        }
       }
     },
     {
