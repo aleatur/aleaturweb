@@ -32512,6 +32512,143 @@
       ]
     },
     {
+      "id": "ALE-0409",
+      "sourceSha256": "7656ccad63d2498d12a9177244734a46a3f4bb2e310471b39df797d7814089ec",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 680,
+        "height": 1246
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0409-144.avif",
+          "edge": 144,
+          "width": 79,
+          "height": 144,
+          "format": "avif",
+          "bytes": 2542,
+          "sha256": "6c3a88bff72c0bc2c2da7b5a5b15638d2eb772670f7d58679b328cc7bb0db668",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-144.webp",
+          "edge": 144,
+          "width": 79,
+          "height": 144,
+          "format": "webp",
+          "bytes": 4564,
+          "sha256": "2f4fb6873ed87946a62c4bc07ee1275b84de0403e2bae37c094225380c678cd5",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-280.avif",
+          "edge": 280,
+          "width": 153,
+          "height": 280,
+          "format": "avif",
+          "bytes": 7043,
+          "sha256": "d88428c1d038c708150b6d90f89f2f51dd0164aa53189d44e5ee49a29d4250d2",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-280.webp",
+          "edge": 280,
+          "width": 153,
+          "height": 280,
+          "format": "webp",
+          "bytes": 13632,
+          "sha256": "82c0ff3a1d3ca1c10c7274df5227ce6f22fc0c3bc2d3c8eb0f5d0be2a0a2a916",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-420.avif",
+          "edge": 420,
+          "width": 229,
+          "height": 420,
+          "format": "avif",
+          "bytes": 13376,
+          "sha256": "77622f837a66f37c315a8470934845bdbaf66060bd680ef73b30b6335d56a2fb",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-420.webp",
+          "edge": 420,
+          "width": 229,
+          "height": 420,
+          "format": "webp",
+          "bytes": 27178,
+          "sha256": "883bc1cb2f708e38914bfcc5415d945ae4bd55909135f7c84887a355cdd0b3cd",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-704.avif",
+          "edge": 704,
+          "width": 384,
+          "height": 704,
+          "format": "avif",
+          "bytes": 28319,
+          "sha256": "87276b1921a57ef5dca37f7ff3657b066766e06691bf5727a16a4a1c4f7d44f3",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-704.webp",
+          "edge": 704,
+          "width": 384,
+          "height": 704,
+          "format": "webp",
+          "bytes": 59522,
+          "sha256": "2d410c4dedf20c478628a88fc14046b4af369578e4389538499280f464647197",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-1056.avif",
+          "edge": 1056,
+          "width": 576,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 48553,
+          "sha256": "bbc386867438e4e0ca78ed622e727977d2dbdc8d1a459495f946ba70a9260a53",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-1056.webp",
+          "edge": 1056,
+          "width": 576,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 111450,
+          "sha256": "002de2f887540a8a44155e630dcf0350b8c27dc582cf827be1b1297ab2c20180",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-1200.avif",
+          "edge": 1200,
+          "width": 655,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 57236,
+          "sha256": "b5aaa98ed0f44442a117c9c86611ff14a0f05f9f81a7e43b33fe1331c672df31",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0409-1200.webp",
+          "edge": 1200,
+          "width": 655,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 132146,
+          "sha256": "77854738af278e0d7047893b22680648e4d881437f34b5c05ffeea0d56b2f7f8",
+          "alpha": true
+        }
+      ]
+    },
+    {
       "id": "ALE-0410",
       "sourceSha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
       "crop": {
@@ -32921,6 +33058,417 @@
       ]
     },
     {
+      "id": "ALE-0470",
+      "sourceSha256": "060de3ed5003b128b05c5634807005b3d82a47e8264676a3f1036c304061c690",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 574,
+        "height": 1492
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0470-144.avif",
+          "edge": 144,
+          "width": 55,
+          "height": 144,
+          "format": "avif",
+          "bytes": 1910,
+          "sha256": "226de3ca8c6790eda33ca83efadd92d5bbf5581d20d6c60bdc95f1e215644d2d",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-144.webp",
+          "edge": 144,
+          "width": 55,
+          "height": 144,
+          "format": "webp",
+          "bytes": 2998,
+          "sha256": "343aae0f7a70b94f01bcda8c881aa07db59f9b350dfd7edec844d54221509faa",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-280.avif",
+          "edge": 280,
+          "width": 108,
+          "height": 280,
+          "format": "avif",
+          "bytes": 4556,
+          "sha256": "c7e7a677e8b92920b523d669ae8cbf0dbc0ba575afcaa785e30ff2e846d1c6a0",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-280.webp",
+          "edge": 280,
+          "width": 108,
+          "height": 280,
+          "format": "webp",
+          "bytes": 7800,
+          "sha256": "594b4aee3ec69bdc7fdc2eec016a422e1db0137c81af8f6349f8c776d6e49404",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-420.avif",
+          "edge": 420,
+          "width": 162,
+          "height": 420,
+          "format": "avif",
+          "bytes": 7857,
+          "sha256": "8279413ce7f3823988e2b15ce3ff9c50f0c0c39f1b541b6109ff3a36b9a114bd",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-420.webp",
+          "edge": 420,
+          "width": 162,
+          "height": 420,
+          "format": "webp",
+          "bytes": 13918,
+          "sha256": "3861e66a236950922497b6109011f912f6a9ccb0506f91500bd9cc008fc5723c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-704.avif",
+          "edge": 704,
+          "width": 271,
+          "height": 704,
+          "format": "avif",
+          "bytes": 14822,
+          "sha256": "a32f8fbbc71b3f62b182ef5cbb44f7c665f4b00980c6fc736087ae46bb194c39",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-704.webp",
+          "edge": 704,
+          "width": 271,
+          "height": 704,
+          "format": "webp",
+          "bytes": 28214,
+          "sha256": "17632cc86d0c8f297e2e7df20fb1cfcc9bca2197dfaffe7d0aaafa864ef04cb4",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-1056.avif",
+          "edge": 1056,
+          "width": 406,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 25614,
+          "sha256": "340f3b66e64725e7f088521b78884e03866b08f2b258dbe481bb61db78b7fa7a",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-1056.webp",
+          "edge": 1056,
+          "width": 406,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 50002,
+          "sha256": "681bbacced0fba0585ec8c049bb313f2bc79498fc7421ae0bf392e6f09ff930f",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-1200.avif",
+          "edge": 1200,
+          "width": 462,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 29959,
+          "sha256": "c165eea380901a124cf3b55e90fba2ee560cef671662b43d90c35051d66fef77",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0470-1200.webp",
+          "edge": 1200,
+          "width": 462,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 60130,
+          "sha256": "0807e44dc81c83ecee284bed91f53c5358900b676931c3e263a60f44834db851",
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "ALE-0477",
+      "sourceSha256": "5b4e59601de8e006ef0582f497023634ef95580f571eb7cfc720f84b44eb4bbf",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 547,
+        "height": 1366
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0477-144.avif",
+          "edge": 144,
+          "width": 58,
+          "height": 144,
+          "format": "avif",
+          "bytes": 1972,
+          "sha256": "9435bb8ddc4da447bfce440cd8e084cbdfb04dc75b9fa8cf331f1d46de3fa803",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-144.webp",
+          "edge": 144,
+          "width": 58,
+          "height": 144,
+          "format": "webp",
+          "bytes": 3366,
+          "sha256": "8ab8d2909a334b82f2c2992ef4d452b0a7871c45bca3c6356a20f7cfde794a4a",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-280.avif",
+          "edge": 280,
+          "width": 112,
+          "height": 280,
+          "format": "avif",
+          "bytes": 3797,
+          "sha256": "23c039cf60c15dced1d51bbfdee8eed7bbaa36311331c9394ad69debd403778d",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-280.webp",
+          "edge": 280,
+          "width": 112,
+          "height": 280,
+          "format": "webp",
+          "bytes": 7564,
+          "sha256": "086de4bcc7f293fc4556793ccc3229ba7ebe28f1752344b5f7e8324d7910b67d",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-420.avif",
+          "edge": 420,
+          "width": 168,
+          "height": 420,
+          "format": "avif",
+          "bytes": 6474,
+          "sha256": "f03b5142d6d927e9f4d4993f04605b368b1bb080b073132b8846ce0b8fb2eb91",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-420.webp",
+          "edge": 420,
+          "width": 168,
+          "height": 420,
+          "format": "webp",
+          "bytes": 12762,
+          "sha256": "473685f2524618c0cb6aa3cea6b848b6482318308b1c930e66622f2956b1d269",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-704.avif",
+          "edge": 704,
+          "width": 282,
+          "height": 704,
+          "format": "avif",
+          "bytes": 12688,
+          "sha256": "366c7a7021bbdc7e8eef663affcdb3efb261f38a1e378d37d68ee5242013c524",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-704.webp",
+          "edge": 704,
+          "width": 282,
+          "height": 704,
+          "format": "webp",
+          "bytes": 24478,
+          "sha256": "e21a9c267e2ed0eeecaa0d7d93cd66a585590c59e4f732076895e2a297b2be77",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-1056.avif",
+          "edge": 1056,
+          "width": 423,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 19775,
+          "sha256": "43d83358e7fe455ed479661240c3d4b304674ed864ed8dacd00e75dd2eae8ea0",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-1056.webp",
+          "edge": 1056,
+          "width": 423,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 39724,
+          "sha256": "81595a233cfcb087e494c3d243e8991e5d1666d9b6405179da1cae9c2644f575",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-1200.avif",
+          "edge": 1200,
+          "width": 481,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 23455,
+          "sha256": "e200113262e17e32ec84a21272a43835b904691e54be79e6f6879f24c16976fa",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0477-1200.webp",
+          "edge": 1200,
+          "width": 481,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 46982,
+          "sha256": "50c6efbdab93a2d81a4fdd111aa94619136052aece6b794ef1aab203a5dd432d",
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "ALE-0491",
+      "sourceSha256": "9d169783ec22ef675a397d254973f6df42defea4007f169dc3bd39f7c4b24f34",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 836,
+        "height": 1557
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0491-144.avif",
+          "edge": 144,
+          "width": 77,
+          "height": 144,
+          "format": "avif",
+          "bytes": 2614,
+          "sha256": "3627f437dbd6492a8131dbd04ba270e19a5a417b8cb72a6994ae4ef125c5d0a7",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-144.webp",
+          "edge": 144,
+          "width": 77,
+          "height": 144,
+          "format": "webp",
+          "bytes": 4542,
+          "sha256": "60c5a062d1d60fa55d4180d941ce54cd571e815180307609e2efc6232714e54f",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-280.avif",
+          "edge": 280,
+          "width": 150,
+          "height": 280,
+          "format": "avif",
+          "bytes": 5682,
+          "sha256": "4e159a1fcfb253523a2ae09cde4f2ddf09ac296d324be68fc0bf8d52e70bd621",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-280.webp",
+          "edge": 280,
+          "width": 150,
+          "height": 280,
+          "format": "webp",
+          "bytes": 10298,
+          "sha256": "90f2517c6491e40584907cf521590bb9ecdba1b7f9a3bf0f5ff94cce0d3eed0b",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-420.avif",
+          "edge": 420,
+          "width": 226,
+          "height": 420,
+          "format": "avif",
+          "bytes": 9654,
+          "sha256": "4b6b8e49008631c920801b6cf530671e869879a6eb463ed308c830b38b355354",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-420.webp",
+          "edge": 420,
+          "width": 226,
+          "height": 420,
+          "format": "webp",
+          "bytes": 17246,
+          "sha256": "092e360bfc88a6928575ed73854a8b83aece123e3d28a4a6f03696f8535e758b",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-704.avif",
+          "edge": 704,
+          "width": 378,
+          "height": 704,
+          "format": "avif",
+          "bytes": 18094,
+          "sha256": "9395ad8949979505af5b9c2b13078de65d0753fb9bad4110adb15237cbf184cb",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-704.webp",
+          "edge": 704,
+          "width": 378,
+          "height": 704,
+          "format": "webp",
+          "bytes": 33066,
+          "sha256": "1e15f0870147e3bb1a4a2bc9c6cdc3164ef33abd490b60619d6ca2675e49c984",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-1056.avif",
+          "edge": 1056,
+          "width": 567,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 28064,
+          "sha256": "7724d99bfdb633e4e6d302ad33af615eb56bc87f95b546bff49b55896dd77f50",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-1056.webp",
+          "edge": 1056,
+          "width": 567,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 54978,
+          "sha256": "b080e21655448b893afa8cecc08706ffacc4ad90a332c72e38ea9127178bc197",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-1200.avif",
+          "edge": 1200,
+          "width": 644,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 33472,
+          "sha256": "13be8852fc99d2469b290cf6fca298038bb499ce2dc523c18c961d78d191d3e7",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0491-1200.webp",
+          "edge": 1200,
+          "width": 644,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 64604,
+          "sha256": "8a09edf87bc2de476fa2859c1c515d0172daad813c6d2649ec271454411dff3b",
+          "alpha": true
+        }
+      ]
+    },
+    {
       "id": "ALE-0513",
       "sourceSha256": "4c7e1fa8952859bc05a487f813c9e9f0644d8218003a5562d1795d64cf48f218",
       "crop": {
@@ -33059,6 +33607,417 @@
           "format": "webp",
           "bytes": 75106,
           "sha256": "8203d81e3f7af299d534765f538534226605b5b1b5b212e6d60c94bf75a76a37",
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "ALE-0523",
+      "sourceSha256": "9e9521959c40066ce9f2ef5f817f9106f2248fce376f22c23b23acad49aaf5ee",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 767,
+        "height": 1598
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0523-144.avif",
+          "edge": 144,
+          "width": 69,
+          "height": 144,
+          "format": "avif",
+          "bytes": 2144,
+          "sha256": "43ef99b864f77ddff97f797c4f94305a5ffed2a5ee6e5ac463bbf1151c49f71b",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-144.webp",
+          "edge": 144,
+          "width": 69,
+          "height": 144,
+          "format": "webp",
+          "bytes": 3710,
+          "sha256": "89599f7337b03515ca78a08957396f855545d7979fd41a50410c0ff03c74f52b",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-280.avif",
+          "edge": 280,
+          "width": 134,
+          "height": 280,
+          "format": "avif",
+          "bytes": 4890,
+          "sha256": "55214c1cce423cba2ff2767752cfb830f1085824b84d446a7906e875ca832828",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-280.webp",
+          "edge": 280,
+          "width": 134,
+          "height": 280,
+          "format": "webp",
+          "bytes": 10262,
+          "sha256": "3b108396c53d92b65cee1a5a3138d8101903ac0f856b3faace3bd07428df950d",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-420.avif",
+          "edge": 420,
+          "width": 202,
+          "height": 420,
+          "format": "avif",
+          "bytes": 9451,
+          "sha256": "3811c808209c936deff2086e98b55efc7545d39268327aa679816b78a3843f2e",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-420.webp",
+          "edge": 420,
+          "width": 202,
+          "height": 420,
+          "format": "webp",
+          "bytes": 19244,
+          "sha256": "38bdb755344082ed243b1846a30b9105cb636a1aa7da5c91db2cbde6a83ee536",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-704.avif",
+          "edge": 704,
+          "width": 338,
+          "height": 704,
+          "format": "avif",
+          "bytes": 18640,
+          "sha256": "e130604111d2be6111f5f42841442dc8c028179ba1fef5a1a7cc3c65817589bc",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-704.webp",
+          "edge": 704,
+          "width": 338,
+          "height": 704,
+          "format": "webp",
+          "bytes": 40716,
+          "sha256": "a85aa1bd006f01d76ac6b08e9c3e161b2b4589ca638e547d0a742ab15b19cb61",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-1056.avif",
+          "edge": 1056,
+          "width": 507,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 31569,
+          "sha256": "81f756ed6e0d624314787c75472babe230becc6743721c24266fa9128d83e76c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-1056.webp",
+          "edge": 1056,
+          "width": 507,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 72034,
+          "sha256": "826acfc5f151e4b2c12496a0cb866ac6aad26ef9ccdd9c26aa4a704834101e36",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-1200.avif",
+          "edge": 1200,
+          "width": 576,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 36490,
+          "sha256": "43037f8e0c559ab75af0218933c178e2982ba68921cafc39ef69563e69469f02",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0523-1200.webp",
+          "edge": 1200,
+          "width": 576,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 85254,
+          "sha256": "9cb5d98a5b4aa0ece9738ecb004c49308dcbc6bc8bed3439c96c3a7d843134b2",
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "ALE-0547",
+      "sourceSha256": "60f2d83dbad2a3e1004295b18bbb639d2007d786005f7212dd1eafb347d185c5",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 794,
+        "height": 1359
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0547-144.avif",
+          "edge": 144,
+          "width": 84,
+          "height": 144,
+          "format": "avif",
+          "bytes": 2434,
+          "sha256": "609f3f9e26dc424586f94d0777f5074ecc83e25cdf2446cd0b7d94cc41a2a698",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-144.webp",
+          "edge": 144,
+          "width": 84,
+          "height": 144,
+          "format": "webp",
+          "bytes": 3926,
+          "sha256": "3a25e52a73ccd3e3644902589707f9def92925a770cd969641e1120f2b6b2e0c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-280.avif",
+          "edge": 280,
+          "width": 164,
+          "height": 280,
+          "format": "avif",
+          "bytes": 5488,
+          "sha256": "f2627c31a1772a781786b475d5a57ab8f4acd1a2ef8bcd8a389e223d1c28ee8e",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-280.webp",
+          "edge": 280,
+          "width": 164,
+          "height": 280,
+          "format": "webp",
+          "bytes": 9916,
+          "sha256": "e2493a5a2969973da4822fec88c8e71494d8955817fe4cc0c7812bf291cae36c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-420.avif",
+          "edge": 420,
+          "width": 245,
+          "height": 420,
+          "format": "avif",
+          "bytes": 9556,
+          "sha256": "88f103f9704df88912fef5d9794e6aa190a7d79c7055aa8a7e5cf39ef759e5f3",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-420.webp",
+          "edge": 420,
+          "width": 245,
+          "height": 420,
+          "format": "webp",
+          "bytes": 17364,
+          "sha256": "edf578e9f90ed4feddab78273e2227e22139c230afb3f4ba0739bafd4c408f96",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-704.avif",
+          "edge": 704,
+          "width": 411,
+          "height": 704,
+          "format": "avif",
+          "bytes": 18488,
+          "sha256": "6d6fb83bd276e3873e4b3a5c857c5a9b4dfa2dbf09631c9b5a1351fc72c4c314",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-704.webp",
+          "edge": 704,
+          "width": 411,
+          "height": 704,
+          "format": "webp",
+          "bytes": 35828,
+          "sha256": "8404cc7ffe7fd4f3cdb80d8332113d173338405872b332ee7a2b6d765ca7406d",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-1056.avif",
+          "edge": 1056,
+          "width": 617,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 31868,
+          "sha256": "1abfa70552720c25233b27a4ce229e0bdb1217cdffc1615115a89ddd87e69d7c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-1056.webp",
+          "edge": 1056,
+          "width": 617,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 64064,
+          "sha256": "693ea60d2b946332b2d23dd1b073e95a11521748fd570441e28dc13367aeb846",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-1200.avif",
+          "edge": 1200,
+          "width": 701,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 36595,
+          "sha256": "1feba51089efbb2c439b27281a8a5f0c47cd17ca7af9c78fbefc628dc4cdc5e6",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0547-1200.webp",
+          "edge": 1200,
+          "width": 701,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 76218,
+          "sha256": "738e2b237c92d4859a8b164b21ea8af0bad3318d7dcd5ffc891c69c4d8e11861",
+          "alpha": true
+        }
+      ]
+    },
+    {
+      "id": "ALE-0549",
+      "sourceSha256": "58251506d74eac4573dcf2e4027a4ec418ca425472dd059c14056ae381d2917c",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 874,
+        "height": 1360
+      },
+      "alpha": true,
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "files": [
+        {
+          "path": "products/gallery/ALE-0549-144.avif",
+          "edge": 144,
+          "width": 93,
+          "height": 144,
+          "format": "avif",
+          "bytes": 1980,
+          "sha256": "0c0ad8b85c047020deeb390241e0d467d2b4955133169fa166f04f1df2c0871a",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-144.webp",
+          "edge": 144,
+          "width": 93,
+          "height": 144,
+          "format": "webp",
+          "bytes": 3242,
+          "sha256": "31146f0d021e2f1cc8b9eee8e83b7a17f920144f9935528eabe35fed8c262af9",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-280.avif",
+          "edge": 280,
+          "width": 180,
+          "height": 280,
+          "format": "avif",
+          "bytes": 4256,
+          "sha256": "a49247d41740c69100345d789df510aca163707be002d9050066ace94db42428",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-280.webp",
+          "edge": 280,
+          "width": 180,
+          "height": 280,
+          "format": "webp",
+          "bytes": 8426,
+          "sha256": "bd307481cadf8ad5e36134d459b8e906a60e3d16c347be4c0f516e3db975129c",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-420.avif",
+          "edge": 420,
+          "width": 270,
+          "height": 420,
+          "format": "avif",
+          "bytes": 7521,
+          "sha256": "0f3e6b494c4e215c99c344dd47a10ebec0bcce674fb94bdb9a2480d73e22c041",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-420.webp",
+          "edge": 420,
+          "width": 270,
+          "height": 420,
+          "format": "webp",
+          "bytes": 14506,
+          "sha256": "2c5f6bbff1514711f906fdd579cd05b8a83124e903eb13bd47f1ae18bc5c82b5",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-704.avif",
+          "edge": 704,
+          "width": 452,
+          "height": 704,
+          "format": "avif",
+          "bytes": 14244,
+          "sha256": "ce5431e22fb70dab0087f13fafae08749a286da8d73741361893b5fb5518f00b",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-704.webp",
+          "edge": 704,
+          "width": 452,
+          "height": 704,
+          "format": "webp",
+          "bytes": 30164,
+          "sha256": "44393b0aafcfff17f231037bc9b7a22b2442fe4cc16d90eedc87b435930d19c9",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-1056.avif",
+          "edge": 1056,
+          "width": 679,
+          "height": 1056,
+          "format": "avif",
+          "bytes": 23028,
+          "sha256": "ea01814939a681317e22056736bae853a9d3b14ce52f346a191789e4a77ef105",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-1056.webp",
+          "edge": 1056,
+          "width": 679,
+          "height": 1056,
+          "format": "webp",
+          "bytes": 53840,
+          "sha256": "c8ed4e09631cbf02953a5064cad6c1f876204222137c76521a9c33d2dfa27363",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-1200.avif",
+          "edge": 1200,
+          "width": 771,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 27327,
+          "sha256": "d7d4a0483f4617f5c6f45643251ae1087c210f3b2e0a959194b8c7a754665a2a",
+          "alpha": true
+        },
+        {
+          "path": "products/gallery/ALE-0549-1200.webp",
+          "edge": 1200,
+          "width": 771,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 64398,
+          "sha256": "39ae3bf8bf9fef181ebdbc512f58e56d81af4cc398f3b20de60528e80dc3b489",
           "alpha": true
         }
       ]

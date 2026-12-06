@@ -10681,6 +10681,40 @@
       "backgroundReview": "2026-12-05"
     },
     {
+      "id": "ALE-0409",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0409 - Lattafa Bade’e Al Oud Amethyst Fusion.png",
+      "sha256": "7656ccad63d2498d12a9177244734a46a3f4bb2e310471b39df797d7814089ec",
+      "width": 680,
+      "height": 1246,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 680,
+        "height": 1246
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1NTgqZxzPSY2x8dsyhQY2PDOc2rHJgxvk/view?usp=drivesdk",
+        "fileId": "1NTgqZxzPSY2x8dsyhQY2PDOc2rHJgxvk",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0409. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
       "id": "ALE-0410",
       "collection": "acquired",
       "file": "Nuevo - Lattafa Badee al Oud Black Exposed.jpg",
@@ -10795,6 +10829,108 @@
       "backgroundReview": "2026-12-05"
     },
     {
+      "id": "ALE-0470",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0470 - Maison Alhambra Eternal Touch.png",
+      "sha256": "060de3ed5003b128b05c5634807005b3d82a47e8264676a3f1036c304061c690",
+      "width": 574,
+      "height": 1492,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 574,
+        "height": 1492
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1V78A9GCkVExx8A_qzI7yWad3HyrGzK14/view?usp=drivesdk",
+        "fileId": "1V78A9GCkVExx8A_qzI7yWad3HyrGzK14",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0470. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
+      "id": "ALE-0477",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0477 - Maison Alhambra Glacier Gold.png",
+      "sha256": "5b4e59601de8e006ef0582f497023634ef95580f571eb7cfc720f84b44eb4bbf",
+      "width": 547,
+      "height": 1366,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 547,
+        "height": 1366
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1Tov2DoBdGtIsXr-Cn2R_5R3yJXG-iXfT/view?usp=drivesdk",
+        "fileId": "1Tov2DoBdGtIsXr-Cn2R_5R3yJXG-iXfT",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0477. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
+      "id": "ALE-0491",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0491 - Maison Alhambra Mia Dolcezza Verde.png",
+      "sha256": "9d169783ec22ef675a397d254973f6df42defea4007f169dc3bd39f7c4b24f34",
+      "width": 836,
+      "height": 1557,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 836,
+        "height": 1557
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1LOdTRXuZ5IEWzx6RSe6dEZ0i6XL8vaeO/view?usp=drivesdk",
+        "fileId": "1LOdTRXuZ5IEWzx6RSe6dEZ0i6XL8vaeO",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0491. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
       "id": "ALE-0513",
       "collection": "acquired",
       "file": "Toro Pour Homme.jpg",
@@ -10831,6 +10967,108 @@
       },
       "baselinePerimeter": "mixed",
       "backgroundReview": "2026-12-05"
+    },
+    {
+      "id": "ALE-0523",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0523 - Maison Alhambra Your Touch Intense.png",
+      "sha256": "9e9521959c40066ce9f2ef5f817f9106f2248fce376f22c23b23acad49aaf5ee",
+      "width": 767,
+      "height": 1598,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 767,
+        "height": 1598
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1mR3cWjigLySB7h1JL96Pl3CWH4BimWJF/view?usp=drivesdk",
+        "fileId": "1mR3cWjigLySB7h1JL96Pl3CWH4BimWJF",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0523. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
+      "id": "ALE-0547",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0547 - Armaf CDN Elite.png",
+      "sha256": "60f2d83dbad2a3e1004295b18bbb639d2007d786005f7212dd1eafb347d185c5",
+      "width": 794,
+      "height": 1359,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 794,
+        "height": 1359
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/1uCn0sJ53uYgdzsN9NKc_74NUqvkbylj7/view?usp=drivesdk",
+        "fileId": "1uCn0sJ53uYgdzsN9NKc_74NUqvkbylj7",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0547. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
+    },
+    {
+      "id": "ALE-0549",
+      "collection": "acquired",
+      "file": "2026-12-06/ALE 0549 - Rayhaan Nocturno Elixir.png",
+      "sha256": "58251506d74eac4573dcf2e4027a4ec418ca425472dd059c14056ae381d2917c",
+      "width": 874,
+      "height": 1360,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 874,
+        "height": 1360
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://drive.google.com/drive/folders/1pF9FATKoNkFEkUJjxItyo9ZvFK6s5_Xt",
+        "assetUrl": "https://drive.google.com/file/d/13cwsLQP1mqqzy3lzSI4kyAguAJDZf2Rj/view?usp=drivesdk",
+        "fileId": "13cwsLQP1mqqzy3lzSI4kyAguAJDZf2Rj",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
+        "match": "Supplier filename explicitly identifies catalog ID ALE-0549. Bottle label and complete presentation were visually matched to the existing catalog record."
+      },
+      "composition": "vertical",
+      "quality": "ready",
+      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
+      "reviewed": true,
+      "reviewEvidence": "2026-12-06/visual-review.json",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
+      },
+      "backgroundReview": "2026-12-06"
     },
     {
       "id": "ALE-0550",

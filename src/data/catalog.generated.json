@@ -1883,7 +1883,7 @@
   {
     "id": "ALE-0210",
     "brand": "Maison Alhambra",
-    "name": "Baroque Rouge Extreme",
+    "name": "Baroque Rouge Extrait",
     "publish": true,
     "priority": null,
     "image": "ALE-0210",
@@ -2538,6 +2538,15 @@
     "category": "PERFUMES"
   },
   {
+    "id": "ALE-0409",
+    "brand": "Lattafa",
+    "name": "Badee Al Oud Amethyst Fusion",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0409",
+    "category": "PERFUMES"
+  },
+  {
     "id": "ALE-0410",
     "brand": "Lattafa",
     "name": "Badee Al Oud Black Exposed",
@@ -2565,12 +2574,66 @@
     "category": "PERFUMES"
   },
   {
+    "id": "ALE-0470",
+    "brand": "Maison Alhambra",
+    "name": "Eternal Touch",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0470",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0477",
+    "brand": "Maison Alhambra",
+    "name": "Glacier Gold",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0477",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0491",
+    "brand": "Maison Alhambra",
+    "name": "Mia Dolcezza Verde",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0491",
+    "category": "PERFUMES"
+  },
+  {
     "id": "ALE-0513",
     "brand": "Maison Alhambra",
     "name": "Toro Pour Homme",
     "publish": true,
     "priority": null,
     "image": "ALE-0513",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0523",
+    "brand": "Maison Alhambra",
+    "name": "Your Touch Intense",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0523",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0547",
+    "brand": "Armaf",
+    "name": "Club de Nuit Elite",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0547",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0549",
+    "brand": "Rayhaan",
+    "name": "Nocturno Elixir",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0549",
     "category": "PERFUMES"
   },
   {
