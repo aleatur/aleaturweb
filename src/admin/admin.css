@@ -197,3 +197,4 @@
   .admin-access-row > span { font-size: .7rem; }
   .admin-login { padding: 24px; }
 }
+.admin-privacy { margin-top: 32px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); }

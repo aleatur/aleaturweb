@@ -19,6 +19,27 @@ test("every published product has a shareable static page and sitemap entry", as
   assert.ok(!sitemap.includes("/seleccion"));
   assert.ok(!sitemap.includes("/admin"));
 });
+
+test("Google information pages expose their complete content and canonical URLs before JavaScript", async () => {
+  const sitemap = await read("sitemap-info.xml");
+  for (const route of ["aleatur-admin", "privacidad"]) {
+    const html = await read(`${route}.html`);
+    const canonical = `https://www.aleaturperfumes.com.ar/${route}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`));
+    assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`));
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+    assert.match(html, /<div id="root"><main id="contenido"[^>]*>.+<h1[\s>]/s);
+    assert.match(html, /<h2[\s>]/);
+    if (route === "aleatur-admin") assert.match(html, /href="(?:https:\/\/www\.aleaturperfumes\.com\.ar)?\/privacidad(?:#[^"]*)?"/);
+    assert.ok(!html.includes('content="noindex'));
+  }
+  assert.match(await read("index.html"), /<noscript>.*href="\/aleatur-admin".*href="\/privacidad".*<\/noscript>/s);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 2);
+  for (const [file, expectedOrigin] of [["sitemap.xml", "https://aleatur.vercel.app"], ["sitemap-info.xml", "https://www.aleaturperfumes.com.ar"]]) {
+    const locations = [...(await read(file)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).origin);
+    assert.deepEqual([...new Set(locations)], [expectedOrigin]);
+  }
+});
 test("public routes have distinct titles and private selection is not indexed", async () => {
   assert.match(await read("catalogo.html"), /<title>Catálogo \| Aleatur<\/title>/);
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
@@ -31,4 +52,5 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("seleccion.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("404.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/aleatur.vercel.app\/sitemap.xml/);
+  assert.match(await read("robots.txt"), /Sitemap: https:\/\/www\.aleaturperfumes\.com\.ar\/sitemap-info.xml/);
 });

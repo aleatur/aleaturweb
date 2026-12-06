@@ -3,6 +3,7 @@ import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
+import { AdminOverviewPage, PrivacyPage } from "./pages/AdminInfoPages.jsx";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { ProductPage } from "./pages/ProductPage.jsx";
 import { SelectionPage } from "./pages/SelectionPage.jsx";
@@ -45,7 +46,7 @@ function Site() {
       const link = event.target.closest("a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href);
-      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
       if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
       if (url.href === location.href) { event.preventDefault(); return; }
 
@@ -88,11 +89,10 @@ function Site() {
     return () => cancelAnimationFrame(frame);
   }, [route]);
   useEffect(() => {
-    const { title, description, route: canonicalPath, image, noindex } = pageMetadata(currentPath, product);
+    const { title, description, route: canonicalPath, origin, image, noindex } = pageMetadata(currentPath, product);
     document.title = title;
     // In-memory navigation must update the document head as a normal page load does.
     const canonical = document.querySelector('link[rel="canonical"]') ?? document.createElement("link");
-    const origin = canonical.href ? new URL(canonical.href).origin : location.origin;
     canonical.rel = "canonical";
     canonical.href = `${origin}${canonicalPath}`;
     document.head.append(canonical);
@@ -122,7 +122,10 @@ function Site() {
     ? <HomePage />
     : currentPath === "/catalogo"
       ? <CatalogPage />
-      : currentPath === "/seleccion" ? <SelectionPage /> : productId ? <ProductPage key={productId} id={productId} /> : <NotFoundPage />;
+      : currentPath === "/seleccion" ? <SelectionPage />
+        : currentPath === "/aleatur-admin" ? <AdminOverviewPage />
+          : currentPath === "/privacidad" ? <PrivacyPage />
+            : productId ? <ProductPage key={productId} id={productId} /> : <NotFoundPage />;
 
   return (
     <>

@@ -2,6 +2,9 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
 
@@ -13,8 +16,8 @@ const catalogHash = await contentHash("../src/data/catalog.generated.json");
 const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-async function page(file, { route, title, description, image, noindex = false }) {
-  const canonical = `${origin}${route}`;
+async function page(file, { route, title, description, origin: pageOrigin = origin, image, noindex = false }, content) {
+  const canonical = `${pageOrigin}${route}`;
   const tags = [
     ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
     ...(route === "/catalogo" ? [`<meta name="aleatur-catalog-revision" content="${catalogHash}" />`] : []),
@@ -26,13 +29,15 @@ async function page(file, { route, title, description, image, noindex = false })
     `<meta property="og:description" content="${escape(description)}" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />`,
-    ...(image ? [`<meta property="og:image" content="${origin}${image}" />`, `<meta property="og:image:alt" content="${escape(title)}" />`] : []),
+    ...(image ? [`<meta property="og:image" content="${pageOrigin}${image}" />`, `<meta property="og:image:alt" content="${escape(title)}" />`] : []),
     ...(noindex ? ['<meta name="robots" content="noindex, follow" />'] : []),
   ].join("\n    ");
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p><p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a></noscript>`);
+    .replace('<div id="root"></div>', content
+      ? `<div id="root"><main id="contenido" tabindex="-1">${content}</main></div>`
+      : `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p><p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}</noscript>`);
   await writeFile(path.join(output, file), html, "utf8");
 }
 
@@ -45,7 +50,26 @@ await page("404.html", pageMetadata("/404"));
 for (const product of products) {
   await page(`producto/${product.id}.html`, pageMetadata(`/producto/${product.id}`, product));
 }
+const publicPages = await createServer({
+  configFile: false,
+  root: fileURLToPath(new URL("../", import.meta.url)),
+  appType: "custom",
+  esbuild: { jsx: "automatic" },
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false, watch: null },
+});
+try {
+  const { AdminOverviewPage, PrivacyPage } = await publicPages.ssrLoadModule("/src/pages/AdminInfoPages.jsx");
+  for (const [route, Component] of [["/aleatur-admin", AdminOverviewPage], ["/privacidad", PrivacyPage]]) {
+    await page(`${route.slice(1)}.html`, pageMetadata(route), renderToStaticMarkup(createElement(Component)));
+  }
+} finally {
+  await publicPages.close();
+}
 const urls = ["/", "/catalogo", ...products.map((product) => `/producto/${product.id}`)];
-await writeFile(path.join(output, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((route) => `<url><loc>${origin}${route}</loc></url>`).join("")}</urlset>\n`);
-await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+const sitemap = (locations) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.map((location) => `<url><loc>${location}</loc></url>`).join("")}</urlset>\n`;
+await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${origin}${route}`)));
+const informationRoutes = ["/aleatur-admin", "/privacidad"];
+await writeFile(path.join(output, "sitemap-info.xml"), sitemap(informationRoutes.map((route) => `${pageMetadata(route).origin}${route}`)));
+await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\nSitemap: https://www.aleaturperfumes.com.ar/sitemap-info.xml\n`);
 console.log(`Prepared metadata for ${products.length} product pages, public routes and sitemap.`);

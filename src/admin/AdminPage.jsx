@@ -14,6 +14,10 @@ const fields = { name: "Nombre en la web", masterName: "Nombre maestro", brand: 
 const valueLabel = (value) => typeof value === "boolean" ? value ? "Publicar" : "Ocultar" : value == null || value === "" ? "Sin completar" : String(value);
 const dateLabel = (value) => value && !Number.isNaN(new Date(value).valueOf()) ? new Date(value).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" }) : "";
 
+function PrivacyLink() {
+  return <a className="text-link" href="https://www.aleaturperfumes.com.ar/privacidad" target="_blank" rel="noreferrer" aria-label="Política de privacidad (abre en una nueva pestaña)">Política de privacidad</a>;
+}
+
 function DraftReview({ draft, home, busy, releases, user, onPublish, onDiscard, onRetry, onRestore }) {
   const [confirm, setConfirm] = useState(null);
   const count = draft.products.length + draft.photos.length + Number(!!draft.home);
@@ -132,7 +136,7 @@ function AdminWorkspace() {
           : <a className="button" href="/api/admin?action=login">Entrar con Vercel <span aria-hidden="true">↗</span></a>}
         {error && <div className="admin-error" role="alert"><p>{error}</p>{!session?.user && <button className="text-button" onClick={initial}>Reintentar conexión</button>}</div>}
         {safeReference && <p className="admin-hint">Para solicitar acceso, compartí este identificador con la persona administradora de Aleatur. <code className="admin-access-reference">{safeReference}</code></p>}
-        <a className="text-link" href="/">Volver a la tienda</a>
+        <div className="admin-inline-actions"><a className="text-link" href="/">Volver a la tienda</a><PrivacyLink /></div>
       </main>
     </div>;
   }
@@ -175,6 +179,7 @@ function AdminWorkspace() {
         }} />}
         {tab === "releases" && <DraftReview draft={draft} home={data.home} busy={busy} releases={data.releases} user={session.user} onPublish={() => guardedMutation("publish", { version: draft.version }, "Publicación iniciada. El estado se actualizará acá.")} onDiscard={() => saveDraft(emptyDraft(draft.version), "Borrador descartado.").catch(() => {})} onRetry={(id) => guardedMutation("retry", { id }, "Reintento iniciado.")} onRestore={(id) => guardedMutation("restore", { id }, "Restauración preparada.")} />}
         {tab === "access" && session.user.role === "admin" && <AccessEditor csrf={session.csrf} currentUser={session.user} />}
+        <footer className="admin-privacy"><PrivacyLink /></footer>
       </main></div>
     {editing && <ProductEditor product={editing} isNew={isNew} live={live.has(editing.id)} busy={busy} onClose={() => setEditing(null)} onSave={async (product) => { if (isNew && products.some((item) => item.id === product.id)) throw new Error("Ese código ya existe. Elegí otro código disponible."); await saveDraft(updateProduct(draft, data.products, product)); setEditing(null); }} />}
   </div>;

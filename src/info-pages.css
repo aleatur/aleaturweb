@@ -1,0 +1,91 @@
+.info-page {
+  padding-block: clamp(36px, 6vw, 82px) clamp(56px, 7vw, 100px);
+}
+.info-page h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.info-page h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.info-lead {
+  max-width: 51ch;
+  margin-top: 20px;
+  font-size: clamp(1.03rem, 1.6vw, 1.25rem);
+  color: var(--color-text-muted);
+}
+.info-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(32px, 8vw, 112px);
+}
+.info-cover-copy { align-self: center; padding-block: 20px; }
+.info-cover-emblem {
+  min-height: clamp(235px, 24vw, 320px);
+  border-block: 1px solid var(--color-border);
+  background: var(--color-surface) url("./assets/brand/aleatur-emblem.svg") center / auto 57% no-repeat;
+}
+.info-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 28px; }
+.info-actions .button span { font-size: 1.15em; }
+.info-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
+.info-link, .info-prose a, .info-lead a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.info-link:hover, .info-prose a:hover, .info-lead a:hover { color: var(--color-text); }
+.info-spread, .privacy-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, .72fr) minmax(0, 1.5fr);
+  column-gap: clamp(32px, 6.7vw, 92px);
+}
+.info-spread {
+  border-top: 1px solid var(--color-border);
+  margin-top: clamp(40px, 5.5vw, 72px);
+  padding-top: clamp(24px, 3.2vw, 42px);
+}
+.info-rows > div { display: grid; grid-template-columns: minmax(115px, 1fr) minmax(0, 2.25fr); gap: 20px; }
+.info-rows > div + div { margin-top: 20px; border-top: 1px solid var(--color-border); padding-top: 20px; }
+.info-rows h3 { font-size: 1.06rem; line-height: 1.55; }
+.info-rows p, .info-prose { color: var(--color-text-muted); line-height: 1.72; }
+.info-prose { max-width: 67ch; overflow-wrap: break-word; }
+.info-prose p + p { margin-top: .9em; }
+.privacy-heading { padding-bottom: clamp(26px, 4vw, 52px); border-bottom: 1px solid var(--color-border); }
+.info-date { margin-top: 18px; color: var(--color-text-muted); font-size: .84rem; }
+.privacy-layout { margin-top: clamp(28px, 4vw, 52px); }
+.privacy-index { align-self: start; }
+.privacy-index h2 { font-size: 1rem; letter-spacing: 0; color: var(--color-text); }
+.privacy-index ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.privacy-index a, .footer-info a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-text-muted); }
+.privacy-index a { font-size: .93rem; }
+.privacy-index a:hover, .footer-info a:hover { color: var(--color-gold); text-decoration: underline; text-underline-offset: .22em; }
+.privacy-copy h2 { margin-bottom: 16px; }
+.privacy-copy section + section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--color-border); }
+.footer-info {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  border-top: 1px solid var(--color-border);
+  padding-top: 4px;
+  font-size: .8125rem;
+}
+@media (max-width: 820px) {
+  .footer-info { order: 2; flex-basis: 100%; }
+  .info-rows > div { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 680px) {
+  .info-cover, .info-spread, .privacy-layout { grid-template-columns: 1fr; gap: 24px; }
+  .info-cover-copy { padding: 0; }
+  .info-cover-emblem { display: none; }
+  .privacy-index { border-bottom: 1px solid var(--color-border); padding-bottom: 16px; }
+  .privacy-index ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+}
