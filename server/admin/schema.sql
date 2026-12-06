@@ -5,6 +5,12 @@ CREATE TABLE IF NOT EXISTS aleatur_admin_access (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS aleatur_admin_owner_binding (
+  account_id text PRIMARY KEY,
+  subject text NOT NULL UNIQUE,
+  verified_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS aleatur_admin_sessions (
   token_hash text PRIMARY KEY,
   subject text NOT NULL,

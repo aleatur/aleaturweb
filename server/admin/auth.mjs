@@ -119,6 +119,24 @@ export async function verifyIdentity(idToken, { clientId, nonce, keys = keySet }
   return { sub: payload.sub, name: String(payload.name || payload.preferred_username || "Cuenta de Vercel").slice(0, 160) };
 }
 
+export async function bootstrapOwner(identity, accessToken, { fetchUser = fetch, bind = store.bindOwnerSubject } = {}) {
+  const accountId = store.ownerAccountId();
+  if (!accountId || process.env.ALEATUR_ADMIN_OWNER_SUB?.trim()) return false;
+  if (identity.sub === accountId) {
+    await bind(identity.sub, accountId);
+    return true;
+  }
+  if (typeof accessToken !== "string" || !accessToken) return false;
+  const response = await fetchUser("https://api.vercel.com/v2/user", {
+    headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) return false;
+  const account = await response.json();
+  if (account?.user?.id !== accountId) return false;
+  await bind(identity.sub, accountId);
+  return true;
+}
+
 async function login(req, res) {
   checkMethod(req, "GET");
   const config = configuration();
@@ -162,6 +180,7 @@ async function callback(req, res) {
   if (!response.ok) throw authError("Vercel no pudo completar el ingreso. Volvé a intentar.");
   const tokens = await response.json();
   const identity = await verifyIdentity(tokens.id_token, { clientId: config.clientId, nonce: state.nonce });
+  await bootstrapOwner(identity, tokens.access_token);
   const role = await store.getRole(identity.sub);
   if (!role) throw Object.assign(authError("Esta cuenta de Vercel todavía no tiene acceso a Aleatur.", 403), { verifiedSubject: identity.sub });
   const oldSession = readCookie(req, "admin");

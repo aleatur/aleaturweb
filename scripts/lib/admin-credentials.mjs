@@ -111,7 +111,7 @@ export async function preflight() {
     gh(["secret", "list", "--repo", target.repository, "--json", "name"]),
   ]);
   const environments = JSON.parse(vercelNames.stdout);
-  const entries = Array.isArray(environments) ? environments : environments.envs ?? environments.environmentVariables ?? [];
+  const entries = Array.isArray(environments) ? environments : environments.envs ?? environments.environmentVariables;
   if (!Array.isArray(entries)) throw new Error("Unrecognized Vercel environment metadata.");
   const actions = JSON.parse(githubNames.stdout);
   return { vercelNames: new Set(entries.map((entry) => entry.key ?? entry.name)), githubNames: new Set(actions.map((entry) => entry.name)) };

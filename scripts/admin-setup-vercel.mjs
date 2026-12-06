@@ -95,7 +95,14 @@ async function verifiedOwner(clientId, clientSecret, user) {
         if (payload.nonce !== nonce || typeof payload.sub !== "string" || !/^[A-Za-z0-9:_-]{3,200}$/.test(payload.sub)) {
           throw new Error("La identidad devuelta por Vercel es inválida.");
         }
-        const sameAccount = payload.sub === user.id || (user.username && payload.preferred_username === user.username);
+        let sameAccount = payload.sub === user.id;
+        if (!sameAccount && typeof tokens.access_token === "string") {
+          const userResponse = await fetch("https://api.vercel.com/v2/user", {
+            headers: { Authorization: `Bearer ${tokens.access_token}` }, signal: AbortSignal.timeout(15000),
+          });
+          const currentUser = userResponse.ok ? await userResponse.json() : null;
+          sameAccount = currentUser?.user?.id === user.id;
+        }
         if (!sameAccount) throw new Error("La cuenta autorizada en el navegador difiere de la cuenta verificada en la CLI.");
         res.setHeader("Content-Type", "text/plain; charset=utf-8");
         res.end("Cuenta de Aleatur verificada. Podés cerrar esta pestaña.");
@@ -122,7 +129,7 @@ async function verifiedOwner(clientId, clientSecret, user) {
   }
 }
 
-export async function setupVercel({ apply = false } = {}) {
+export async function setupVercel({ apply = false, verifyOwner = false } = {}) {
   const version = await cli(["--version"]);
   if (!new RegExp(`\\b${expectedCli.replaceAll(".", "\\.")}\\b`).test(`${version.stdout}\n${version.stderr}`)) {
     throw new Error(`Este asistente requiere Vercel CLI ${expectedCli}. Revisá los contratos antes de usar otra versión.`);
@@ -145,7 +152,7 @@ export async function setupVercel({ apply = false } = {}) {
   const appResponse = await api(`/oauth-apps/${appSlug}`, { optional: true });
   let app = appFrom(appResponse);
   console.log(`Cuenta verificada: ${user.username}. Destino: ${scope}/${project.name}.`);
-  console.log(`OAuth: ${app ? "aplicación existente" : "registro pendiente"}. Variables de producción existentes: ${["DATABASE_URL", "ADMIN_ORIGIN", "VERCEL_APP_CLIENT_ID", "VERCEL_APP_CLIENT_SECRET", "ALEATUR_ADMIN_OWNER_SUB"].filter((key) => existing.has(key)).join(", ") || "ninguna"}.`);
+  console.log(`OAuth: ${app ? "aplicación existente" : "registro pendiente"}. Variables de producción existentes: ${["DATABASE_URL", "ADMIN_ORIGIN", "VERCEL_APP_CLIENT_ID", "VERCEL_APP_CLIENT_SECRET", "ALEATUR_ADMIN_OWNER_SUB", "ALEATUR_ADMIN_OWNER_ACCOUNT_ID"].filter((key) => existing.has(key)).join(", ") || "ninguna"}.`);
   if (!apply) {
     console.log("Preflight completado. Ejecutá con --apply para registrar el ingreso y agregar únicamente las variables faltantes.");
     return;
@@ -183,7 +190,8 @@ export async function setupVercel({ apply = false } = {}) {
   }
   await setMissing("ADMIN_ORIGIN", productionOrigin);
   await setMissing("VERCEL_APP_CLIENT_ID", app.clientId);
-  if (!existing.has("ALEATUR_ADMIN_OWNER_SUB")) {
+  await setMissing("ALEATUR_ADMIN_OWNER_ACCOUNT_ID", user.id);
+  if (verifyOwner && !existing.has("ALEATUR_ADMIN_OWNER_SUB")) {
     let temporarySecret;
     if (!clientSecret) {
       const originalSecrets = new Set((app.clientSecrets ?? []).map((secret) => secret.id));
@@ -211,16 +219,16 @@ export async function setupVercel({ apply = false } = {}) {
     }
   }
   if (!existing.has("DATABASE_URL")) console.log("Falta conectar PostgreSQL privado al proyecto para habilitar las sesiones.");
-  console.log("Configuración de ingreso terminada. Validá el login real después del próximo despliegue.");
+  console.log("Configuración de ingreso terminada. El login productivo verificará el JWT y lo vinculará al ID inmutable de la cuenta propietaria.");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  if (args.some((argument) => argument !== "--apply")) {
-    console.error("Uso: node scripts/admin-setup-vercel.mjs [--apply]");
+  if (args.some((argument) => !["--apply", "--verify-owner-sub"].includes(argument))) {
+    console.error("Uso: node scripts/admin-setup-vercel.mjs [--apply] [--verify-owner-sub]");
     process.exitCode = 1;
   } else {
-    setupVercel({ apply: args.includes("--apply") }).catch((error) => {
+    setupVercel({ apply: args.includes("--apply"), verifyOwner: args.includes("--verify-owner-sub") }).catch((error) => {
       console.error(error.message);
       process.exitCode = 1;
     });

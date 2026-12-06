@@ -9,9 +9,14 @@ function configurationError(message) {
 }
 
 export function ownerSubject() {
-  const subject = process.env.ALEATUR_ADMIN_OWNER_SUB?.trim();
+  // The configured account ID is resolved to an OIDC subject after verified sign-in.
+  const subject = process.env.ALEATUR_ADMIN_OWNER_SUB?.trim() || ownerAccountId();
   if (!subject) throw configurationError("Falta configurar la cuenta administradora de Aleatur.");
   return subject;
+}
+
+export function ownerAccountId() {
+  return process.env.ALEATUR_ADMIN_OWNER_ACCOUNT_ID?.trim() || null;
 }
 
 export function getSql() {
@@ -44,15 +49,42 @@ export async function ensureAuthSchema() {
   return schemaPromise;
 }
 
+async function resolvedOwnerSubject() {
+  const configured = ownerSubject();
+  if (process.env.ALEATUR_ADMIN_OWNER_SUB?.trim()) return configured;
+  await ensureAuthSchema();
+  const [binding] = await getSql()`SELECT subject FROM aleatur_admin_owner_binding WHERE account_id = ${configured}`;
+  return binding?.subject ?? configured;
+}
+
+export async function bindOwnerSubject(subject, accountId) {
+  validateAccess(subject, "admin");
+  if (!accountId || accountId !== ownerAccountId() || process.env.ALEATUR_ADMIN_OWNER_SUB?.trim()) {
+    throw Object.assign(new Error("La identidad no coincide con el propietario configurado."), { status: 403 });
+  }
+  await ensureAuthSchema();
+  await getSql().begin(async (sql) => {
+    await sql`SELECT pg_advisory_xact_lock(1679870442)`;
+    const [previous] = await sql`SELECT subject FROM aleatur_admin_owner_binding WHERE account_id = ${accountId}`;
+    if (previous && previous.subject !== subject) {
+      await sql`DELETE FROM aleatur_admin_sessions WHERE subject = ${previous.subject}`;
+    }
+    await sql`
+      INSERT INTO aleatur_admin_owner_binding (account_id, subject) VALUES (${accountId}, ${subject})
+      ON CONFLICT (account_id) DO UPDATE SET subject = excluded.subject, verified_at = now()
+    `;
+  });
+}
+
 export async function getRole(subject) {
-  if (subject === ownerSubject()) return "admin";
+  if (subject === await resolvedOwnerSubject()) return "admin";
   await ensureAuthSchema();
   const [access] = await getSql()`SELECT role FROM aleatur_admin_access WHERE subject = ${subject}`;
   return access?.role ?? null;
 }
 
 export async function listAccess() {
-  const owner = ownerSubject();
+  const owner = await resolvedOwnerSubject();
   await ensureAuthSchema();
   const rows = await getSql()`SELECT subject AS sub, role, name FROM aleatur_admin_access ORDER BY updated_at, subject`;
   const entries = rows.filter((row) => row.sub !== owner).map((row) => ({ ...row, isOwner: false }));
@@ -73,7 +105,7 @@ export function validateAccess(subject, role, name = "") {
 
 export async function setAccess(subject, role, name = "") {
   validateAccess(subject, role, name);
-  if (subject === ownerSubject()) {
+  if (subject === ownerSubject() || subject === await resolvedOwnerSubject()) {
     throw Object.assign(new Error("La cuenta propietaria se configura desde Vercel."), { status: 400 });
   }
   await ensureAuthSchema();
@@ -124,7 +156,7 @@ export async function saveSession({ tokenHash, subject, name, csrf, expiresAt })
 }
 
 export async function findSession(tokenHash) {
-  const owner = ownerSubject();
+  const owner = await resolvedOwnerSubject();
   await ensureAuthSchema();
   const [session] = await getSql()`
     SELECT sessions.subject AS sub, sessions.name, sessions.csrf_token AS csrf,

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from "jose";
-import { adminOrigin, assertMutation, handleAuth, readCookie, requireActor, verifyIdentity } from "../server/admin/auth.mjs";
+import { adminOrigin, assertMutation, bootstrapOwner, handleAuth, readCookie, requireActor, verifyIdentity } from "../server/admin/auth.mjs";
 import { getSql, ownerSubject, validateAccess } from "../server/admin/store.mjs";
 
 const { privateKey, publicKey } = await generateKeyPair("RS256");
@@ -83,7 +83,7 @@ test("mutations require an authorized actor, matching origin and per-session CSR
 });
 
 test("anonymous session inspection works before provisioning and authentication fails closed", async () => {
-  const names = ["ADMIN_ORIGIN", "DATABASE_URL", "ALEATUR_ADMIN_OWNER_SUB", "VERCEL_APP_CLIENT_ID", "VERCEL_APP_CLIENT_SECRET"];
+  const names = ["ADMIN_ORIGIN", "DATABASE_URL", "ALEATUR_ADMIN_OWNER_SUB", "ALEATUR_ADMIN_OWNER_ACCOUNT_ID", "VERCEL_APP_CLIENT_ID", "VERCEL_APP_CLIENT_SECRET"];
   const previous = Object.fromEntries(names.map((name) => [name, process.env[name]]));
   for (const name of names) delete process.env[name];
   try {
@@ -129,5 +129,36 @@ test("access changes validate stable Vercel identifiers and supported roles", ()
   assert.doesNotThrow(() => validateAccess("vercel-user-123", null));
   for (const args of [["", "editor"], ["email@example.com", "admin"], ["vercel-user", "owner"], ["vercel-user", "editor", "A".repeat(161)]]) {
     assert.throws(() => validateAccess(...args), { status: 400 });
+  }
+});
+
+test("owner bootstrap only binds an immutable matching Vercel account and preserves explicit owner subjects", async () => {
+  const owner = process.env.ALEATUR_ADMIN_OWNER_SUB, account = process.env.ALEATUR_ADMIN_OWNER_ACCOUNT_ID;
+  delete process.env.ALEATUR_ADMIN_OWNER_SUB;
+  process.env.ALEATUR_ADMIN_OWNER_ACCOUNT_ID = "immutable-owner";
+  const bindings = [];
+  const bind = async (...values) => bindings.push(values);
+  try {
+    assert.equal(await bootstrapOwner({ sub: "immutable-owner" }, null, { bind }), true);
+    assert.deepEqual(bindings.pop(), ["immutable-owner", "immutable-owner"]);
+    assert.equal(await bootstrapOwner({ sub: "pairwise-subject" }, "opaque-access", {
+      bind,
+      fetchUser: async (url, options) => {
+        assert.equal(url, "https://api.vercel.com/v2/user");
+        assert.equal(options.headers.Authorization, "Bearer opaque-access");
+        return { ok: true, json: async () => ({ user: { id: "immutable-owner" } }) };
+      },
+    }), true);
+    assert.deepEqual(bindings.pop(), ["pairwise-subject", "immutable-owner"]);
+    assert.equal(await bootstrapOwner({ sub: "other-subject", name: "Perfumería" }, "other-token", {
+      bind, fetchUser: async () => ({ ok: true, json: async () => ({ user: { id: "another-account", username: "perfumeriaaleatur-2897" } }) }),
+    }), false);
+    assert.equal(bindings.length, 0);
+    process.env.ALEATUR_ADMIN_OWNER_SUB = "explicit-subject";
+    assert.equal(await bootstrapOwner({ sub: "immutable-owner" }, null, { bind }), false);
+    assert.equal(bindings.length, 0);
+  } finally {
+    if (owner === undefined) delete process.env.ALEATUR_ADMIN_OWNER_SUB; else process.env.ALEATUR_ADMIN_OWNER_SUB = owner;
+    if (account === undefined) delete process.env.ALEATUR_ADMIN_OWNER_ACCOUNT_ID; else process.env.ALEATUR_ADMIN_OWNER_ACCOUNT_ID = account;
   }
 });
