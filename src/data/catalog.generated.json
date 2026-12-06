@@ -2898,6 +2898,17 @@
     "category": "PERFUMES"
   },
   {
+    "id": "ALE-0374",
+    "brand": "French Avenue",
+    "name": "AZZURE AOUD",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0374",
+    "category": "PERFUMES",
+    "concentration": "Eau de Parfum",
+    "presentation": "100 ml"
+  },
+  {
     "id": "ALE-0375",
     "brand": "French Avenue",
     "name": "COCOA MORADO",
@@ -2961,6 +2972,17 @@
     "category": "PERFUMES"
   },
   {
+    "id": "ALE-0382",
+    "brand": "French Avenue",
+    "name": "TROPICAL KISS",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0382",
+    "category": "PERFUMES",
+    "concentration": "Eau de Parfum",
+    "presentation": "80 ml"
+  },
+  {
     "id": "ALE-0383",
     "brand": "French Avenue",
     "name": "VENENO",
@@ -2986,6 +3008,28 @@
     "priority": null,
     "image": "ALE-0385",
     "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0386",
+    "brand": "French Avenue",
+    "name": "VULCAN FEU",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0386",
+    "category": "PERFUMES",
+    "concentration": "Eau de Parfum",
+    "presentation": "100 ml"
+  },
+  {
+    "id": "ALE-0387",
+    "brand": "French Avenue",
+    "name": "VULCAN SABLE",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0387",
+    "category": "PERFUMES",
+    "concentration": "Eau de Parfum",
+    "presentation": "100 ml"
   },
   {
     "id": "ALE-0388",

@@ -14918,6 +14918,68 @@
       "allow1200": true
     },
     {
+      "id": "ALE-0374",
+      "collection": "acquired",
+      "file": "2026-12-06 french avenue fabricante/cutouts/ALE-0374.png",
+      "sha256": "6d4dd108f34781fbbff12d64f0d50251f6f23b19979263fba8e3b49a5970b4cc",
+      "format": "png",
+      "width": 1200,
+      "height": 1799,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 420,
+        "top": 525,
+        "width": 384,
+        "height": 975
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://frenchavenue.com/products/azzure-aoud",
+        "assetUrl": "https://frenchavenue.com/cdn/shop/files/1_5c461680-477f-40bc-82c8-257168539226.jpg?v=1751978424&width=1200",
+        "retrievedAt": "2026-12-06T20:37:55.221Z",
+        "decision": "accepted",
+        "match": "The linked brand-owned product page explicitly identifies Concentration Eau de Parfum and Size 100 Ml. Its EDP badge and repeated concentration block agree. The current linked official photograph was visually inspected for the complete named bottle, cap, label, colors and ornament. It is the same image candidate previously reviewed.",
+        "usagePermission": "No explicit image reuse license stated on source page. Manufacturer product photography selected for the authorized Aleatur catalog publication.",
+        "manufacturerSpecification": {
+          "volumeMl": 100,
+          "concentration": "Eau de Parfum",
+          "source": "https://frenchavenue.com/products/azzure-aoud"
+        },
+        "masterCorrection": {
+          "spreadsheetId": "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
+          "sheet": "Catálogo",
+          "row": 159,
+          "before": {
+            "sizeMl": 100,
+            "concentration": "Extrait de Parfum"
+          },
+          "after": {
+            "sizeMl": 100,
+            "concentration": "Eau de Parfum"
+          },
+          "presentationSource": "Catálogo!ML formatted directly as the confirmed numeric volume plus ml",
+          "concentrationSource": "Catálogo!CONCENTRACION"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 french avenue fabricante/originals/ALE-0374.jpg",
+          "sha256": "781377acf98c6d6da7de7f1035d03c5437308a4506ec508222fb8bbe96110890",
+          "fileId": "1J-cny2AE41nK-_2GaVLstHhOox5dkJ4_",
+          "url": "https://drive.google.com/file/d/1J-cny2AE41nK-_2GaVLstHhOox5dkJ4_/view"
+        },
+        "fileId": "1_Pk-V1kAoLLEEXf3WnEy9uoe84DPMyBS",
+        "driveUrl": "https://drive.google.com/file/d/1_Pk-V1kAoLLEEXf3WnEy9uoe84DPMyBS/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "781377acf98c6d6da7de7f1035d03c5437308a4506ec508222fb8bbe96110890",
+          "maskSha256": "09264426fb96eb2af07b9113a6e4ac257cbca0c5a3b645fcbe7cf444ca3c816e",
+          "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
+    },
+    {
       "id": "ALE-0375",
       "collection": "acquired",
       "file": "2026-09-28 fuentes catalogo ampliado/brands_b/originals/ALE-0375.jpg",
@@ -15141,6 +15203,68 @@
       "allow1200": true
     },
     {
+      "id": "ALE-0382",
+      "collection": "acquired",
+      "file": "2026-12-06 french avenue fabricante/cutouts/ALE-0382.png",
+      "sha256": "50770802f864170014bb5fd81cc12059219eca97a28017362191251d63257d91",
+      "format": "png",
+      "width": 1200,
+      "height": 1799,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 340,
+        "top": 527,
+        "width": 509,
+        "height": 975
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://frenchavenue.com/products/tropical-kiss",
+        "assetUrl": "https://frenchavenue.com/cdn/shop/files/1_f0425b20-3e13-4007-bd61-70b23f8b7a9a.jpg?v=1751984511&width=1200",
+        "retrievedAt": "2026-12-06T20:37:55.223Z",
+        "decision": "accepted",
+        "match": "The linked brand-owned product page explicitly identifies Concentration Eau de Parfum and Size 80 ml. Its EDP badge and repeated concentration block agree. The current linked official photograph was visually inspected for the complete named bottle, cap, label, colors and ornament. It is the same image candidate previously reviewed.",
+        "usagePermission": "No explicit image reuse license stated on source page. Manufacturer product photography selected for the authorized Aleatur catalog publication.",
+        "manufacturerSpecification": {
+          "volumeMl": 80,
+          "concentration": "Eau de Parfum",
+          "source": "https://frenchavenue.com/products/tropical-kiss"
+        },
+        "masterCorrection": {
+          "spreadsheetId": "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
+          "sheet": "Catálogo",
+          "row": 181,
+          "before": {
+            "sizeMl": 100,
+            "concentration": "Eau de Parfum"
+          },
+          "after": {
+            "sizeMl": 80,
+            "concentration": "Eau de Parfum"
+          },
+          "presentationSource": "Catálogo!ML formatted directly as the confirmed numeric volume plus ml",
+          "concentrationSource": "Catálogo!CONCENTRACION"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 french avenue fabricante/originals/ALE-0382.jpg",
+          "sha256": "5b817af643b27e17f588e3ff845325d194832b10b7bbaa6b03d1e54e60def5ac",
+          "fileId": "1N_z6mt5UzS2Fwbfkjc6KuZsHiZyz_48V",
+          "url": "https://drive.google.com/file/d/1N_z6mt5UzS2Fwbfkjc6KuZsHiZyz_48V/view"
+        },
+        "fileId": "1G61Oayofc0dAxD7sCcpgVe5z2nI5pVY0",
+        "driveUrl": "https://drive.google.com/file/d/1G61Oayofc0dAxD7sCcpgVe5z2nI5pVY0/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "5b817af643b27e17f588e3ff845325d194832b10b7bbaa6b03d1e54e60def5ac",
+          "maskSha256": "07d9e1831e0e4b42f78b465c10c6767395aa548ed8130942708d9f848ed8dfc5",
+          "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
+    },
+    {
       "id": "ALE-0383",
       "collection": "acquired",
       "file": "2026-09-28 fuentes catalogo ampliado/brands_b/originals/ALE-0383.jpg",
@@ -15232,6 +15356,134 @@
       },
       "cleanBackground": false,
       "allow1200": true
+    },
+    {
+      "id": "ALE-0386",
+      "collection": "acquired",
+      "file": "2026-12-06 french avenue fabricante/cutouts/ALE-0386.png",
+      "sha256": "105716727d93e51ef03344d921a82f43363e00fd6c74d100d53703f0207c2cb6",
+      "format": "png",
+      "width": 1200,
+      "height": 1799,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 442,
+        "top": 523,
+        "width": 330,
+        "height": 978
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://frenchavenue.com/products/vulcan-feu",
+        "assetUrl": "https://frenchavenue.com/cdn/shop/files/1_adefc13c-6803-433a-8ef5-b3aac7d179e2.jpg?v=1751985860&width=1200",
+        "retrievedAt": "2026-12-06T20:37:55.224Z",
+        "decision": "accepted",
+        "match": "The linked brand-owned product page explicitly identifies Concentration Eau de Parfum and Size 100 Ml. Its EDP badge and repeated concentration block agree. The current linked official photograph was visually inspected for the complete named bottle, cap, label, colors and ornament. It is the same image candidate previously reviewed. The SEO title still says Extrait De Parfum, while the EDP badge, visible Concentration Eau de Parfum field and repeated EDP 100 Ml product specification all agree. The official Eau de Parfum collection includes Vulcan Feu. Follow the repeated explicit product specifications under the user's manufacturer-reference instruction.",
+        "usagePermission": "No explicit image reuse license stated on source page. Manufacturer product photography selected for the authorized Aleatur catalog publication.",
+        "manufacturerSpecification": {
+          "volumeMl": 100,
+          "concentration": "Eau de Parfum",
+          "source": "https://frenchavenue.com/products/vulcan-feu",
+          "discrepancy": "The SEO title still says Extrait De Parfum, while the EDP badge, visible Concentration Eau de Parfum field and repeated EDP 100 Ml product specification all agree. The official Eau de Parfum collection includes Vulcan Feu. Follow the repeated explicit product specifications under the user's manufacturer-reference instruction."
+        },
+        "masterCorrection": {
+          "spreadsheetId": "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
+          "sheet": "Catálogo",
+          "row": 186,
+          "before": {
+            "sizeMl": 100,
+            "concentration": "Extrait de Parfum"
+          },
+          "after": {
+            "sizeMl": 100,
+            "concentration": "Eau de Parfum"
+          },
+          "presentationSource": "Catálogo!ML formatted directly as the confirmed numeric volume plus ml",
+          "concentrationSource": "Catálogo!CONCENTRACION"
+        },
+        "corroboratingUrls": [
+          "https://frenchavenue.com/collections/eau-de-parfum"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 french avenue fabricante/originals/ALE-0386.jpg",
+          "sha256": "478691d8fa1d7849633d1c89d697c54be616a5219cd0941a36efa978922e245f",
+          "fileId": "12-LMoTsHGLlT-AUZL8EiseCrpy5BmqnT",
+          "url": "https://drive.google.com/file/d/12-LMoTsHGLlT-AUZL8EiseCrpy5BmqnT/view"
+        },
+        "fileId": "1UcIUp8LY8pseBUCWcGG7q45EXsarKFlh",
+        "driveUrl": "https://drive.google.com/file/d/1UcIUp8LY8pseBUCWcGG7q45EXsarKFlh/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "478691d8fa1d7849633d1c89d697c54be616a5219cd0941a36efa978922e245f",
+          "maskSha256": "b2a349e51ab9fe9591222662b8482c8f84c6623407e2c759307a80e1b16e0997",
+          "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
+    },
+    {
+      "id": "ALE-0387",
+      "collection": "acquired",
+      "file": "2026-12-06 french avenue fabricante/cutouts/ALE-0387.png",
+      "sha256": "8518723494e18b4d5dff70b44f9b4e0b0703454f692f26bb6394e287a41a17bd",
+      "format": "png",
+      "width": 1200,
+      "height": 1799,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 456,
+        "top": 526,
+        "width": 330,
+        "height": 972
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://frenchavenue.com/products/vulcan-sable",
+        "assetUrl": "https://frenchavenue.com/cdn/shop/files/1_7c27d338-53d1-45a6-9f41-3db1abd75ce0.jpg?v=1751985834&width=1200",
+        "retrievedAt": "2026-12-06T20:37:55.224Z",
+        "decision": "accepted",
+        "match": "The linked brand-owned product page explicitly identifies Concentration Eau de Parfum and Size 100 Ml. Its EDP badge and repeated concentration block agree. The current linked official photograph was visually inspected for the complete named bottle, cap, label, colors and ornament. It is the same image candidate previously reviewed.",
+        "usagePermission": "No explicit image reuse license stated on source page. Manufacturer product photography selected for the authorized Aleatur catalog publication.",
+        "manufacturerSpecification": {
+          "volumeMl": 100,
+          "concentration": "Eau de Parfum",
+          "source": "https://frenchavenue.com/products/vulcan-sable"
+        },
+        "masterCorrection": {
+          "spreadsheetId": "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
+          "sheet": "Catálogo",
+          "row": 187,
+          "before": {
+            "sizeMl": 100,
+            "concentration": "Extrait de Parfum"
+          },
+          "after": {
+            "sizeMl": 100,
+            "concentration": "Eau de Parfum"
+          },
+          "presentationSource": "Catálogo!ML formatted directly as the confirmed numeric volume plus ml",
+          "concentrationSource": "Catálogo!CONCENTRACION"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 french avenue fabricante/originals/ALE-0387.jpg",
+          "sha256": "10b5641136944365273776ec97b321f7eadfe85eaa7b390703e339728558b82f",
+          "fileId": "1zPThS0HHIiCcYl2dfAsrheslXd66flQg",
+          "url": "https://drive.google.com/file/d/1zPThS0HHIiCcYl2dfAsrheslXd66flQg/view"
+        },
+        "fileId": "1HcyAsauv4AMOxPCq0KS0OFYJ2tYkzJbf",
+        "driveUrl": "https://drive.google.com/file/d/1HcyAsauv4AMOxPCq0KS0OFYJ2tYkzJbf/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "10b5641136944365273776ec97b321f7eadfe85eaa7b390703e339728558b82f",
+          "maskSha256": "22ae9d0d0b120dc7651232ae14fa33e5b6dc4478de15010490a600cd8f2b6f05",
+          "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
     },
     {
       "id": "ALE-0388",
