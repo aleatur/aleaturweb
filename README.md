@@ -72,3 +72,5 @@ El repositorio está conectado a Vercel: los pull requests generan previews y lo
 La arquitectura de navegación, los campos editoriales opcionales y los recorridos de verificación están documentados en [Catalog experience](docs/catalog-experience.md).
 
 El diagnóstico y las próximas etapas para las fotografías están en [Image optimization plan](docs/image-optimization-plan.md).
+
+Para revisar las 288 fotos y preparar los recortes por producto, ver el [plan para quitar los fondos blancos](docs/product-background-removal-plan.md).
