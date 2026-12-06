@@ -50,7 +50,7 @@ El número y los mensajes de WhatsApp están centralizados en `src/site.js`.
 
 ## Actualización del catálogo
 
-Google Sheets es la fuente maestra. Para actualizar la instantánea desplegable:
+La hoja maestra de Google Sheets y las carpetas `Aleatur - Fotos de fragancias`, `Biblioteca imagenes crudas` y `Material original` están en `Mi unidad/Catálogo y web`. Las fotos pendientes están en `Fotos pendientes de integrar`, dentro de esa misma carpeta. Para actualizar la instantánea desplegable desde la hoja maestra:
 
 1. Exportar la pestaña `Web` como CSV.
 2. Ejecutar `npm run sync:catalog -- <archivo.csv>`.
