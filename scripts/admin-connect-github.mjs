@@ -133,13 +133,17 @@ export async function main(args = process.argv.slice(2)) {
     }
     await saveState(state);
   } else {
-    state.github = await verifyGitHub(state.github, { waitForInstallation: !state.github.installationId, open: !flags["--no-open"] });
+    state.github = { ...state.github, ...await verifyGitHub(state.github, { waitForInstallation: !state.github.installationId, open: !flags["--no-open"] }) };
     await saveState(state);
   }
   console.log("GitHub App and token restricted to aleatur/aleaturweb verified.");
   if (!flags["--apply"]) { console.log("Credentials are stored locally with Windows CurrentUser DPAPI. Rerun with --apply to configure production."); return; }
+  const currentRemote = await preflight();
+  ensureProviderOverwrite(state, currentRemote, "github", flags["--rotate-github"]);
   const jobSecret = await ensureJobSecret(state, remote, { rotate: flags["--rotate-job-secret"], importFile: flags["--import-job-secret-file"] });
-  await installSecrets({ ALEATUR_GITHUB_APP_ID: state.github.appId, ALEATUR_GITHUB_INSTALLATION_ID: state.github.installationId, ALEATUR_GITHUB_APP_PRIVATE_KEY: state.github.privateKey, ALEATUR_JOB_SECRET: jobSecret, ADMIN_ORIGIN: target.origin }, { remote: await preflight(), vercelOnly: ["ALEATUR_GITHUB_INSTALLATION_ID"] });
+  state.github.installationAuthorized = true;
+  await saveState(state);
+  await installSecrets({ ALEATUR_GITHUB_APP_ID: state.github.appId, ALEATUR_GITHUB_INSTALLATION_ID: state.github.installationId, ALEATUR_GITHUB_APP_PRIVATE_KEY: state.github.privateKey, ALEATUR_JOB_SECRET: jobSecret, ADMIN_ORIGIN: target.origin }, { remote: currentRemote, vercelOnly: ["ALEATUR_GITHUB_INSTALLATION_ID"] });
 }
 
 if (isMain(import.meta.url)) (process.argv.includes("--help") ? main() : withProvisioningLock(() => main())).catch((error) => { console.error(error.message); process.exitCode = 1; });

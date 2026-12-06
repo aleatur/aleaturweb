@@ -135,7 +135,7 @@ export async function ensureJobSecret(state, remote, { rotate = false, importFil
 
 export function ensureProviderOverwrite(state, remote, provider, rotate) {
   const names = provider === "google" ? ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"] : ["ALEATUR_GITHUB_APP_ID", "ALEATUR_GITHUB_INSTALLATION_ID", "ALEATUR_GITHUB_APP_PRIVATE_KEY"];
-  if (!state[provider] && !rotate && names.some((name) => remote.vercelNames.has(name) || remote.githubNames.has(name))) {
+  if (!state[provider]?.installationAuthorized && !rotate && names.some((name) => remote.vercelNames.has(name) || remote.githubNames.has(name))) {
     throw new Error(`Existing ${provider} credentials were found without a local checkpoint. Restore the checkpoint or use --rotate-${provider} for an explicit replacement.`);
   }
 }

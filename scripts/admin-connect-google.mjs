@@ -135,8 +135,12 @@ export async function main(args = process.argv.slice(2)) {
   }
   console.log(`Google refresh and access to the Aleatur resources verified for ${state.google.accountEmail}.`);
   if (!flags["--apply"]) { console.log("Credentials are stored locally with Windows CurrentUser DPAPI. Rerun with --apply to configure production."); return; }
+  const currentRemote = await preflight();
+  ensureProviderOverwrite(state, currentRemote, "google", flags["--rotate-google"]);
   const jobSecret = await ensureJobSecret(state, remote, { rotate: flags["--rotate-job-secret"], importFile: flags["--import-job-secret-file"] });
-  await installSecrets({ GOOGLE_CLIENT_ID: state.google.clientId, GOOGLE_CLIENT_SECRET: state.google.clientSecret, GOOGLE_REFRESH_TOKEN: state.google.refreshToken, ALEATUR_JOB_SECRET: jobSecret, ADMIN_ORIGIN: target.origin }, { remote: await preflight() });
+  state.google.installationAuthorized = true;
+  await saveState(state);
+  await installSecrets({ GOOGLE_CLIENT_ID: state.google.clientId, GOOGLE_CLIENT_SECRET: state.google.clientSecret, GOOGLE_REFRESH_TOKEN: state.google.refreshToken, ALEATUR_JOB_SECRET: jobSecret, ADMIN_ORIGIN: target.origin }, { remote: currentRemote });
 }
 
 if (isMain(import.meta.url)) (process.argv.includes("--help") ? main() : withProvisioningLock(() => main())).catch((error) => { console.error(error.message); process.exitCode = 1; });

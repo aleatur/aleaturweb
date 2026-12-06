@@ -77,6 +77,7 @@ test("a new workstation requires explicit provider replacement when credentials 
   const remote = { vercelNames: new Set(["GOOGLE_CLIENT_ID"]), githubNames: new Set(["ALEATUR_GITHUB_APP_PRIVATE_KEY"]) };
   assert.throws(() => ensureProviderOverwrite({}, remote, "google", false), /rotate-google/);
   assert.throws(() => ensureProviderOverwrite({}, remote, "github", false), /rotate-github/);
-  assert.doesNotThrow(() => ensureProviderOverwrite({ google: { clientId: "saved" } }, remote, "google", false));
+  assert.throws(() => ensureProviderOverwrite({ google: { clientId: "locally-authorized-only" } }, remote, "google", false), /rotate-google/);
+  assert.doesNotThrow(() => ensureProviderOverwrite({ google: { clientId: "saved", installationAuthorized: true } }, remote, "google", false));
   assert.doesNotThrow(() => ensureProviderOverwrite({}, remote, "github", true));
 });
