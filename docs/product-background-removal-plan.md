@@ -1,5 +1,7 @@
 # Plan para quitar el fondo blanco de las fotos de Aleatur
 
+**Resultado de la implementación.** Se revisaron los 288 productos y se recuperaron los 60 originales del proveedor. La galería usa 280 máscaras, 7 transparencias nativas y una excepción documentada para la marca de agua de Imperium. La receta, los archivos y los criterios para próximas altas están en la [guía de la galería](gallery-implementation.md#reviewed-product-cutouts). Las cifras de diagnóstico de este plan corresponden a la versión anterior al cambio.
+
 **Decisión propuesta.** Procesar las fotos de producto por ID y mostrar los recortes aprobados sobre el carbón de la web. El objetivo es revisar el catálogo completo. Una foto de vidrio, un envase blanco o un set conserva su fondo fotográfico cuando separarlo quitaría parte del producto o cambiaría cómo se ve. La entrega registra cada excepción y su motivo.
 
 ## Qué se comprobó

@@ -20,6 +20,7 @@
   --color-control-border: #847b78;
   --color-button: #ead6ae;
   --color-image: #ffffff;
+  --color-image-cutout: #1c1b1f;
   --font-body: "Manrope", sans-serif;
   --font-display: "Manrope", sans-serif;
   --shell: min(100% - 64px, 1248px);
@@ -106,7 +107,7 @@ h1, h2, h3 { font-weight: 500; }
 .product-image { display: block; position: relative; height: 252px; background: var(--color-image); }
 .product-image picture, .product-image img { width: 100%; height: 100%; object-fit: contain; }
 .product-meta { flex: 1; padding-top: 12px; }
-.product-meta > p { color: var(--color-text-muted); font-size: .75rem; }
+.product-meta > p { color: var(--color-text-muted); font-size: .75rem; letter-spacing: .035em; }
 .product-meta h3 { font-size: .9375rem; line-height: 1.5; overflow-wrap: anywhere; }
 .product-meta h3 a { display: flex; min-height: 44px; align-items: center; }
 .product-card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 8px; }
@@ -203,11 +204,15 @@ h1, h2, h3 { font-weight: 500; }
   .footer-grid { gap: 16px 12px; }
   .footer-links { gap: 8px 24px; }
 }
-.product-image .gallery-picture { position: absolute; inset: 3px; width: auto; height: auto; display: flex; justify-content: center; align-items: center; }
+.product-image .gallery-picture { position: absolute; inset: 0; padding: 3px; width: auto; height: auto; display: flex; justify-content: center; align-items: center; }
 .product-image .gallery-picture img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.product-image:has(> [data-alpha]), .hero-media > a:has(> [data-alpha]) { background: var(--color-image-cutout); }
+.product-image .gallery-picture[data-alpha] { padding: 12px; }
+.hero-media .gallery-picture[data-alpha] { padding: 18px; }
 .hero-media .gallery-picture { height: 400px; padding: 3px; aspect-ratio: auto; display: flex; align-items: center; justify-content: center; }
 .hero-media .gallery-picture img { width: auto; height: 100%; max-width: 100%; aspect-ratio: auto; }
 @media (max-width: 560px) {
+  .product-image .gallery-picture[data-alpha] { padding: 8px; }
   .hero-media .gallery-picture { height: min(260px, calc(100vw - 32px)); }
 }
 @container (max-width: 52rem) {

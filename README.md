@@ -73,4 +73,4 @@ La arquitectura de navegación, los campos editoriales opcionales y los recorrid
 
 El diagnóstico y las próximas etapas para las fotografías están en [Image optimization plan](docs/image-optimization-plan.md).
 
-Para revisar las 288 fotos y preparar los recortes por producto, ver el [plan para quitar los fondos blancos](docs/product-background-removal-plan.md).
+La galería muestra los productos recortados sobre carbón. La [guía de la galería](docs/gallery-implementation.md#reviewed-product-cutouts) explica cómo reproducir los recortes, revisar una foto nueva y consultar la excepción fotográfica.

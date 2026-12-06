@@ -2,6 +2,50 @@
 
 Implemented on 2026-09-21 against baseline `700fd6adf08d5afb89b4f911862f1ea2ffe4e896`.
 
+## Reviewed product cutouts
+
+The December 2026 review covers all 288 catalog IDs at baseline `f158155`. The gallery uses **280 source-bound masks**, **7 native alpha channels** and **1 complete photograph**. Each ID has an explicit decision in the [source inventory](images/gallery-sources.json). ALE-0219, Imperium, retains its photograph because the pale watermark extends across the glass onto both sides of the backdrop. The 800 px social images and square fallback pairs use their original white canvas.
+
+The charcoal image surface is shared across the home page, cards, selection, detail view and zoom. Cutouts have breathing room around their silhouette. Photographic exceptions use their reviewed surround. The gallery keeps the 5-column wide desktop and 2-column mobile layouts and the source-limited zoom.
+
+### Image review and reproducibility
+
+The 225 archived originals, 3 verified gallery replacements and 60 supplier JPEGs matched the SHA-256 values in the gallery inventory. The supplier originals were recovered into the external collection `04 Media/01 Productos/2026-12-05 fotos proveedor`. Resolve these locations from the machine-local project context. The `collections` and `maskCollection` fields in the inventory use paths relative to that library.
+
+Candidate masks were prepared from the oriented originals using IS-Net locally. The model checksum is recorded in the inventory. The chosen masks are the reproducible inputs to Sharp. A fresh build can use the committed [lossless masks](images/gallery-masks/) without running inference. The project library holds a second copy, the per-ID review log and comparison sheets. Gallery generation verifies the original and mask hashes, dimensions and approved crop before encoding. CI verifies the committed masks, every encoded pair and the browser availability data.
+
+Each ID was compared at card size against the documentary image. The pilot covered glass, white packaging, native alpha, limited detail, a complete set and a supplier image. Enlarged comparisons exposed lettering, pale liquid and metallic faces that became translucent. **47 masks were refined**, including the carton and all four foreground bottles of ALE-0200, the cream artwork in ALE-0107/ALE-0109 and the printed tree on ALE-0130. Native source alpha is used for ALE-0056, ALE-0104, ALE-0146, ALE-0151, ALE-0231, ALE-0235 and ALE-0238.
+
+From the repository root, with the library location set locally, the full gallery can be reproduced using Node 22 and the locked Sharp toolchain.
+
+```powershell
+$inventory = Get-Content -LiteralPath docs/images/gallery-sources.json -Raw -Encoding UTF8 | ConvertFrom-Json
+$archive = Join-Path $libraryRoot $inventory.collections.archive
+$verified = Join-Path $libraryRoot $inventory.collections.verified
+$supplier = Join-Path $libraryRoot $inventory.collections.acquired
+npm run generate:gallery -- --source-dir "$archive" --replacement-dir "$verified" --acquired-dir "$supplier"
+npm run validate:gallery
+```
+
+For a new photo, verify the catalog ID and source hash, inspect the oriented crop, then choose native alpha, a reviewed mask or a photographic exception. Compare the whole product on charcoal, white and neutral gray at card size and at its actual zoom limit. Keep package artwork, fine lettering, disconnected pieces and watermarks. For a mask, commit the 8-bit grayscale PNG named for the ID in `docs/images/gallery-masks/` and record both hashes, tool and rationale. Save a copy with the project library. Update the source record, generate the approved variants and run the [acceptance checks](product-background-removal-plan.md#5-validar-y-cerrar-el-inventario). A recipe or encoder change requires a full gallery run.
+
+For rollback, restore the pre-cutout deployment for `f158155` and revert the release commit as a unit. The UI, source decisions, masks, encoded files and gallery availability must refer to the same version. Verify the home, catalog, detail, zoom and selection routes after deployment.
+
+### Cutout acceptance measurements
+
+All 2,672 AVIF/WebP files were decoded and compared with their approved alpha at the encoded dimensions. The lowest intersection-over-union of the visible silhouette was 99.51% (alpha threshold 128). The largest mean absolute alpha difference was 1.66 levels or less on the 0–255 scale. The reference for a masked photo was its approved source mask. Native images used their original alpha and the retained photograph used full opacity.
+
+The browser measurements below request and decode the same 24 catalog photos with a cold cache, a 900 px viewport height and the stated device pixel ratio (DPR). Transfer figures are encoded image bodies. The baseline was measured on the preceding production version and the cutouts on the production build served locally.
+
+| Width | Baseline bytes, DPR 1 / 2 | Cutout bytes, DPR 1 / 2 | Grid height before / after |
+| ---: | ---: | ---: | ---: |
+| 320 px | 34,852 / 80,845 | 61,492 / 134,391 | 3,940 / 3,464 px |
+| 390 px | 80,845 / 144,045 | 134,391 / 220,968 | 3,832 / 3,884 px |
+| 768 px | 144,045 / 210,377 | 220,968 / 264,049 | 6,092 / 6,144 px |
+| 1440 px | 80,845 / 210,377 | 134,391 / 264,049 | 2,015 / 2,037 px |
+
+The alpha plane accounts for the additional transfer at 320 px/DPR 1. A controlled encode of the same cutouts, dimensions and AVIF settings took 61,492 bytes with transparency and 34,797 bytes composited on the display color. Raising encoder effort from 5 to 7 saved 1,294 bytes across the 24 transparent images. The shipped version preserves transparency and uses the reviewed quality settings. All eight cases loaded 24 photos with no horizontal overflow or failed image requests. Measured layout shift was below 0.0003 in the local build.
+
 ## Aleatur supplier photographs, 2026-12-05
 
 All 60 JPEGs in the supplier's Google Drive folder `Aleatur - Fotos de fragancias` are used on the site. They cover 51 existing product pages and nine additions. The first six additions were ALE-0327, ALE-0364, ALE-0366, ALE-0410, ALE-0414 and ALE-0430. The remaining three are listed below. Each addition has a published row in the master sheet's Web tab. The two source manifests record the original filenames, checksums and previous source references.
