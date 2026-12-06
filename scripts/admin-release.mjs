@@ -157,6 +157,12 @@ export async function verifyProduction({ root, origin, id, photoIds = [], produc
   const actualMarker = await (await productionResponse(origin, "/admin-release.json", id)).json();
   assert.equal(actualMarker.catalogSha256, marker.catalogSha256, "The production catalog revision differs");
   assert.equal(actualMarker.homeSha256, marker.homeSha256, "The production home revision differs");
+  for (const [route, name, digest] of [["/", "home", marker.homeSha256], ["/catalogo", "catalog", marker.catalogSha256]]) {
+    const response = await productionResponse(origin, route, id);
+    assert.equal(response.status, 200, `La página ${route} todavía no está disponible.`);
+    assert.ok((await response.text()).includes(`<meta name="aleatur-${name}-revision" content="${digest}"`),
+      `La página ${route} todavía muestra otra revisión.`);
+  }
   const catalog = await readJson(root, "src/data/catalog.generated.json");
   const current = new Map(catalog.map((product) => [product.id, product]));
   for (const productId of new Set(productIds)) {

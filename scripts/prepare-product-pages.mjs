@@ -1,17 +1,23 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
 const template = await readFile(path.join(output, "index.html"), "utf8");
 const origin = "https://aleatur.vercel.app";
+const contentHash = async (file) => createHash("sha256").update(await readFile(new URL(file, import.meta.url))).digest("hex");
+const catalogHash = await contentHash("../src/data/catalog.generated.json");
+const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 async function page(file, { route, title, description, image, noindex = false }) {
   const canonical = `${origin}${route}`;
   const tags = [
+    ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
+    ...(route === "/catalogo" ? [`<meta name="aleatur-catalog-revision" content="${catalogHash}" />`] : []),
     `<link rel="canonical" href="${canonical}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Aleatur" />`,
