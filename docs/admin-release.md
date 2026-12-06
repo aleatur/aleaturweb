@@ -14,9 +14,11 @@ Configure these values as server secrets on Vercel.
 | `ALEATUR_GITHUB_INSTALLATION_ID` | Numeric installation ID for Aleatur |
 | `ALEATUR_GITHUB_APP_PRIVATE_KEY` | PEM key belonging to the App |
 | `ALEATUR_JOB_SECRET` | Random callback secret with at least 32 characters |
-| `ADMIN_ORIGIN` | HTTPS origin hosting `/api/admin` |
+| `ADMIN_ORIGIN` | `https://admin.aleaturperfumes.com.ar`, hosting `/api/admin` |
 
 Configure GitHub repository Actions secrets `ALEATUR_GITHUB_APP_ID`, `ALEATUR_GITHUB_APP_PRIVATE_KEY`, `ALEATUR_JOB_SECRET`, `ADMIN_ORIGIN`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REFRESH_TOKEN`. Use the Google connection described in [Google setup](admin-google.md). The reviewed workflow must already exist on `main` before the first dispatch.
+
+The workflow explicitly sets `PUBLIC_ORIGIN=https://www.aleaturperfumes.com.ar`. The worker uses `ADMIN_ORIGIN` only for private job requests and verifies public pages, the release marker and product images on `PUBLIC_ORIGIN`. It rejects the same origin for both roles.
 
 ## Publication sequence
 

@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import sharp from "sharp";
 import { githubAppJwt, dispatchRelease, getMainCommit } from "../server/admin/github.mjs";
 import { reviewedCrop, prepareReleasePhotos } from "../scripts/admin-release-images.mjs";
-import { allowedReleasePath, validateReleaseJob, restorePublicationFiles } from "../scripts/admin-release.mjs";
+import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles } from "../scripts/admin-release.mjs";
 import { IMAGE_RECIPE, sha256 } from "../scripts/lib/product-images.mjs";
 import { GALLERY_RECIPE } from "../scripts/lib/gallery-images.mjs";
 import { validateProductImages } from "../scripts/validate-product-images.mjs";
@@ -18,6 +18,22 @@ import { validateGallery } from "../scripts/validate-gallery-images.mjs";
 const releaseId = "80da461b-7e32-47d3-ac05-448c6e5b89db";
 const product = { id: "ALE-0999", brand: "Fixture", name: "Reviewed perfume", publish: true, category: "PERFUMES", priority: null, image: "ALE-0999" };
 const execute = promisify(execFile);
+
+test("the release worker keeps its private API separate from public deployment verification", () => {
+  const previous = process.env.PUBLIC_ORIGIN;
+  delete process.env.PUBLIC_ORIGIN;
+  try {
+    const admin = "https://admin.aleaturperfumes.com.ar";
+    const storefront = "https://www.aleaturperfumes.com.ar";
+    assert.deepEqual(releaseOrigins(admin), { admin, public: storefront });
+    assert.throws(() => releaseOrigins(admin, admin), /separate origins/);
+    assert.throws(() => releaseOrigins(admin, "http://www.aleaturperfumes.com.ar"), /HTTPS/);
+    assert.throws(() => releaseOrigins(admin, `${storefront}/catalogo`), /origin/);
+  } finally {
+    if (previous === undefined) delete process.env.PUBLIC_ORIGIN;
+    else process.env.PUBLIC_ORIGIN = previous;
+  }
+});
 
 async function fixture() {
   const root = await mkdtemp(path.join(tmpdir(), "aleatur-admin-photo-test-"));

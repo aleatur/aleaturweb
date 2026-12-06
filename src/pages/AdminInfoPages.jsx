@@ -1,3 +1,5 @@
+import { adminOrigin } from "../site.js";
+
 const contact = "perfumeria.aleatur@gmail.com";
 
 export function AdminOverviewPage() {
@@ -8,7 +10,7 @@ export function AdminOverviewPage() {
           <h1 id="admin-overview-title">Aleatur Admin</h1>
           <p className="info-lead">El espacio de trabajo de la perfumería para editar las fichas, elegir sus fotos y decidir qué se muestra en la portada.</p>
           <div className="info-actions">
-            <a className="button" href="https://aleatur.vercel.app/admin">Ir al panel privado <span aria-hidden="true">↗</span></a>
+            <a className="button" href={`${adminOrigin}/`}>Ir al panel privado <span aria-hidden="true">↗</span></a>
             <a className="info-link" href="/privacidad">Política de privacidad</a>
           </div>
         </div>

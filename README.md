@@ -8,8 +8,8 @@ Sitio web de Aleatur, construido a partir del material disponible en la bibliote
 - Catálogo con búsqueda, categorías, marcas, orden y páginas de 24 productos.
 - Fichas compartibles y selección guardada en el navegador.
 - Consultas individuales o conjuntas por WhatsApp.
-- Panel en `/admin` con ingreso mediante Vercel para gestionar perfumes, fotos y portada. La tienda sigue sirviendo la última publicación estática.
-- Publicada en [aleatur.vercel.app](https://aleatur.vercel.app), con previews de los pull requests en Vercel.
+- [Panel de Aleatur](https://admin.aleaturperfumes.com.ar) con ingreso mediante Vercel para gestionar perfumes, fotos y portada.
+- [Tienda de Aleatur](https://www.aleaturperfumes.com.ar) con la última publicación estática y previews de los pull requests en Vercel.
 
 ## Desarrollo local
 

@@ -1,6 +1,6 @@
 # Administración de Aleatur
 
-El panel está en [aleatur.vercel.app/admin](https://aleatur.vercel.app/admin). Cada persona ingresa con su propia cuenta de Vercel. La cuenta propietaria habilita editores y administradores desde **Accesos**. Usá el identificador de la cuenta que devuelve el proveedor. Las sesiones vencen a las ocho horas y un cambio de permiso revoca las sesiones de esa persona.
+El panel está en [admin.aleaturperfumes.com.ar](https://admin.aleaturperfumes.com.ar). Cada persona ingresa con su propia cuenta de Vercel. La cuenta propietaria habilita editores y administradores desde **Accesos**. Usá el identificador de la cuenta que devuelve el proveedor. Las sesiones vencen a las ocho horas y un cambio de permiso revoca las sesiones de esa persona.
 
 ## Trabajar con el catálogo
 
@@ -14,7 +14,7 @@ Ante una falla, leé el motivo en el historial. Si la sincronización del maestr
 
 ## Configurar el entorno de producción
 
-- **Vercel.** Ejecutá `node scripts/admin-setup-vercel.mjs` para revisar cuenta, equipo, proyecto y aplicación OIDC. Con `--apply` registra el callback y guarda el ID inmutable de la cuenta propietaria que verificó la CLI. El primer ingreso en producción vincula la identidad firmada de Vercel con esa cuenta. El destino es el proyecto `aleatur` del equipo `aleatur`. El callback público es `https://aleatur.vercel.app/api/admin/callback`.
+- **Vercel.** Ejecutá `node scripts/admin-setup-vercel.mjs` para revisar cuenta, equipo, proyecto y aplicación OIDC. Con `--apply` registra el callback y guarda el ID inmutable de la cuenta propietaria que verificó la CLI. El primer ingreso en producción vincula la identidad firmada de Vercel con esa cuenta. El destino es el proyecto `aleatur` del equipo `aleatur`. El callback público es `https://admin.aleaturperfumes.com.ar/api/admin/callback`.
 - **PostgreSQL.** Vinculá una base privada dedicada a Production como `DATABASE_URL`. La función inicializa sus tablas con un bloqueo transaccional. La base conserva borradores, sesiones, roles e historial de publicación.
 - **Google y GitHub.** Configurá un cliente OAuth de Google con acceso al maestro y a las carpetas de fotos, y una GitHub App instalada en `aleatur/aleaturweb`. Las credenciales del servidor y de Actions se configuran según las [instrucciones de conexión](admin-credentials.md). El panel conserva los IDs de Drive. La documentación de [Google](admin-google.md) describe las columnas, permisos y alcance de escritura. La [guía de publicación](admin-release.md) describe las etapas y la recuperación.
 - **Activación.** Después de configurar las variables, desplegá de nuevo el commit de `main`. Abrí el panel en una ventana privada, ingresá como propietario y verificá que las fichas de Sheets y los originales de Drive carguen. Acordá un cambio concreto antes de probar su publicación en la tienda.

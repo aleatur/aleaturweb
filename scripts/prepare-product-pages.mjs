@@ -32,12 +32,15 @@ async function page(file, { route, title, description, origin: pageOrigin = orig
     ...(image ? [`<meta property="og:image" content="${pageOrigin}${image}" />`, `<meta property="og:image:alt" content="${escape(title)}" />`] : []),
     ...(noindex ? ['<meta name="robots" content="noindex, follow" />'] : []),
   ].join("\n    ");
+  const fallback = route === "/admin"
+    ? '<p>Activá JavaScript para ingresar al panel.</p><a href="https://www.aleaturperfumes.com.ar/">Volver a la tienda</a>'
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}`;
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
     .replace('<div id="root"></div>', content
       ? `<div id="root"><main id="contenido" tabindex="-1">${content}</main></div>`
-      : `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p><p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}</noscript>`);
+      : `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p>${fallback}</noscript>`);
   await writeFile(path.join(output, file), html, "utf8");
 }
 

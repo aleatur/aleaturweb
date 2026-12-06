@@ -194,16 +194,21 @@ function safeFailure(error) {
   return "La publicación se interrumpió. Reintentá desde el panel para recuperar el estado.";
 }
 
-export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORIGIN, publicOrigin = "https://aleatur.vercel.app", secret = process.env.ALEATUR_JOB_SECRET }) {
+export function releaseOrigins(adminOrigin, publicOrigin = process.env.PUBLIC_ORIGIN || "https://www.aleaturperfumes.com.ar") {
+  const origins = { admin: requireOrigin(adminOrigin), public: requireOrigin(publicOrigin) };
+  assert.notEqual(origins.admin, origins.public, "Administration and storefront need separate origins");
+  return origins;
+}
+
+export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORIGIN, publicOrigin, secret = process.env.ALEATUR_JOB_SECRET }) {
   assert.ok(secret && secret.length >= 32, "Missing publication callback secret");
-  const origin = requireOrigin(adminOrigin);
-  requireOrigin(publicOrigin);
+  const origins = releaseOrigins(adminOrigin, publicOrigin);
   assert.ok(typeof id === "string" && id.length === 36 && releasePattern.test(id), "Invalid release ID");
-  const notify = (body) => privateRequest(origin, id, secret, body);
+  const notify = (body) => privateRequest(origins.admin, id, secret, body);
   let pushedCommit;
   let synced = false;
   try {
-    const job = validateReleaseJob(await privateRequest(origin, id, secret), id);
+    const job = validateReleaseJob(await privateRequest(origins.admin, id, secret), id);
     if (job.status === "complete") return;
     let photoIds = job.photos.map((photo) => photo.id);
     if (job.restoreCommit) {
@@ -259,7 +264,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
     }
     await notify({ status: "deploying", commit: pushedCommit, synced: true });
     await notify({ status: "verifying", commit: pushedCommit, synced: true });
-    const result = await verifyProduction({ root, origin: publicOrigin, id, photoIds, productIds: job.products.map((change) => change.id) });
+    const result = await verifyProduction({ root, origin: origins.public, id, photoIds, productIds: job.products.map((change) => change.id) });
     const archiveErrors = [];
     for (const photo of job.photos) {
       try { await archivePhoto(photo.fileId); } catch { archiveErrors.push(photo.id); }

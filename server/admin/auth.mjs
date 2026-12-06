@@ -23,6 +23,15 @@ export function adminOrigin() {
   return url.origin;
 }
 
+export function assertAdminHost(req) {
+  const host = req.headers?.host;
+  const local = typeof host === "string" && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(host);
+  if (local && !process.env.ADMIN_ORIGIN && !["production", "preview"].includes(process.env.VERCEL_ENV)) return;
+  if (typeof host !== "string" || host.toLowerCase() !== new URL(adminOrigin()).host) {
+    throw authError("Página no encontrada.", 404);
+  }
+}
+
 function configuration() {
   const origin = adminOrigin();
   const clientId = process.env.VERCEL_APP_CLIENT_ID;

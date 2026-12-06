@@ -1,4 +1,6 @@
 export const contactNumber = "5491140302499";
+export const adminOrigin = "https://admin.aleaturperfumes.com.ar";
+export const storeOrigin = "https://www.aleaturperfumes.com.ar";
 
 export function createWhatsAppUrl(product) {
   const message = product

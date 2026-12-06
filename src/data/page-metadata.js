@@ -2,6 +2,7 @@ const pages = {
   "/admin": {
     title: "Administración | Aleatur",
     description: "Administración del catálogo y la portada de Aleatur.",
+    origin: "https://admin.aleaturperfumes.com.ar",
     noindex: true,
   },
   "/": {

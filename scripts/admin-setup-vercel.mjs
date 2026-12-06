@@ -1,10 +1,11 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { gh, loadState, saveState, target, withProvisioningLock } from "./lib/admin-credentials.mjs";
 
 const scope = "aleatur";
 const projectName = "aleatur";
 const ownerUsername = "perfumeriaaleatur-2897";
-const productionOrigin = "https://aleatur.vercel.app";
+const productionOrigin = target.origin;
 const appSlug = "aleatur-admin";
 const productionCallback = `${productionOrigin}/api/admin/callback`;
 const expectedCli = "59.5.0";
@@ -46,7 +47,13 @@ function appFrom(response) {
   return app?.clientId ? app : null;
 }
 
-export async function setupVercel({ apply = false } = {}) {
+export function callbackConfigured(app, projectId, verifiedDomain) {
+  if (app?.redirectUris?.includes(productionCallback)) return true;
+  const projectAllowed = app?.projectRedirectUris?.some((entry) => entry.projectId === projectId && entry.path === "/api/admin/callback");
+  return Boolean(projectAllowed && verifiedDomain?.name === new URL(productionOrigin).hostname && verifiedDomain.verified === true);
+}
+
+export async function setupVercel({ apply = false, migrateOrigin = false } = {}) {
   const version = await cli(["--version"]);
   if (!new RegExp(`\\b${expectedCli.replaceAll(".", "\\.")}\\b`).test(`${version.stdout}\n${version.stderr}`)) {
     throw new Error(`Este asistente requiere Vercel CLI ${expectedCli}. Revisá los contratos antes de usar otra versión.`);
@@ -68,10 +75,31 @@ export async function setupVercel({ apply = false } = {}) {
   const existing = new Set(productionVariables.map((entry) => entry.key));
   const appResponse = await api(`/oauth-apps/${appSlug}`, { optional: true });
   let app = appFrom(appResponse);
+  const domain = app?.projectRedirectUris?.some((entry) => entry.projectId === project.id && entry.path === "/api/admin/callback")
+    ? await api(`/v9/projects/${project.id}/domains/${new URL(productionOrigin).hostname}`, { optional: true })
+    : null;
+  const hasCallback = callbackConfigured(app, project.id, domain);
   console.log(`Cuenta verificada: ${user.username}. Destino: ${scope}/${project.name}.`);
   console.log(`OAuth: ${app ? "aplicación existente" : "registro pendiente"}. Variables de producción existentes: ${["DATABASE_URL", "ADMIN_ORIGIN", "VERCEL_APP_CLIENT_ID", "VERCEL_APP_CLIENT_SECRET", "ALEATUR_ADMIN_OWNER_SUB", "ALEATUR_ADMIN_OWNER_ACCOUNT_ID"].filter((key) => existing.has(key)).join(", ") || "ninguna"}.`);
+  if (migrateOrigin && !hasCallback) {
+    throw new Error(`Registrá ${productionCallback} en la aplicación Aleatur Admin existente antes de migrar su dominio.`);
+  }
   if (!apply) {
-    console.log("Preflight completado. Ejecutá con --apply para registrar el ingreso y agregar únicamente las variables faltantes.");
+    console.log(migrateOrigin
+      ? `Preflight completado. --apply --migrate-origin actualizará ADMIN_ORIGIN en Vercel y Actions a ${productionOrigin}.`
+      : "Preflight completado. Ejecutá con --apply para registrar el ingreso y agregar únicamente las variables faltantes.");
+    return;
+  }
+  if (migrateOrigin) {
+    const repo = JSON.parse((await gh(["repo", "view", target.repository, "--json", "nameWithOwner,viewerPermission"])).stdout);
+    if (repo.nameWithOwner?.toLowerCase() !== target.repository || !["ADMIN", "MAINTAIN", "WRITE"].includes(repo.viewerPermission)) throw new Error("La cuenta de GitHub no tiene acceso al repositorio de Aleatur.");
+    await withProvisioningLock(async () => {
+      const checkpoint = await loadState();
+      await cli(["env", "add", "ADMIN_ORIGIN", "production", "--project", project.id, "--scope", scope, "--yes", "--force", "--no-sensitive"], productionOrigin);
+      await gh(["secret", "set", "ADMIN_ORIGIN", "--repo", target.repository], { input: productionOrigin });
+      await saveState(checkpoint);
+    });
+    console.log(`ADMIN_ORIGIN actualizado en Vercel Production y GitHub Actions: ${productionOrigin}. Desplegá main para activar el dominio.`);
     return;
   }
   const setMissing = async (key, value, sensitive = false) => {
@@ -85,13 +113,11 @@ export async function setupVercel({ apply = false } = {}) {
     app = appFrom(await api("/oauth-apps", { body: {
       name: "Aleatur Admin", slug: appSlug, scopes: ["profile"],
       redirectUris: [productionCallback],
-      projectRedirectUris: [{ projectId: project.id, path: "/api/admin/callback" }],
     } }));
     if (!app) throw new Error("No se pudo registrar la aplicación de ingreso de Aleatur.");
     console.log("Aplicación de Vercel registrada.");
   } else {
-    const redirects = app.redirectUris ?? [];
-    if (!redirects.includes(productionCallback)) {
+    if (!hasCallback) {
       throw new Error("La aplicación existente tiene callbacks diferentes. Revisá Aleatur Admin en Settings > Apps antes de continuar.");
     }
     if (process.env.VERCEL_APP_CLIENT_ID && process.env.VERCEL_APP_CLIENT_ID !== app.clientId) {
@@ -113,11 +139,11 @@ export async function setupVercel({ apply = false } = {}) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  if (args.some((argument) => argument !== "--apply")) {
-    console.error("Uso: node scripts/admin-setup-vercel.mjs [--apply]");
+  if (args.some((argument) => !["--apply", "--migrate-origin"].includes(argument))) {
+    console.error("Uso: node scripts/admin-setup-vercel.mjs [--apply] [--migrate-origin]");
     process.exitCode = 1;
   } else {
-    setupVercel({ apply: args.includes("--apply") }).catch((error) => {
+    setupVercel({ apply: args.includes("--apply"), migrateOrigin: args.includes("--migrate-origin") }).catch((error) => {
       console.error(error.message);
       process.exitCode = 1;
     });

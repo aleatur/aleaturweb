@@ -30,7 +30,10 @@ test("Google information pages expose their complete content and canonical URLs 
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
     assert.match(html, /<div id="root"><main id="contenido"[^>]*>.+<h1[\s>]/s);
     assert.match(html, /<h2[\s>]/);
-    if (route === "aleatur-admin") assert.match(html, /href="(?:https:\/\/www\.aleaturperfumes\.com\.ar)?\/privacidad(?:#[^"]*)?"/);
+    if (route === "aleatur-admin") {
+      assert.match(html, /href="(?:https:\/\/www\.aleaturperfumes\.com\.ar)?\/privacidad(?:#[^"]*)?"/);
+      assert.match(html, /href="https:\/\/admin\.aleaturperfumes\.com\.ar\/"/);
+    }
     assert.ok(!html.includes('content="noindex'));
   }
   assert.match(await read("index.html"), /<noscript>.*href="\/aleatur-admin".*href="\/privacidad".*<\/noscript>/s);
@@ -44,6 +47,7 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("catalogo.html"), /<title>Catálogo \| Aleatur<\/title>/);
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
   assert.match(await read("admin.html"), /name="robots" content="noindex/);
+  assert.match(await read("admin.html"), /rel="canonical" href="https:\/\/admin\.aleaturperfumes\.com\.ar\/admin"/);
   for (const [page, name] of [["index.html", "home"], ["catalogo.html", "catalog"]]) {
     const source = await readFile(new URL(`../src/data/${name}.generated.json`, import.meta.url));
     const digest = createHash("sha256").update(source).digest("hex");

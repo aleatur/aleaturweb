@@ -3,8 +3,9 @@ import { generateKeyPairSync } from "node:crypto";
 import test from "node:test";
 import { authorizationUrl, callbackSettings, googleClient, verifyGoogle } from "../scripts/admin-connect-google.mjs";
 import { appManifest, validateGitHubCredentials } from "../scripts/admin-connect-github.mjs";
-import { credentialCommands, ensureProviderOverwrite, parseFlags, target } from "../scripts/lib/admin-credentials.mjs";
+import { credentialCommands, ensureProviderOverwrite, normalizeCheckpoint, parseFlags, target } from "../scripts/lib/admin-credentials.mjs";
 import { GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+import { callbackConfigured } from "../scripts/admin-setup-vercel.mjs";
 
 const client = { client_id: "123-test.apps.googleusercontent.com", client_secret: "private-client-value", redirect_uris: ["http://127.0.0.1:53682/oauth2/callback"] };
 
@@ -80,4 +81,29 @@ test("a new workstation requires explicit provider replacement when credentials 
   assert.throws(() => ensureProviderOverwrite({ google: { clientId: "locally-authorized-only" } }, remote, "google", false), /rotate-google/);
   assert.doesNotThrow(() => ensureProviderOverwrite({ google: { clientId: "saved", installationAuthorized: true } }, remote, "google", false));
   assert.doesNotThrow(() => ensureProviderOverwrite({}, remote, "github", true));
+});
+
+test("the administration domain migration retains the existing encrypted provider state", () => {
+  const state = { schema: 1, target: { ...target, origin: "https://aleatur.vercel.app" }, google: { refreshToken: "stored-value" }, pendingManifest: { port: 65417, state: "pending-state" } };
+  const migrated = normalizeCheckpoint(state);
+  assert.equal(migrated.target.origin, "https://admin.aleaturperfumes.com.ar");
+  assert.equal(migrated.google, state.google);
+  assert.equal(migrated.pendingManifest, state.pendingManifest);
+  assert.deepEqual(normalizeCheckpoint(migrated), migrated);
+  for (const changed of [{ repository: "other/repository" }, { scope: "other" }, { origin: "https://unrelated.example" }]) {
+    assert.throws(() => normalizeCheckpoint({ ...state, target: { ...state.target, ...changed } }), /target differs/);
+  }
+});
+
+test("Vercel setup accepts the exact callback or a verified project callback for the admin domain", () => {
+  const callback = "https://admin.aleaturperfumes.com.ar/api/admin/callback";
+  const project = "aleatur-project";
+  assert.equal(callbackConfigured({ redirectUris: [callback] }, project), true);
+  const app = { projectRedirectUris: [{ projectId: project, path: "/api/admin/callback" }] };
+  const domain = { name: "admin.aleaturperfumes.com.ar", verified: true };
+  assert.equal(callbackConfigured(app, project, domain), true);
+  assert.equal(callbackConfigured(app, project, { ...domain, verified: false }), false);
+  assert.equal(callbackConfigured(app, "other-project", domain), false);
+  assert.equal(callbackConfigured(app, project, { ...domain, name: "www.aleaturperfumes.com.ar" }), false);
+  assert.equal(callbackConfigured({ projectRedirectUris: [{ projectId: project, path: "/other/callback" }] }, project, domain), false);
 });

@@ -11,6 +11,7 @@ import { SelectionProvider, useSelection } from "./components/SelectionProvider.
 import { products } from "./data/products.js";
 import { rememberSelection, SELECTION_KEY } from "./data/selection.js";
 import { pageMetadata } from "./data/page-metadata.js";
+import { adminOrigin } from "./site.js";
 
 const AdminPage = lazy(() => import("./admin/AdminPage.jsx"));
 
@@ -138,7 +139,7 @@ function Site() {
 }
 
 export function App() {
-  if (/^\/admin(?:\/|$)/.test(window.location.pathname)) {
+  if (window.location.hostname === new URL(adminOrigin).hostname || /^\/admin(?:\/|$)/.test(window.location.pathname)) {
     return <SelectionProvider><Suspense fallback={<main className="shell section" role="status">Abriendo administración…</main>}><AdminPage /></Suspense></SelectionProvider>;
   }
   return <SelectionProvider><Site /></SelectionProvider>;

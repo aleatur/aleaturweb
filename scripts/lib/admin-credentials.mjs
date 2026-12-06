@@ -5,8 +5,15 @@ import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-export const target = Object.freeze({ scope: "aleatur", project: "aleatur", repository: "aleatur/aleaturweb", origin: "https://aleatur.vercel.app" });
+export const target = Object.freeze({ scope: "aleatur", project: "aleatur", repository: "aleatur/aleaturweb", origin: "https://admin.aleaturperfumes.com.ar" });
+const previousTarget = { ...target, origin: "https://aleatur.vercel.app" };
 export const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
+
+export function normalizeCheckpoint(state) {
+  const selected = JSON.stringify(state?.target);
+  if (state?.schema !== 1 || ![JSON.stringify(target), JSON.stringify(previousTarget)].includes(selected)) throw new Error("The saved credential target differs from Aleatur production.");
+  return { ...state, target: { ...target } };
+}
 
 export function parseFlags(args, allowed) {
   const result = {};
@@ -61,8 +68,7 @@ export async function loadState() {
     let state;
     try { state = JSON.parse(decrypted.toString("utf8")); }
     catch { throw new Error("The encrypted credential checkpoint could not be decoded."); }
-    if (state.schema !== 1 || JSON.stringify(state.target) !== JSON.stringify(target)) throw new Error("The saved credential target differs from Aleatur production.");
-    return state;
+    return normalizeCheckpoint(state);
   } catch (error) {
     if (error.code === "ENOENT") return { schema: 1, target: { ...target } };
     throw error;

@@ -56,6 +56,7 @@ jobs:
         run: node scripts/admin-release.mjs
         env:
           ADMIN_ORIGIN: ${{ secrets.ADMIN_ORIGIN }}
+          PUBLIC_ORIGIN: https://www.aleaturperfumes.com.ar
           ALEATUR_JOB_SECRET: ${{ secrets.ALEATUR_JOB_SECRET }}
           ALEATUR_GITHUB_PUSH_TOKEN: ${{ steps.app.outputs.token }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}

@@ -8,6 +8,7 @@ import { AccessEditor } from "./AccessEditor.jsx";
 import { Modal } from "./Modal.jsx";
 import PreviewPage from "./PreviewPage.jsx";
 import { applyProductChanges } from "../data/admin-content.js";
+import { storeOrigin } from "../site.js";
 import "./admin.css";
 
 const fields = { name: "Nombre en la web", masterName: "Nombre maestro", brand: "Marca", category: "Categoría", publish: "Publicación", priority: "Orden en portada", presentation: "Presentación", concentration: "Concentración", description: "Descripción", olfactoryFamily: "Familia olfativa", notes: "Notas" };
@@ -15,7 +16,7 @@ const valueLabel = (value) => typeof value === "boolean" ? value ? "Publicar" : 
 const dateLabel = (value) => value && !Number.isNaN(new Date(value).valueOf()) ? new Date(value).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" }) : "";
 
 function PrivacyLink() {
-  return <a className="text-link" href="https://www.aleaturperfumes.com.ar/privacidad" target="_blank" rel="noreferrer" aria-label="Política de privacidad (abre en una nueva pestaña)">Política de privacidad</a>;
+  return <a className="text-link" href={`${storeOrigin}/privacidad`} target="_blank" rel="noreferrer" aria-label="Política de privacidad (abre en una nueva pestaña)">Política de privacidad</a>;
 }
 
 function DraftReview({ draft, home, busy, releases, user, onPublish, onDiscard, onRetry, onRestore }) {
@@ -126,7 +127,7 @@ function AdminWorkspace() {
     const reference = new URLSearchParams(location.hash.slice(1)).get("sub");
     const safeReference = denied && /^[A-Za-z0-9:_-]{3,200}$/.test(reference ?? "") ? reference : null;
     return <div className="admin-app admin-login">
-      <a className="admin-brand" href="/">Aleatur</a>
+      <a className="admin-brand" href={storeOrigin}>Aleatur</a>
       <main className="admin-login-card">
         <p className="eyebrow">Administración</p>
         <h1>{session?.user ? "Sesión iniciada." : "Tu catálogo, al día."}</h1>
@@ -136,7 +137,7 @@ function AdminWorkspace() {
           : <a className="button" href="/api/admin?action=login">Entrar con Vercel <span aria-hidden="true">↗</span></a>}
         {error && <div className="admin-error" role="alert"><p>{error}</p>{!session?.user && <button className="text-button" onClick={initial}>Reintentar conexión</button>}</div>}
         {safeReference && <p className="admin-hint">Para solicitar acceso, compartí este identificador con la persona administradora de Aleatur. <code className="admin-access-reference">{safeReference}</code></p>}
-        <div className="admin-inline-actions"><a className="text-link" href="/">Volver a la tienda</a><PrivacyLink /></div>
+        <div className="admin-inline-actions"><a className="text-link" href={storeOrigin}>Volver a la tienda</a><PrivacyLink /></div>
       </main>
     </div>;
   }
@@ -159,7 +160,7 @@ function AdminWorkspace() {
     setIsNew(true);
     setEditing({ id: nextProductId(products), brand: "", name: "", masterName: "", category: "PERFUMES", publish: false, image: "", priority: null });
   };
-  return <div className="admin-app"><a className="skip-link" href="#admin-content">Saltar al contenido</a><header className="admin-header"><div className="admin-identity"><a className="admin-brand" href="/admin">Aleatur</a><span>Administración</span></div><div className="admin-account"><span>{session.user.name || "Cuenta de Vercel"}</span><a className="text-link" href="/" target="_blank" rel="noreferrer">Ver tienda ↗</a><button className="text-button" onClick={logout} disabled={busy}>Salir</button></div></header>
+  return <div className="admin-app"><a className="skip-link" href="#admin-content">Saltar al contenido</a><header className="admin-header"><div className="admin-identity"><a className="admin-brand" href="/admin">Aleatur</a><span>Administración</span></div><div className="admin-account"><span>{session.user.name || "Cuenta de Vercel"}</span><a className="text-link" href={storeOrigin} target="_blank" rel="noreferrer">Ver tienda ↗</a><button className="text-button" onClick={logout} disabled={busy}>Salir</button></div></header>
     <div className="admin-layout"><nav className="admin-nav" aria-label="Administración">{[["catalog", "Catálogo"], ["home", "Portada"], ["photos", "Fotos"], ["releases", "Publicaciones"], ...(session.user.role === "admin" ? [["access", "Accesos"]] : [])].map(([key, label]) => <button type="button" aria-current={tab === key ? "page" : undefined} key={key} onClick={() => selectTab(key)}>{label}{key === "releases" && pendingCount > 0 && <span className="admin-nav-count">{pendingCount}</span>}</button>)}<p className="admin-nav-role">{session.user.role === "admin" ? "Administrador" : "Editor"}</p></nav>
       <main id="admin-content" className="admin-content" tabIndex={-1}>{error && <div className="admin-banner admin-error" role="alert"><p>{error}</p><button className="text-button" onClick={() => { refresh().then(() => setError("")).catch((failure) => setError(failure.message)); }}>Actualizar datos</button></div>}{notice && <p className="admin-banner admin-success" role="status">{notice}</p>}
         {tab === "catalog" && <section className="admin-section" aria-labelledby="admin-catalog-title"><header className="admin-section-heading"><div><h1 id="admin-catalog-title">Catálogo</h1><p>{products.length} productos en el maestro · {data.liveProducts.length} en línea</p></div><button className="button" onClick={newProduct} disabled={busy}>Nuevo producto</button></header><div className="admin-catalog-filters"><label>Buscar<input type="search" placeholder="Código, perfume o marca" value={filters.query} onChange={(event) => { setFilters((current) => ({ ...current, query: event.target.value })); setPage(1); }} /></label><label>Estado<select value={filters.status} onChange={(event) => { setFilters((current) => ({ ...current, status: event.target.value })); setPage(1); }}>{[["all", "Todos"], ["publish", "Marcados para publicar"], ["hidden", "Marcados para ocultar"], ["missing-photo", "Pendientes de foto"], ["differences", "Diferencias con la web"], ["draft", "Con cambios en borrador"]].map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label><label>Categoría<select value={filters.category} onChange={(event) => { setFilters((current) => ({ ...current, category: event.target.value })); setPage(1); }}><option value="all">Todas</option>{categoryOptions.map(([key, label]) => <option value={key} key={key}>{label}</option>)}</select></label></div>

@@ -6,7 +6,8 @@ The destination is explicit in the helper code:
 
 - Vercel scope and project are both `aleatur`.
 - GitHub repository is `aleatur/aleaturweb`.
-- Admin production origin is `https://aleatur.vercel.app`.
+- Admin production origin is `https://admin.aleaturperfumes.com.ar`.
+- Public deployment verification uses `https://www.aleaturperfumes.com.ar`.
 
 Credential values travel to the CLIs through standard input. The scripts display names and status only. Keep client JSON and PEM files in a private local directory outside the repository. Do not paste them, refresh tokens or job credentials into a chat, issue or command argument.
 
@@ -20,6 +21,21 @@ The perfumery owner must authorize the Vercel account, Google consent and GitHub
 4. Confirm that the Admin API and `admin-publish.yml` workflow have been deployed before trying the first publication. The new environment values require a Vercel deployment to become active.
 
 The helpers check the selected Vercel project and GitHub repository before `--apply`. They store production credentials only. Preview deployments use isolated Google resources and the preview settings described in [Google setup](admin-google.md).
+
+## Administration domain migration
+
+Attach `admin.aleaturperfumes.com.ar` to the existing Aleatur Vercel project and verify its DNS and TLS. Register the exact callback `https://admin.aleaturperfumes.com.ar/api/admin/callback` in the existing Aleatur Admin identity App. An existing project callback for the same project and path is also accepted while the new domain is verified in that project. New identity Apps register only the exact callback.
+
+Run the preflight, then apply the targeted origin update:
+
+```powershell
+node scripts/admin-setup-vercel.mjs --migrate-origin
+node scripts/admin-setup-vercel.mjs --apply --migrate-origin
+```
+
+The migration validates the perfumery's Vercel account, project, GitHub repository and callback before writing `ADMIN_ORIGIN` to Vercel Production and the Actions repository secret. It retains the provider credentials and shared job secret. The existing Windows checkpoint with the former `https://aleatur.vercel.app` origin is accepted only for the same Aleatur scope, project and repository, and is saved with the new target. Its pending GitHub manifest handshake is retained.
+
+Redeploy the approved `main` revision so that the new production environment becomes active. Test the login callback, session, catalog and photos on the administration domain. The cookie is host-bound, so the operator signs in again on the new domain. Verify private routes and the API are unavailable on the storefront host. Remove superseded OAuth callback entries after the new login has been verified.
 
 ## Google consent
 

@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import home from "../src/data/home.generated.json" with { type: "json" };
-import { handleAuth, requireActor, assertMutation } from "../server/admin/auth.mjs";
+import { handleAuth, requireActor, assertAdminHost, assertMutation } from "../server/admin/auth.mjs";
 import { listAccess, setAccess } from "../server/admin/store.mjs";
 import { prepareDraft, problem } from "../server/admin/drafts.mjs";
 import { state, saveDraft, queueRelease, dispatchFailure, jobPayload, jobUpdate } from "../server/admin/publications.mjs";
@@ -102,6 +102,7 @@ export default async function admin(req, res) {
     const url = new URL(req.url, "http://localhost");
     const action = url.pathname === "/api/admin/callback" ? "callback" : url.searchParams.get("action") || "session";
     if (process.env.VERCEL_ENV === "preview") throw problem(403, "El panel está disponible en el dominio de producción.");
+    assertAdminHost(req);
     if (await handleAuth(action, req, res)) return;
     if (action === "job") {
       assertProductionTarget();

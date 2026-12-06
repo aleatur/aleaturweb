@@ -5,6 +5,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
   "cleanUrls": true,
+  "proxy": {
+    "entrypoint": "middleware.js",
+    "matcher": "/((?!products/(?:gallery/|responsive/)?ALE-[0-9]{4}(?:-[0-9]+)?\\.(?:avif|webp)$|assets/[^/]+\\.(?:js|css|svg|woff2?|ttf)$).*)"
+  },
   "functions": {
     "api/admin.js": { "includeFiles": "server/admin/schema.sql" }
   },
