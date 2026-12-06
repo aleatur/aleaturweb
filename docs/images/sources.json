@@ -9971,49 +9971,65 @@
     },
     {
       "id": "ALE-0219",
-      "file": "ALE-0219__Maison-Alhambra__Imperium.webp",
-      "sha256": "d3afcf42a882d4ade7172e10d425213a4792bf75de30281b2b1c9982cd1afedc",
-      "format": "webp",
-      "width": 800,
-      "height": 800,
+      "collection": "acquired",
+      "file": "2026-12-06 recortes catalogo restante/batches/imperium/originals/ALE-0219.jpg",
+      "sha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c",
+      "format": "jpeg",
+      "width": 3596,
+      "height": 3596,
+      "crop": {
+        "left": 1072,
+        "top": 64,
+        "width": 1454,
+        "height": 3471
+      },
+      "provenance": {
+        "pageUrl": "https://maisonalhambra-usa.com/products/maison-alhambra-imperium-eau-de-parfum-for-everyone",
+        "assetUrl": "https://cdn.shopify.com/s/files/1/0670/2311/0340/files/03fprgdw3n.png?v=1753389102",
+        "retrievedAt": "2026-12-06T21:26:52.534Z",
+        "sourceTitle": "Maison Alhambra Imperium Eau de Parfum for Everyone",
+        "sourceAttributes": {
+          "sizeMl": 100,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "Product title identifies Eau de Parfum. The linked Shopify variant explicitly identifies 3.4 oz / 100 ml. The associated box photograph visibly prints IMPERIUM, EAU DE PARFUM, 100ml. The bottle matches the original documentary ribbed cylindrical bottle, clear cap, yellow liquid, IMPERIUM lettering and deer logo."
+        },
+        "match": "Exact Maison Alhambra Imperium 100 ml Eau de Parfum. The clean single-bottle image and the 100 ml EDP packaging image are paired by the source listing and match the archive presentation.",
+        "usagePermission": "No explicit image reuse license is stated on the supplier page. Provenance recorded for the authorized catalog-image replacement.",
+        "decision": "accepted",
+        "previousSha256": "d3afcf42a882d4ade7172e10d425213a4792bf75de30281b2b1c9982cd1afedc",
+        "sourceClassification": "brand-named regional retail storefront, manufacturer ownership not independently established",
+        "corroboratingUrls": [
+          "https://imperian.co.uk/products/imperium-100ml-edp-by-maison-alhambra"
+        ],
+        "packagingEvidence": {
+          "assetUrl": "https://cdn.shopify.com/s/files/1/0670/2311/0340/files/03x0fz4itz.png?v=1753389106",
+          "file": "review/packaging-evidence.jpg",
+          "sha256": "b967a70ea065a03c4d723a0a1edac809d54a04efcb3c815bd8596ba0470d1648"
+        },
+        "previousDocument": {
+          "file": "ALE-0219__Maison-Alhambra__Imperium.webp",
+          "collection": "archive",
+          "sha256": "d3afcf42a882d4ade7172e10d425213a4792bf75de30281b2b1c9982cd1afedc"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/imperium/originals/ALE-0219.jpg",
+          "sha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c",
+          "fileId": "1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ",
+          "url": "https://drive.google.com/file/d/1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ/view?usp=drivesdk"
+        },
+        "fileId": "1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ",
+        "driveUrl": "https://drive.google.com/file/d/1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ/view?usp=drivesdk",
+        "cutoutFileId": "1HgIac_tQtqoVLL9hGP-_hCxWUhvt8mBV",
+        "cutoutUrl": "https://drive.google.com/file/d/1HgIac_tQtqoVLL9hGP-_hCxWUhvt8mBV/view?usp=drivesdk"
+      },
+      "cleanBackground": true,
+      "allow1200": true,
+      "previouslyVerifiedReplacement": false,
       "colorSpace": "srgb",
       "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
-      "crop": {
-        "left": 200,
-        "top": 12,
-        "width": 402,
-        "height": 776
-      },
-      "cleanBackground": false,
-      "allow1200": false,
-      "pilot": false,
-      "review": {
-        "classification": "suitable",
-        "limitedDetail": false,
-        "priority": "catalog",
-        "action": "Review contact sheet and preserve complete product.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0219.avif",
-          "bytes": 12651,
-          "sha256": "eb1c8174def575ad6df28810687122e70cc885eed831954b2cf32ccb2034be62"
-        },
-        "webp": {
-          "name": "ALE-0219.webp",
-          "bytes": 19848,
-          "sha256": "4ed97e267bd4751cbad3679012386fd643661544b3010e83e7c6221275cdd222"
-        }
-      }
+      "hasIccProfile": true,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/imperium/review.json"
     },
     {
       "id": "ALE-0220",
@@ -15618,167 +15634,327 @@
     {
       "id": "ALE-0392",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0392.jpg",
-      "sha256": "33b09393d7b8976fbee85503c9d715d2cb062bfcc3f8e7bd89f34b64416a4272",
-      "width": 1024,
-      "height": 1024,
-      "sourceWidth": 1024,
-      "sourceHeight": 1024,
+      "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0392.png",
+      "sha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67",
+      "format": "png",
+      "width": 750,
+      "height": 750,
       "crop": {
-        "left": 26,
-        "top": 14,
-        "width": 974,
-        "height": 999
+        "left": 243,
+        "top": 141,
+        "width": 262,
+        "height": 563
       },
       "provenance": {
-        "pageUrl": "https://www.tubbees.com/products/bubble-gum",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0687/4375/7986/files/Bubble_Gum_Perfume.jpg?v=1781693963",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Exact official Tubbees name on the global source and selected asset; the US official product page identifies 50 ml Eau de Parfum. Image label also shows EAU DE PARFUM and the bottle is complete.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Bubble Gum Tubbees",
+        "pageUrl": "https://ae.goldenscent.com/en/p/tubbees-bubble-gum-eau-de-parfum-for-men-and-women.html",
+        "assetUrl": "https://assets.goldenscent.com/catalog/product/cache/6/small_image/750x750/9df78eab33525d08d6e5fb8d27136e95/5/0/5055810039196_-_tubbees_-_tubbees_bubble_gum_edp_50_ml_-_50_ml_-fd.png",
+        "retrievedAt": "2026-12-06T21:34:29.659Z",
+        "sourceTitle": "Tubbees Bubble Gum Eau de Parfum 50 ml",
+        "sourceClassification": "Retailer Golden Scent public product-image CDN; product page may require browser verification",
         "sourceAttributes": {
-          "sizeText": "50 ml",
-          "concentrationText": "Eau de Parfum",
-          "sizeEvidenceUrl": "https://us.tubbees.com/products/bubble-gum",
-          "concentrationEvidenceUrl": "https://us.tubbees.com/products/bubble-gum"
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "The complete source bottle visibly reads EAU DE PARFUM and 50ML. The linked official US product variant explicitly states EDP / 50 ml / Unisex."
         },
-        "decision": "accepted"
+        "match": "The complete labeled Bubble Gum bottle identifies 50 ml Eau de Parfum. Cap color matches the current official US/global presentation. All label artwork and original photographic pixels were retained.",
+        "usagePermission": "No explicit reuse permission stated. Image provenance recorded for the authorized Aleatur catalog background-removal task.",
+        "decision": "accepted",
+        "previousSha256": "33b09393d7b8976fbee85503c9d715d2cb062bfcc3f8e7bd89f34b64416a4272",
+        "corroboratingUrls": [
+          "https://us.tubbees.com/products/bubble-gum",
+          "https://www.tubbees.es/products/bubble-gum"
+        ],
+        "officialVariant": {
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "evidenceUrl": "https://us.tubbees.com/products/bubble-gum",
+          "variantTitle": "EDP / 50 ml / Unisex"
+        },
+        "supplierPageAccessibility": "Public source asset fetched successfully and visually identified. Supplier product page is subject to bot verification; official concentration/volume evidence is recorded separately.",
+        "previousDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0392.jpg",
+          "collection": "acquired",
+          "sha256": "33b09393d7b8976fbee85503c9d715d2cb062bfcc3f8e7bd89f34b64416a4272"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0392.png",
+          "sha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67",
+          "fileId": "1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9",
+          "url": "https://drive.google.com/file/d/1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9/view?usp=drivesdk"
+        },
+        "fileId": "1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9",
+        "driveUrl": "https://drive.google.com/file/d/1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9/view?usp=drivesdk",
+        "cutoutFileId": "1qMOk065y4nUoJ2ayLwr3oNSWflKnYpH0",
+        "cutoutUrl": "https://drive.google.com/file/d/1qMOk065y4nUoJ2ayLwr3oNSWflKnYpH0/view?usp=drivesdk"
       },
-      "cleanBackground": false,
-      "allow1200": false
+      "cleanBackground": true,
+      "allow1200": false,
+      "previouslyVerifiedReplacement": false,
+      "colorSpace": "srgb",
+      "hasAlpha": true,
+      "hasIccProfile": false,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/tubbees/review.json"
     },
     {
       "id": "ALE-0393",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0393.jpg",
-      "sha256": "5b37df67fa0e10cd0945ab3545bb3eaf534058165c20fadf279169cfcdbf2b2a",
-      "width": 1024,
-      "height": 1024,
-      "sourceWidth": 1024,
-      "sourceHeight": 1024,
+      "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0393.jpg",
+      "sha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642",
+      "format": "jpeg",
+      "width": 800,
+      "height": 800,
       "crop": {
-        "left": 27,
-        "top": 50,
-        "width": 987,
-        "height": 956
+        "left": 240,
+        "top": 92,
+        "width": 320,
+        "height": 658
       },
       "provenance": {
-        "pageUrl": "https://www.tubbees.com/products/candy-pop",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0687/4375/7986/files/candy-pop.jpg?v=1782830998",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Exact official Tubbees name on the global source and selected asset; the US official product page identifies 50 ml Eau de Parfum. Image label also shows EAU DE PARFUM and the bottle is complete.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Candy Pop Tubbees",
+        "pageUrl": "https://disfragancias.com/products/tubbees-candy-pop-50-ml-edp",
+        "assetUrl": "https://cdn.shopify.com/s/files/1/0847/7553/4899/files/Tubbees_Candy_Pop.png?v=1744396242",
+        "retrievedAt": "2026-12-06T21:34:29.731Z",
+        "sourceTitle": "Tubbees Candy Pop Eau de Parfum 50 ml",
+        "sourceClassification": "Retailer Disfragancias",
         "sourceAttributes": {
-          "sizeText": "50 ml",
-          "concentrationText": "Eau de Parfum",
-          "sizeEvidenceUrl": "https://us.tubbees.com/products/candy-pop",
-          "concentrationEvidenceUrl": "https://us.tubbees.com/products/candy-pop"
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "The complete source bottle visibly reads EAU DE PARFUM and 50ML. The linked official US product variant explicitly states EDP / 50 ml / Unisex."
         },
-        "decision": "accepted"
+        "match": "The complete labeled Candy Pop bottle identifies 50 ml Eau de Parfum. Cap color matches the current official US/global presentation. All label artwork and original photographic pixels were retained.",
+        "usagePermission": "No explicit reuse permission stated. Image provenance recorded for the authorized Aleatur catalog background-removal task.",
+        "decision": "accepted",
+        "previousSha256": "5b37df67fa0e10cd0945ab3545bb3eaf534058165c20fadf279169cfcdbf2b2a",
+        "corroboratingUrls": [
+          "https://us.tubbees.com/products/candy-pop",
+          "https://www.tubbees.es/products/candy-pop"
+        ],
+        "officialVariant": {
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "evidenceUrl": "https://us.tubbees.com/products/candy-pop",
+          "variantTitle": "EDP / 50 ml / Unisex"
+        },
+        "supplierPageAccessibility": "Product listing retrieved and 50 ML full-bottle variant verified.",
+        "previousDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0393.jpg",
+          "collection": "acquired",
+          "sha256": "5b37df67fa0e10cd0945ab3545bb3eaf534058165c20fadf279169cfcdbf2b2a"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0393.jpg",
+          "sha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642",
+          "fileId": "1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA",
+          "url": "https://drive.google.com/file/d/1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA/view?usp=drivesdk"
+        },
+        "fileId": "1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA",
+        "driveUrl": "https://drive.google.com/file/d/1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA/view?usp=drivesdk",
+        "cutoutFileId": "1owjzUoG9Izz4UZTnl_sAcIzOV_cBtwQN",
+        "cutoutUrl": "https://drive.google.com/file/d/1owjzUoG9Izz4UZTnl_sAcIzOV_cBtwQN/view?usp=drivesdk"
       },
-      "cleanBackground": false,
-      "allow1200": false
+      "cleanBackground": true,
+      "allow1200": false,
+      "previouslyVerifiedReplacement": false,
+      "colorSpace": "srgb",
+      "hasAlpha": false,
+      "hasIccProfile": true,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/tubbees/review.json"
     },
     {
       "id": "ALE-0394",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0394.jpg",
-      "sha256": "a08196d0ed2a5faf899af0c3168a3c793f15065b82fb6e239a4b2a340e555546",
-      "width": 1024,
-      "height": 1024,
-      "sourceWidth": 1024,
-      "sourceHeight": 1024,
+      "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0394.jpg",
+      "sha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1",
+      "format": "jpeg",
+      "width": 800,
+      "height": 800,
       "crop": {
-        "left": 22,
-        "top": 10,
-        "width": 1002,
-        "height": 989
+        "left": 238,
+        "top": 92,
+        "width": 323,
+        "height": 666
       },
       "provenance": {
-        "pageUrl": "https://www.tubbees.com/products/cherry-luxe",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0687/4375/7986/files/TubbeesCherryLuxe.jpg?v=1783682279",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Exact official Tubbees name on the global source and selected asset; the US official product page identifies 50 ml Eau de Parfum. Image label also shows EAU DE PARFUM and the bottle is complete.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Cherry Luxe Tubbees",
+        "pageUrl": "https://disfragancias.com/products/tubbees-cherry-luxe-50-ml-edp",
+        "assetUrl": "https://cdn.shopify.com/s/files/1/0847/7553/4899/files/Tubbees_Cherry_Luxe.png?v=1744396605",
+        "retrievedAt": "2026-12-06T21:34:29.816Z",
+        "sourceTitle": "Tubbees Cherry Luxe Eau de Parfum 50 ml",
+        "sourceClassification": "Retailer Disfragancias",
         "sourceAttributes": {
-          "sizeText": "50 ml",
-          "concentrationText": "Eau de Parfum",
-          "sizeEvidenceUrl": "https://us.tubbees.com/products/cherry-luxe",
-          "concentrationEvidenceUrl": "https://us.tubbees.com/products/cherry-luxe"
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "The complete source bottle visibly reads EAU DE PARFUM and 50ML. The linked official US product variant explicitly states EDP / 50 ml / Unisex."
         },
-        "decision": "accepted"
+        "match": "The complete labeled Cherry Luxe bottle identifies 50 ml Eau de Parfum. Cap color matches the current official US/global presentation. All label artwork and original photographic pixels were retained.",
+        "usagePermission": "No explicit reuse permission stated. Image provenance recorded for the authorized Aleatur catalog background-removal task.",
+        "decision": "accepted",
+        "previousSha256": "a08196d0ed2a5faf899af0c3168a3c793f15065b82fb6e239a4b2a340e555546",
+        "corroboratingUrls": [
+          "https://us.tubbees.com/products/cherry-luxe",
+          "https://www.tubbees.es/products/cherry-luxe"
+        ],
+        "officialVariant": {
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "evidenceUrl": "https://us.tubbees.com/products/cherry-luxe",
+          "variantTitle": "EDP / 50 ml / Unisex"
+        },
+        "supplierPageAccessibility": "Product listing retrieved and 50 ML full-bottle variant verified.",
+        "previousDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0394.jpg",
+          "collection": "acquired",
+          "sha256": "a08196d0ed2a5faf899af0c3168a3c793f15065b82fb6e239a4b2a340e555546"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0394.jpg",
+          "sha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1",
+          "fileId": "113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9",
+          "url": "https://drive.google.com/file/d/113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9/view?usp=drivesdk"
+        },
+        "fileId": "113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9",
+        "driveUrl": "https://drive.google.com/file/d/113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9/view?usp=drivesdk",
+        "cutoutFileId": "1nwmQscf0Q7O4oW6uL1bGU-mWgrdpNgD6",
+        "cutoutUrl": "https://drive.google.com/file/d/1nwmQscf0Q7O4oW6uL1bGU-mWgrdpNgD6/view?usp=drivesdk"
       },
-      "cleanBackground": false,
-      "allow1200": false
+      "cleanBackground": true,
+      "allow1200": false,
+      "previouslyVerifiedReplacement": false,
+      "colorSpace": "srgb",
+      "hasAlpha": false,
+      "hasIccProfile": true,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/tubbees/review.json"
     },
     {
       "id": "ALE-0395",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0395.jpg",
-      "sha256": "ff605ec32bd9e544d56480dd1e22a8074b1aa52c9347ba52520644462c0543b0",
-      "width": 1024,
-      "height": 1024,
-      "sourceWidth": 1024,
-      "sourceHeight": 1024,
+      "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0395.png",
+      "sha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e",
+      "format": "png",
+      "width": 750,
+      "height": 750,
       "crop": {
-        "left": 31,
-        "top": 18,
-        "width": 965,
-        "height": 988
+        "left": 256,
+        "top": 142,
+        "width": 237,
+        "height": 562
       },
       "provenance": {
-        "pageUrl": "https://www.tubbees.com/products/cookies-cream",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0687/4375/7986/files/Cookies_Cream_Perfume.jpg?v=1781693911",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Exact official Tubbees name on the global source and selected asset; the US official product page identifies 50 ml Eau de Parfum. Image label also shows EAU DE PARFUM and the bottle is complete.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Cookies & Cream Tubbees",
+        "pageUrl": "https://ae.goldenscent.com/en/p/tubbees-cookies-cream-eau-de-parfum-for-men-and-women.html",
+        "assetUrl": "https://assets.goldenscent.com/catalog/product/cache/1/small_image/750x750/9df78eab33525d08d6e5fb8d27136e95/5/0/5055810039158_-_tubbees_-_tubbees_cookies_and_cream_edp_50_ml_-_50_ml_-fd.png",
+        "retrievedAt": "2026-12-06T21:34:29.886Z",
+        "sourceTitle": "Tubbees Cookies & Cream Eau de Parfum 50 ml",
+        "sourceClassification": "Retailer Golden Scent public product-image CDN; product page may require browser verification",
         "sourceAttributes": {
-          "sizeText": "50 ml",
-          "concentrationText": "Eau de Parfum",
-          "sizeEvidenceUrl": "https://us.tubbees.com/products/cookies-cream",
-          "concentrationEvidenceUrl": "https://us.tubbees.com/products/cookies-cream"
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "The complete source bottle visibly reads EAU DE PARFUM and 50ML. The linked official US product variant explicitly states EDP / 50 ml / Unisex."
         },
-        "decision": "accepted"
+        "match": "The complete labeled Cookies & Cream bottle identifies 50 ml Eau de Parfum. Cap color matches the current official US/global presentation. All label artwork and original photographic pixels were retained.",
+        "usagePermission": "No explicit reuse permission stated. Image provenance recorded for the authorized Aleatur catalog background-removal task.",
+        "decision": "accepted",
+        "previousSha256": "ff605ec32bd9e544d56480dd1e22a8074b1aa52c9347ba52520644462c0543b0",
+        "corroboratingUrls": [
+          "https://us.tubbees.com/products/cookies-cream",
+          "https://www.tubbees.es/products/cookies-cream"
+        ],
+        "officialVariant": {
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "evidenceUrl": "https://us.tubbees.com/products/cookies-cream",
+          "variantTitle": "EDP / 50 ml / Unisex"
+        },
+        "supplierPageAccessibility": "Public source asset fetched successfully and visually identified. Supplier product page is subject to bot verification; official concentration/volume evidence is recorded separately.",
+        "previousDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0395.jpg",
+          "collection": "acquired",
+          "sha256": "ff605ec32bd9e544d56480dd1e22a8074b1aa52c9347ba52520644462c0543b0"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0395.png",
+          "sha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e",
+          "fileId": "1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x",
+          "url": "https://drive.google.com/file/d/1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x/view?usp=drivesdk"
+        },
+        "fileId": "1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x",
+        "driveUrl": "https://drive.google.com/file/d/1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x/view?usp=drivesdk",
+        "cutoutFileId": "1uou9MEJEieKJYrYTWdmXiV7jTU48l1_r",
+        "cutoutUrl": "https://drive.google.com/file/d/1uou9MEJEieKJYrYTWdmXiV7jTU48l1_r/view?usp=drivesdk"
       },
-      "cleanBackground": false,
-      "allow1200": false
+      "cleanBackground": true,
+      "allow1200": false,
+      "previouslyVerifiedReplacement": false,
+      "colorSpace": "srgb",
+      "hasAlpha": true,
+      "hasIccProfile": false,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/tubbees/review.json"
     },
     {
       "id": "ALE-0396",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0396.jpg",
-      "sha256": "a6847cf1d19a7165157357b3116da6b4a1eddbf78f83faf46ac7c2ea6d190340",
-      "width": 1024,
-      "height": 1024,
-      "sourceWidth": 1024,
-      "sourceHeight": 1024,
+      "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0396.png",
+      "sha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26",
+      "format": "png",
+      "width": 750,
+      "height": 750,
       "crop": {
-        "left": 27,
-        "top": 15,
-        "width": 970,
-        "height": 996
+        "left": 258,
+        "top": 143,
+        "width": 233,
+        "height": 561
       },
       "provenance": {
-        "pageUrl": "https://www.tubbees.com/products/unicorn-vanilla",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0687/4375/7986/files/Unicorn_Vanilla_Perfume.jpg?v=1781693940",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Exact official Tubbees name on the global source and selected asset; the US official product page identifies 50 ml Eau de Parfum. Image label also shows EAU DE PARFUM and the bottle is complete.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Unicorn Vanilla Tubbees",
+        "pageUrl": "https://ae.goldenscent.com/en/p/tubbees-unicorn-vanilla-eau-de-parfum-for-men-and-women.html",
+        "assetUrl": "https://assets.goldenscent.com/catalog/product/cache/6/small_image/750x750/9df78eab33525d08d6e5fb8d27136e95/5/0/5055810039165_-_tubbees_-_tubbees_unicorn_vanilla_edp_50_ml_-_50_ml_-fd.png",
+        "retrievedAt": "2026-12-06T21:34:29.967Z",
+        "sourceTitle": "Tubbees Unicorn Vanilla Eau de Parfum 50 ml",
+        "sourceClassification": "Retailer Golden Scent public product-image CDN; product page may require browser verification",
         "sourceAttributes": {
-          "sizeText": "50 ml",
-          "concentrationText": "Eau de Parfum",
-          "sizeEvidenceUrl": "https://us.tubbees.com/products/unicorn-vanilla",
-          "concentrationEvidenceUrl": "https://us.tubbees.com/products/unicorn-vanilla"
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "sourceEvidence": "The complete source bottle visibly reads EAU DE PARFUM and 50ML. The linked official US product variant explicitly states EDP / 50 ml / Unisex."
         },
-        "decision": "accepted"
+        "match": "The complete labeled Unicorn Vanilla bottle identifies 50 ml Eau de Parfum. Cap color matches the current official US/global presentation. All label artwork and original photographic pixels were retained.",
+        "usagePermission": "No explicit reuse permission stated. Image provenance recorded for the authorized Aleatur catalog background-removal task.",
+        "decision": "accepted",
+        "previousSha256": "a6847cf1d19a7165157357b3116da6b4a1eddbf78f83faf46ac7c2ea6d190340",
+        "corroboratingUrls": [
+          "https://us.tubbees.com/products/unicorn-vanilla",
+          "https://www.tubbees.es/products/unicorn-vanilla"
+        ],
+        "officialVariant": {
+          "sizeMl": 50,
+          "concentration": "Eau de Parfum",
+          "evidenceUrl": "https://us.tubbees.com/products/unicorn-vanilla",
+          "variantTitle": "EDP / 50 ml / Unisex"
+        },
+        "supplierPageAccessibility": "Public source asset fetched successfully and visually identified. Supplier product page is subject to bot verification; official concentration/volume evidence is recorded separately.",
+        "previousDocument": {
+          "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0396.jpg",
+          "collection": "acquired",
+          "sha256": "a6847cf1d19a7165157357b3116da6b4a1eddbf78f83faf46ac7c2ea6d190340"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0396.png",
+          "sha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26",
+          "fileId": "16rzmArjWan_DniKGBymrA2h0T7VBLEa7",
+          "url": "https://drive.google.com/file/d/16rzmArjWan_DniKGBymrA2h0T7VBLEa7/view?usp=drivesdk"
+        },
+        "fileId": "16rzmArjWan_DniKGBymrA2h0T7VBLEa7",
+        "driveUrl": "https://drive.google.com/file/d/16rzmArjWan_DniKGBymrA2h0T7VBLEa7/view?usp=drivesdk",
+        "cutoutFileId": "1PdFdmpzJ41P65NHAwGLjSgw6RLORAAOQ",
+        "cutoutUrl": "https://drive.google.com/file/d/1PdFdmpzJ41P65NHAwGLjSgw6RLORAAOQ/view?usp=drivesdk"
       },
-      "cleanBackground": false,
-      "allow1200": false
+      "cleanBackground": true,
+      "allow1200": false,
+      "previouslyVerifiedReplacement": false,
+      "colorSpace": "srgb",
+      "hasAlpha": true,
+      "hasIccProfile": false,
+      "kind": "verified-clean-photograph",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/tubbees/review.json"
     },
     {
       "id": "ALE-0397",

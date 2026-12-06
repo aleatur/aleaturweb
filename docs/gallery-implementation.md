@@ -4,7 +4,9 @@ Implemented on 2026-09-21 against baseline `700fd6adf08d5afb89b4f911862f1ea2ffe4
 
 ## Reviewed product cutouts
 
-The December 2026 review covers all 288 catalog IDs at baseline `f158155`. The gallery uses **280 source-bound masks**, **7 native alpha channels** and **1 complete photograph**. Each ID has an explicit decision in the [source inventory](images/gallery-sources.json). ALE-0219, Imperium, retains its photograph because the pale watermark extends across the glass onto both sides of the backdrop. The 800 px social images and square fallback pairs use their original white canvas.
+The completed December 6, 2026 review covers all 502 catalog IDs. The gallery uses **483 source-bound masks** and **19 native alpha channels**. Each ID has an explicit decision in the [source inventory](images/gallery-sources.json). ALE-0219, Imperium, now uses a separately verified clean photograph of the 100 ml Eau de Parfum presentation. Its prior watermarked photograph remains archived. The 800 px social images and square fallback pairs use their original white canvas.
+
+The final 177-photo batch preserves the reviewed original pixels through lossless alpha masks. The project library contains the masks, per-ID review records and comparisons on charcoal, gray and white in `04 Media/01 Productos/2026-12-06 recortes catalogo restante`. The other 325 gallery entries retain their existing source and output records.
 
 The charcoal image surface is shared across the home page, cards, selection, detail view and zoom. Cutouts have breathing room around their silhouette. Photographic exceptions use their reviewed surround. The gallery keeps the 5-column wide desktop and 2-column mobile layouts and the source-limited zoom.
 
@@ -33,7 +35,7 @@ For rollback, restore the pre-cutout deployment for `f158155` and revert the rel
 
 ### Cutout acceptance measurements
 
-All 2,672 AVIF/WebP files were decoded and compared with their approved alpha at the encoded dimensions. The lowest intersection-over-union of the visible silhouette was 99.51% (alpha threshold 128). The largest mean absolute alpha difference was 1.66 levels or less on the 0–255 scale. The reference for a masked photo was its approved source mask. Native images used their original alpha and the retained photograph used full opacity.
+At the earlier 288-product baseline, all 2,672 AVIF/WebP files were decoded and compared with their approved alpha at the encoded dimensions. The lowest intersection-over-union of the visible silhouette was 99.51% (alpha threshold 128). The largest mean absolute alpha difference was 1.66 levels or less on the 0–255 scale. The reference for a masked photo was its approved source mask. Native images used their original alpha and the retained photograph used full opacity.
 
 The browser measurements below request and decode the same 24 catalog photos with a cold cache, a 900 px viewport height and the stated device pixel ratio (DPR). Transfer figures are encoded image bodies. The baseline was measured on the preceding production version and the cutouts on the production build served locally.
 
@@ -96,7 +98,8 @@ No generative reconstruction, sharpening, label repainting or synthetic detail w
 | ALE-0269 | Keep the existing Bare Vanilla presentation. The current official photograph shows a different label/packaging design. |
 | ALE-0107 | Keep the documentary Karseell image. The secondary candidate includes different artwork and its provenance is insufficient to establish a clean replacement. |
 | ALE-0079 | Low detail remains. Official Odyssey Wild One candidates were inspected, but exact packaging/volume correspondence cannot be established from the small documentary reference. |
-| ALE-0095, ALE-0098, ALE-0219 | Existing watermarks remain; obtain a clean verified source instead of erasing them. |
+| ALE-0095, ALE-0098 | Existing watermarks remain; obtain a clean verified source instead of erasing them. |
+| ALE-0219 | Replaced the historical marked photograph with a verified clean Imperium 100 ml Eau de Parfum source; preserved the previous source hash and archived original. |
 | ALE-0033, ALE-0107, ALE-0109, ALE-0130, ALE-0228, ALE-0239 | Existing artwork/text remains visible; replacement is queued, not invented. |
 | ALE-0238 | Preserve the existing upper cap pixels and tight source edge. Manufacturer alternatives are promotional artwork and do not improve the catalog frame. |
 

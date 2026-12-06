@@ -16355,7 +16355,38 @@
     },
     {
       "id": "ALE-0219",
-      "sourceSha256": "d3afcf42a882d4ade7172e10d425213a4792bf75de30281b2b1c9982cd1afedc",
+      "sourceSha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0219-160.avif",
@@ -16363,63 +16394,79 @@
           "height": 160,
           "format": "avif",
           "bytes": 1425,
-          "sha256": "6a38cabe6f9cdf30bb5f5e2be2c02c5fae1740ebbff3b5b603adead90a6407bb"
+          "sha256": "8264cf8d88c7b70b310568a02f09b9562237572fddd98056f7fc007bf56be347"
         },
         {
           "path": "products/responsive/ALE-0219-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 1622,
-          "sha256": "5732325aca99d0a48f2fd8fc14c265988fa9852958bb44b002c700f48b495464"
+          "bytes": 1616,
+          "sha256": "c91fa67ce0f85de75ff5eead93d08e5fe2d4e07c09f9f87a7181254c68e1b11f"
         },
         {
           "path": "products/responsive/ALE-0219-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 3939,
-          "sha256": "3c87f6216e65b076f77e3f6584b8081d88afdf2be19c35ea908c06621fa9389f"
+          "bytes": 3850,
+          "sha256": "d905bc4dabc34e9b4dd010a57785ed6c6e73d11c32645c4f1b774c62aee5243f"
         },
         {
           "path": "products/responsive/ALE-0219-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 4880,
-          "sha256": "1498500522d7f98d1dacac86da7c30ba823c479b513e47f81b426b3e2a802f63"
+          "bytes": 5116,
+          "sha256": "0f2d293860d58283356f70c7147c3b1a493880b9f7cebb4e49cf984524be2f90"
         },
         {
           "path": "products/responsive/ALE-0219-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 6646,
-          "sha256": "91d787eb94185bfb0bc9ed04437dcd409cb7b2196407f8786f377a09db9819d1"
+          "bytes": 6907,
+          "sha256": "556a2553492cf358e15f9a6ec7314097c66bf4a9b6478f8f6c31d500f8a6c67a"
         },
         {
           "path": "products/responsive/ALE-0219-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 9278,
-          "sha256": "4d05e1abc391ff8ac2039a1026d12852985fbff9a821a0854c60b52bb234f0de"
+          "bytes": 10122,
+          "sha256": "a15c93517d9ea16f585d007036cc81147adbf7ba8018642e46cecf92ca4b537f"
         },
         {
           "path": "products/ALE-0219.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 13363,
-          "sha256": "a23279a7165ac20429d4ffcb02112fa4f71b74b7178163cde673295becae60e4"
+          "bytes": 14657,
+          "sha256": "466e556a30a416258c8078687a61043968ef85e21a3b3dd00081dd4001bc3008"
         },
         {
           "path": "products/ALE-0219.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 19552,
-          "sha256": "2b4fdd3212b313afcc74971f748df442d4a969b398f99e6d838f159946c884b3"
+          "bytes": 23610,
+          "sha256": "e230bd3b5654de26a0ce5b37beb578156b27ef43c940920d92dbd394b41eac74"
+        },
+        {
+          "path": "products/responsive/ALE-0219-1200.avif",
+          "width": 1200,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 27225,
+          "sha256": "e7cb01293a90923a372919a392a6b0b7bc508cdcd83aa5ed73588f352086bd08"
+        },
+        {
+          "path": "products/responsive/ALE-0219-1200.webp",
+          "width": 1200,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 45338,
+          "sha256": "ad442cbe08d51f7c95531c1b681c9b4a9ea3b163c8af06b65ad9ea217c2ac4ff"
         }
       ]
     },
@@ -27602,351 +27649,506 @@
     },
     {
       "id": "ALE-0392",
-      "sourceSha256": "33b09393d7b8976fbee85503c9d715d2cb062bfcc3f8e7bd89f34b64416a4272",
+      "sourceSha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0392-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 3585,
-          "sha256": "9c1ddbce4def0815b2b92fb0323fa01c7fd3f97c20838b4fe0f668cd6df21691"
+          "bytes": 2047,
+          "sha256": "a0324311b2f3e89be8ba7d1d24f91a6dc40586f793ace0f4d5b4b34b34be2c73"
         },
         {
           "path": "products/responsive/ALE-0392-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 4890,
-          "sha256": "f3afe64d62038edb662bea39263d88e4426523f35855196863a83f779585b16e"
+          "bytes": 2490,
+          "sha256": "83c0a70518408a2727eb9d8ee26754cff1f64e2aa009e580ab91e1757025c71a"
         },
         {
           "path": "products/responsive/ALE-0392-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 8221,
-          "sha256": "16f9c09fbf32601f0729ebda868c1f9438eb455c8626564c0dbaa3f2268afa1d"
+          "bytes": 4325,
+          "sha256": "490973b39e19f4b73970c16fe5eb559b0479ff56d7d32c0d0c8f86507c9d314a"
         },
         {
           "path": "products/responsive/ALE-0392-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 11972,
-          "sha256": "fc829035a24c8ba2755efa5105458282a140413fab8a2940c6a55b487b2a0635"
+          "bytes": 6332,
+          "sha256": "3ba7eb3bbb5cdc362ca03a49d32863c9141ff0a39cc2fb427054b79d4d415431"
         },
         {
           "path": "products/responsive/ALE-0392-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 13176,
-          "sha256": "ea7d725a24f2a1224a958476c7e0bffe3e6ee5a2686f23511db107f887b1e1c2"
+          "bytes": 6854,
+          "sha256": "16ff894b9b4fec6b575ba2c82e14d43c90dc1d9d783672c37b83aa23799b4aed"
         },
         {
           "path": "products/responsive/ALE-0392-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 20102,
-          "sha256": "1e03649e12418a068a738d94313c2576efda6e61e350e2737c4960fcd1348fdc"
+          "bytes": 10468,
+          "sha256": "dcbff287b875a5cdb1ced9b416bbdb7d6dbef201ffe1357b615d28e7da9ff0d9"
         },
         {
           "path": "products/ALE-0392.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 23918,
-          "sha256": "b2171e47bcc02be5d985a693d8c774dd96506fe8c2f943feadb25a4dc6ca1c36"
+          "bytes": 12148,
+          "sha256": "9ec6ccf5cc4aed079b7e25869166c544cd190dbce6506d5c5e6c18e9808bc779"
         },
         {
           "path": "products/ALE-0392.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 36016,
-          "sha256": "972143e5d398d446daca17f6def929e165c614fb4d5afe924e3a5f523f056c4b"
+          "bytes": 17808,
+          "sha256": "cf39c8a28bec93eddd141864e8154f8e10770bd58148304637140a76d17214a3"
         }
       ]
     },
     {
       "id": "ALE-0393",
-      "sourceSha256": "5b37df67fa0e10cd0945ab3545bb3eaf534058165c20fadf279169cfcdbf2b2a",
+      "sourceSha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0393-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 4025,
-          "sha256": "2b155d83dc2b47ac72e047d3aa3f9797d6249f121f1b7a7c52afffc025f7c4aa"
+          "bytes": 2412,
+          "sha256": "e0eb5b9de55124280adddc79dca06d3064a20ef5b73a16fc19b62313c4a02c92"
         },
         {
           "path": "products/responsive/ALE-0393-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 6226,
-          "sha256": "d42fe49c3a5c68563a1c6ec37eed20017d813cf4fbf5298b19b2a26f68b2e5af"
+          "bytes": 3134,
+          "sha256": "4efa3960ed19436e1ab070bdd12e1a618d46e7955135b554f158762d1ec01b3a"
         },
         {
           "path": "products/responsive/ALE-0393-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 9866,
-          "sha256": "346cc1c4882cb0315e8db5a0e153ba4ce9896bfa255b087cff84e07bab8dc765"
+          "bytes": 5729,
+          "sha256": "62b6fb774a3d13921d093c7697723c906c00468c52b3ca31f0193bc63596d9c3"
         },
         {
           "path": "products/responsive/ALE-0393-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 16312,
-          "sha256": "9edfee94c9ea69f8da3a7bc985414fae09a75ea051dd1611f039f0ef886f85da"
+          "bytes": 8754,
+          "sha256": "950d3ecd0f8c867527063135f59fcfacb8acd5a5158b396ef515268a00c1f05c"
         },
         {
           "path": "products/responsive/ALE-0393-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 16354,
-          "sha256": "5b55f679c7f6f7dff63eaa8555c35051f41fcbcb7b83c40f9f66bdcd96d89622"
+          "bytes": 9485,
+          "sha256": "bf71f4759a601c21bb86ab66a2722990d3c48494f23f25aab41722b05a0578ae"
         },
         {
           "path": "products/responsive/ALE-0393-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 28578,
-          "sha256": "43548f93b8f66ba9a5b31cbd41c405708650e94677ecebc29fba2901c051d7e5"
+          "bytes": 15470,
+          "sha256": "a743d022bd01b64d98a3f9cbece36422a0122a3fc855395ac677ce423727df59"
         },
         {
           "path": "products/ALE-0393.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 31170,
-          "sha256": "475c39d2cf4eeaa959f1a6e31e15eb5cfad76e3d199fca884ec1e1b7cc0acab3"
+          "bytes": 18312,
+          "sha256": "bb34e8d5c194509b852292adb948e3cbd7acd9a53185ae2213a81a2aede4ab11"
         },
         {
           "path": "products/ALE-0393.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 56496,
-          "sha256": "52be2fb3dc2ff7b5b02b36c7ed23a549f939abfd176339ac092b5a55846204f7"
+          "bytes": 28818,
+          "sha256": "047b54d54b89a8de204dad1748dfac4cf8782cbc3d462f7ad8a7427cd4abe035"
         }
       ]
     },
     {
       "id": "ALE-0394",
-      "sourceSha256": "a08196d0ed2a5faf899af0c3168a3c793f15065b82fb6e239a4b2a340e555546",
+      "sourceSha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0394-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 3545,
-          "sha256": "1217d485b5a96907aaeb2b301d7c3ece58dc2e10ab5b117a59e29600dc595936"
+          "bytes": 2257,
+          "sha256": "26a4f2da75801cafd66c26bd0f72d9ece4f5b55cb6ad73a4b25078019da71ba0"
         },
         {
           "path": "products/responsive/ALE-0394-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 5698,
-          "sha256": "4b57fe4b94eb0b37646ad2ec1bd62793ef6c086b2fe3864160758419fc03e906"
+          "bytes": 3352,
+          "sha256": "774e539adaf86f7408afe81dedaee1733f7f19d7d32763b92ba38aedd5799efa"
         },
         {
           "path": "products/responsive/ALE-0394-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 9011,
-          "sha256": "fe0c22661d7f074c6a9e6c2a18688191402437032d2b787806cd29b86566b4e3"
+          "bytes": 5422,
+          "sha256": "69ebe21728d48058e86170404b523ccd62d0e067b87645ca528aa43ec4c9980f"
         },
         {
           "path": "products/responsive/ALE-0394-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 14970,
-          "sha256": "e08473ad7f3bc18e35f93250c96ba9265dde74ca604c6703149410abd7ff0359"
+          "bytes": 8544,
+          "sha256": "4bb823d8d1967cf26717abdfda867c053d42c25c49eebc501a4872e59a3b2f7a"
         },
         {
           "path": "products/responsive/ALE-0394-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 15691,
-          "sha256": "8bd3acb4e0411e8d8e98cd37dfaf503ba59895144d9cfcd51a7f84bb59f2878e"
+          "bytes": 8602,
+          "sha256": "ed9ff40f404e804eebdafbf57600ee79cf7dd82c74e201aed2f3719b7f7efbb1"
         },
         {
           "path": "products/responsive/ALE-0394-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 26676,
-          "sha256": "dfc7b141e4da148f772ab42bf61d5243134226cdede33568fa8837c98d453591"
+          "bytes": 14866,
+          "sha256": "3140273b4f2e05df5fc9d52dbeb1dadb80e4043e319c254b6815f7a01911d185"
         },
         {
           "path": "products/ALE-0394.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 31740,
-          "sha256": "12c3ec02dad541455c694d284f1cf7745ed249c8f1c6e56c3ada80e5910d3ae9"
+          "bytes": 17076,
+          "sha256": "9d5459cfbb5a31c96a0305d0ede7b6c47f6f5b7cf78d54c772e819d50e23b72a"
         },
         {
           "path": "products/ALE-0394.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 51712,
-          "sha256": "07758c7a555e0c128da17fa59a90ef53c7e33bcab607654b15c9b683ce18d06b"
+          "bytes": 28052,
+          "sha256": "7e9c35fdc55a524e9843f1474a00cfb1064558ff27e81706a51d845d6f960804"
         }
       ]
     },
     {
       "id": "ALE-0395",
-      "sourceSha256": "ff605ec32bd9e544d56480dd1e22a8074b1aa52c9347ba52520644462c0543b0",
+      "sourceSha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0395-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 3389,
-          "sha256": "e389c275313281a43eed9f6f735ba4e40dcdb6622cebe1a37f6f7f52b050c073"
+          "bytes": 1880,
+          "sha256": "852a17a5711c1639177d465a814b96e1148a89d53e04d1084101cb015403c055"
         },
         {
           "path": "products/responsive/ALE-0395-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 5118,
-          "sha256": "0531dbbdf37cad6d0534fe74d502b9da485f1aebdcf4d2a0164ccf61cd8e6459"
+          "bytes": 2566,
+          "sha256": "6446152679368c4530aea231c1f37e7154875019b247fefb55fff54ee19870ad"
         },
         {
           "path": "products/responsive/ALE-0395-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 7305,
-          "sha256": "43c32457e5ee9a1316b5553713abbcc99e6182c54c331feff443d4aa8d1ebb56"
+          "bytes": 4335,
+          "sha256": "66019ff0fe04369fd6610566ea2619b2c60101116f670fc85903564ea3c80c51"
         },
         {
           "path": "products/responsive/ALE-0395-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 12736,
-          "sha256": "3e2c8784d3a94af3271fc197ffe8a57fb96323d84fc54c27adfed4282baecdd1"
+          "bytes": 6672,
+          "sha256": "e183ac6b43e8f4dcff8cae239508e2a1793feb1aa2ecd5128eebdd70a57c058c"
         },
         {
           "path": "products/responsive/ALE-0395-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 11903,
-          "sha256": "f4df4f9fd75bf92d34ad5178dffe6184ab92b87869e59141dcfc63b02033682d"
+          "bytes": 7109,
+          "sha256": "1144e692cbb4eafce801d278d8eec8e3e8a7b7fb63a7895db659943b37c33cbd"
         },
         {
           "path": "products/responsive/ALE-0395-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 20242,
-          "sha256": "fba9be1351f1fa5380bea147ef2f2e552c28ed21ce055abc66e09906c5164034"
+          "bytes": 11588,
+          "sha256": "fdf197f8f16b775669f5770b34a127af1d0bcb4dd45b26ed0b676f9c1f557e67"
         },
         {
           "path": "products/ALE-0395.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 21042,
-          "sha256": "eb43a3036f739a30513895561414c750101e60b3352a6c12e335638d4f60e1f2"
+          "bytes": 11965,
+          "sha256": "65a75f7affd1f928764c182245e20743c136422ec0bfec040cdee553bf766b46"
         },
         {
           "path": "products/ALE-0395.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 34154,
-          "sha256": "2a47b70d88cbbf228ee81aece65731c68282f8ee218c3e65c52c5b6e81287aff"
+          "bytes": 19534,
+          "sha256": "6d6763d20ea3f2f48e8a55092f316abf637713b798f48c9fc58695118ef8ffce"
         }
       ]
     },
     {
       "id": "ALE-0396",
-      "sourceSha256": "a6847cf1d19a7165157357b3116da6b4a1eddbf78f83faf46ac7c2ea6d190340",
+      "sourceSha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0396-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 3100,
-          "sha256": "fb35421d3da318023cd2d553150c8a886d474c5896b7e73ea66d4ded3908e746"
+          "bytes": 2397,
+          "sha256": "ce8152d6362ad7553203a40616cc49c6e875f52f38610891c672ac3fc6fd5fb0"
         },
         {
           "path": "products/responsive/ALE-0396-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 4874,
-          "sha256": "b80046777c13abc22d6a257ded1896dcc082a5a42291263ec8325228c83875c0"
+          "bytes": 2874,
+          "sha256": "ee74b6681df7426748babc840648f33338528a43ef558563451649f2208ecd69"
         },
         {
           "path": "products/responsive/ALE-0396-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 7412,
-          "sha256": "e410afc4a9bd70b17144884c6cac51bcd2eed8994e363416502ae2c7970229a5"
+          "bytes": 6199,
+          "sha256": "3b48212a87cab26fe33efd7aba770c434b2818aeebcf0faadff80e39dfb97eb1"
         },
         {
           "path": "products/responsive/ALE-0396-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 12192,
-          "sha256": "83696f4767af11f0c5db2080c996ca1dc5c95f82a7c25ebd72631fe51676e6fb"
+          "bytes": 8342,
+          "sha256": "e196f7120fcde17225512e0a15c48f309b751f11baea7ca44a120fe2fe97f544"
         },
         {
           "path": "products/responsive/ALE-0396-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 12037,
-          "sha256": "76dec9caa79b5cfa8390842c5be9b95bc9acf1510a842ce069e0d7180a6586c6"
+          "bytes": 10151,
+          "sha256": "9918217b655e2cb4a98fc138ba3f21a5ba982b5aa1d898d427d022936a2ecb4e"
         },
         {
           "path": "products/responsive/ALE-0396-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 19562,
-          "sha256": "7070d5f810f04543274b5735a65990f6896b72deb38c13064200c7e2db7634ba"
+          "bytes": 14970,
+          "sha256": "07e579760a97cb2aba3914ec3b39388066bc7d79fd1fcec073c2c07e242f4ec2"
         },
         {
           "path": "products/ALE-0396.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 21713,
-          "sha256": "60873dc191d5026ff397ea56c257b291c45e0609b0f8fc99006b6c4d2345e2ea"
+          "bytes": 17995,
+          "sha256": "949fab1f4586bddf9e5433c23dfd25469dc97260daa3a2c85942ab756bb8eb77"
         },
         {
           "path": "products/ALE-0396.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 34066,
-          "sha256": "335673e542bc2b50e9242a46c33031546ee0fa296daa5c9e2382d689922bb5ea"
+          "bytes": 26472,
+          "sha256": "1e1791d5a8ec2d68c8a18a62cb3c3b257d19fe5097e55a4f8df8ce5e85690f95"
         }
       ]
     },
