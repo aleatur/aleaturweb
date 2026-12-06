@@ -11128,6 +11128,58 @@
       }
     },
     {
+      "id": "ALE-0293",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0293.jpg",
+      "sha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
+      "width": 1080,
+      "height": 1080,
+      "crop": {
+        "left": 66,
+        "top": 115,
+        "width": 956,
+        "height": 848
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://us.alharamainperfumes.com/en/haramain-amber-oud-gold-edition-extreme-100ml.html",
+        "assetUrl": "https://us.alharamainperfumes.com/media/catalog/product/a/h/ahp1202_amber_oud_gold_edition_extreme_100ml-01_1_.jpg",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Current master Catálogo A39:L39 requires Gold Edition Extreme 100 ml Extrait de Parfum. The official product page identifies AHP1202, same name, volume, concentration and matching notes. The photographed box and bottle both visibly read EXTREME, GOLD EDITION, Extrait De Parfum and 100ML.",
+        "usagePermission": "No explicit image reuse license or permission was stated on source page. Manufacturer photography provenance recorded.",
+        "corroboratingUrls": [
+          "https://aurawholesaleus.com/products/al-haramain-amber-oud-gold-edition-extreme-3-33-pure-perfume-sp-unisex-pumpfill-atomizer",
+          "https://www.smyk.com/p/al-haramain-amber-oud-gold-edition-extreme-ekstrakt-perfum-100-ml--atomizer-do-napelniania-10-ml-i8050916",
+          "https://us.alharamainperfumes.com/en/haramain-amber-oud-gold-edition-extreme-perfume-gift-set.html"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0293.jpg",
+          "sha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
+          "fileId": "1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1",
+          "url": "https://drive.google.com/file/d/1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1/view"
+        },
+        "fileId": "1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1",
+        "driveUrl": "https://drive.google.com/file/d/1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1/view",
+        "cutoutFileId": "1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl",
+        "cutoutUrl": "https://drive.google.com/file/d/1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl/view"
+      },
+      "reviewed": true,
+      "quality": "ready",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json",
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "Preserved complete presentation with large box, 100 ml bottle, travel atomizer and separate gold atomizer cap. Box interior manually made fully opaque to protect printed metallic artwork.",
+        "mask": {
+          "file": "ALE-0293.png",
+          "sha256": "df61d90677ae435947d4cd68467555ad9fd2628c10d6f064c1b9305150a74642",
+          "sourceSha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/masks/ALE-0293.png"
+        }
+      }
+    },
+    {
       "id": "ALE-0294",
       "collection": "acquired",
       "file": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0294.jpg",
@@ -11387,6 +11439,57 @@
       "backgroundTreatment": {
         "kind": "photograph",
         "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+      }
+    },
+    {
+      "id": "ALE-0301",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
+      "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
+      "width": 1080,
+      "height": 1080,
+      "crop": {
+        "left": 196,
+        "top": 135,
+        "width": 689,
+        "height": 816
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://us.alharamainperfumes.com/en/al-haramain-l-aventure-spray-100ml.html",
+        "assetUrl": "https://us.alharamainperfumes.com/media/catalog/product/a/h/ahp1604_haramain_laventure-02.jpg",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Current master Catálogo A51:L51 requires AVENTURE MASC 100 ml Eau de Parfum with Elemi/Lemon/Bergamot, Jasmine/Lily of the Valley/Woody, Patchouli/Amber/Musk. Official US product AHP1604 matches every listed note, size and concentration. Official UK store explicitly names the same AHP1604 as L'Aventure Eau de Parfum Spray for Men 100ml, resolving the historical MASC ambiguity.",
+        "usagePermission": "No explicit image reuse license or permission was stated on source page. Manufacturer photography provenance recorded.",
+        "corroboratingUrls": [
+          "https://alharamain-perfumes.myshopify.com/collections/laventure-collection/products/l-aventure-spray-100ml",
+          "https://alharamainperfumes.co.uk/products/l-aventure-spray-100ml"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
+          "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
+          "fileId": "1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv",
+          "url": "https://drive.google.com/file/d/1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv/view"
+        },
+        "fileId": "1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv",
+        "driveUrl": "https://drive.google.com/file/d/1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv/view",
+        "cutoutFileId": "1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip",
+        "cutoutUrl": "https://drive.google.com/file/d/1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip/view"
+      },
+      "reviewed": true,
+      "quality": "ready",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json",
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "Preserved silver bottle, black cap, pale engraving and dark glass center. Removed only exterior white studio background.",
+        "mask": {
+          "file": "ALE-0301.png",
+          "sha256": "2a009b57487b41061cf1e4c7310db8d8982cb2d5c53d0622ee066ec1a298283e",
+          "sourceSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/masks/ALE-0301.png"
+        }
       }
     },
     {
@@ -12310,6 +12413,57 @@
       "backgroundTreatment": {
         "kind": "photograph",
         "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+      }
+    },
+    {
+      "id": "ALE-0326",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0326.jpg",
+      "sha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
+      "width": 800,
+      "height": 800,
+      "crop": {
+        "left": 20,
+        "top": 95,
+        "width": 762,
+        "height": 581
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://oasisperfumesusa.com/products/armaf-odyssey-femme-black-w-edp-3-4-oz",
+        "assetUrl": "https://oasisperfumesusa.com/cdn/shop/files/OdysseyFemmeBlack.png?v=1769111028&width=3840",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Live master 100 ml EDP woman ODYSSEY FEMME BLACK. Oasis explicitly lists Black W EDP 3.4 oz, sealed bottle. Photo is complete black bottle with copper cap and handle plus matching box. EDP reads clearly on bottle. Same presentation as prior Sillage, with clean white background. FragranceBuy confirms selected 100 ml EDP boxed variant. Visible bottle/box do not display volume legibly; 100 ml supported by linked listings.",
+        "usagePermission": "No explicit image reuse license stated.",
+        "corroboratingUrls": [
+          "https://fragrancebuy.ca/fr/products/armafodysseyfemme-woman",
+          "https://sillageperfumessf.tiendanegocio.com/producto/p2624553/odyssey-femme-black-100-ml-edp-armaf"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0326.jpg",
+          "sha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
+          "fileId": "1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil",
+          "url": "https://drive.google.com/file/d/1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil/view"
+        },
+        "fileId": "1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil",
+        "driveUrl": "https://drive.google.com/file/d/1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil/view",
+        "cutoutFileId": "1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO",
+        "cutoutUrl": "https://drive.google.com/file/d/1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO/view"
+      },
+      "reviewed": true,
+      "quality": "ready",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json",
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "Preserved copper and black box, complete black bottle, opaque copper base and cap, printed labels and metallic handle. Box and bottle interiors manually protected, real handle opening made transparent.",
+        "mask": {
+          "file": "ALE-0326.png",
+          "sha256": "bfa0ab0b08e100a9de240ce902f4a25aca43861fdf5d38cbc83a603a56dcf236",
+          "sourceSha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/masks/ALE-0326.png"
+        }
       }
     },
     {
@@ -15978,6 +16132,59 @@
       "backgroundTreatment": {
         "kind": "photograph",
         "reason": "Preserve the complete reviewed source photograph, including packaging, labels, graphics and surrounding photographic elements."
+      }
+    },
+    {
+      "id": "ALE-0455",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0455.jpg",
+      "sha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
+      "width": 2560,
+      "height": 2560,
+      "crop": {
+        "left": 1008,
+        "top": 632,
+        "width": 544,
+        "height": 1411
+      },
+      "alpha": true,
+      "provenance": {
+        "pageUrl": "https://lattafapakistan.com/products/al-noble-wazeer-by-lattafa-100ml",
+        "assetUrl": "https://lattafapakistan.com/cdn/shop/files/Al-Noble-Wazeer-75296577.jpg?v=1759075436",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Live master WAZZER 100 ml EDP unisex with mint/orange/juniper/bergamot, chocolate/caramel/iris/pear/raspberry and amber/cedar/vanilla/musk/sandalwood/vetiver. Manufacturer Al Noble Wazeer description matches these exact notes, specifies 100 ML unisex. Pakistan page explicitly 100 ml EDP unisex, same name. Alias Wazzer used by multiple regional suppliers. Photo is complete ochre brown bottle with gold deer cap, Al Noble Wazeer and Lattafa text. Protect white/gold printed deer and letters when removing background.",
+        "usagePermission": "No explicit image reuse license stated.",
+        "corroboratingUrls": [
+          "https://lattafa.com/product/al-noble-wazeer/",
+          "https://www.intenseoud.com/products/al-noble-wazeer-edp-100ml-3-4oz-by-lattafa-perfumes",
+          "https://oscarfragrance.com/en/products/wazeer-lattafa/",
+          "https://www.gnr.com.ar/producto/lataffa-al-noble-wazzer"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0455.jpg",
+          "sha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
+          "fileId": "1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD",
+          "url": "https://drive.google.com/file/d/1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD/view"
+        },
+        "fileId": "1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD",
+        "driveUrl": "https://drive.google.com/file/d/1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD/view",
+        "cutoutFileId": "1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry",
+        "cutoutUrl": "https://drive.google.com/file/d/1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry/view"
+      },
+      "reviewed": true,
+      "quality": "ready",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json",
+      "backgroundTreatment": {
+        "kind": "mask",
+        "reason": "Preserved complete gold deer cap, all antlers and thin struts, opaque velvet bottle and white printed label. Exterior white background removed.",
+        "mask": {
+          "file": "ALE-0455.png",
+          "sha256": "cec7a6ab004711aa39d8dae38caa33657f6629f3a936d7e96d34b57a0c9fd649",
+          "sourceSha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/masks/ALE-0455.png"
+        }
       }
     },
     {

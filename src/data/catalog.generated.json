@@ -2511,6 +2511,24 @@
     "category": "BODY_MISTS"
   },
   {
+    "id": "ALE-0293",
+    "brand": "Al Haramain",
+    "name": "AMBER OUD EXTREME GOLD EDITION",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0293",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0301",
+    "brand": "Al Haramain",
+    "name": "AVENTURE MASC",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0301",
+    "category": "PERFUMES"
+  },
+  {
     "id": "ALE-0305",
     "brand": "Al Haramain",
     "name": "NATURAL AMBER",
@@ -2697,6 +2715,15 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0325",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0326",
+    "brand": "Armaf",
+    "name": "ODYSSEY FEMME BLACK",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0326",
     "category": "PERFUMES"
   },
   {
@@ -3543,6 +3570,15 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0454",
+    "category": "PERFUMES"
+  },
+  {
+    "id": "ALE-0455",
+    "brand": "Lattafa",
+    "name": "WAZZER",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0455",
     "category": "PERFUMES"
   },
   {

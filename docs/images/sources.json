@@ -13176,6 +13176,54 @@
       "allow1200": false
     },
     {
+      "id": "ALE-0293",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/cutouts/ALE-0293.png",
+      "sha256": "073baf7106dca042bec3ab7333f95fdc435aafa8bbb4a9a45441d7dd0ea44ecd",
+      "format": "png",
+      "width": 1080,
+      "height": 1080,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 75,
+        "top": 124,
+        "width": 938,
+        "height": 830
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://us.alharamainperfumes.com/en/haramain-amber-oud-gold-edition-extreme-100ml.html",
+        "assetUrl": "https://us.alharamainperfumes.com/media/catalog/product/a/h/ahp1202_amber_oud_gold_edition_extreme_100ml-01_1_.jpg",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Current master Catálogo A39:L39 requires Gold Edition Extreme 100 ml Extrait de Parfum. The official product page identifies AHP1202, same name, volume, concentration and matching notes. The photographed box and bottle both visibly read EXTREME, GOLD EDITION, Extrait De Parfum and 100ML.",
+        "usagePermission": "No explicit image reuse license or permission was stated on source page. Manufacturer photography provenance recorded.",
+        "corroboratingUrls": [
+          "https://aurawholesaleus.com/products/al-haramain-amber-oud-gold-edition-extreme-3-33-pure-perfume-sp-unisex-pumpfill-atomizer",
+          "https://www.smyk.com/p/al-haramain-amber-oud-gold-edition-extreme-ekstrakt-perfum-100-ml--atomizer-do-napelniania-10-ml-i8050916",
+          "https://us.alharamainperfumes.com/en/haramain-amber-oud-gold-edition-extreme-perfume-gift-set.html"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0293.jpg",
+          "sha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
+          "fileId": "1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1",
+          "url": "https://drive.google.com/file/d/1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1/view"
+        },
+        "fileId": "1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl",
+        "driveUrl": "https://drive.google.com/file/d/1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
+          "maskSha256": "df61d90677ae435947d4cd68467555ad9fd2628c10d6f064c1b9305150a74642",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
+    },
+    {
       "id": "ALE-0294",
       "collection": "acquired",
       "file": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0294.jpg",
@@ -13394,6 +13442,53 @@
       },
       "cleanBackground": false,
       "allow1200": false
+    },
+    {
+      "id": "ALE-0301",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/cutouts/ALE-0301.png",
+      "sha256": "31b47ad90d3112a5afeb881e6f287ad671d6bc9473ed37370df8270ac6f07c4a",
+      "format": "png",
+      "width": 1080,
+      "height": 1080,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 202,
+        "top": 142,
+        "width": 676,
+        "height": 802
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://us.alharamainperfumes.com/en/al-haramain-l-aventure-spray-100ml.html",
+        "assetUrl": "https://us.alharamainperfumes.com/media/catalog/product/a/h/ahp1604_haramain_laventure-02.jpg",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Current master Catálogo A51:L51 requires AVENTURE MASC 100 ml Eau de Parfum with Elemi/Lemon/Bergamot, Jasmine/Lily of the Valley/Woody, Patchouli/Amber/Musk. Official US product AHP1604 matches every listed note, size and concentration. Official UK store explicitly names the same AHP1604 as L'Aventure Eau de Parfum Spray for Men 100ml, resolving the historical MASC ambiguity.",
+        "usagePermission": "No explicit image reuse license or permission was stated on source page. Manufacturer photography provenance recorded.",
+        "corroboratingUrls": [
+          "https://alharamain-perfumes.myshopify.com/collections/laventure-collection/products/l-aventure-spray-100ml",
+          "https://alharamainperfumes.co.uk/products/l-aventure-spray-100ml"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
+          "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
+          "fileId": "1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv",
+          "url": "https://drive.google.com/file/d/1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv/view"
+        },
+        "fileId": "1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip",
+        "driveUrl": "https://drive.google.com/file/d/1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
+          "maskSha256": "2a009b57487b41061cf1e4c7310db8d8982cb2d5c53d0622ee066ec1a298283e",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
     {
       "id": "ALE-0302",
@@ -14173,6 +14268,53 @@
       },
       "cleanBackground": false,
       "allow1200": false
+    },
+    {
+      "id": "ALE-0326",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/cutouts/ALE-0326.png",
+      "sha256": "0d7fdff6f38ffb92d32bfb35ecc3428a9d4112604e6857afc17381f16e62011f",
+      "format": "png",
+      "width": 800,
+      "height": 800,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 29,
+        "top": 104,
+        "width": 743,
+        "height": 561
+      },
+      "cleanBackground": false,
+      "allow1200": false,
+      "provenance": {
+        "pageUrl": "https://oasisperfumesusa.com/products/armaf-odyssey-femme-black-w-edp-3-4-oz",
+        "assetUrl": "https://oasisperfumesusa.com/cdn/shop/files/OdysseyFemmeBlack.png?v=1769111028&width=3840",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Live master 100 ml EDP woman ODYSSEY FEMME BLACK. Oasis explicitly lists Black W EDP 3.4 oz, sealed bottle. Photo is complete black bottle with copper cap and handle plus matching box. EDP reads clearly on bottle. Same presentation as prior Sillage, with clean white background. FragranceBuy confirms selected 100 ml EDP boxed variant. Visible bottle/box do not display volume legibly; 100 ml supported by linked listings.",
+        "usagePermission": "No explicit image reuse license stated.",
+        "corroboratingUrls": [
+          "https://fragrancebuy.ca/fr/products/armafodysseyfemme-woman",
+          "https://sillageperfumessf.tiendanegocio.com/producto/p2624553/odyssey-femme-black-100-ml-edp-armaf"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0326.jpg",
+          "sha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
+          "fileId": "1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil",
+          "url": "https://drive.google.com/file/d/1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil/view"
+        },
+        "fileId": "1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO",
+        "driveUrl": "https://drive.google.com/file/d/1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
+          "maskSha256": "bfa0ab0b08e100a9de240ce902f4a25aca43861fdf5d38cbc83a603a56dcf236",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
     {
       "id": "ALE-0327",
@@ -17249,6 +17391,55 @@
       },
       "cleanBackground": false,
       "allow1200": true
+    },
+    {
+      "id": "ALE-0455",
+      "collection": "acquired",
+      "file": "2026-12-06 fuentes variantes confirmadas/cutouts/ALE-0455.png",
+      "sha256": "e759a5dfd061cbb0aba1256886ec054c425f35603e07fcc5b5001a73264a50e9",
+      "format": "png",
+      "width": 2560,
+      "height": 2560,
+      "hasAlpha": true,
+      "kind": "reviewed-source-cutout",
+      "crop": {
+        "left": 1017,
+        "top": 643,
+        "width": 525,
+        "height": 1392
+      },
+      "cleanBackground": false,
+      "allow1200": true,
+      "provenance": {
+        "pageUrl": "https://lattafapakistan.com/products/al-noble-wazeer-by-lattafa-100ml",
+        "assetUrl": "https://lattafapakistan.com/cdn/shop/files/Al-Noble-Wazeer-75296577.jpg?v=1759075436",
+        "retrievedAt": "2026-12-06",
+        "decision": "accepted",
+        "match": "Live master WAZZER 100 ml EDP unisex with mint/orange/juniper/bergamot, chocolate/caramel/iris/pear/raspberry and amber/cedar/vanilla/musk/sandalwood/vetiver. Manufacturer Al Noble Wazeer description matches these exact notes, specifies 100 ML unisex. Pakistan page explicitly 100 ml EDP unisex, same name. Alias Wazzer used by multiple regional suppliers. Photo is complete ochre brown bottle with gold deer cap, Al Noble Wazeer and Lattafa text. Protect white/gold printed deer and letters when removing background.",
+        "usagePermission": "No explicit image reuse license stated.",
+        "corroboratingUrls": [
+          "https://lattafa.com/product/al-noble-wazeer/",
+          "https://www.intenseoud.com/products/al-noble-wazeer-edp-100ml-3-4oz-by-lattafa-perfumes",
+          "https://oscarfragrance.com/en/products/wazeer-lattafa/",
+          "https://www.gnr.com.ar/producto/lataffa-al-noble-wazzer"
+        ],
+        "originalDocument": {
+          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0455.jpg",
+          "sha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
+          "fileId": "1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD",
+          "url": "https://drive.google.com/file/d/1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD/view"
+        },
+        "fileId": "1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry",
+        "driveUrl": "https://drive.google.com/file/d/1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry/view",
+        "derivation": {
+          "kind": "source-bound-mask",
+          "originalSha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
+          "maskSha256": "cec7a6ab004711aa39d8dae38caa33657f6629f3a936d7e96d34b57a0c9fd649",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
+          "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
+        }
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
     {
       "id": "ALE-0456",
