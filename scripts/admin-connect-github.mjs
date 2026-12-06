@@ -59,17 +59,20 @@ export async function verifyGitHub(credentials, { waitForInstallation = false, o
   return { ...valid, installationId: String(installation.id), slug: app.slug };
 }
 
-export async function createFromManifest({ open = true } = {}) {
+export async function createFromManifest({ open = true, pending, onPending = async () => {}, port = 0 } = {}) {
   const owner = JSON.parse((await gh(["api", "users/aleatur"])).stdout);
   if (!["User", "Organization"].includes(owner.type)) throw new Error("Could not verify the Aleatur GitHub account.");
-  const state = randomBytes(32).toString("base64url");
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error("The local callback port is invalid.");
+  if (pending && (!/^[A-Za-z0-9_-]{43}$/.test(pending.state) || !Number.isInteger(pending.port) || pending.port < 1 || pending.port > 65535)) throw new Error("The saved GitHub manifest handshake is invalid.");
+  if (pending && port && port !== pending.port) throw new Error("Reuse the saved callback port to finish the pending GitHub App creation.");
+  const state = pending?.state ?? randomBytes(32).toString("base64url");
   let resolveCode, rejectCode;
   const codePromise = new Promise((resolve, reject) => { resolveCode = resolve; rejectCode = reject; });
   codePromise.catch(() => {});
   let manifest;
   const createUrl = new URL(owner.type === "Organization" ? "https://github.com/organizations/aleatur/settings/apps/new" : "https://github.com/settings/apps/new");
   createUrl.searchParams.set("state", state);
-  const local = await listenLoopback({ handler(req, res, origin) {
+  const local = await listenLoopback({ port: pending?.port ?? port, handler(req, res, origin) {
     const url = new URL(req.url, origin);
     if (url.pathname === "/") {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
@@ -86,9 +89,10 @@ export async function createFromManifest({ open = true } = {}) {
     resolveCode(code);
   } });
   manifest = appManifest(target.origin, `${local.origin}/github/callback`);
-  console.log(`Open ${local.origin}/ to create the GitHub App under Aleatur.`);
-  const timeout = setTimeout(() => rejectCode(new Error("The GitHub manifest setup expired after ten minutes.")), 10 * 60 * 1000);
+  const timeout = setTimeout(() => rejectCode(new Error("The GitHub manifest listener paused after thirty minutes. Rerun the helper to resume the same local URL.")), 30 * 60 * 1000);
   try {
+    await onPending({ state, port: Number(new URL(local.origin).port), createdAt: pending?.createdAt ?? new Date().toISOString() });
+    console.log(`Open ${local.origin}/ to create the GitHub App under Aleatur.`);
     if (open) await openBrowser(`${local.origin}/`);
     const code = await codePromise;
     const app = await api(`/app-manifests/${encodeURIComponent(code)}/conversions`, null, { method: "POST" });
@@ -102,7 +106,7 @@ export async function createFromManifest({ open = true } = {}) {
 }
 
 export async function main(args = process.argv.slice(2)) {
-  const flags = parseFlags(args, { "--app-id": "value", "--installation-id": "value", "--private-key-file": "value", "--manifest": "boolean", "--apply": "boolean", "--no-open": "boolean", "--rotate-github": "boolean", "--rotate-job-secret": "boolean", "--import-job-secret-file": "value", "--help": "boolean" });
+  const flags = parseFlags(args, { "--app-id": "value", "--installation-id": "value", "--private-key-file": "value", "--manifest": "boolean", "--port": "value", "--apply": "boolean", "--no-open": "boolean", "--rotate-github": "boolean", "--rotate-job-secret": "boolean", "--import-job-secret-file": "value", "--help": "boolean" });
   if (flags["--help"]) {
     console.log("node scripts/admin-connect-github.mjs --manifest [--apply]\nOr --app-id <number> --private-key-file <app.pem> [--installation-id <number>] [--apply]\nRerun with --apply to reuse the encrypted checkpoint. Credential replacement needs --rotate-github.");
     return;
@@ -116,9 +120,10 @@ export async function main(args = process.argv.slice(2)) {
   if (!state.github || flags["--rotate-github"]) {
     let credentials;
     if (flags["--manifest"]) {
-      credentials = await createFromManifest({ open: !flags["--no-open"] });
+      credentials = await createFromManifest({ open: !flags["--no-open"], pending: state.pendingManifest, port: flags["--port"] ? Number(flags["--port"]) : 0, onPending: async (handshake) => { state.pendingManifest = handshake; await saveState(state); } });
       // Preserve the newly issued private key before waiting for installation.
       state.github = credentials;
+      delete state.pendingManifest;
       await saveState(state);
       state.github = await verifyGitHub(credentials, { waitForInstallation: true, open: !flags["--no-open"] });
     } else {

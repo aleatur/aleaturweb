@@ -69,6 +69,8 @@ The helper opens a local page containing the GitHub registration form. Continue 
 
 Select the Aleatur account and only `aleaturweb`. The helper waits for that installation, checks its owner and permissions and verifies that its accessible repository list contains only `aleatur/aleaturweb`. An installation covering all repositories is rejected. No private key needs to be copied from a browser.
 
+The local manifest handshake is encrypted in the checkpoint before the registration page opens. Its listener remains active for thirty minutes. If it pauses, run the same manifest command again to resume the same port and state. Keep the existing browser tab, or refresh its callback after resuming, so that an already created App can finish without creating another one. Use `--port 65417` for an explicit local port on the first run. After the private key has been received, retries use `--apply` without `--manifest` and reuse the App.
+
 For a private App, the GitHub user or organization that owns it must be the repository owner. If the current account cannot create the App there, the owner must complete this registration. Do not create a replacement App under an unrelated personal account.
 
 ## Existing GitHub App
