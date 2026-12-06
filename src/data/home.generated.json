@@ -8,16 +8,34 @@
   },
   "categories": {
     "title": "Explorá por categoría",
-    "order": ["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"],
+    "order": [
+      "PERFUMES",
+      "BODY_MISTS",
+      "INFANTIL",
+      "CUIDADO_CAPILAR",
+      "GIFT SET"
+    ],
     "hidden": []
   },
-  "featured": { "title": "Para descubrir", "linkLabel": "Ver catálogo" },
+  "featured": {
+    "title": "Para descubrir",
+    "linkLabel": "Ver catálogo"
+  },
   "purchase": {
     "title": "Cómo comprar",
     "steps": [
-      { "title": "Explorá el catálogo", "description": "Buscá por producto, categoría o marca y guardá los que te interesen." },
-      { "title": "Consultanos", "description": "Mandanos tu selección por WhatsApp." },
-      { "title": "Coordiná tu pedido", "description": "Te confirmamos precios, disponibilidad y entrega." }
+      {
+        "title": "Explorá el catálogo",
+        "description": "Buscá por producto, categoría o marca y guardá los que te interesen."
+      },
+      {
+        "title": "Consultanos",
+        "description": "Mandanos tu selección por WhatsApp."
+      },
+      {
+        "title": "Coordiná tu pedido",
+        "description": "Te confirmamos precios, disponibilidad y entrega."
+      }
     ]
   },
   "contact": {
@@ -25,6 +43,12 @@
     "description": "Contanos qué estás buscando.",
     "buttonLabel": "Escribinos por WhatsApp"
   },
-  "sections": ["hero", "categories", "featured", "purchase", "contact"],
+  "sections": [
+    "hero",
+    "categories",
+    "featured",
+    "purchase",
+    "contact"
+  ],
   "hiddenSections": []
 }
