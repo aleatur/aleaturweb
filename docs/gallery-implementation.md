@@ -6,7 +6,7 @@ Implemented on 2026-09-21 against baseline `700fd6adf08d5afb89b4f911862f1ea2ffe4
 
 The completed December 6, 2026 review covers all 502 catalog IDs. The gallery uses **483 source-bound masks** and **19 native alpha channels**. Each ID has an explicit decision in the [source inventory](images/gallery-sources.json). ALE-0219, Imperium, now uses a separately verified clean photograph of the 100 ml Eau de Parfum presentation. Its prior watermarked photograph remains archived. The 800 px social images and square fallback pairs use their original white canvas.
 
-The final 177-photo batch preserves the reviewed original pixels through lossless alpha masks. The project library contains the masks, per-ID review records and comparisons on charcoal, gray and white in `04 Media/01 Productos/2026-12-06 recortes catalogo restante`. The other 325 gallery entries retain their existing source and output records.
+The final 177-photo batch preserves the reviewed original pixels through lossless alpha masks. The project library contains the masks, per-ID review records and comparisons on charcoal, gray and white in `04 Media/01 Productos/2026-12-06 recortes catalogo restante`. Among the 325 previously transparent entries, ALE-0025 now uses the manufacturer's verified Amber Oud Gold Edition 120 ml Eau de Parfum photograph, SKU AHP1049.
 
 The charcoal image surface is shared across the home page, cards, selection, detail view and zoom. Cutouts have breathing room around their silhouette. Photographic exceptions use their reviewed surround. The gallery keeps the 5-column wide desktop and 2-column mobile layouts and the source-limited zoom.
 

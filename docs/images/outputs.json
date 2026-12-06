@@ -1783,71 +1783,102 @@
     },
     {
       "id": "ALE-0025",
-      "sourceSha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
+      "sourceSha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
       "files": [
         {
           "path": "products/responsive/ALE-0025-160.avif",
           "width": 160,
           "height": 160,
           "format": "avif",
-          "bytes": 1589,
-          "sha256": "233e002e9a81f562c41e5a595b2a577ac815f2b60ef04f7c0909bcf658c4db04"
+          "bytes": 1442,
+          "sha256": "2ed21093dcdefe83cd7f9fc8d40fcf7b4c99bdf6a2baa25e5d86654a74213862"
         },
         {
           "path": "products/responsive/ALE-0025-160.webp",
           "width": 160,
           "height": 160,
           "format": "webp",
-          "bytes": 1968,
-          "sha256": "1e374d4773e0d770565e8bafd43bc44d7777535fc28b0c1dcf2d94cd45cb9091"
+          "bytes": 1600,
+          "sha256": "da209eedbe93b433820852b3a523cd8d1b6462b01a8c5ed31480034ce6bc76b1"
         },
         {
           "path": "products/responsive/ALE-0025-320.avif",
           "width": 320,
           "height": 320,
           "format": "avif",
-          "bytes": 3726,
-          "sha256": "9bd4824caba2829e5164e5f49273f9435446c1866858eaaac85ce417d989f346"
+          "bytes": 3279,
+          "sha256": "aeb9270897df56e1c01ce2b9b77886eda8532155ec26188ec315f1df6d0b93d8"
         },
         {
           "path": "products/responsive/ALE-0025-320.webp",
           "width": 320,
           "height": 320,
           "format": "webp",
-          "bytes": 5362,
-          "sha256": "92dd0193729f9032573dfb7477f44c0fb4bc84f1123607ed8b0bbe8385b18438"
+          "bytes": 4428,
+          "sha256": "2d1af924e6fa92017fcb78e034fac8d950119ac2d9b334af4c420ccbe3db4cfa"
         },
         {
           "path": "products/responsive/ALE-0025-480.avif",
           "width": 480,
           "height": 480,
           "format": "avif",
-          "bytes": 6934,
-          "sha256": "b27262aedac59bd7dfbd4a2c6d2eff52801830037dac6e14e6a14cc7eb403e69"
+          "bytes": 5276,
+          "sha256": "ef0901e67ee3267f9fad1f0c8a22fd4d345893713bf09a13e6b8a4d8043def26"
         },
         {
           "path": "products/responsive/ALE-0025-480.webp",
           "width": 480,
           "height": 480,
           "format": "webp",
-          "bytes": 10672,
-          "sha256": "6a04fa73fc8dd30611d46be44fc56fef8c0f6649bc5ef4aaed1dfb7593e88670"
+          "bytes": 7888,
+          "sha256": "f64deda7cf95816358cbbfbde3187db87e35bb6f2e348de9c81580f9f82ae344"
         },
         {
           "path": "products/ALE-0025.avif",
           "width": 800,
           "height": 800,
           "format": "avif",
-          "bytes": 13858,
-          "sha256": "f934e6e3a32361b2e4b6a0c5dfb53787fbf5b50fb6138320f635967b8a1b0b97"
+          "bytes": 11658,
+          "sha256": "2bff1711f14215a975b3769e1a0fa1a51dd93c92f2b0a186970624d4286ecb02"
         },
         {
           "path": "products/ALE-0025.webp",
           "width": 800,
           "height": 800,
           "format": "webp",
-          "bytes": 20376,
-          "sha256": "9ef93d7249897fdabeb92bd340e95877e68209fe9670ce9e5b2945f0577dfc48"
+          "bytes": 17460,
+          "sha256": "26ac0296fd0ee94dfde27d781f7f3eef99cf89c1787169d82293dbb4c74eee06"
         }
       ]
     },

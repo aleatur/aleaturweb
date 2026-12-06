@@ -934,40 +934,70 @@
     },
     {
       "id": "ALE-0025",
-      "collection": "archive",
-      "file": "ALE-0025__Al-Haramain__Amber-Oud-Gold-Edition.jpg",
-      "sha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
-      "width": 375,
-      "height": 500,
+      "collection": "acquired",
+      "file": "2026-12-06 recortes catalogo restante/batches/amber120/originals/ALE-0025.jpg",
+      "sha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+      "width": 1080,
+      "height": 1080,
       "crop": {
-        "left": 51,
-        "top": 12,
-        "width": 273,
-        "height": 479
+        "left": 244,
+        "top": 40,
+        "width": 589,
+        "height": 1002
       },
       "alpha": true,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0025",
-        "usagePermission": "not-recorded-in-supplied-manifest"
+        "pageUrl": "https://shop.alharamainperfumes.com/uae/amber-oud-gold-edition-120-ml.html",
+        "assetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/a/h/ahp1049_amber_oud_120ml_picture-02_1_.jpg",
+        "referencedAssetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/cache/7836f2f2fc7ebf447684856e0d3cb600/a/h/ahp1049_amber_oud_120ml_picture-02_1_.jpg",
+        "retrievedAt": "2026-12-06T21:53:57.278Z",
+        "sourceTitle": "Haramain Amber Oud Gold Edition, 120ml, Eau De Parfum",
+        "sourceClassification": "manufacturer",
+        "sourceAttributes": {
+          "sizeMl": 120,
+          "concentration": "Eau de Parfum",
+          "manufacturerSku": "AHP1049",
+          "sourceEvidence": "The manufacturer product title, Type and Liquid Volume identify Eau De Parfum and 120ml, SKU AHP1049. The selected original bottle visibly prints GOLD EDITION 120 ML. Its paired carton and bottle photograph both print 120 ML."
+        },
+        "match": "Exact Al Haramain Amber Oud Gold Edition 120 ml Eau de Parfum, manufacturer SKU AHP1049. The original photograph visibly identifies GOLD EDITION 120 ML and the separate manufacturer packaging image corroborates the same presentation.",
+        "usagePermission": "No explicit image reuse license stated on the manufacturer product page. Provenance recorded for the authorized Aleatur catalog replacement.",
+        "decision": "accepted",
+        "previousSha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
+        "corroboratingUrls": [
+          "https://us.alharamainperfumes.com/en/amber-oud-gold-edition-120-ml.html",
+          "https://shop.alharamainperfumes.com/eu/amber-oud-gold-edition-120-ml.html"
+        ],
+        "packagingEvidence": {
+          "assetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/a/h/ahp1049_amber_oud_120ml_picture-01_1_.jpg",
+          "referencedAssetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/cache/7836f2f2fc7ebf447684856e0d3cb600/a/h/ahp1049_amber_oud_120ml_picture-01_1_.jpg",
+          "file": "review/packaging-evidence.jpg",
+          "sha256": "a7ea9e77da70b22307dc211fc06ded797b263a3a8eddc1173bbb86dbc8c7d9a9"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/amber120/originals/ALE-0025.jpg",
+          "sha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+          "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
+          "url": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk"
+        },
+        "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
+        "driveUrl": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk",
+        "cutoutFileId": "1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc",
+        "cutoutUrl": "https://drive.google.com/file/d/1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc/view?usp=drivesdk"
       },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
       "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-1.webp",
+      "quality": "ready",
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/amber120/review.json",
       "backgroundTreatment": {
         "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+        "reason": "The exact manufacturer 120 ml Gold Edition bottle is isolated from its white studio background and shadow while preserving its complete cap, clear glass side, gold front and original 120 ML lettering.",
         "mask": {
           "file": "ALE-0025.png",
-          "sha256": "fe695d40cee25797b42fb8d159a1bf14c5b529efad1271a94f86b6196cf089d0",
-          "sourceSha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          "sha256": "b2d1f408e2e8c93647199aa16b2f93d96e59926d94acb98762c0d378ccb715e7",
+          "sourceSha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) source-bound 8-bit alpha; source-coordinate scanline interior protection, thresholded background and antialiased original contour",
+          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/amber120/masks/ALE-0025.png"
         }
-      },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      }
     },
     {
       "id": "ALE-0026",

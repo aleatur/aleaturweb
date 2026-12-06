@@ -1110,49 +1110,69 @@
     },
     {
       "id": "ALE-0025",
-      "file": "ALE-0025__Al-Haramain__Amber-Oud-Gold-Edition.jpg",
-      "sha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
+      "collection": "acquired",
+      "file": "2026-12-06 recortes catalogo restante/batches/amber120/originals/ALE-0025.jpg",
+      "sha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
       "format": "jpeg",
-      "width": 375,
-      "height": 500,
+      "width": 1080,
+      "height": 1080,
       "colorSpace": "srgb",
       "hasAlpha": false,
       "hasIccProfile": false,
-      "kind": "archived-selected-source",
+      "kind": "verified-manufacturer-photograph",
       "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
       "crop": {
-        "left": 51,
-        "top": 12,
-        "width": 273,
-        "height": 479
+        "left": 186,
+        "top": 58,
+        "width": 653,
+        "height": 967
       },
-      "cleanBackground": false,
+      "cleanBackground": true,
       "allow1200": false,
-      "pilot": false,
-      "review": {
-        "classification": "limited-detail",
-        "limitedDetail": true,
-        "priority": "catalog",
-        "action": "Request a higher-resolution product photograph for large detail; preserve real pixels.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0025.avif",
-          "bytes": 11963,
-          "sha256": "2dc41fbacaf9c20b8a6670e516f00611b6aa5849f9fcfa883620f8c914fa7264"
+      "provenance": {
+        "pageUrl": "https://shop.alharamainperfumes.com/uae/amber-oud-gold-edition-120-ml.html",
+        "assetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/a/h/ahp1049_amber_oud_120ml_picture-02_1_.jpg",
+        "referencedAssetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/cache/7836f2f2fc7ebf447684856e0d3cb600/a/h/ahp1049_amber_oud_120ml_picture-02_1_.jpg",
+        "retrievedAt": "2026-12-06T21:53:57.278Z",
+        "sourceTitle": "Haramain Amber Oud Gold Edition, 120ml, Eau De Parfum",
+        "sourceClassification": "manufacturer",
+        "sourceAttributes": {
+          "sizeMl": 120,
+          "concentration": "Eau de Parfum",
+          "manufacturerSku": "AHP1049",
+          "sourceEvidence": "The manufacturer product title, Type and Liquid Volume identify Eau De Parfum and 120ml, SKU AHP1049. The selected original bottle visibly prints GOLD EDITION 120 ML. Its paired carton and bottle photograph both print 120 ML."
         },
-        "webp": {
-          "name": "ALE-0025.webp",
-          "bytes": 20620,
-          "sha256": "4a4c095fd12dbaece290b3ade8780aca4e59f1bcf0c5519114ee4196754fb56b"
-        }
-      }
+        "match": "Exact Al Haramain Amber Oud Gold Edition 120 ml Eau de Parfum, manufacturer SKU AHP1049. The original photograph visibly identifies GOLD EDITION 120 ML and the separate manufacturer packaging image corroborates the same presentation.",
+        "usagePermission": "No explicit image reuse license stated on the manufacturer product page. Provenance recorded for the authorized Aleatur catalog replacement.",
+        "decision": "accepted",
+        "previousSha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb",
+        "corroboratingUrls": [
+          "https://us.alharamainperfumes.com/en/amber-oud-gold-edition-120-ml.html",
+          "https://shop.alharamainperfumes.com/eu/amber-oud-gold-edition-120-ml.html"
+        ],
+        "packagingEvidence": {
+          "assetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/a/h/ahp1049_amber_oud_120ml_picture-01_1_.jpg",
+          "referencedAssetUrl": "https://shop.alharamainperfumes.com/media/catalog/product/cache/7836f2f2fc7ebf447684856e0d3cb600/a/h/ahp1049_amber_oud_120ml_picture-01_1_.jpg",
+          "file": "review/packaging-evidence.jpg",
+          "sha256": "a7ea9e77da70b22307dc211fc06ded797b263a3a8eddc1173bbb86dbc8c7d9a9"
+        },
+        "previousDocument": {
+          "collection": "archive",
+          "file": "ALE-0025__Al-Haramain__Amber-Oud-Gold-Edition.jpg",
+          "sha256": "f792c98421dea512c573a5a48f5c57048ffe7e40798c40350ff6bcb1979f74bb"
+        },
+        "originalDocument": {
+          "file": "2026-12-06 recortes catalogo restante/batches/amber120/originals/ALE-0025.jpg",
+          "sha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+          "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
+          "url": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk"
+        },
+        "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
+        "driveUrl": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk",
+        "cutoutFileId": "1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc",
+        "cutoutUrl": "https://drive.google.com/file/d/1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc/view?usp=drivesdk"
+      },
+      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/amber120/review.json"
     },
     {
       "id": "ALE-0026",
