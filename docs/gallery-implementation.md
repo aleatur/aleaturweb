@@ -22,8 +22,8 @@ From the repository root, with the library location set locally, the full galler
 $inventory = Get-Content -LiteralPath docs/images/gallery-sources.json -Raw -Encoding UTF8 | ConvertFrom-Json
 $archive = Join-Path $libraryRoot $inventory.collections.archive
 $verified = Join-Path $libraryRoot $inventory.collections.verified
-$supplier = Join-Path $libraryRoot $inventory.collections.acquired
-npm run generate:gallery -- --source-dir "$archive" --replacement-dir "$verified" --acquired-dir "$supplier"
+$acquired = Join-Path $libraryRoot $inventory.collections.acquired
+npm run generate:gallery -- --source-dir "$archive" --replacement-dir "$verified" --acquired-dir "$acquired"
 npm run validate:gallery
 ```
 
@@ -58,7 +58,7 @@ The untitled photograph shows Rose Mystery Intense (ALE-0033). The new photograp
 | Toro Pour Homme.jpg | ALE-0513, Toro Pour Homme. Aleatur enabled publication of its existing master record. |
 | Nuevo - Lattafa Badee al Oud Amethyst Vision.jpg | ALE-0551, Badee Al Oud Amethyst Vision. Aleatur lists this supplier presentation under the name on the bottle. |
 
-To reproduce this batch, download the accepted JPEGs under their original filenames in one directory. Pass that directory as `--acquired-dir` to both generators with the matching `--ids`. The output manifests record the exact Sharp 0.35.4 encoder used for this subset.
+To reproduce this batch, keep the accepted JPEGs under their original filenames in `2026-12-05 fotos proveedor` beneath the `collections.acquired` directory. Pass the collection root as `--acquired-dir` to both generators with the matching `--ids`. The output manifests record the exact Sharp 0.35.4 encoder used for this subset.
 
 ## Initial gallery scope, 2026-09-21
 
