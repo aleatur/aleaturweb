@@ -216,6 +216,13 @@ const approvedBatch = [
   ["Stronger With You de Armani",["ALE-0069","ALE-0263"],550,899,"3926c9eeacba9829457f518325c60c5c2dd25e533ad3373aab50111fd10078a4",255],
   ["Stronger With You Intense de Armani",["ALE-0523"],1284,2194,"ed435184de8679bddf0d320fb42e72ffd236a5f0e1d6e96ad2ef8cd3faf77af8",255],
   ["Symphony, de Louis Vuitton",["ALE-0408"],318,762,"dfe86a41019ff7e33b5c99e0086ccbe0dfb62e566a3e7eb06d8f02ae098547ff",255],
+  ["Lost Cherry de Tom Ford",["ALE-0063"],558,1071,"07b4f3a65dc78ee7214bfc964d8ff361c8c30a1123624d83f81b02dc046eee94",255],
+  ["Match Point de Lacoste Fragances",["ALE-0058"],514,1104,"3629e0a293728e3e4ec00c8726106c209f9c533b8b92e4f3105c87b40f5c6993",255],
+  ["Roses Musk de Montale",["ALE-0027","ALE-0029"],284,701,"44fb7f4a887d43f06c6024fe571519122cc3b0a0e9c9b7054baaa3f933d5f918",255],
+  ["Santal Greenery de Dries Van Noten",["ALE-0266"],352,896,"77205ebe9b7add7f11df523d1b147f2d011d0eb00bd7aa56807ed86eae7e9191",255],
+  ["Tales of Amber de Goldfields & Banks Australia",["ALE-0410"],408,942,"d577f91e56090216eecfd19672ac3d4ce4dc7a11ff9107ba374807555cdc3481",255],
+  ["Terroni de Orto Parisi",["ALE-0171"],496,1078,"ebf557b64555397b4a04732766e901ff130dbe50e294a393d56688b38b73c299",255],
+  ["The Most Wanted de Azzaro",["ALE-0125","ALE-0132"],444,830,"b67c54adff802b87a7bba372de5231adff30ce2c035949f6531b664767faaf52",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -278,6 +285,13 @@ const thumbnailHashes = {
   "/references/thumbnails/stronger-with-you.webp": "cb6a1fbb5f1993f117752baf01a8cf20e8314e7877df65bb53b66c985aec3213",
   "/references/thumbnails/stronger-with-you-intensely.webp": "db89233d9021a17426d2cc848e3f873fda7df0e8d28d40979612c282f14a116f",
   "/references/thumbnails/symphony.webp": "82f9c688cb484a744e179a7642829d5ed10b5aef8e7b5e90eab763f081db07cd",
+  "/references/thumbnails/lost-cherry.webp": "62c3848bb8a4692bb49159eec2ef64850b49a355b2b038ec7630f2f0c0052402",
+  "/references/thumbnails/match-point.webp": "71ea3cb718b5747bca6d114194306b5f610fac05bec04236a4c25c6722776a6d",
+  "/references/thumbnails/roses-musk.webp": "b172bbc70829b1c47a9ef46994c9381a24d36900f3ca38c923647fa5b5244347",
+  "/references/thumbnails/santal-greenery.webp": "412acc9d9f162ad614a32800e4b8a36e8aedcc5796dbda2796c9c5a4cc75df1f",
+  "/references/thumbnails/tales-of-amber.webp": "2ddef8dc6f52c0fe5789e61c0f0b1a375319dd3e60e4ab5acbb2eee19cc281fd",
+  "/references/thumbnails/terroni.webp": "22dd8d9ffcf1a78f61a9d8f67386ae512741ad7b9cd347a9f226c692f68828ad",
+  "/references/thumbnails/the-most-wanted.webp": "2b0bdb6c3b771d939c45fba8b983d006887dfb2cfc41ff0a98cf1f251cdad178",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -365,4 +379,17 @@ test("Stronger With You and Intensely use distinct approved references", () => {
   assert.notEqual(getOlfactoryReferenceImage(original).thumbnail, getOlfactoryReferenceImage(intense).thumbnail);
   assert.equal(getOlfactoryReferenceImage({ ...original, olfactoryReference: intense.olfactoryReference }), null);
   assert.equal(getOlfactoryReferenceImage({ id: "ALE-0522", olfactoryReference: "Stronger With You Amber de Armani" }), null);
+});
+
+
+test("reviewed references stay off hidden records and unmatched Kilian variants", () => {
+  const excluded = [
+    ["ALE-0017","Lost Cherry de Tom Ford"],
+    ["ALE-0280","Lost Cherry de Tom Ford"],
+    ["ALE-0503","Lost Cherry de Tom Ford"],
+    ["ALE-0016","Roses Musk de Montale"],
+    ["ALE-0124","Love Don't Be Shy by Kilian Paris"],
+    ["ALE-0255","Love Don't Be Shy by Kilian Paris"],
+  ];
+  for (const [id, olfactoryReference] of excluded) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

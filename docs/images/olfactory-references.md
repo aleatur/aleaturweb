@@ -96,3 +96,17 @@ Fotos de Aleatur restauradas y revisadas contra el frasco adjunto. Los derivados
 | `stronger-with-you.webp` | ALE-0069, ALE-0263 | 550 × 899 | 114 × 186 · 7856 B | `7b3d5c0946d1150cef85547ecf10dddc86e45bfd072e5923798f124f44b68eab` | `3926c9eeacba9829457f518325c60c5c2dd25e533ad3373aab50111fd10078a4` | `cb6a1fbb5f1993f117752baf01a8cf20e8314e7877df65bb53b66c985aec3213` |
 | `stronger-with-you-intensely.webp` | ALE-0523 | 1284 × 2194 | 114 × 195 · 8174 B | `5657683faa87b56b5308d53d751506ed238ca979416c0f7fa656affc1ccb7843` | `ed435184de8679bddf0d320fb42e72ffd236a5f0e1d6e96ad2ef8cd3faf77af8` | `db89233d9021a17426d2cc848e3f873fda7df0e8d28d40979612c282f14a116f` |
 | `symphony.webp` | ALE-0408 | 318 × 762 | 88 × 210 · 7892 B | `16205fa8f8a053e545c0ef0536a2ed5ca128f003e0fdba52e0fb803c03edfc29` | `dfe86a41019ff7e33b5c99e0086ccbe0dfb62e566a3e7eb06d8f02ae098547ff` | `82f9c688cb484a744e179a7642829d5ed10b5aef8e7b5e90eab763f081db07cd` |
+
+## Nuevo lote de referencias del 7 de diciembre
+
+Fotos restauradas y cotejadas con los frascos suministrados por Aleatur. Todas las asociaciones están limitadas al texto exacto de referencia y al ID publicado. No se modifica el catálogo ni la visibilidad. La foto identificada como Love Don’t Be Shy Extrême no se usa con la referencia original.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lost-cherry.webp` | ALE-0063 | 558 × 1071 | 109 × 210 · 8704 B | `1f129f0044392ce81d3115f80a9031cd40b02b0262c7a19e2eb9ebb5a50a0e09` | `07b4f3a65dc78ee7214bfc964d8ff361c8c30a1123624d83f81b02dc046eee94` | `62c3848bb8a4692bb49159eec2ef64850b49a355b2b038ec7630f2f0c0052402` |
+| `match-point.webp` | ALE-0058 | 514 × 1104 | 98 × 210 · 7464 B | `d58fc82d4440ad4785e12b4a0b836b664ca5ef7bc4912ec606cd159d9298e684` | `3629e0a293728e3e4ec00c8726106c209f9c533b8b92e4f3105c87b40f5c6993` | `71ea3cb718b5747bca6d114194306b5f610fac05bec04236a4c25c6722776a6d` |
+| `roses-musk.webp` | ALE-0027, ALE-0029 | 284 × 701 | 85 × 210 · 6384 B | `d357259350b731e4297dc2bf65833f238f1c672c951c79e1eb5a98fb34698109` | `44fb7f4a887d43f06c6024fe571519122cc3b0a0e9c9b7054baaa3f933d5f918` | `b172bbc70829b1c47a9ef46994c9381a24d36900f3ca38c923647fa5b5244347` |
+| `santal-greenery.webp` | ALE-0266 | 352 × 896 | 82 × 210 · 6204 B | `57bf104b8b7681de726e3150325c8f49db2fd1cddcc9b70375142c35a5feecf2` | `77205ebe9b7add7f11df523d1b147f2d011d0eb00bd7aa56807ed86eae7e9191` | `412acc9d9f162ad614a32800e4b8a36e8aedcc5796dbda2796c9c5a4cc75df1f` |
+| `tales-of-amber.webp` | ALE-0410 | 408 × 942 | 91 × 210 · 7844 B | `3c355eb4e5d1b052aea42a5f853e468955bd01ca37805a9bcca79ed4122d4532` | `d577f91e56090216eecfd19672ac3d4ce4dc7a11ff9107ba374807555cdc3481` | `2ddef8dc6f52c0fe5789e61c0f0b1a375319dd3e60e4ab5acbb2eee19cc281fd` |
+| `terroni.webp` | ALE-0171 | 496 × 1078 | 97 × 210 · 7570 B | `14f9ad7b6b7e8a80f32a3db1ee555539d45891774dd04d3f48cc7aff98706090` | `ebf557b64555397b4a04732766e901ff130dbe50e294a393d56688b38b73c299` | `22dd8d9ffcf1a78f61a9d8f67386ae512741ad7b9cd347a9f226c692f68828ad` |
+| `the-most-wanted.webp` | ALE-0125, ALE-0132 | 444 × 830 | 112 × 210 · 8018 B | `ecdfcdbd7090846fcfb302131b34e226c1cfa254b8d08809bf7557187ca06452` | `b67c54adff802b87a7bba372de5231adff30ce2c035949f6531b664767faaf52` | `2b0bdb6c3b771d939c45fba8b983d006887dfb2cfc41ff0a98cf1f251cdad178` |
