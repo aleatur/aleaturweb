@@ -289,8 +289,14 @@ const approvedBatch = [
   ["Devotion de Dolce&Gabbana",["ALE-0196"],384,933,"68821cc59921dc2416357ab09e356a08fbc906c7d294b013396ec12bc5ce78d2",255],
   ["Donna Born in Roma Green Stravaganza de Valentino",["ALE-0473","ALE-0491"],630,931,"b40d3f2c09c74f364ccea7c3a188f1b6c2bdc8cb584d1044c729a95b505bfb04",255],
   ["Eau Intense Vetiver de Hermes",["ALE-0513"],506,899,"78dc3eeeac4226a7d280e8af4987116dac0c11785e80c348ee38a3cc5ee35ebd",255],
-  ["Eden Juice Apple de Kayali",["ALE-0140"],474,935,"b5cd5f16c7ac259a837146fcf25669260a4f05119e1803041ef6e8d3c8e1772b",255],
+  ["Eden Juicy Apple | 01 de Kayali",["ALE-0140"],474,935,"b5cd5f16c7ac259a837146fcf25669260a4f05119e1803041ef6e8d3c8e1772b",255],
   ["Explorer de Montblanc",["ALE-0469"],422,890,"aaca61794c7a1a7074b7a82b681ef5f73020b7ef3f98b557a865650b7723b186",255],
+  ["La Vie Est Belle de Lancome",["ALE-0249"],360,479,"0f61b72e0709d504761930e53f3e4139454dac602bb265fe4a8452ee4f558510",255],
+  ["Layton de Parfums de Marly",["ALE-0236"],536,1051,"85d71ba278b675936a82f0c027b23f1a3d99270e90674ae2fc311b04f6ac36c5",255],
+  ["L'Homme Ultime de Yves Saint Laurent",["ALE-0056"],666,1060,"7f8e449caf022f16fbba6df10b2a6d299ea47a7c9b90c65ed671a7abbb6b8f94",255],
+  ["Libre de Yves Saint Laurent",["ALE-0488"],626,1208,"62b93a9c070abf7cafa3056ae6eb8570c54ca9d30fc4ecb56f6379599b0e1bbd",255],
+  ["L'Imperatrice 3 de Dolce&Gabbana",["ALE-0446"],366,886,"b5ff3e129b09a0b3ea8091cd05d4b8a2c5fbe9000f4bd35819200e2f113b319a",255],
+  ["Gris Charnel Extrait de BDK Parfums",["ALE-0405"],448,1110,"fa3447357141253b049d41336d650c6003acdc5939eb1ab9d467888c578a77f8",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -426,6 +432,12 @@ const thumbnailHashes = {
   "/references/thumbnails/hermes-terre-eau-intense-vetiver.webp": "29c15b9f3c3672ff574a17cb58a31fa291e77cfb9d9a8c2353418f2ed80b93d0",
   "/references/thumbnails/kayali-eden-juicy-apple.webp": "4de2efcf0c3b9df755bfad0cc7433ce6776d12c87a07c17ae1658087ce08c068",
   "/references/thumbnails/montblanc-explorer.webp": "d65b880374aee3e1e54cd5b1e64cf604785b4870e8096efe1aca83090cadf0b9",
+  "/references/thumbnails/lancome-la-vie-est-belle.webp": "ea52adc5746206496022895d5b0b886d8cf873be7a1b8b769189bbf204fef9d1",
+  "/references/thumbnails/parfums-de-marly-layton.webp": "98ed7a7888c5f6681e8b4040567d53a3bd70fc5d7f8abcfee6b8bf10425357d6",
+  "/references/thumbnails/ysl-lhomme-ultime.webp": "2e15ce4698c2f0b2bcaad59909412c7eecbaa9527bb5961895087db35135a120",
+  "/references/thumbnails/ysl-libre.webp": "bcf4d7fa5e05ca79c0b904bbfb36e453dac011a1a9637aa9b268141261a2bae1",
+  "/references/thumbnails/dolce-gabbana-limperatrice.webp": "8ff9cc650a67fb89f323248d3732971982491f9342bdd56d1bb454638da0ec20",
+  "/references/thumbnails/bdk-gris-charnel-extrait.webp": "9d58d8b02fec80725830db3758249759e81580c441733dbdc4d359ba99f5d323",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -649,5 +661,20 @@ test("batch keeps Delina and Devotion editions separate and does not assign hidd
     ["ALE-0123","Devotion de Dolce&Gabbana"],
     ["ALE-0196","My Devotion Intense de Dolce & Gabanna"],
     ["ALE-0513","Terre d’Hermès de Hermès"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Gris Charnel Extrait and Layton editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0302","Layton de Parfums de Marly"],
+    ["ALE-0081","Layton de Parfums de Marly"],
+    ["ALE-0421","Layton de Parfums de Marly"],
+    ["ALE-0315","Libre de Yves Saint Laurent"],
+    ["ALE-0249","La Vie Est Belle Intensément de Lancome"],
+    ["ALE-0405","Gris Charnel de BDK Parfums"],
+    ["ALE-0236","Layton Exclusif de Parfums de Marly"],
+    ["ALE-0488","Libre Intense de Yves Saint Laurent"],
+    ["ALE-0140","Eden Juice Apple de Kayali"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

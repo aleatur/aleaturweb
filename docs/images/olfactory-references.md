@@ -234,7 +234,7 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen
 
 ## Ocho referencias, de Armani Code Profumo a Explorer
 
-Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen separados Delina y Delina Exclusif, y Devotion no se asigna a My Devotion Intense. Eden Juicy Apple usa el nombre oficial en la ficha y conserva el valor exacto del maestro para la asignación. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen separados Delina y Delina Exclusif, y Devotion no se asigna a My Devotion Intense. Eden Juicy Apple | 01 conserva su foto y su nombre oficial en la ficha; la asignación usa la referencia ya corregida en el maestro (ALE-0140). Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
 
 | Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -246,3 +246,16 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen
 | `hermes-terre-eau-intense-vetiver.webp` | ALE-0513 | 506 × 899 | 114 × 203 · 6420 B | `5cf9bec29ae80595674fd5c6eaed56fa458e481825fd307f09c2ae4ae86863fd` | `78dc3eeeac4226a7d280e8af4987116dac0c11785e80c348ee38a3cc5ee35ebd` | `29c15b9f3c3672ff574a17cb58a31fa291e77cfb9d9a8c2353418f2ed80b93d0` |
 | `kayali-eden-juicy-apple.webp` | ALE-0140 | 474 × 935 | 106 × 210 · 7152 B | `6668a3c5b921a651fe4ad0f14f6fc2db6f85f3aab009acb70f8f35b6dadf25b8` | `b5cd5f16c7ac259a837146fcf25669260a4f05119e1803041ef6e8d3c8e1772b` | `4de2efcf0c3b9df755bfad0cc7433ce6776d12c87a07c17ae1658087ce08c068` |
 | `montblanc-explorer.webp` | ALE-0469 | 422 × 890 | 100 × 210 · 8550 B | `baa76eecc4afa4108332a6af7a2d6feba675d6a3aeb6ebe0390c12a983a27847` | `aaca61794c7a1a7074b7a82b681ef5f73020b7ef3f98b557a865650b7723b186` | `d65b880374aee3e1e54cd5b1e64cf604785b4870e8096efe1aca83090cadf0b9` |
+
+## Seis nuevas referencias y corrección de Kayali
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Kirkè y La Nuit de L’Homme ya usaban las mismas fotos y permanecen intactas. Se alinea la grafía de Eden Juicy Apple | 01 con Sheets, sin reemplazar su foto. Solo se asignan imágenes a IDs públicos con referencia exacta.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lancome-la-vie-est-belle.webp` | ALE-0249 | 360 × 479 | 114 × 152 · 5116 B | `de7fabb518d81b4476842de07c831188511bca9edf1e209f2afac0f20cd864ec` | `0f61b72e0709d504761930e53f3e4139454dac602bb265fe4a8452ee4f558510` | `ea52adc5746206496022895d5b0b886d8cf873be7a1b8b769189bbf204fef9d1` |
+| `parfums-de-marly-layton.webp` | ALE-0236 | 536 × 1051 | 107 × 210 · 5772 B | `9685ecbe5fe1838c5cc11fd21eb829a56fc5bbe7538b29cb1f8e2c1474a1bfd8` | `85d71ba278b675936a82f0c027b23f1a3d99270e90674ae2fc311b04f6ac36c5` | `98ed7a7888c5f6681e8b4040567d53a3bd70fc5d7f8abcfee6b8bf10425357d6` |
+| `ysl-lhomme-ultime.webp` | ALE-0056 | 666 × 1060 | 114 × 181 · 6300 B | `8f3158a579d4f561bfcbf0707bf7f7df4cb65987cdd0264e7e21da69c966b74b` | `7f8e449caf022f16fbba6df10b2a6d299ea47a7c9b90c65ed671a7abbb6b8f94` | `2e15ce4698c2f0b2bcaad59909412c7eecbaa9527bb5961895087db35135a120` |
+| `ysl-libre.webp` | ALE-0488 | 626 × 1208 | 109 × 210 · 8326 B | `444db51aa67a80ff23ca2593b1afb0c3452f965e203b4a967556cf08932d4f71` | `62b93a9c070abf7cafa3056ae6eb8570c54ca9d30fc4ecb56f6379599b0e1bbd` | `bcf4d7fa5e05ca79c0b904bbfb36e453dac011a1a9637aa9b268141261a2bae1` |
+| `dolce-gabbana-limperatrice.webp` | ALE-0446 | 366 × 886 | 87 × 210 · 5606 B | `b1fa256e9ca8366133783f80d28ba07a6db03279ca35bc877fbc98806bafb8c5` | `b5ff3e129b09a0b3ea8091cd05d4b8a2c5fbe9000f4bd35819200e2f113b319a` | `8ff9cc650a67fb89f323248d3732971982491f9342bdd56d1bb454638da0ec20` |
+| `bdk-gris-charnel-extrait.webp` | ALE-0405 | 448 × 1110 | 85 × 210 · 6140 B | `348905ac3c4638e86ed9db4d6c7f2e207be5064b47dd12e0fd2fc23eac6373df` | `fa3447357141253b049d41336d650c6003acdc5939eb1ab9d467888c578a77f8` | `9d58d8b02fec80725830db3758249759e81580c441733dbdc4d359ba99f5d323` |
