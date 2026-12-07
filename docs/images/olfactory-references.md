@@ -286,3 +286,16 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Eros Flame y
 | `maison-francis-kurkdjian-grand-soir.webp` | ALE-0413 | 550 × 910 | 114 × 189 · 8320 B | `37cac381dc64f673ca35b1678d4f997f148341d52b038e5a7080b7e1fa7b0789` | `c3fc8e133bb5d09fe5e59d4cd0c61d9bd65664f7639da84ea8e8e9967c081294` | `8662889d24ef7965fcf3a15f6557f5b6f0903466c3715447f458f2d18bdca200` |
 | `creed-green-irish-tweed.webp` | ALE-0022 | 574 × 1049 | 114 × 208 · 5402 B | `74ec7c6de3960210f96efc3428b7fcaeb8543a46553189aa6994a83137bf7449` | `8166a1450e5f685853fd3667d4e8a0ea3f47e0f6d230b85996056a1fae06d5fa` | `5413307b42aa9bf979414723c4af6a79b29d8472fe31b7129e5c6acfdf986dfe` |
 | `gucci-bloom-eau-de-toilette.webp` | ALE-0262 | 519 × 904 | 114 × 199 · 5916 B | `17871cd79477143572796f0b330f977cb335f7081a29f910e7d9a2d1af88d938` | `b0809bf4e413c40f9616eba0f5f7a04d4022aa8b830599e5e647e8482928b2d1` | `7e841ad1af15e26d08626a272ed7b93078bd1c5c24033135b9c2fb94cd2b35a0` |
+
+## Seis referencias, de Hacivat a Miss Dior Rose N’Roses
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. La foto de Dior Homme Parfum se limita a His Confession, como confirmó Aleatur, con el maestro y la tienda alineados. Se conservan las fotos ya publicadas de Dior Homme Intense 2011 e Il Padrino. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `nishane-hacivat.webp` | ALE-0244 | 693 × 1114 | 114 × 183 · 5136 B | `e1a2ca311be953bebfca8bbf65ad4a58ac180263e7814e9a038c3b917d6776dc` | `a813714a92058f887e1fc8f16345554ed87cc3372ed91da5d1b4a30a47b57f04` | `11aca805cb7edac7a7a13ae757e83f99d89d5cb80b8680b5caa5dad0e6b40336` |
+| `parfums-de-marly-herod.webp` | ALE-0218 | 494 × 992 | 105 × 210 · 5556 B | `489c756f2a72596ebec74525d00646e592f75e4a3fec2eda5e643974ab5fad0c` | `bdb0607d75680a3c8c62cff432da0c77c808504d67a37104abf8ed7ad9db9678` | `5bb30ad958047fb998612f20768d67ac4de0bbc45e3d92e57ae2bc555627e4b1` |
+| `dior-homme-parfum.webp` | ALE-0416 | 484 × 910 | 112 × 210 · 5994 B | `d880ea87d5d9d3071af3d5958e2dea2ef8431acb3baec1ac3e89e4d0e6430d70` | `4a5a3990d38ac136dd3d15c562bb3c0c068abb3a1f11b4e7a02432301151caca` | `c34c46fde0f3d679acb9117a59226b4846567f15c0c4ffd7e90ce6b2ce9f0815` |
+| `louis-vuitton-mille-feux.webp` | ALE-0220 | 381 × 906 | 88 × 210 · 7402 B | `a857a1f0c643a1fa44393731b0f56504163403fdf44ac5ef79498be1df6d1ddb` | `a65a65b51fa8c07fc1ef08b5e28f495ae1dc7aab7413762fcc294c7acea83d27` | `5ef22e4f1e8af8285a248adeab4cce1fde8ece199c1c7a659c1316fee23ab420` |
+| `rabanne-million-gold-for-her.webp` | ALE-0055 | 538 × 902 | 114 × 191 · 9218 B | `6bf7d0becacb71a40b95a35ac8b95fb3913960d30b71a080d57a19f7901f4b4c` | `9ca39ec669f792d6a5f7708e9b56aab0a91f18a2dbf0ff701b529fb489a7e6d3` | `3ec63983c22708fa26fdf6c67b9598f49e830e371dfebe315f79e2923e25d81a` |
+| `dior-miss-dior-rose-n-roses.webp` | ALE-0084 | 336 × 762 | 93 × 210 · 8084 B | `568e932b46202d21e277093445183b34825b618accc4f309f12ee5ca351070f0` | `a1f2393dcf7f2d1b6b935b2858af7015e0889e599d42bdd2d0536526e0c8340f` | `b51a9efe9557e37f773ceaf179716ba69cf9e276b0624385f65f68b229c5c915` |

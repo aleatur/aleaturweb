@@ -310,6 +310,12 @@ const approvedBatch = [
   ["Grand Soir de Maison Kurkdjian",["ALE-0413"],550,910,"c3fc8e133bb5d09fe5e59d4cd0c61d9bd65664f7639da84ea8e8e9967c081294",255],
   ["Green Irish Tweed de Creed",["ALE-0022"],574,1049,"8166a1450e5f685853fd3667d4e8a0ea3f47e0f6d230b85996056a1fae06d5fa",255],
   ["Gucci Bloom Eau de Toilette de Gucci",["ALE-0262"],519,904,"b0809bf4e413c40f9616eba0f5f7a04d4022aa8b830599e5e647e8482928b2d1",255],
+  ["Hacivat de Nishane",["ALE-0244"],693,1114,"a813714a92058f887e1fc8f16345554ed87cc3372ed91da5d1b4a30a47b57f04",255],
+  ["Herod de Marly",["ALE-0218"],494,992,"bdb0607d75680a3c8c62cff432da0c77c808504d67a37104abf8ed7ad9db9678",255],
+  ["Dior Homme Parfum de Dior",["ALE-0416"],484,910,"4a5a3990d38ac136dd3d15c562bb3c0c068abb3a1f11b4e7a02432301151caca",255],
+  ["Mille Feux de Louis Vuitton",["ALE-0220"],381,906,"a65a65b51fa8c07fc1ef08b5e28f495ae1dc7aab7413762fcc294c7acea83d27",255],
+  ["Million Gold For Her de Rabanne",["ALE-0055"],538,902,"9ca39ec669f792d6a5f7708e9b56aab0a91f18a2dbf0ff701b529fb489a7e6d3",255],
+  ["Miss Dior Rose N'Roses de Dior",["ALE-0084"],336,762,"a1f2393dcf7f2d1b6b935b2858af7015e0889e599d42bdd2d0536526e0c8340f",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -464,6 +470,12 @@ const thumbnailHashes = {
   "/references/thumbnails/maison-francis-kurkdjian-grand-soir.webp": "8662889d24ef7965fcf3a15f6557f5b6f0903466c3715447f458f2d18bdca200",
   "/references/thumbnails/creed-green-irish-tweed.webp": "5413307b42aa9bf979414723c4af6a79b29d8472fe31b7129e5c6acfdf986dfe",
   "/references/thumbnails/gucci-bloom-eau-de-toilette.webp": "7e841ad1af15e26d08626a272ed7b93078bd1c5c24033135b9c2fb94cd2b35a0",
+  "/references/thumbnails/nishane-hacivat.webp": "11aca805cb7edac7a7a13ae757e83f99d89d5cb80b8680b5caa5dad0e6b40336",
+  "/references/thumbnails/parfums-de-marly-herod.webp": "5bb30ad958047fb998612f20768d67ac4de0bbc45e3d92e57ae2bc555627e4b1",
+  "/references/thumbnails/dior-homme-parfum.webp": "c34c46fde0f3d679acb9117a59226b4846567f15c0c4ffd7e90ce6b2ce9f0815",
+  "/references/thumbnails/louis-vuitton-mille-feux.webp": "5ef22e4f1e8af8285a248adeab4cce1fde8ece199c1c7a659c1316fee23ab420",
+  "/references/thumbnails/rabanne-million-gold-for-her.webp": "3ec63983c22708fa26fdf6c67b9598f49e830e371dfebe315f79e2923e25d81a",
+  "/references/thumbnails/dior-miss-dior-rose-n-roses.webp": "b51a9efe9557e37f773ceaf179716ba69cf9e276b0624385f65f68b229c5c915",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -727,5 +739,17 @@ test("batch keeps Eros and Gucci Bloom variants separate and does not assign hid
     ["ALE-0248","Eros Najim de Versace"],
     ["ALE-0202","Fame Intense de Paco Rabanne"],
     ["ALE-0262","Gucci Bloom de Gucci"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Dior Homme Parfum and Intense 2011 separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0416","Homme de Dior"],
+    ["ALE-0416","Homme Intense 2011 de Dior"],
+    ["ALE-0168","Dior Homme Parfum de Dior"],
+    ["ALE-0472","Dior Homme Parfum de Dior"],
+    ["ALE-0244","Hacivat X de Nishane"],
+    ["ALE-0055","Million Gold For Her Intense de Rabanne"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
