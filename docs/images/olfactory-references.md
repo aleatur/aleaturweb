@@ -188,3 +188,17 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Le Beau Le P
 | `jean-paul-gaultier-le-male-essence-de-parfum.webp` | ALE-0154 | 390 × 936 | 87 × 210 · 8718 B | `fb973827db433de68d813044fee3072323538e8f9d9330c2f822e057ff2102cc` | `f0bf4d6ee1fb08b52ffde4ffaea068bbd117c09ba4830584d6968476785b53c2` | `4ccd696582a6894294c24088792390c325d8a1179283a78ae6bf3285ae45d836` |
 | `jean-paul-gaultier-le-male-le-parfum.webp` | ALE-0216 | 480 × 1064 | 95 × 210 · 5360 B | `82262efa2834a1a6a92f93918508561bab41a4e3f0aebc3f89c86486bef3968a` | `b0e795c2ac260d4b5a8f1cc0dc6ca2f9278723687468b18d8786937ec7e5fcd2` | `e124ecbcdb3d9c057b4def2a442f4cacd91cbc12f00f82d7295ec761991df926` |
 | `jean-paul-gaultier-le-beau.webp` | ALE-0061, ALE-0477 | 475 × 1044 | 96 × 210 · 9926 B | `c3e7cf5c5976a471df60cb381a012ed91f2e5415862eb54a5dc04f85b97c6550` | `095375c38e5df5d1013703a62f4fe332390c55289a8d270834910abfdc65a9cb` | `0666e299730dccf2dccb5b4e7e79ee7f287b7c12e7566276a0dc8aee248ef9d3` |
+
+## Siete referencias de Bianco Latte a Blue Moon Ginger Dash
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Bloom Intense y Black Opium Over Red se asignan solo a las variantes exactas. Se conserva la foto de Bleu de Chanel Parfum ya publicada. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `giardini-di-toscana-bianco-latte.webp` | ALE-0145 | 516 × 908 | 114 × 201 · 6734 B | `982466c5b7b65ed435650c914bd5df3f2cc0ee70d65f9e3a24f6d4a5e8b78ba5` | `1094e53da2fdf197cb7c840c30e54ad4e39d92327b674bec0bd7f07660c437b1` | `548917c7ab9f95aac6611cbf33c32a50d9b2b0b5c6b39df641592b70550da22d` |
+| `tom-ford-bitter-peach.webp` | ALE-0214 | 570 × 1079 | 111 × 210 · 7624 B | `b26cb57f7da5348f28a288f59d55fa9118dd1b6cd527d7aeaab5feb1a009e165` | `28b0f317573b4ad20f60c9ac3cb5d09c9a3e08100f0407a1ef954a60e7c2bb9c` | `2bd1c032b5cf72ef910c739a7cb4f1555cd2ca3c24e30aca6ce08a7c53cad9a7` |
+| `ysl-black-opium-over-red.webp` | ALE-0176 | 630 × 905 | 114 × 164 · 7282 B | `7668727301380201fce779d3a169cec68a1bb488d1dd10a0136422c2dfa654f7` | `dfacf2c140e3b716231171ef78d4b4d05a0da5b476e6738612fabc9a4a0497d1` | `5e08e89bc4d2738773ce0e2a8909a391d887f7f22242459afd68cb57b045769f` |
+| `rabanne-black-xs.webp` | ALE-0184 | 760 × 852 | 114 × 128 · 4874 B | `00a33cbbde999e453eaca813222b703c936e185b8ac82d8707d49d748be4c9bb` | `e71f251068c06fb6e0d135bd1426126f467cc7097f6d24c58e369bfa587545b5` | `48f1b42daefea0534773225aaac989f98d9002bfb2ab89cbc30e82f090c03a6d` |
+| `liquides-imaginaires-blanche-bete.webp` | ALE-0415 | 478 × 1046 | 96 × 210 · 5876 B | `df5636d80d8252be3f1b6245a900f569a695ba1a5e9e034dd92977a79987d2e4` | `da648d77894283977d481a35b3366013932d00150b5fd88b2fcf0d968375bc96` | `bd4167cdfb9e8306a98e72d256eef80f3b952040558c5987290fc833610428e9` |
+| `gucci-bloom-intense.webp` | ALE-0170 | 492 × 915 | 113 × 210 · 8086 B | `ba57d1db656bfcda65be1a47037004ba286e4c55ba74a817f0011712f7af5d0f` | `b2299cba747e65de86dba66cb8f3a0864cee5c74c9c1b28359b80f486448e581` | `01af492203c93471e1e871abb106ef45fac5b80755c3b65f7da4a1b2e2289107` |
+| `kilian-blue-moon-ginger-dash.webp` | ALE-0164 | 802 × 1022 | 114 × 145 · 11378 B | `c02a1e310372d948aca1e8a1fde1bef206a29285b29c287c777c47124fe39152` | `3560260cfddc4e4557b55b03049e31524ffa23e6dfad9f099e114986bc86725c` | `212df2d580859a497a2f252c13ba382540f4f6c86fc270c6f09f6462e9a2bcfb` |

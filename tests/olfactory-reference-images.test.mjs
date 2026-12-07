@@ -261,6 +261,13 @@ const approvedBatch = [
   ["Le Male Le Parfum de Jean Paul Gaultier",["ALE-0216"],480,1064,"b0e795c2ac260d4b5a8f1cc0dc6ca2f9278723687468b18d8786937ec7e5fcd2",255],
   ["Le Beau de Jean P. Gaultier",["ALE-0061"],475,1044,"095375c38e5df5d1013703a62f4fe332390c55289a8d270834910abfdc65a9cb",255],
   ["Le Beau de Jean Paul Gaultier",["ALE-0477"],475,1044,"095375c38e5df5d1013703a62f4fe332390c55289a8d270834910abfdc65a9cb",255],
+  ["Bianco Latte de Giardini Di Toscana",["ALE-0145"],516,908,"1094e53da2fdf197cb7c840c30e54ad4e39d92327b674bec0bd7f07660c437b1",255],
+  ["Bitter Peach de Tom Ford",["ALE-0214"],570,1079,"28b0f317573b4ad20f60c9ac3cb5d09c9a3e08100f0407a1ef954a60e7c2bb9c",255],
+  ["Black Opium Over Red de Yves Saint Laurent",["ALE-0176"],630,905,"dfacf2c140e3b716231171ef78d4b4d05a0da5b476e6738612fabc9a4a0497d1",255],
+  ["Black XS de Paco Rabanne",["ALE-0184"],760,852,"e71f251068c06fb6e0d135bd1426126f467cc7097f6d24c58e369bfa587545b5",255],
+  ["Blanche Bete de Les Liquides Imaginaires",["ALE-0415"],478,1046,"da648d77894283977d481a35b3366013932d00150b5fd88b2fcf0d968375bc96",255],
+  ["Bloom Intense de Gucci",["ALE-0170"],492,915,"b2299cba747e65de86dba66cb8f3a0864cee5c74c9c1b28359b80f486448e581",255],
+  ["Blue Moon Ginger Dash de Kilian",["ALE-0164"],802,1022,"3560260cfddc4e4557b55b03049e31524ffa23e6dfad9f099e114986bc86725c",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -366,6 +373,13 @@ const thumbnailHashes = {
   "/references/thumbnails/jean-paul-gaultier-le-male-essence-de-parfum.webp": "4ccd696582a6894294c24088792390c325d8a1179283a78ae6bf3285ae45d836",
   "/references/thumbnails/jean-paul-gaultier-le-male-le-parfum.webp": "e124ecbcdb3d9c057b4def2a442f4cacd91cbc12f00f82d7295ec761991df926",
   "/references/thumbnails/jean-paul-gaultier-le-beau.webp": "0666e299730dccf2dccb5b4e7e79ee7f287b7c12e7566276a0dc8aee248ef9d3",
+  "/references/thumbnails/giardini-di-toscana-bianco-latte.webp": "548917c7ab9f95aac6611cbf33c32a50d9b2b0b5c6b39df641592b70550da22d",
+  "/references/thumbnails/tom-ford-bitter-peach.webp": "2bd1c032b5cf72ef910c739a7cb4f1555cd2ca3c24e30aca6ce08a7c53cad9a7",
+  "/references/thumbnails/ysl-black-opium-over-red.webp": "5e08e89bc4d2738773ce0e2a8909a391d887f7f22242459afd68cb57b045769f",
+  "/references/thumbnails/rabanne-black-xs.webp": "48f1b42daefea0534773225aaac989f98d9002bfb2ab89cbc30e82f090c03a6d",
+  "/references/thumbnails/liquides-imaginaires-blanche-bete.webp": "bd4167cdfb9e8306a98e72d256eef80f3b952040558c5987290fc833610428e9",
+  "/references/thumbnails/gucci-bloom-intense.webp": "01af492203c93471e1e871abb106ef45fac5b80755c3b65f7da4a1b2e2289107",
+  "/references/thumbnails/kilian-blue-moon-ginger-dash.webp": "212df2d580859a497a2f252c13ba382540f4f6c86fc270c6f09f6462e9a2bcfb",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -529,5 +543,20 @@ test("batch keeps Jean Paul Gaultier editions separate and does not assign hidde
     ["ALE-0254","Le Beau Le Perfum de Jean Paul Gaultier"],
     ["ALE-0216","Le Male Elixir de Jean Paul Gaultier"],
     ["ALE-0217","Le Male Le Parfum de Jean Paul Gaultier"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Bloom Intense and Over Red separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0377","Bianco Latte de Giardini Di Toscana"],
+    ["ALE-0545","Bianco Latte de Giardini Di Toscana"],
+    ["ALE-0495","Black Opium Over Red de Yves Saint Laurent"],
+    ["ALE-0535","Blanche Bete de Les Liquides Imaginaires"],
+    ["ALE-0297","Bloom Intense de Gucci"],
+    ["ALE-0262","Bloom Intense de Gucci"],
+    ["ALE-0170","Gucci Bloom de Gucci"],
+    ["ALE-0176","Black Opium Le Parfum de Yves Saint Laurent"],
+    ["ALE-0184","Pure XS de Paco Rabanne"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
