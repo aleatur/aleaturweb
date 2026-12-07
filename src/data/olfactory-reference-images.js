@@ -374,6 +374,15 @@ const approvedReferences = [
     height: 830,
     ids: ["ALE-0125","ALE-0132"],
   },
+  {
+    reference: "Love Don't Be Shy by Kilian Paris",
+    name: "Love Don't Be Shy",
+    brand: "Kilian Paris",
+    image: "/references/love-dont-be-shy.webp",
+    width: 553,
+    height: 1092,
+    ids: ["ALE-0124","ALE-0255"],
+  },
 ];
 const imageByProductId = new Map([...yslMenProducts].map((id) => [id, yslMen]));
 

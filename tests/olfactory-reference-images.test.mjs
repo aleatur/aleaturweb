@@ -223,6 +223,7 @@ const approvedBatch = [
   ["Tales of Amber de Goldfields & Banks Australia",["ALE-0410"],408,942,"d577f91e56090216eecfd19672ac3d4ce4dc7a11ff9107ba374807555cdc3481",255],
   ["Terroni de Orto Parisi",["ALE-0171"],496,1078,"ebf557b64555397b4a04732766e901ff130dbe50e294a393d56688b38b73c299",255],
   ["The Most Wanted de Azzaro",["ALE-0125","ALE-0132"],444,830,"b67c54adff802b87a7bba372de5231adff30ce2c035949f6531b664767faaf52",255],
+  ["Love Don't Be Shy by Kilian Paris",["ALE-0124","ALE-0255"],553,1092,"425030bf6ff68186d945db38751f08d2774c7d7ec19b861af3359f2e2cc94ec9",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -292,6 +293,7 @@ const thumbnailHashes = {
   "/references/thumbnails/tales-of-amber.webp": "2ddef8dc6f52c0fe5789e61c0f0b1a375319dd3e60e4ab5acbb2eee19cc281fd",
   "/references/thumbnails/terroni.webp": "22dd8d9ffcf1a78f61a9d8f67386ae512741ad7b9cd347a9f226c692f68828ad",
   "/references/thumbnails/the-most-wanted.webp": "2b0bdb6c3b771d939c45fba8b983d006887dfb2cfc41ff0a98cf1f251cdad178",
+  "/references/thumbnails/love-dont-be-shy.webp": "256a7db968d978d5a58d7f25d776afcea0c767768c184d7b1c46d11108a52f87",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -388,8 +390,8 @@ test("reviewed references stay off hidden records and unmatched Kilian variants"
     ["ALE-0280","Lost Cherry de Tom Ford"],
     ["ALE-0503","Lost Cherry de Tom Ford"],
     ["ALE-0016","Roses Musk de Montale"],
-    ["ALE-0124","Love Don't Be Shy by Kilian Paris"],
-    ["ALE-0255","Love Don't Be Shy by Kilian Paris"],
+    ["ALE-0124","Love Don't Be Shy Extreme by Kilian Paris"],
+    ["ALE-0255","Love Don't Be Shy Extreme by Kilian Paris"],
   ];
   for (const [id, olfactoryReference] of excluded) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

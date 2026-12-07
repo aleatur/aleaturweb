@@ -110,3 +110,11 @@ Fotos restauradas y cotejadas con los frascos suministrados por Aleatur. Todas l
 | `tales-of-amber.webp` | ALE-0410 | 408 × 942 | 91 × 210 · 7844 B | `3c355eb4e5d1b052aea42a5f853e468955bd01ca37805a9bcca79ed4122d4532` | `d577f91e56090216eecfd19672ac3d4ce4dc7a11ff9107ba374807555cdc3481` | `2ddef8dc6f52c0fe5789e61c0f0b1a375319dd3e60e4ab5acbb2eee19cc281fd` |
 | `terroni.webp` | ALE-0171 | 496 × 1078 | 97 × 210 · 7570 B | `14f9ad7b6b7e8a80f32a3db1ee555539d45891774dd04d3f48cc7aff98706090` | `ebf557b64555397b4a04732766e901ff130dbe50e294a393d56688b38b73c299` | `22dd8d9ffcf1a78f61a9d8f67386ae512741ad7b9cd347a9f226c692f68828ad` |
 | `the-most-wanted.webp` | ALE-0125, ALE-0132 | 444 × 830 | 112 × 210 · 8018 B | `ecdfcdbd7090846fcfb302131b34e226c1cfa254b8d08809bf7557187ca06452` | `b67c54adff802b87a7bba372de5231adff30ce2c035949f6531b664767faaf52` | `2b0bdb6c3b771d939c45fba8b983d006887dfb2cfc41ff0a98cf1f251cdad178` |
+
+## Love Don’t Be Shy original
+
+La foto de reemplazo entregada por Aleatur muestra el frasco original, sin “Extrême”. Se usa exclusivamente para ALE-0124 y ALE-0255 con el texto exacto de Sheets. Fuente revisada: 553 × 1092 px; miniatura con alfa: 106 × 210 px, 5886 B.
+
+- SHA-256 original: `4500ccf73a314826fb197b3c7e445136af9185b50b4a6e50cdc25ae97b2d2f8b`
+- SHA-256 fuente: `425030bf6ff68186d945db38751f08d2774c7d7ec19b861af3359f2e2cc94ec9`
+- SHA-256 miniatura: `256a7db968d978d5a58d7f25d776afcea0c767768c184d7b1c46d11108a52f87`
