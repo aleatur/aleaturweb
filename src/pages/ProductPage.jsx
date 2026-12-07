@@ -9,6 +9,11 @@ import { createWhatsAppUrl } from "../site.js";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 import "../product-detail.css";
 
+function formatNoteList(value) {
+  return value.replace(/(^|[,;]\s*|\s+y\s+)(\p{L})/gu,
+    (_, separator, initial) => separator + initial.toLocaleUpperCase("es"));
+}
+
 export function ProductPage({ id }) {
   const product = products.find((item) => item.id === id);
   const zoom = useRef(null);
@@ -89,12 +94,12 @@ export function ProductPage({ id }) {
               {product.description && <p>{product.description}</p>}
               {attributes.length > 0 && (
                 <dl className="product-attributes">
-                  {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                  {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{formatNoteList(value)}</dd></div>)}
                 </dl>
               )}
               {notes && (
                 <section className="detail-notes" aria-labelledby="olfactory-notes-title">
-                  <h2 id="olfactory-notes-title">Notas olfativas</h2>
+                  <h2 id="olfactory-notes-title">NOTAS OLFATIVAS</h2>
                   <dl className="product-attributes">
                     {notes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                   </dl>
