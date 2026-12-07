@@ -254,6 +254,13 @@ const approvedBatch = [
   ["Kirke de Tiziana Terenzi",["ALE-0142"],740,1152,"bbc041898c0d22a0e9e5fc50b9febc29a51618e821fefb5f2968e1e55d6fd727",255],
   ["La Belle Le Parfum de Jean Paul Gaultier",["ALE-0215"],392,997,"79e8b32278eef5ded1aa0a9e829aac41443b86fedd18f1c6efc11963539715e5",255],
   ["La Nuit del Homme de Yves Saint Laurent",["ALE-0121"],556,910,"b1ab382562ecc5971f015cc0a37caa3013967bf86c9ee3e1b78322582017038b",255],
+  ["Le Beau Le Parfum de Jean Paul Gaultier",["ALE-0254"],410,878,"884d964a02540b0f76cb409191399ee697456d36c9029d2c09f0c1feae5385cb",255],
+  ["Le Beau Paradise Garden de Jean Paul Gaultier",["ALE-0180","ALE-0256"],422,907,"1e13fabe3e460c73b474e96993b7445d86cd81715060ea045f397559c1b15de2",255],
+  ["Le Male de Jean Paul Gaultier",["ALE-0217"],496,1129,"4b138ece28cd6faae2ad0aec52045387657b64cb43a329c13a2ee4293bcfb006",255],
+  ["Le Male Essence de Parfum de Jean Paul Gaultier",["ALE-0154"],390,936,"f0bf4d6ee1fb08b52ffde4ffaea068bbd117c09ba4830584d6968476785b53c2",255],
+  ["Le Male Le Parfum de Jean Paul Gaultier",["ALE-0216"],480,1064,"b0e795c2ac260d4b5a8f1cc0dc6ca2f9278723687468b18d8786937ec7e5fcd2",255],
+  ["Le Beau de Jean P. Gaultier",["ALE-0061"],475,1044,"095375c38e5df5d1013703a62f4fe332390c55289a8d270834910abfdc65a9cb",255],
+  ["Le Beau de Jean Paul Gaultier",["ALE-0477"],475,1044,"095375c38e5df5d1013703a62f4fe332390c55289a8d270834910abfdc65a9cb",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -353,6 +360,12 @@ const thumbnailHashes = {
   "/references/thumbnails/tiziana-terenzi-kirke.webp": "ba1beb05f719919d66c52c67b1bddfa79d66bd3417f676c7a4e467e7c9c078cc",
   "/references/thumbnails/jean-paul-gaultier-la-belle-le-parfum.webp": "6d44930ec7d70f3cd6d0b7e2a60fbd22d43791a757e9d6cdf286e883424ae0b3",
   "/references/thumbnails/ysl-la-nuit-de-lhomme.webp": "fb13d1a76f69c3447bc200f51b3f717b8a00588c36e0cf5c8ef94791e46d271b",
+  "/references/thumbnails/jean-paul-gaultier-le-beau-le-parfum.webp": "cadb0a065c9c8ffcb12667b671cb2b1e594ece95807fb5594fc318c0be670156",
+  "/references/thumbnails/jean-paul-gaultier-le-beau-paradise-garden.webp": "b340c654d495f92b5cdd415a7554be1abb5bfaee93a7704905afbd234dd97164",
+  "/references/thumbnails/jean-paul-gaultier-le-male.webp": "315fb6dd82878cecf2dab962f25fe4faa2896348173965dede68c77fd6f010a7",
+  "/references/thumbnails/jean-paul-gaultier-le-male-essence-de-parfum.webp": "4ccd696582a6894294c24088792390c325d8a1179283a78ae6bf3285ae45d836",
+  "/references/thumbnails/jean-paul-gaultier-le-male-le-parfum.webp": "e124ecbcdb3d9c057b4def2a442f4cacd91cbc12f00f82d7295ec761991df926",
+  "/references/thumbnails/jean-paul-gaultier-le-beau.webp": "0666e299730dccf2dccb5b4e7e79ee7f287b7c12e7566276a0dc8aee248ef9d3",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -502,5 +515,19 @@ test("batch keeps Invictus editions separate and does not assign hidden IDs", ()
     ["ALE-0060","Invictus de Paco Rabanne"],
     ["ALE-0250","Invictus Platinum de Paco Rabanne"],
     ["ALE-0215","La Belle de Jean Paul Gaultier"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Jean Paul Gaultier editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0391","Le Beau Le Parfum de Jean Paul Gaultier"],
+    ["ALE-0388","Le Beau de Jean Paul Gaultier"],
+    ["ALE-0061","Le Beau Le Parfum de Jean Paul Gaultier"],
+    ["ALE-0477","Le Beau Le Parfum de Jean Paul Gaultier"],
+    ["ALE-0254","Le Beau de Jean Paul Gaultier"],
+    ["ALE-0254","Le Beau Le Perfum de Jean Paul Gaultier"],
+    ["ALE-0216","Le Male Elixir de Jean Paul Gaultier"],
+    ["ALE-0217","Le Male Le Parfum de Jean Paul Gaultier"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
