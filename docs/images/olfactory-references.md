@@ -259,3 +259,15 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Kirkè y La 
 | `ysl-libre.webp` | ALE-0488 | 626 × 1208 | 109 × 210 · 8326 B | `444db51aa67a80ff23ca2593b1afb0c3452f965e203b4a967556cf08932d4f71` | `62b93a9c070abf7cafa3056ae6eb8570c54ca9d30fc4ecb56f6379599b0e1bbd` | `bcf4d7fa5e05ca79c0b904bbfb36e453dac011a1a9637aa9b268141261a2bae1` |
 | `dolce-gabbana-limperatrice.webp` | ALE-0446 | 366 × 886 | 87 × 210 · 5606 B | `b1fa256e9ca8366133783f80d28ba07a6db03279ca35bc877fbc98806bafb8c5` | `b5ff3e129b09a0b3ea8091cd05d4b8a2c5fbe9000f4bd35819200e2f113b319a` | `8ff9cc650a67fb89f323248d3732971982491f9342bdd56d1bb454638da0ec20` |
 | `bdk-gris-charnel-extrait.webp` | ALE-0405 | 448 × 1110 | 85 × 210 · 6140 B | `348905ac3c4638e86ed9db4d6c7f2e207be5064b47dd12e0fd2fc23eac6373df` | `fa3447357141253b049d41336d650c6003acdc5939eb1ab9d467888c578a77f8` | `9d58d8b02fec80725830db3758249759e81580c441733dbdc4d359ba99f5d323` |
+
+## Cinco referencias, de L’Interdit a Millésime Impérial
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Las fotos de Invictus, Acqua y Platinum ya publicadas coinciden con los archivos recibidos y no se reemplazan. L’Interdit y Meow se muestran solo en sus versiones correspondientes. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `givenchy-linterdit.webp` | ALE-0035, ALE-0153 | 458 × 894 | 108 × 210 · 8272 B | `f5315637ee9ecc3f4e35bd1463da8bdfa842f19842f8c22d435f9ec0204ae223` | `1f659fc3640e1c42e3da65d9117fa4492eaaf05f91bc1f72fdc20334a83769d8` | `43bda52c74f391288e20116d70fa15d87f50507a5e213517ef5dd67bec3be2be` |
+| `clive-christian-l-red-tea-vetiver.webp` | ALE-0144 | 357 × 938 | 80 × 210 · 9332 B | `a3c3724d3092f0d950e05fbbe81631264a080b67e7076d6a5d375f5579b1d58b` | `2aca9cf498ecb141ad5147b103343edeeb3858daef18a9b17af3f2b7b1ca7c10` | `045a515675a0e6aa89ea1af830ffbd57d4fd52b4ce4ba4bb7c6d1a6f8815296a` |
+| `orto-parisi-megamare.webp` | ALE-0135 | 563 × 1242 | 95 × 210 · 7368 B | `7b033d36f0f06102d68dfbbd7723f521dfa52a5acbbc30013bf2ddb41ee348ef` | `e8240e3b38c61990aa44c80407fb7a0c9c2e672b8c1e134415cdee7263613506` | `e937d28f4f0615b99d126cce9874081885f032bcec9dc0c24dc3c25f4907eb20` |
+| `katy-perry-meow.webp` | ALE-0057 | 358 × 922 | 82 × 210 · 7222 B | `dda6663517c5c4f0b4e49463b5f0c7e2e790ca0cfec25f348f3ceca66d22b938` | `5ee14ffbec19cbe5142ccaaffd9032ce3080d455d37728c6308465d5fc0971f7` | `76f7df8e285ca55611b7806fe1d59570b50f180af450859a8dd787818f8785a1` |
+| `creed-millesime-imperial.webp` | ALE-0026, ALE-0044 | 588 × 1074 | 114 × 208 · 6998 B | `2d725cdc7bb84bbab13a85550249023fb95d8cdbad53cdfab7e0e12152856d10` | `7b5e3b9d481852929022412bc96b9238b1df8e05bea67bf043307018ac5d7df0` | `5f1e05dc166fe2b4af576ad59b68569e005dc17d5492c76c893e5a2402b5b643` |

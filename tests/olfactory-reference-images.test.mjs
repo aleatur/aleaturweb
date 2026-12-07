@@ -297,6 +297,11 @@ const approvedBatch = [
   ["Libre de Yves Saint Laurent",["ALE-0488"],626,1208,"62b93a9c070abf7cafa3056ae6eb8570c54ca9d30fc4ecb56f6379599b0e1bbd",255],
   ["L'Imperatrice 3 de Dolce&Gabbana",["ALE-0446"],366,886,"b5ff3e129b09a0b3ea8091cd05d4b8a2c5fbe9000f4bd35819200e2f113b319a",255],
   ["Gris Charnel Extrait de BDK Parfums",["ALE-0405"],448,1110,"fa3447357141253b049d41336d650c6003acdc5939eb1ab9d467888c578a77f8",255],
+  ["Linterdit de Givenchy",["ALE-0035","ALE-0153"],458,894,"1f659fc3640e1c42e3da65d9117fa4492eaaf05f91bc1f72fdc20334a83769d8",255],
+  ["L'Red Tea Vetiver de Clive Christian",["ALE-0144"],357,938,"2aca9cf498ecb141ad5147b103343edeeb3858daef18a9b17af3f2b7b1ca7c10",255],
+  ["Megamare de Orto Parisi",["ALE-0135"],563,1242,"e8240e3b38c61990aa44c80407fb7a0c9c2e672b8c1e134415cdee7263613506",255],
+  ["Meow de Katy Perry",["ALE-0057"],358,922,"5ee14ffbec19cbe5142ccaaffd9032ce3080d455d37728c6308465d5fc0971f7",255],
+  ["Milesime Imperiale de Creed",["ALE-0026","ALE-0044"],588,1074,"7b5e3b9d481852929022412bc96b9238b1df8e05bea67bf043307018ac5d7df0",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -438,6 +443,11 @@ const thumbnailHashes = {
   "/references/thumbnails/ysl-libre.webp": "bcf4d7fa5e05ca79c0b904bbfb36e453dac011a1a9637aa9b268141261a2bae1",
   "/references/thumbnails/dolce-gabbana-limperatrice.webp": "8ff9cc650a67fb89f323248d3732971982491f9342bdd56d1bb454638da0ec20",
   "/references/thumbnails/bdk-gris-charnel-extrait.webp": "9d58d8b02fec80725830db3758249759e81580c441733dbdc4d359ba99f5d323",
+  "/references/thumbnails/givenchy-linterdit.webp": "43bda52c74f391288e20116d70fa15d87f50507a5e213517ef5dd67bec3be2be",
+  "/references/thumbnails/clive-christian-l-red-tea-vetiver.webp": "045a515675a0e6aa89ea1af830ffbd57d4fd52b4ce4ba4bb7c6d1a6f8815296a",
+  "/references/thumbnails/orto-parisi-megamare.webp": "e937d28f4f0615b99d126cce9874081885f032bcec9dc0c24dc3c25f4907eb20",
+  "/references/thumbnails/katy-perry-meow.webp": "76f7df8e285ca55611b7806fe1d59570b50f180af450859a8dd787818f8785a1",
+  "/references/thumbnails/creed-millesime-imperial.webp": "5f1e05dc166fe2b4af576ad59b68569e005dc17d5492c76c893e5a2402b5b643",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -676,5 +686,16 @@ test("batch keeps Gris Charnel Extrait and Layton editions separate and does not
     ["ALE-0236","Layton Exclusif de Parfums de Marly"],
     ["ALE-0488","Libre Intense de Yves Saint Laurent"],
     ["ALE-0140","Eden Juice Apple de Kayali"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps L’Interdit, Meow, and Atlas references separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0035","L’Interdit Rouge de Givenchy"],
+    ["ALE-0153","L’Interdit Intense de Givenchy"],
+    ["ALE-0057","Purr de Katy Perry"],
+    ["ALE-0026","Silver Mountain Water de Creed"],
+    ["ALE-0408","Megamare de Orto Parisi"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
