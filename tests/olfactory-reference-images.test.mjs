@@ -268,6 +268,13 @@ const approvedBatch = [
   ["Blanche Bete de Les Liquides Imaginaires",["ALE-0415"],478,1046,"da648d77894283977d481a35b3366013932d00150b5fd88b2fcf0d968375bc96",255],
   ["Bloom Intense de Gucci",["ALE-0170"],492,915,"b2299cba747e65de86dba66cb8f3a0864cee5c74c9c1b28359b80f486448e581",255],
   ["Blue Moon Ginger Dash de Kilian",["ALE-0164"],802,1022,"3560260cfddc4e4557b55b03049e31524ffa23e6dfad9f099e114986bc86725c",255],
+  ["Blue Talisman de Ex Nihilo",["ALE-0129"],456,1077,"32b6f8544311c2dca687d3d2f904da89d885a4a99ef879a405419812c151ba27",255],
+  ["Born In Roma Intense Donna de Valentino",["ALE-0245"],485,714,"4455e56681bfc185df8ef1a831c02fcb3d11c05e31f869a0a663503c95b79c95",255],
+  ["Born In Rome Extradose Donna de Valentino",["ALE-0085"],752,1106,"66b106a3593c7f2f489b8547dea691838f8eb34d96d5563de9a2e7fa91696732",255],
+  ["Born In Rome Extradose Uomo de Valentino",["ALE-0086"],591,1058,"babbcf706dd8ce0b550dc9ae57c01776f32709b9f0b18c36b80cc90516919e6a",255],
+  ["Boss Bottled Elixir de Hugo Boss",["ALE-0133"],436,1004,"bf2caba8d00e58ecbeec3f7a68f60ea55b2eefa10e69fd71f67655b6a79897f5",255],
+  ["Brompton Immortals Extrait de Parfum Ex Nihilo",["ALE-0253"],448,1108,"d25873ce1a05e966f52f8e5818c026a8eec82a1c766f408a8dc9454d3aa11259",255],
+  ["Brown Choco de Khadlaj Perfumes",["ALE-0065"],464,927,"bc6d79f536b8b375077c3a1fde54e325ad3701bb7be6cd602ca06513a426197b",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -380,6 +387,13 @@ const thumbnailHashes = {
   "/references/thumbnails/liquides-imaginaires-blanche-bete.webp": "bd4167cdfb9e8306a98e72d256eef80f3b952040558c5987290fc833610428e9",
   "/references/thumbnails/gucci-bloom-intense.webp": "01af492203c93471e1e871abb106ef45fac5b80755c3b65f7da4a1b2e2289107",
   "/references/thumbnails/kilian-blue-moon-ginger-dash.webp": "212df2d580859a497a2f252c13ba382540f4f6c86fc270c6f09f6462e9a2bcfb",
+  "/references/thumbnails/ex-nihilo-blue-talisman.webp": "ac1d81e2298a280638144bba29b6f13b1a51f45bd776838f18e4e7eb6f29381d",
+  "/references/thumbnails/valentino-born-in-roma-donna-intense.webp": "6a133bde312566e06a4070b68c0926a9faaebb8571cf87abaccfa35eb7e0eaab",
+  "/references/thumbnails/valentino-born-in-roma-donna-extradose.webp": "01da8c3456eacf230c4cd7133014a99877f7ae68e178c35cc7499a99dbe85726",
+  "/references/thumbnails/valentino-born-in-roma-uomo-extradose.webp": "a42ff5373415748e6ae3f3691d3d91298dc271b5fb0493e4ad66fefa23c728ac",
+  "/references/thumbnails/hugo-boss-bottled-elixir.webp": "92a0d7a27e912c9541b89f4d5a6f06ba03211e3836aabb5dd4224f232bfebfc0",
+  "/references/thumbnails/ex-nihilo-brompton-immortals.webp": "f30e68aebc4f173d6e160062bcbb3868f303f0dd52b92735b17bc4ea614ea582",
+  "/references/thumbnails/khadlaj-brown-choco.webp": "33d86e5196d0b3f28b067cdb4a34636ba3f5f1e1de115d75f07f1be92922081c",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -558,5 +572,17 @@ test("batch keeps Bloom Intense and Over Red separate and does not assign hidden
     ["ALE-0170","Gucci Bloom de Gucci"],
     ["ALE-0176","Black Opium Le Parfum de Yves Saint Laurent"],
     ["ALE-0184","Pure XS de Paco Rabanne"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Valentino and Ex Nihilo editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0020","Blue Talisman de Ex Nihilo"],
+    ["ALE-0514","Blue Talisman de Ex Nihilo"],
+    ["ALE-0085","Born In Roma Intense Donna de Valentino"],
+    ["ALE-0245","Born In Rome Extradose Donna de Valentino"],
+    ["ALE-0086","Born In Roma Intense Donna de Valentino"],
+    ["ALE-0129","Brompton Immortals Extrait de Parfum Ex Nihilo"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

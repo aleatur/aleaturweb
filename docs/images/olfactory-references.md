@@ -202,3 +202,17 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Bloom Intens
 | `liquides-imaginaires-blanche-bete.webp` | ALE-0415 | 478 × 1046 | 96 × 210 · 5876 B | `df5636d80d8252be3f1b6245a900f569a695ba1a5e9e034dd92977a79987d2e4` | `da648d77894283977d481a35b3366013932d00150b5fd88b2fcf0d968375bc96` | `bd4167cdfb9e8306a98e72d256eef80f3b952040558c5987290fc833610428e9` |
 | `gucci-bloom-intense.webp` | ALE-0170 | 492 × 915 | 113 × 210 · 8086 B | `ba57d1db656bfcda65be1a47037004ba286e4c55ba74a817f0011712f7af5d0f` | `b2299cba747e65de86dba66cb8f3a0864cee5c74c9c1b28359b80f486448e581` | `01af492203c93471e1e871abb106ef45fac5b80755c3b65f7da4a1b2e2289107` |
 | `kilian-blue-moon-ginger-dash.webp` | ALE-0164 | 802 × 1022 | 114 × 145 · 11378 B | `c02a1e310372d948aca1e8a1fde1bef206a29285b29c287c777c47124fe39152` | `3560260cfddc4e4557b55b03049e31524ffa23e6dfad9f099e114986bc86725c` | `212df2d580859a497a2f252c13ba382540f4f6c86fc270c6f09f6462e9a2bcfb` |
+
+## Siete referencias de Ex Nihilo, Valentino, Hugo Boss y Khadlaj
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se verifica y distingue la imagen de cada variante: Donna Intense, Donna Extradose y Uomo Extradose. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ex-nihilo-blue-talisman.webp` | ALE-0129 | 456 × 1077 | 89 × 210 · 9266 B | `4687c5529ef8b7e5acc346c1d85abc9e351784c9a5aa33c255bb6de76c133641` | `32b6f8544311c2dca687d3d2f904da89d885a4a99ef879a405419812c151ba27` | `ac1d81e2298a280638144bba29b6f13b1a51f45bd776838f18e4e7eb6f29381d` |
+| `valentino-born-in-roma-donna-intense.webp` | ALE-0245 | 485 × 714 | 114 × 168 · 11146 B | `6f59212b29760bc06394557a4ad85fb1303725b8d8521f9ae9d0c51b3c4989ba` | `4455e56681bfc185df8ef1a831c02fcb3d11c05e31f869a0a663503c95b79c95` | `6a133bde312566e06a4070b68c0926a9faaebb8571cf87abaccfa35eb7e0eaab` |
+| `valentino-born-in-roma-donna-extradose.webp` | ALE-0085 | 752 × 1106 | 114 × 168 · 10888 B | `465f9697b1ffc860b714f1e0c3d1408866eca25cb5ad1a32e0d940af28adb50b` | `66b106a3593c7f2f489b8547dea691838f8eb34d96d5563de9a2e7fa91696732` | `01da8c3456eacf230c4cd7133014a99877f7ae68e178c35cc7499a99dbe85726` |
+| `valentino-born-in-roma-uomo-extradose.webp` | ALE-0086 | 591 × 1058 | 114 × 204 · 11552 B | `6c58dd1a41837b53ae5d276a8b73b51493d0b69d8e81d2cb97c73711b7e2349b` | `babbcf706dd8ce0b550dc9ae57c01776f32709b9f0b18c36b80cc90516919e6a` | `a42ff5373415748e6ae3f3691d3d91298dc271b5fb0493e4ad66fefa23c728ac` |
+| `hugo-boss-bottled-elixir.webp` | ALE-0133 | 436 × 1004 | 91 × 210 · 7520 B | `4f6d2cc8f24145bd92d98361e255f19cd7971e1e195175b18141a0b31d9794c4` | `bf2caba8d00e58ecbeec3f7a68f60ea55b2eefa10e69fd71f67655b6a79897f5` | `92a0d7a27e912c9541b89f4d5a6f06ba03211e3836aabb5dd4224f232bfebfc0` |
+| `ex-nihilo-brompton-immortals.webp` | ALE-0253 | 448 × 1108 | 85 × 210 · 6534 B | `78bb9acf72770adad1016a468825937359559e3b891e349fddae433bad1aac05` | `d25873ce1a05e966f52f8e5818c026a8eec82a1c766f408a8dc9454d3aa11259` | `f30e68aebc4f173d6e160062bcbb3868f303f0dd52b92735b17bc4ea614ea582` |
+| `khadlaj-brown-choco.webp` | ALE-0065 | 464 × 927 | 105 × 210 · 6112 B | `9b595d2bfd71bd1da069ce6c36f34c6f049327a3d72000aad49a48f5e5f59dbb` | `bc6d79f536b8b375077c3a1fde54e325ad3701bb7be6cd602ca06513a426197b` | `33d86e5196d0b3f28b067cdb4a34636ba3f5f1e1de115d75f07f1be92922081c` |
