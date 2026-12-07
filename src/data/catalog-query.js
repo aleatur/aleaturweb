@@ -1,4 +1,4 @@
-export const PAGE_SIZE = 24;
+export const PAGE_SIZE = 25;
 export const defaultFilters = { query: "", category: "", brand: "", order: "marca", page: 1 };
 const REFERENCE_MATCH_SCORE = 0.5;
 

@@ -5,7 +5,7 @@ Sitio web de Aleatur, construido a partir del material disponible en la bibliote
 ## Estado actual
 
 - Interfaz responsive minimalista, con identidad oscura y tipografía sans serif.
-- Catálogo con búsqueda, categorías, marcas, orden y páginas de 24 productos.
+- Catálogo con búsqueda, categorías, marcas, orden y páginas de 25 productos.
 - Fichas compartibles y selección guardada en el navegador.
 - Consultas individuales o conjuntas por WhatsApp.
 - [Panel de Aleatur](https://admin.aleaturperfumes.com.ar) con ingreso mediante Vercel para gestionar perfumes, fotos y portada.

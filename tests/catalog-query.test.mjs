@@ -57,8 +57,8 @@ test("reference result pages retain only their own match indicators", () => {
   const first = queryCatalog(products, filters);
   const second = queryCatalog(products, { ...filters, page: 2 });
   assert.equal(first.total, 30);
-  assert.equal(first.items.length, 24);
-  assert.equal(second.items.length, 6);
+  assert.equal(first.items.length, 25);
+  assert.equal(second.items.length, 5);
   assert.deepEqual(second.referenceMatches, second.items.map((product) => product.id));
   assert.ok(second.referenceMatches.every((id) => !first.referenceMatches.includes(id)));
 });
@@ -77,11 +77,11 @@ test("pagination replaces batches and clamps stale page numbers", () => {
   const first = queryCatalog(products, defaultFilters);
   const second = queryCatalog(products, { ...defaultFilters, page: 2 });
   const last = queryCatalog(products, { ...defaultFilters, page: 999 });
-  assert.equal(first.items.length, 24);
-  assert.equal(second.items.length, 24);
+  assert.equal(first.items.length, 25);
+  assert.equal(second.items.length, 25);
   assert.ok(second.items.every((item) => !first.items.some((other) => other.id === item.id)));
   assert.equal(last.page, 3);
-  assert.equal(last.items.length, 5);
+  assert.equal(last.items.length, 3);
 });
 test("URL state round trips, rejects invalid values and preserves explicit sorting", () => {
   const filters = { ...defaultFilters, query: "khamrah lattafa", category: "PERFUMES", brand: "Lattafa", order: "nombre", page: 2 };
