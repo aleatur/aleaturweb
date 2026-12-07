@@ -141,6 +141,63 @@ const approvedBatch = [
     410,
     1126,
     "087f361d9d0bf8f83c07315cddf7ee592c03a911493d0c5ddff7127778b63ab0"
+  ],
+  [
+    "Baccarat Rouge 540 de Maison Kurkdjian",
+    [
+      "ALE-0045",
+      "ALE-0048",
+      "ALE-0209",
+      "ALE-0233"
+    ],
+    642,
+    1084,
+    "69f18db532cc3695916103fee8b25baff21862359b8a6fdead99ef89f5465730"
+  ],
+  [
+    "Baccarat Rouge 540 Extrait de Maison Kurkdjian",
+    [
+      "ALE-0210"
+    ],
+    634,
+    910,
+    "64a23933398b1114acd632fa9b4c820b20c53ae2abd5779465995d4c2f3c41be"
+  ],
+  [
+    "Wild Vetiver de Creed",
+    [
+      "ALE-0547"
+    ],
+    506,
+    910,
+    "d72805c66f7e0acfa786c21beacdc28b9cd812727b6a0b7b1dcd5290f9f23432"
+  ],
+  [
+    "Woman de Ralph Lauren",
+    [
+      "ALE-0030"
+    ],
+    1158,
+    1582,
+    "eae76478f2dd7aa769d966b3aa3f26bbb7af84d0763faa4584991b7bf255dae2"
+  ],
+  [
+    "XJ 1861 Naxos de Xerjoff",
+    [
+      "ALE-0265"
+    ],
+    422,
+    938,
+    "d71c44dfce8e812cf1b6de3d8eb333342f22f9d17ae367ab7bcac01500d997f5"
+  ],
+  [
+    "Y Elixir de Yves Saint Laurent",
+    [
+      "ALE-0152"
+    ],
+    438,
+    938,
+    "0adbb95b276e7e37c3594168e0b4bc34479ed7319c24a3a49a12c38d946548db"
   ]
 ];
 
@@ -158,4 +215,13 @@ test("the additional reference photos are scoped to reviewed IDs and exact names
     const { channels } = await sharp(asset).stats();
     assert.deepEqual([m.width, m.height, m.hasAlpha, channels[3].min, channels[3].max], [width, height, true, 0, 255]);
   }
+});
+
+test("Baccarat Eau de Parfum and Extrait never share a thumbnail", () => {
+  const edp = { id: "ALE-0209", olfactoryReference: "Baccarat Rouge 540 de Maison Kurkdjian" };
+  const extrait = { id: "ALE-0210", olfactoryReference: "Baccarat Rouge 540 Extrait de Maison Kurkdjian" };
+  assert.notEqual(getOlfactoryReferenceImage(edp).image, getOlfactoryReferenceImage(extrait).image);
+  assert.equal(getOlfactoryReferenceImage({ ...edp, olfactoryReference: extrait.olfactoryReference }), null);
+  assert.equal(getOlfactoryReferenceImage({ ...extrait, olfactoryReference: edp.olfactoryReference }), null);
+  assert.equal(getOlfactoryReferenceImage({ id: "ALE-0364", olfactoryReference: "Side Effects de Initio y Baccarat Rouge 540 de Maison" }), null);
 });
