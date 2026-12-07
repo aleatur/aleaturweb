@@ -2,19 +2,19 @@ import { MagnifyingGlass, SlidersHorizontal, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { categories, products } from "../data/products.js";
-import { catalogUrl, defaultFilters, DESKTOP_PAGE_SIZE, MOBILE_PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
+import { catalogUrl, defaultFilters, FIVE_COLUMN_PAGE_SIZE, COMPACT_PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
 
-// Matches the two-column product grid in styles.css.
-const mobileGridQuery = "(max-width: 820px)";
+// Matches the two- and four-column product grids in styles.css.
+const compactGridQuery = "(max-width: 1312px)";
 
 function subscribeToGridSize(onChange) {
-  const media = window.matchMedia(mobileGridQuery);
+  const media = window.matchMedia(compactGridQuery);
   media.addEventListener("change", onChange);
   return () => media.removeEventListener("change", onChange);
 }
 
 function getPageSize() {
-  return window.matchMedia(mobileGridQuery).matches ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
+  return window.matchMedia(compactGridQuery).matches ? COMPACT_PAGE_SIZE : FIVE_COLUMN_PAGE_SIZE;
 }
 
 export function CatalogPage() {
