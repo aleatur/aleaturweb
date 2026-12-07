@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogUrl, defaultFilters, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
+import { catalogUrl, defaultFilters, MOBILE_PAGE_SIZE, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
 import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
 import { createSelectionWhatsAppLinks } from "../src/site.js";
 
@@ -82,6 +82,19 @@ test("pagination replaces batches and clamps stale page numbers", () => {
   assert.ok(second.items.every((item) => !first.items.some((other) => other.id === item.id)));
   assert.equal(last.page, 3);
   assert.equal(last.items.length, 3);
+});
+test("the two-column catalog fits 24 items and keeps every filtered result across pages", () => {
+  const products = Array.from({ length: 49 }, (_, i) => ({ ...fixtures[0], id: `ALE-${String(i + 1).padStart(4, "0")}` }));
+  const catalog = [...products, { ...fixtures[3], id: "ALE-0050" }];
+  const filters = { ...defaultFilters, brand: "Lattafa" };
+  const first = queryCatalog(catalog, filters, MOBILE_PAGE_SIZE);
+  const second = queryCatalog(catalog, { ...filters, page: 2 }, MOBILE_PAGE_SIZE);
+  const last = queryCatalog(catalog, { ...filters, page: 999 }, MOBILE_PAGE_SIZE);
+  assert.equal(first.pages, 3);
+  assert.equal(last.page, 3);
+  assert.deepEqual([first.items.length, second.items.length, last.items.length], [24, 24, 1]);
+  assert.deepEqual([...first.items, ...second.items, ...last.items], products);
+  assert.equal(queryCatalog(catalog, filters).pages, 2);
 });
 test("URL state round trips, rejects invalid values and preserves explicit sorting", () => {
   const filters = { ...defaultFilters, query: "khamrah lattafa", category: "PERFUMES", brand: "Lattafa", order: "nombre", page: 2 };

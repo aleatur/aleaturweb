@@ -1,4 +1,5 @@
-export const PAGE_SIZE = 25;
+export const DESKTOP_PAGE_SIZE = 25;
+export const MOBILE_PAGE_SIZE = 24;
 export const defaultFilters = { query: "", category: "", brand: "", order: "marca", page: 1 };
 const REFERENCE_MATCH_SCORE = 0.5;
 
@@ -42,7 +43,7 @@ function score(product, query) {
   return tokens.every((token) => referenceText.includes(token) || compactReference.includes(token)) ? REFERENCE_MATCH_SCORE : 0;
 }
 
-export function queryCatalog(products, filters) {
+export function queryCatalog(products, filters, pageSize = DESKTOP_PAGE_SIZE) {
   const query = normalize(filters.query);
   const compare = (a, b) => a.localeCompare(b, "es", { sensitivity: "base", numeric: true });
   const ranked = products.filter((item) => (!filters.category || item.category === filters.category) && (!filters.brand || item.brand === filters.brand))
@@ -51,9 +52,9 @@ export function queryCatalog(products, filters) {
     || (filters.order === "nombre" ? compare(a.product.name, b.product.name) : compare(a.product.brand, b.product.brand))
     || compare(a.product.name, b.product.name) || compare(a.product.id, b.product.id));
   const total = ranked.length;
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(filters.page, pages);
-  const visible = ranked.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const visible = ranked.slice((page - 1) * pageSize, page * pageSize);
   return { total, pages, page, items: visible.map((item) => item.product),
     referenceMatches: visible.filter((item) => item.score === REFERENCE_MATCH_SCORE).map((item) => item.product.id) };
 }

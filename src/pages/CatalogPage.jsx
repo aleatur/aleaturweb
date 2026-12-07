@@ -1,8 +1,21 @@
 import { MagnifyingGlass, SlidersHorizontal, X } from "@phosphor-icons/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { categories, products } from "../data/products.js";
-import { catalogUrl, defaultFilters, PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
+import { catalogUrl, defaultFilters, DESKTOP_PAGE_SIZE, MOBILE_PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
+
+// Matches the two-column product grid in styles.css.
+const mobileGridQuery = "(max-width: 820px)";
+
+function subscribeToGridSize(onChange) {
+  const media = window.matchMedia(mobileGridQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function getPageSize() {
+  return window.matchMedia(mobileGridQuery).matches ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
+}
 
 export function CatalogPage() {
   const [filters, setFilters] = useState(() => readFilters(window.location.search, products));
@@ -10,8 +23,10 @@ export function CatalogPage() {
   const dialog = useRef(null);
   const filterToggle = useRef(null);
   const resultsHeading = useRef(null);
-  const result = queryCatalog(products, filters);
+  const pageSize = useSyncExternalStore(subscribeToGridSize, getPageSize);
+  const result = queryCatalog(products, filters, pageSize);
   const current = { ...filters, page: result.page };
+  if (filters.page !== result.page) setFilters(current);
   const url = catalogUrl(current);
   const suggestions = result.total ? [] : suggestProducts(products, filters);
   const brands = [...new Set(products.filter((item) => !filters.category || item.category === filters.category).map((item) => item.brand))];
@@ -43,7 +58,7 @@ export function CatalogPage() {
 
   function update(patch, focusResults = false) {
     const next = { ...current, page: 1, ...patch };
-    next.page = queryCatalog(products, next).page;
+    next.page = queryCatalog(products, next, pageSize).page;
     const nextUrl = catalogUrl(next);
     try {
       if (nextUrl !== location.pathname + location.search) history.pushState({ ...history.state }, "", nextUrl);
@@ -107,7 +122,7 @@ export function CatalogPage() {
       </dialog>
       <div className="shell">
         {active.length > 0 && <div className="filter-chips" aria-label="Filtros activos">{active.map((item) => <button key={item.label} type="button" aria-label={`Quitar filtro ${item.label}`} onClick={() => update(item.patch)}>{item.label}<X size={16} aria-hidden="true" /></button>)}<button type="button" onClick={() => update(defaultFilters)}>Limpiar todo</button></div>}
-        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite">{result.total ? `${(result.page - 1) * PAGE_SIZE + 1}–${Math.min(result.page * PAGE_SIZE, result.total)} de ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Sin resultados"}</h2>{result.total > 0 && <span>Página {result.page} de {result.pages}</span>}</div>
+        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite">{result.total ? `${(result.page - 1) * pageSize + 1}–${Math.min(result.page * pageSize, result.total)} de ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Sin resultados"}</h2>{result.total > 0 && <span>Página {result.page} de {result.pages}</span>}</div>
         {result.total > 0 ? <>
           <div className="product-grid catalog-grid">{result.items.map((product, index) => <ProductCard key={product.id} product={product} returnUrl={url} priority={index === 0} referenceMatch={result.referenceMatches.includes(product.id)} />)}</div>
           <nav className="catalog-pagination" aria-label="Páginas del catálogo">
