@@ -208,6 +208,14 @@ const approvedBatch = [
   ["Scandal Pour Homme de Jean Paul Gaultier",["ALE-0229"],552,940,"163af291b4a394883f6ff2df28ed7cc8dcde0e545498087de5cdc3e154482d3d",255],
   ["Scandal Pour Homme Le Perfum de Jean Paul Gaultier",["ALE-0071","ALE-0072"],323,568,"e5e56dc9df7f467213655953373891e76e6cb4ee5a6babb8d2c387813b49bb03",255],
   ["So Scandal! de Jean Paul Gaultier",["ALE-0228"],428,1062,"68f49e6c1ccd545e2ee5dacf6259a5779ab5cbc719ed7f1a61931f6fdb1b8108",255],
+  ["Plum Japonais de Tom Ford",["ALE-0448"],616,1264,"c368ce9977dfacbd9e240de81f2e24712991ded915dbdfbc739b3f2a2907377c",255],
+  ["Poison Girl de Dior",["ALE-0201"],926,1242,"94134a7a27da03f817171b3da359f580fb3d970c704131a465e3fae4910e4745",255],
+  ["Pour Femme Dylan Purple de Versace",["ALE-0155"],462,586,"d940cdfdb7c2938f132d3baef796e5118a0ad8c4dddcebba9f75130f4a38d158",255],
+  ["Prada L'Homme de Prada",["ALE-0187"],437,906,"118961e18dbc714315b7c1c888237fe3c429b507b17ea0de37fdc7d63f95d3e9",255],
+  ["Red Tobacco de Mancera",["ALE-0054","ALE-0471"],559,1400,"6f1dddb18344fec4a3d6db0f73ab28f416b9aa73642dbcf35316a05b84d2640c",255],
+  ["Stronger With You de Armani",["ALE-0069","ALE-0263"],550,899,"3926c9eeacba9829457f518325c60c5c2dd25e533ad3373aab50111fd10078a4",255],
+  ["Stronger With You Intense de Armani",["ALE-0523"],1284,2194,"ed435184de8679bddf0d320fb42e72ffd236a5f0e1d6e96ad2ef8cd3faf77af8",255],
+  ["Symphony, de Louis Vuitton",["ALE-0408"],318,762,"dfe86a41019ff7e33b5c99e0086ccbe0dfb62e566a3e7eb06d8f02ae098547ff",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -262,6 +270,14 @@ const thumbnailHashes = {
   "/references/thumbnails/scandal-pour-homme.webp": "8a7b506665f0f9d189ce26731b5ca5a456234a67d25f620d756bf677eca3e46f",
   "/references/thumbnails/scandal-pour-homme-le-parfum.webp": "80bd95a2afebe7564ea581e3607cbea84023135dc80a5040152a3317e4362ffb",
   "/references/thumbnails/so-scandal.webp": "1f85babbd3d86d2ec51f7c329aff2cb1e3e00bab46713c6eb98f3d87d9cf76df",
+  "/references/thumbnails/plum-japonais.webp": "35dc931570aee22ac28fb6c955ab09aa08e571aee2ff3378e740213c7c55d4d7",
+  "/references/thumbnails/poison-girl.webp": "1b1b0f3155ef05635c8c099fd3f4a0d590b7543e19f372286b413087493a3145",
+  "/references/thumbnails/dylan-purple.webp": "e5b65ccd34d34485cdf5f20a2f8edebf81c9c549569ea39de71fd2491d147a05",
+  "/references/thumbnails/prada-l-homme.webp": "baf33bb3e214660ea09d01de56616debd32ef57de1adf38d9cf746dbef4a3fd6",
+  "/references/thumbnails/red-tobacco.webp": "de3eee2ed48e3ab0c76ae1ccb7676beb870cc9bc41a12f419faa09048deb73ec",
+  "/references/thumbnails/stronger-with-you.webp": "cb6a1fbb5f1993f117752baf01a8cf20e8314e7877df65bb53b66c985aec3213",
+  "/references/thumbnails/stronger-with-you-intensely.webp": "db89233d9021a17426d2cc848e3f873fda7df0e8d28d40979612c282f14a116f",
+  "/references/thumbnails/symphony.webp": "82f9c688cb484a744e179a7642829d5ed10b5aef8e7b5e90eab763f081db07cd",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -340,4 +356,13 @@ test("December reference photos do not cross variants or assign hidden product I
   for (const [id, olfactoryReference] of excluded) {
     assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
   }
+});
+
+
+test("Stronger With You and Intensely use distinct approved references", () => {
+  const original = { id: "ALE-0263", olfactoryReference: "Stronger With You de Armani" };
+  const intense = { id: "ALE-0523", olfactoryReference: "Stronger With You Intense de Armani" };
+  assert.notEqual(getOlfactoryReferenceImage(original).thumbnail, getOlfactoryReferenceImage(intense).thumbnail);
+  assert.equal(getOlfactoryReferenceImage({ ...original, olfactoryReference: intense.olfactoryReference }), null);
+  assert.equal(getOlfactoryReferenceImage({ id: "ALE-0522", olfactoryReference: "Stronger With You Amber de Armani" }), null);
 });

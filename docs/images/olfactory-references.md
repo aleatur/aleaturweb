@@ -81,3 +81,18 @@ Nueve frascos restaurados con alfa a partir de las fotos entregadas por Aleatur,
 | `scandal-pour-homme.webp` | ALE-0229 | 552 × 940 | 114 × 194 · 10074 B | `9b543725751bf578458886d04bd93e85184b2d1f542db11456ab08268b48496f` | `163af291b4a394883f6ff2df28ed7cc8dcde0e545498087de5cdc3e154482d3d` | `8a7b506665f0f9d189ce26731b5ca5a456234a67d25f620d756bf677eca3e46f` |
 | `scandal-pour-homme-le-parfum.webp` | ALE-0071, ALE-0072 | 323 × 568 | 114 × 200 · 10214 B | `471531a66a8ca7f7a944e7cfd8558f8ef50b2065bfe9d1f4d2ac99f01324f935` | `e5e56dc9df7f467213655953373891e76e6cb4ee5a6babb8d2c387813b49bb03` | `80bd95a2afebe7564ea581e3607cbea84023135dc80a5040152a3317e4362ffb` |
 | `so-scandal.webp` | ALE-0228 | 428 × 1062 | 85 × 210 · 8446 B | `650bf5576db7a45e3c8d8fbe50e6b90c9931f0bf12f08bd8d01fe0f0ca9b45cf` | `68f49e6c1ccd545e2ee5dacf6259a5779ab5cbc719ed7f1a61931f6fdb1b8108` | `1f85babbd3d86d2ec51f7c329aff2cb1e3e00bab46713c6eb98f3d87d9cf76df` |
+
+## Segundo lote del 7 de diciembre
+
+Fotos de Aleatur restauradas y revisadas contra el frasco adjunto. Los derivados mantienen fondo transparente y dimensiones de hasta 114 × 210 px. No cambia la visibilidad. El mapa conserva el texto publicado de Symphony para ALE-0408 (la única diferencia con Sheets es una coma), y muestra Intensely como nombre de frasco sin editar el maestro.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `plum-japonais.webp` | ALE-0448 | 616 × 1264 | 102 × 210 · 7532 B | `4a2589c218fe5a862165a494edfd9baa2dbd2083e0482a4ffa49e5d2adcbbd00` | `c368ce9977dfacbd9e240de81f2e24712991ded915dbdfbc739b3f2a2907377c` | `35dc931570aee22ac28fb6c955ab09aa08e571aee2ff3378e740213c7c55d4d7` |
+| `poison-girl.webp` | ALE-0201 | 926 × 1242 | 114 × 153 · 7810 B | `dc1ecd808fe67d87dedb4e6063dc428a6809fb38db3a3bcb42d5fa0d9e02dfe5` | `94134a7a27da03f817171b3da359f580fb3d970c704131a465e3fae4910e4745` | `1b1b0f3155ef05635c8c099fd3f4a0d590b7543e19f372286b413087493a3145` |
+| `dylan-purple.webp` | ALE-0155 | 462 × 586 | 114 × 145 · 7558 B | `64e65e2f0281837d5d3e9c53f0ed898b2af8ed73f5a6c1934dc99f45f9de74a7` | `d940cdfdb7c2938f132d3baef796e5118a0ad8c4dddcebba9f75130f4a38d158` | `e5b65ccd34d34485cdf5f20a2f8edebf81c9c549569ea39de71fd2491d147a05` |
+| `prada-l-homme.webp` | ALE-0187 | 437 × 906 | 101 × 210 · 7666 B | `a80c7f2781a493ea0f8407014a1a5cb44edfc27d4968f2d83d053c10ceb63c82` | `118961e18dbc714315b7c1c888237fe3c429b507b17ea0de37fdc7d63f95d3e9` | `baf33bb3e214660ea09d01de56616debd32ef57de1adf38d9cf746dbef4a3fd6` |
+| `red-tobacco.webp` | ALE-0054, ALE-0471 | 559 × 1400 | 84 × 210 · 8288 B | `7a03443210d884ea22955ee4ed76202f86a057295acbdb22c09879727a0edebe` | `6f1dddb18344fec4a3d6db0f73ab28f416b9aa73642dbcf35316a05b84d2640c` | `de3eee2ed48e3ab0c76ae1ccb7676beb870cc9bc41a12f419faa09048deb73ec` |
+| `stronger-with-you.webp` | ALE-0069, ALE-0263 | 550 × 899 | 114 × 186 · 7856 B | `7b3d5c0946d1150cef85547ecf10dddc86e45bfd072e5923798f124f44b68eab` | `3926c9eeacba9829457f518325c60c5c2dd25e533ad3373aab50111fd10078a4` | `cb6a1fbb5f1993f117752baf01a8cf20e8314e7877df65bb53b66c985aec3213` |
+| `stronger-with-you-intensely.webp` | ALE-0523 | 1284 × 2194 | 114 × 195 · 8174 B | `5657683faa87b56b5308d53d751506ed238ca979416c0f7fa656affc1ccb7843` | `ed435184de8679bddf0d320fb42e72ffd236a5f0e1d6e96ad2ef8cd3faf77af8` | `db89233d9021a17426d2cc848e3f873fda7df0e8d28d40979612c282f14a116f` |
+| `symphony.webp` | ALE-0408 | 318 × 762 | 88 × 210 · 7892 B | `16205fa8f8a053e545c0ef0536a2ed5ca128f003e0fdba52e0fb803c03edfc29` | `dfe86a41019ff7e33b5c99e0086ccbe0dfb62e566a3e7eb06d8f02ae098547ff` | `82f9c688cb484a744e179a7642829d5ed10b5aef8e7b5e90eab763f081db07cd` |
