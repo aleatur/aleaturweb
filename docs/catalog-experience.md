@@ -6,7 +6,7 @@ The home page leads with one product and a category index. The next five editori
 
 The visual system uses restrained dark neutrals, sans-serif headings, natural line breaks and subtle warm accents. The serif is reserved for the brand wordmark. Selection uses compact product rows, an unboxed empty state and one primary consultation action. Routine storage/account/reservation explanations belong in technical documentation; storage failures still receive contextual feedback. Image source improvements are covered in [the image plan](image-optimization-plan.md).
 
-Catalog results contain at most 24 products per page. URL parameters are `q`, `categoria`, `marca`, `orden` and `pagina`. Search is submitted with Enter or Buscar, so typing does not create history entries or repeatedly announce result counts. Search handles accents, reversed word order, compact names such as `9pm`, and catalog IDs. Exact names rank first under relevance sorting. Brand/name is the explicit default without a search. Invalid filters are discarded and stale page numbers are clamped. Changing filters resets page 1.
+Catalog results contain at most 24 products per page. URL parameters are `q`, `categoria`, `marca`, `orden` and `pagina`. Search is submitted with Enter or Buscar, so typing does not create history entries or repeatedly announce result counts. Search handles accents, reversed word order, compact names such as `9pm`, catalog IDs and published olfactory references. Under relevance sorting, direct name, brand and ID matches precede reference matches. A reference match shows the reference from Sheets on its card. Brand/name is the explicit default without a search. Invalid filters are discarded and stale page numbers are clamped. Changing filters resets page 1.
 
 Product routes use `/producto/ALE-####`. On mobile, the brand and full name precede the documentary photo, followed by the WhatsApp consultation and secondary actions. The image can be enlarged to the available source detail. The `desde` parameter accepts only internal catalog or selection destinations. Catalog card navigation records the position and focused product in session storage, allowing the return link to restore the same result batch and position. Native history supports back/forward navigation.
 
@@ -36,7 +36,7 @@ Run `npm run sync:catalog -- <export.csv>`, review the snapshot diff, then run t
 
 ## Hosting and metadata
 
-The existing Sites preparation remains intact. A subsequent build step creates static HTML metadata for home, catalog, selection and every published product, plus a sitemap, robots.txt and a 404 document. Product social images reference the existing WebP derivatives. Vercel serves clean URLs from these files; unknown URLs return the custom 404 document. Selection is excluded from the sitemap and marked noindex. Canonical URLs use `https://aleatur.vercel.app`; update the build script when adopting a custom domain.
+The build creates static HTML metadata for home, catalog, selection and every published product, plus sitemaps, robots.txt and a 404 document. Product social images use the canonical WebP product photographs. The storefront canonical URLs, social links and sitemaps use the official `storeOrigin` in `src/site.js`. Vercel serves clean URLs from these files and returns the custom 404 document for unknown URLs. Selection is excluded from the sitemap and marked noindex.
 
 Vite development and the Sites fallback still resolve application routes. Vercel's static routing and HTTP status behavior must also be checked in the deployed environment.
 

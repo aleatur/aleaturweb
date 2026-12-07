@@ -1,5 +1,6 @@
 export const PAGE_SIZE = 24;
 export const defaultFilters = { query: "", category: "", brand: "", order: "marca", page: 1 };
+const REFERENCE_MATCH_SCORE = 0.5;
 
 export function normalize(value) {
   return value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es").replace(/[^a-z0-9]+/g, " ").trim();
@@ -31,8 +32,14 @@ function score(product, query) {
   const id = normalize(product.id);
   const text = normalize(`${product.brand} ${product.name} ${product.id}`);
   const compact = text.replaceAll(" ", "");
-  if (!query.split(/\s+/).every((token) => text.includes(token) || compact.includes(token))) return 0;
-  return name === query || id === query ? 100 : name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
+  const tokens = query.split(/\s+/);
+  if (tokens.every((token) => text.includes(token) || compact.includes(token))) {
+    return name === query || id === query ? 100 : name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
+  }
+  if (!product.olfactoryReference) return 0;
+  const referenceText = `${text} ${normalize(product.olfactoryReference)}`;
+  const compactReference = referenceText.replaceAll(" ", "");
+  return tokens.every((token) => referenceText.includes(token) || compactReference.includes(token)) ? REFERENCE_MATCH_SCORE : 0;
 }
 
 export function queryCatalog(products, filters) {
@@ -46,7 +53,9 @@ export function queryCatalog(products, filters) {
   const total = ranked.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(filters.page, pages);
-  return { total, pages, page, items: ranked.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((item) => item.product) };
+  const visible = ranked.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  return { total, pages, page, items: visible.map((item) => item.product),
+    referenceMatches: visible.filter((item) => item.score === REFERENCE_MATCH_SCORE).map((item) => item.product.id) };
 }
 
 export function safeReturnUrl(value) {

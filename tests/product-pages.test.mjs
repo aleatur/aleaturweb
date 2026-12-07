@@ -5,15 +5,18 @@ import test from "node:test";
 import { products } from "../src/data/products.js";
 
 const read = (file) => readFile(new URL(`../dist/client/${file}`, import.meta.url), "utf8");
+const officialOrigin = "https://www.aleaturperfumes.com.ar";
 test("every published product has a shareable static page and sitemap entry", async () => {
   const sitemap = await read("sitemap.xml");
   for (const product of products) {
     const html = await read(`producto/${product.id}.html`);
-    assert.ok(html.includes(`<link rel="canonical" href="https://aleatur.vercel.app/producto/${product.id}"`));
-    assert.ok(html.includes(`<meta property="og:image" content="https://aleatur.vercel.app/products/${product.id}.webp"`));
+    const canonical = `${officialOrigin}/producto/${product.id}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`));
+    assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`));
+    assert.ok(html.includes(`<meta property="og:image" content="${officialOrigin}/products/${product.id}.webp"`));
     assert.ok(html.includes('<script type="module"'));
     assert.match(html, /<noscript><h1><span class="product-display-name">[^<]+<\/span> · /);
-    assert.ok(sitemap.includes(`/producto/${product.id}</loc>`));
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
     assert.ok(!html.includes('content="noindex'));
   }
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 2);
@@ -39,9 +42,9 @@ test("Google information pages expose their complete content and canonical URLs 
   }
   assert.match(await read("index.html"), /<noscript>.*href="\/aleatur-admin".*href="\/privacidad".*<\/noscript>/s);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 2);
-  for (const [file, expectedOrigin] of [["sitemap.xml", "https://aleatur.vercel.app"], ["sitemap-info.xml", "https://www.aleaturperfumes.com.ar"]]) {
+  for (const file of ["sitemap.xml", "sitemap-info.xml"]) {
     const locations = [...(await read(file)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).origin);
-    assert.deepEqual([...new Set(locations)], [expectedOrigin]);
+    assert.deepEqual([...new Set(locations)], [officialOrigin]);
   }
 });
 test("public routes have distinct titles and private selection is not indexed", async () => {
@@ -49,14 +52,17 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
   assert.match(await read("admin.html"), /name="robots" content="noindex/);
   assert.match(await read("admin.html"), /rel="canonical" href="https:\/\/admin\.aleaturperfumes\.com\.ar\/admin"/);
-  for (const [page, name] of [["index.html", "home"], ["catalogo.html", "catalog"]]) {
+  for (const [page, route, name] of [["index.html", "/", "home"], ["catalogo.html", "/catalogo", "catalog"]]) {
     const source = await readFile(new URL(`../src/data/${name}.generated.json`, import.meta.url));
     const digest = createHash("sha256").update(source).digest("hex");
-    assert.ok((await read(page)).includes(`<meta name="aleatur-${name}-revision" content="${digest}"`));
+    const html = await read(page);
+    assert.ok(html.includes(`<meta name="aleatur-${name}-revision" content="${digest}"`));
+    assert.ok(html.includes(`<link rel="canonical" href="${officialOrigin}${route}"`));
+    assert.ok(html.includes(`<meta property="og:url" content="${officialOrigin}${route}"`));
   }
   assert.match(await read("seleccion.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("404.html"), /name="robots" content="noindex, follow"/);
-  assert.match(await read("robots.txt"), /Sitemap: https:\/\/aleatur.vercel.app\/sitemap.xml/);
+  assert.ok((await read("robots.txt")).includes(`Sitemap: ${officialOrigin}/sitemap.xml\n`));
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/www\.aleaturperfumes\.com\.ar\/sitemap-info.xml/);
 });
 

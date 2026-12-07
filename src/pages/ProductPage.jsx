@@ -6,7 +6,7 @@ import { parseNoteGroups } from "../data/olfactory-notes.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { SaveButton } from "../components/SaveButton.jsx";
-import { createWhatsAppUrl } from "../site.js";
+import { createWhatsAppUrl, storeOrigin } from "../site.js";
 import { NotFoundPage } from "./NotFoundPage.jsx";
 import "../product-detail.css";
 
@@ -37,7 +37,7 @@ export function ProductPage({ id }) {
     ["Notas", notes ? null : product.notes],
   ].filter(([, value]) => value);
   async function share() {
-    const url = `${location.origin}/producto/${product.id}`;
+    const url = `${storeOrigin}/producto/${product.id}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${product.name} · ${product.brand}`, url });
@@ -109,7 +109,7 @@ export function ProductPage({ id }) {
               {referenceImage && (
                 <section className="detail-reference" aria-labelledby="product-reference-title">
                   <div className="detail-reference-image">
-                    <img src={referenceImage.image} alt="" width={referenceImage.width} height={referenceImage.height} loading="lazy" decoding="async" />
+                    <img src={referenceImage.thumbnail} alt="" width="38" height="70" loading="lazy" decoding="async" />
                   </div>
                   <div>
                     <h2 id="product-reference-title">REFERENCIA OLFATIVA</h2>

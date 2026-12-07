@@ -214,3 +214,16 @@
 .admin-photo-card-empty { padding: 12px; text-align: center; font-size: .8rem; color: var(--color-text-muted); }
 .product-image .admin-proposed-gallery canvas { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
 .admin-photo-warning { padding: 10px 12px; border-inline-start: 3px solid currentColor; color: var(--color-gold); margin: 0; }
+
+.admin-editorial-review, .admin-editorial-controls, .admin-editorial-confirm { display: flex; flex-direction: column; gap: 16px; }
+.admin-editorial-review > h2 { margin-bottom: 0; }
+.admin-editorial-review > .button { align-self: flex-start; }
+.admin-editorial-controls { gap: 4px; }
+.admin-editorial-choice { width: 100%; margin: 0; }
+.admin-editorial-choice > span { display: flex; flex-direction: column; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.admin-editorial-choice strong { font-size: .9375rem; }
+.admin-editorial-choice small { color: var(--color-text-muted); font-size: .75rem; }
+.admin-editorial-confirm { max-width: 780px; }
+.admin-editorial-confirm p { line-height: 1.6; }
+.admin-editorial-confirm-items { flex-shrink: 0; }
+.admin-editorial-confirm .admin-dialog-actions { flex-shrink: 0; margin-top: 0; }

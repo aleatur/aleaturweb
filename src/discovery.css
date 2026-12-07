@@ -40,6 +40,7 @@ dialog::backdrop { background: rgb(0 0 0 / .75); }
 .catalog-grid .product-meta { padding-top: 16px; }
 .catalog-grid .product-meta > p { font-size: .75rem; }
 .catalog-grid .product-meta h3 { line-height: 1.45; }
+.catalog-grid .product-meta .product-reference-match { margin-top: 6px; font-size: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
 .catalog-grid .product-card-actions { flex-wrap: wrap; margin-top: 4px; padding-bottom: 8px; }
 .catalog-grid .product-action { flex-wrap: wrap; }
 .catalog-grid .save-product-compact { flex-shrink: 0; }

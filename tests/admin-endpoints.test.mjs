@@ -11,10 +11,10 @@ test("administration HTTP routes protect private data and never cache a session"
     const session = await fetch(base + "?action=session");
     assert.deepEqual(await session.json(), { user: null, csrf: null });
     assert.match(session.headers.get("cache-control"), /no-store/);
-    for (const action of ["bootstrap", "photos", "access", "history"]) {
+    for (const action of ["bootstrap", "photos", "access", "history", "editorial-preview"]) {
       assert.equal((await fetch(base + "?action=" + action)).status, 401);
     }
-    for (const action of ["draft", "publish-visibility"]) {
+    for (const action of ["draft", "publish-visibility", "publish-editorial"]) {
       assert.equal((await fetch(base + "?action=" + action, { method: "POST" })).status, 401);
     }
     assert.equal((await fetch(base + "?action=job")).status, 403);

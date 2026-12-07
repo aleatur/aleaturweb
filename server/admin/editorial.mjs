@@ -49,7 +49,7 @@ export function editorialPlan(catalog, rows) {
     } catch (error) {
       throw problem(409, `Revisá los datos de ${product.id}: ${error.message}`);
     }
-    changes.push({ id: product.id, name: product.name, fields });
+    changes.push({ id: product.id, name: product.name, brand: product.brand, fields });
   }
   changes.sort((a, b) => a.id.localeCompare(b.id));
   return { changes, token: editorialToken(changes) };
@@ -57,6 +57,20 @@ export function editorialPlan(catalog, rows) {
 
 export const editorialToken = (changes) => createHash("sha256").update(JSON.stringify(changes.map(({ id, fields }) =>
   [id, fields.map(({ key, before, after }) => [key, before, after])]))).digest("hex");
+
+export function selectEditorialPlan(catalog, rows, items) {
+  if (!Array.isArray(items) || !items.length || new Set(items.map((item) => item?.id)).size !== items.length ||
+      items.some((item) => !/^ALE-\d{4}$/.test(item?.id) || typeof item.token !== "string" || !/^[a-f0-9]{64}$/.test(item.token))) {
+    throw problem(400, "Elegí las fichas revisadas que querés publicar.");
+  }
+  const selected = new Map(items.map((item) => [item.id, item.token]));
+  const plan = editorialPlan(catalog.filter((product) => selected.has(product.id)), rows);
+  if (plan.changes.length !== selected.size ||
+      plan.changes.some((change) => editorialToken([change]) !== selected.get(change.id))) {
+    throw problem(409, "Los datos de las fichas elegidas cambiaron. Volvé a revisar Sheets.");
+  }
+  return plan;
+}
 
 export function assertEditorialPlan(changes) {
   if (!Array.isArray(changes) || !changes.length || new Set(changes.map((row) => row?.id)).size !== changes.length ||

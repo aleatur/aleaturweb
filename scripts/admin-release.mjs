@@ -7,7 +7,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { applyProductChanges, validateHome } from "../src/data/admin-content.js";
-import { applyEditorialPlan, assertEditorialPlan, editorialPlan, editorialToken } from "../server/admin/editorial.mjs";
+import { applyEditorialPlan, assertEditorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
 import { prepareReleasePhotos } from "./admin-release-images.mjs";
 
 const execute = promisify(execFile);
@@ -125,7 +125,8 @@ async function blobAt(root, commit, file) {
 }
 
 async function assertUnchangedInputs(root, job, head) {
-  if (head === job.baseCommit) return;
+  // Editorial publications recheck the reviewed fields for their selected IDs.
+  if (head === job.baseCommit || job.editorial) return;
   const files = ["src/data/catalog.generated.json", "src/data/home.generated.json"];
   if (job.photos.length) files.push("docs/images/sources.json", "docs/images/gallery-sources.json", "docs/images/outputs.json", "docs/images/gallery-outputs.json");
   for (const file of files) {
@@ -252,14 +253,14 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       await assertUnchangedInputs(root, job, head);
       const baseline = await readJson(root, "src/data/catalog.generated.json");
       const beforeHome = await readJson(root, "src/data/home.generated.json");
+      const reviewedItems = job.editorial?.map((change) => ({ id: change.id, token: editorialToken([change]) }));
       // Read access and scope are checked before encoding or changing the master sheet.
       if (!job.editorial) await readMaster();
       if (job.restoreCommit) {
         const restored = await restorePublicationFiles(root, job);
         photoIds = [...new Set(restored.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
       } else if (job.editorial) {
-        const refreshed = editorialPlan(baseline, await readEditorial());
-        assert.equal(refreshed.token, editorialToken(job.editorial), "Cambió Catálogo en Sheets desde la revisión. Volvé a revisar los cambios.");
+        selectEditorialPlan(baseline, await readEditorial(), reviewedItems);
         await saveJson(root, "src/data/catalog.generated.json", applyEditorialPlan(baseline, job.editorial));
       } else {
         const products = applyProductChanges(baseline, job.products);
@@ -278,8 +279,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       ].filter(Boolean))];
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
       if (job.editorial) {
-        const latest = editorialPlan(baseline, await readEditorial());
-        assert.equal(latest.token, editorialToken(job.editorial), "Cambió Catálogo en Sheets mientras se preparaba la publicación. Volvé a revisar los cambios.");
+        selectEditorialPlan(baseline, await readEditorial(), reviewedItems);
       } else {
         await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
       }

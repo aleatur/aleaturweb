@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { applyEditorialPlan, editorialPlan, editorialToken } from "../server/admin/editorial.mjs";
+import { applyEditorialPlan, editorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
 import { validateReleaseJob } from "../scripts/admin-release.mjs";
 
 const id = "ALE-0001";
@@ -35,6 +35,47 @@ test("verified Atlas Canyon override doesn't fill cleared fields or hide later S
     const update = editorialPlan([atlas], [{ ...source, audience }]);
     assert.equal(applyEditorialPlan([atlas], update.changes)[0].audience, audience || undefined);
   }
+});
+
+test("selected Sheet review ignores unselected changes and preserves their latest catalog values", () => {
+  const second = { ...product, id: "ALE-0002", image: "ALE-0002" };
+  const rows = [sheet, { ...sheet, id: second.id }];
+  const review = editorialPlan([product, second], rows);
+  const selected = [review.changes[0]].map((change) => ({ id: change.id, token: editorialToken([change]) }));
+  const updatedSecond = { ...second, notes: "Cambio simultáneo", description: "Descripción actualizada" };
+  const latest = [product, updatedSecond];
+  const freshRows = [sheet, { ...rows[1], volume: "dato a revisar" }];
+  const frozen = selectEditorialPlan(latest, freshRows, selected);
+  assert.deepEqual(frozen.changes, [review.changes[0]]);
+  assert.equal(applyEditorialPlan(latest, frozen.changes)[1], updatedSecond);
+  assert.equal(review.changes[0].brand, product.brand);
+});
+
+test("selection rejects stale values, newly hidden or removed products and malformed requests", () => {
+  const review = editorialPlan([product], [sheet]);
+  const selected = [{ id, token: editorialToken(review.changes) }];
+  assert.deepEqual(selectEditorialPlan([product], [sheet], selected), review);
+  for (const items of [[], null, [...selected, ...selected], [{ id }], [{ id: "ALE-9999", token: "x" }]]) {
+    assert.throws(() => selectEditorialPlan([product], [sheet], items), { status: 400 });
+  }
+  for (const [catalog, rows] of [
+    [[product], [{ ...sheet, notes: "Revisión posterior" }]],
+    [[{ ...product, notes: "Modificado en la web" }], [sheet]],
+    [[{ ...product, publish: false }], [sheet]],
+    [[], [sheet]],
+    [[product], []],
+    [[product], [{ ...sheet, masterCategory: "Gift Set" }]],
+  ]) assert.throws(() => selectEditorialPlan(catalog, rows, selected), { status: 409 });
+  assert.throws(() => selectEditorialPlan([product], [sheet], [{ id, token: "0".repeat(64) }]), { status: 409 });
+});
+
+test("worker can revalidate older frozen editorial jobs without names or brands", () => {
+  const review = editorialPlan([product], [sheet]);
+  const frozen = review.changes.map(({ id: code, fields }) => ({ id: code, fields }));
+  const items = frozen.map((change) => ({ id: change.id, token: editorialToken([change]) }));
+  const selected = selectEditorialPlan([product], [sheet], items);
+  assert.equal(selected.token, editorialToken(frozen));
+  assert.deepEqual(applyEditorialPlan([product], selected.changes), applyEditorialPlan([product], frozen));
 });
 
 test("release worker refuses an editorial payload containing a draft, photos or visibility changes", () => {

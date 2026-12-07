@@ -127,6 +127,11 @@ test("Postgres serializes draft writers, freezes releases, recovers retries and 
     const editorialJob = await queueRelease(editorialArgs);
     assert.equal(editorialJob.release.editorialCount, 1);
     assert.equal((await queueRelease(editorialArgs)).dispatch, false);
+    const concurrentEditorial = await Promise.all([queueRelease(editorialArgs), queueRelease(editorialArgs)]);
+    assert.ok(concurrentEditorial.every((result) => !result.dispatch && result.release.id === editorialJob.release.id));
+    const otherProduct = { ...row, id: "ALE-0002", image: "ALE-0002" };
+    const anotherEditorial = editorialPlan([otherProduct], [{ id: otherProduct.id, masterCategory: "Perfume", volume: "55" }]).changes;
+    await assert.rejects(queueRelease({ ...editorialArgs, editorial: anotherEditorial }), { status: 409 });
     const editorialPayload = await jobPayload(editorialJob.release.id);
     assert.deepEqual(editorialPayload.editorial, editorial);
     assert.deepEqual(editorialPayload.products, []);
@@ -136,6 +141,7 @@ test("Postgres serializes draft writers, freezes releases, recovers retries and 
     const afterEditorial = await state();
     assert.deepEqual(afterEditorial.draft, { ...afterBatches, version: nextVersion + 1 });
     assert.equal(afterEditorial.releases.find((entry) => entry.id === editorialJob.release.id).editorialCount, 1);
+    assert.equal((await queueRelease(editorialArgs)).dispatch, false);
 
 
   } finally {

@@ -28,3 +28,40 @@ Lote siguiente: seis fotos de Aleatur con revisión de nitidez y transparencia. 
 - `/references/woman-ralph-lauren.webp`: **Woman de Ralph Lauren**, 1158 × 1582 px con alfa. Fichas ALE-0030. SHA-256 del original: `7fe9dac8caaca144171d3cc5345fedd98b43bb78812fd4b28928d56d86e669bf`. SHA-256 de la miniatura: `eae76478f2dd7aa769d966b3aa3f26bbb7af84d0763faa4584991b7bf255dae2`.
 - `/references/naxos.webp`: **XJ 1861 Naxos de Xerjoff**, 422 × 938 px con alfa. Fichas ALE-0265. SHA-256 del original: `d43af7c747a5c63ee1b4353eaf07b88de344e26f232525ad3a9c7fd025f04bd3`. SHA-256 de la miniatura: `d71c44dfce8e812cf1b6de3d8eb333342f22f9d17ae367ab7bcac01500d997f5`.
 - `/references/y-elixir.webp`: **Y Elixir de Yves Saint Laurent**, 438 × 938 px con alfa. Fichas ALE-0152. SHA-256 del original: `35f061d44a95befce8896556f93c23345fb5071a05cb9315fcf6e258373f6134`. SHA-256 de la miniatura: `0adbb95b276e7e37c3594168e0b4bc34479ed7319c24a3a49a12c38d946548db`.
+
+## Derivados para la ficha
+
+La ficha muestra cada referencia dentro de una caja de 38 × 70 px. Usa el derivado de `/references/thumbnails/` con el mismo nombre de archivo que su fuente aprobada de `/references/`. El mapa conserva el origen en `image` y la ruta de descarga en `thumbnail`. La asociación exige el mismo ID y texto exacto de referencia en ambos casos.
+
+Los 17 derivados se generan directamente de los WebP aprobados con Sharp 0.35.5 y esta receta, suficiente para una densidad de pantalla de 3×.
+
+```js
+await sharp(source)
+  .resize({ width: 114, height: 210, fit: "inside", withoutEnlargement: true })
+  .webp({ quality: 90, alphaQuality: 100, effort: 6 })
+  .toBuffer();
+```
+
+La revisión comparó cada frasco completo y su etiqueta con la fuente sobre superficies oscura, gris y blanca. Las pruebas verifican el canal alfa, el límite de dimensiones y el SHA-256 de cada derivado aprobado. Los SHA-256 registrados arriba identifican las fuentes.
+
+| Archivo en `/references/thumbnails/` | Dimensiones | Bytes |
+| --- | --- | --- |
+| `aventus.webp` | 114 × 196 | 8276 |
+| `baccarat-rouge-540-edp.webp` | 114 × 192 | 8586 |
+| `baccarat-rouge-540-extrait.webp` | 114 × 164 | 6836 |
+| `erba-pura.webp` | 96 × 210 | 6074 |
+| `imagination.webp` | 88 × 210 | 7552 |
+| `le-male-elixir.webp` | 93 × 210 | 10646 |
+| `my-way.webp` | 112 × 210 | 9370 |
+| `naxos.webp` | 94 × 210 | 5632 |
+| `oud-for-greatness.webp` | 114 × 208 | 14396 |
+| `santal-33.webp` | 91 × 210 | 6552 |
+| `sauvage.webp` | 92 × 210 | 6814 |
+| `tygar.webp` | 76 × 210 | 4824 |
+| `wild-vetiver.webp` | 114 × 205 | 8014 |
+| `woman-ralph-lauren.webp` | 114 × 156 | 6528 |
+| `y-elixir.webp` | 98 × 210 | 5986 |
+| `ysl-men.webp` | 102 × 210 | 8528 |
+| `yum-pistachio-gelato-33.webp` | 108 × 210 | 5010 |
+
+El conjunto descargable pasa de 1591864 a 129624 bytes, una reducción del 91,9 %. La carga es diferida. La ficha reserva 38 × 70 px y ajusta el frasco completo dentro de ese espacio.

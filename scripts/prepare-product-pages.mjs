@@ -7,16 +7,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
+import { storeOrigin } from "../src/site.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
 const template = await readFile(path.join(output, "index.html"), "utf8");
-const origin = "https://aleatur.vercel.app";
 const contentHash = async (file) => createHash("sha256").update(await readFile(new URL(file, import.meta.url))).digest("hex");
 const catalogHash = await contentHash("../src/data/catalog.generated.json");
 const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-async function page(file, { route, title, description, origin: pageOrigin = origin, image, noindex = false, productName }, content) {
+async function page(file, { route, title, description, origin: pageOrigin, image, noindex = false, productName }, content) {
   const canonical = `${pageOrigin}${route}`;
   const tags = [
     ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
@@ -33,7 +33,7 @@ async function page(file, { route, title, description, origin: pageOrigin = orig
     ...(noindex ? ['<meta name="robots" content="noindex, follow" />'] : []),
   ].join("\n    ");
   const fallback = route === "/admin"
-    ? '<p>Activá JavaScript para ingresar al panel.</p><a href="https://www.aleaturperfumes.com.ar/">Volver a la tienda</a>'
+    ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
     : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}`;
   const visibleHeading = productName && title.startsWith(productName)
     ? `<span class="product-display-name">${escape(productName)}</span>${escape(title.slice(productName.length))}`
@@ -74,8 +74,8 @@ try {
 }
 const urls = ["/", "/catalogo", ...products.map((product) => `/producto/${product.id}`)];
 const sitemap = (locations) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.map((location) => `<url><loc>${location}</loc></url>`).join("")}</urlset>\n`;
-await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${origin}${route}`)));
+await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${storeOrigin}${route}`)));
 const informationRoutes = ["/aleatur-admin", "/privacidad"];
 await writeFile(path.join(output, "sitemap-info.xml"), sitemap(informationRoutes.map((route) => `${pageMetadata(route).origin}${route}`)));
-await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\nSitemap: https://www.aleaturperfumes.com.ar/sitemap-info.xml\n`);
+await writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${storeOrigin}/sitemap.xml\nSitemap: ${storeOrigin}/sitemap-info.xml\n`);
 console.log(`Prepared metadata for ${products.length} product pages, public routes and sitemap.`);

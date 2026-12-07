@@ -33,7 +33,17 @@ El historial distingue el estado de Sheets del de la web. Si una tanda falla, re
 
 En **Publicaciones → Fichas desde Sheets**, elegí **Revisar cambios de Sheets**. El panel compara por ID los perfumes que ya están en la tienda con las columnas **ML**, **PÚBLICO**, **FAMILIA**, **REFERENCIA** y **NOTAS** de la pestaña **Catálogo**. La revisión indica el valor en línea y el propuesto. Si vaciás un campo, deja de mostrarse al publicar. Los productos sin fila en Catálogo y las demás categorías maestras no se tocan.
 
-Con **Publicar solo estos datos**, el panel aplica exclusivamente la revisión y conserva el borrador, la portada, la visibilidad y las fotos. No escribe nada en Sheets. Si cambian los datos revisados mientras se prepara la publicación, volvé a abrir la revisión. Editar directamente en Sheets no publica por sí solo.
+Marcá las fichas que querés actualizar. Podés pasar de página y seguir eligiendo. Con **Revisar fichas elegidas** vas a ver los productos por nombre, marca y código, los valores actuales y propuestos, cuántas fichas quedan pendientes y qué campos desaparecerán de la tienda al estar vacíos en Sheets. Usá **Volver a elegir** para corregir la selección o **Publicar 2 fichas** para confirmar una selección de dos.
+
+La publicación actualiza las fichas elegidas en la tienda y conserva el borrador compartido. Sheets sigue siendo la fuente de esos datos. Si cambian los valores de una ficha elegida mientras se prepara la publicación, volvé a abrir la revisión. En el historial podés distinguir entre una publicación iniciada y otra que ya se verificó en la tienda.
+
+### Trabajar con Dot
+
+Podés pedirle a Dot que use el panel abierto en tu computadora. Por ejemplo:
+
+- **«Mostrame qué cambió en las fichas de estos dos perfumes».** Dot abre **Publicaciones → Fichas desde Sheets**, revisa los cambios y te muestra el nombre, la marca, el código y los valores propuestos.
+- **«Publicá esas dos y dejá Atlas Canyon pendiente».** Dot marca las dos fichas, comprueba el resumen y confirma esa selección. Si aparecen dos perfumes de nombre parecido o un campo que se va a quitar y que no habías visto, puede mostrarte la diferencia antes de confirmar. Al terminar, puede consultar el historial y abrir las fichas verificadas.
+- **«Quiero que los clientes encuentren perfumes buscando Erba Pura».** Dot puede probar esa búsqueda en el catálogo público y mostrarte los resultados. Para un pedido que cambie cómo funciona la tienda, puede mostrarte una vista previa con un ejemplo antes de llevar el cambio a la web.
 
 ### Revisar el fondo de una foto
 

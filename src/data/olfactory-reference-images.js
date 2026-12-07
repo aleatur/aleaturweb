@@ -1,5 +1,9 @@
+function referenceImage(record) {
+  return Object.freeze({ ...record, thumbnail: record.image.replace("/references/", "/references/thumbnails/") });
+}
+
 // A photo is explicitly approved for these product IDs and this exact Sheet value.
-const yslMen = Object.freeze({
+const yslMen = referenceImage({
   reference: "YSL Men de Yves Saint Laurent",
   name: "YSL Men",
   brand: "Yves Saint Laurent",
@@ -158,7 +162,7 @@ const approvedReferences = [
 const imageByProductId = new Map([...yslMenProducts].map((id) => [id, yslMen]));
 
 for (const { ids, ...record } of approvedReferences) {
-  const image = Object.freeze(record);
+  const image = referenceImage(record);
   for (const id of ids) imageByProductId.set(id, image);
 }
 
