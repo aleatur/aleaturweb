@@ -1224,7 +1224,9 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0106",
-    "category": "CUIDADO_CAPILAR"
+    "category": "CUIDADO_CAPILAR",
+    "description": "Acondicionador con esencia de maca para cabello seco o dañado. Ayuda a controlar el frizz y deja el pelo nutrido y brillante.\n\nSu fórmula combina aceites de macadamia, argán, árbol de té y manzanilla con aloe y extractos de algas.",
+    "volume": "500 ml"
   },
   {
     "id": "ALE-0107",
@@ -1233,7 +1235,9 @@
     "publish": true,
     "priority": 40,
     "image": "ALE-0107",
-    "category": "CUIDADO_CAPILAR"
+    "category": "CUIDADO_CAPILAR",
+    "description": "Mascarilla con colágeno y esencia de maca para cabello seco, dañado o con puntas quebradizas. Acondiciona la fibra capilar y ayuda a mejorar su suavidad y elasticidad.\n\nCombina un derivado de proteína de trigo, esencia de maca, aceite de argán, ceramida y colágeno.",
+    "volume": "500 ml"
   },
   {
     "id": "ALE-0108",
@@ -1242,7 +1246,9 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0108",
-    "category": "CUIDADO_CAPILAR"
+    "category": "CUIDADO_CAPILAR",
+    "description": "Aceite capilar liviano y de rápida absorción, apto para todo tipo de cabello. Aporta brillo y suavidad, ayuda a controlar el frizz y mejora el aspecto de las puntas secas sin apelmazar.\n\nSegún la ficha de Karseell Argentina, ofrece protección térmica de hasta 230 °C.",
+    "volume": "50 ml"
   },
   {
     "id": "ALE-0109",
@@ -1251,7 +1257,9 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0109",
-    "category": "CUIDADO_CAPILAR"
+    "category": "CUIDADO_CAPILAR",
+    "description": "Shampoo hidratante con esencia de maca para todo tipo de cabello, especialmente seco o dañado. Limpia suavemente y ayuda a recuperar la humedad sin dejar el pelo pesado.",
+    "volume": "500 ml"
   },
   {
     "id": "ALE-0110",

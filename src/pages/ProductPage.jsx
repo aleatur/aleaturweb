@@ -91,7 +91,12 @@ export function ProductPage({ id }) {
 
           {(product.description || attributes.length > 0 || notes) && (
             <div className="detail-information">
-              {product.description && <p>{product.description}</p>}
+              {product.description && (
+                <section className="detail-description" aria-labelledby="product-description-title">
+                  <h2 id="product-description-title">DESCRIPCIÓN</h2>
+                  {product.description.trim().split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </section>
+              )}
               {attributes.length > 0 && (
                 <dl className="product-attributes">
                   {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
