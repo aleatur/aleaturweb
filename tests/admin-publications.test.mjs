@@ -7,6 +7,7 @@ import { applyProductChanges, DEFAULT_HOME } from "../src/data/admin-content.js"
 import { state, saveDraft, queueRelease, jobPayload, jobUpdate } from "../server/admin/publications.mjs";
 import { visibilityCandidates, visibilityBatches } from "../src/admin/model.js";
 import { visibilityRequest } from "../server/admin/visibility.mjs";
+import { editorialPlan } from "../server/admin/editorial.mjs";
 import { getSql } from "../server/admin/store.mjs";
 
 const row = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", category: "PERFUMES", image: "ALE-0001", publish: true, priority: null };
@@ -119,6 +120,23 @@ test("Postgres serializes draft writers, freezes releases, recovers retries and 
     }
     assert.deepEqual(current, []);
     assert.equal((await state()).draft.version, nextVersion);
+
+    const afterBatches = (await state()).draft;
+    const editorial = editorialPlan([row], [{ id: row.id, masterCategory: "Perfume", volume: "55" }]).changes;
+    const editorialArgs = { actor, action: "publish-editorial", version: nextVersion, liveHome: DEFAULT_HOME, editorial };
+    const editorialJob = await queueRelease(editorialArgs);
+    assert.equal(editorialJob.release.editorialCount, 1);
+    assert.equal((await queueRelease(editorialArgs)).dispatch, false);
+    const editorialPayload = await jobPayload(editorialJob.release.id);
+    assert.deepEqual(editorialPayload.editorial, editorial);
+    assert.deepEqual(editorialPayload.products, []);
+    assert.deepEqual(editorialPayload.photos, []);
+    assert.equal(editorialPayload.home, null);
+    await jobUpdate(editorialJob.release.id, { status: "complete", commit });
+    const afterEditorial = await state();
+    assert.deepEqual(afterEditorial.draft, { ...afterBatches, version: nextVersion + 1 });
+    assert.equal(afterEditorial.releases.find((entry) => entry.id === editorialJob.release.id).editorialCount, 1);
+
 
   } finally {
     await getSql().end();

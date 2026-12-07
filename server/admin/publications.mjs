@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import { freezeVisibility, keepUnpublishedDraft } from "./visibility.mjs";
+import { assertEditorialPlan, editorialToken } from "./editorial.mjs";
 import { randomUUID } from "node:crypto";
 import { getSql } from "./store.mjs";
 import { blankDraft, assertNotEmpty, problem } from "./drafts.mjs";
@@ -37,6 +38,7 @@ function summary(row) {
     createdAt: row.created_at, updatedAt: row.updated_at, actor: row.actor, version: row.version,
     archivePending: row.archive_pending ?? [], verification: row.verification ?? null,
     visibilityCount: row.visibility_count ?? row.payload?.visibility?.length ?? null,
+    editorialCount: row.editorial_count ?? row.payload?.editorial?.length ?? null,
     restoredId: row.restored_id ?? row.payload?.restoredId ?? null };
 }
 
@@ -45,7 +47,7 @@ export async function state() {
   const [[d], releases] = await Promise.all([
     sql`SELECT version,body FROM aleatur_editorial_draft WHERE singleton`,
     sql`SELECT id,version,actor,status,phase,commit_sha,error,created_at,updated_at,archive_pending,verification,payload->>'restoredId' AS restored_id,
-        jsonb_array_length(payload->'visibility') AS visibility_count
+        jsonb_array_length(payload->'visibility') AS visibility_count, jsonb_array_length(payload->'editorial') AS editorial_count
         FROM aleatur_editorial_release ORDER BY created_at DESC LIMIT 40`,
   ]);
   return { draft: { ...d.body, version: d.version }, releases: releases.map(summary) };
@@ -87,7 +89,7 @@ function reverseChanges(changes) {
   }));
 }
 
-export async function queueRelease({ actor, version, id, action, liveHome, photos, visibility, master, catalog }) {
+export async function queueRelease({ actor, version, id, action, liveHome, photos, visibility, editorial, master, catalog }) {
   const sql = await db();
   return sql.begin(async (tx) => {
     const d = await lockDraft(tx);
@@ -104,11 +106,12 @@ export async function queueRelease({ actor, version, id, action, liveHome, photo
         updated_at=now() WHERE id=${previous.id} RETURNING *`;
       return { release: summary(row), dispatch: true };
     }
-    if (action === "publish" || action === "publish-visibility") {
+    if (action === "publish" || action === "publish-visibility" || action === "publish-editorial") {
       const [existing] = await tx`SELECT * FROM aleatur_editorial_release WHERE version=${version}
         AND NOT (payload ? 'restoredId') AND status <> 'failed' ORDER BY created_at DESC LIMIT 1`;
       if (existing) {
-        if (!isDeepStrictEqual(existing.payload.visibility ?? null, visibility ?? null)) {
+        if (!isDeepStrictEqual(existing.payload.visibility ?? null, visibility ?? null) ||
+            (existing.payload.editorial ? editorialToken(existing.payload.editorial) : null) !== (editorial ? editorialToken(editorial) : null)) {
           throw problem(409, "Otra publicación ya tomó esta versión. Actualizá el panel antes de continuar.");
         }
         return { release: summary(existing), dispatch: false };
@@ -121,6 +124,9 @@ export async function queueRelease({ actor, version, id, action, liveHome, photo
     if (action === "publish-visibility") {
       payload = { ...blankDraft(), visibility, baseCommit, homeBefore: liveHome,
         products: freezeVisibility(visibility, d.body, master, catalog) };
+    } else if (action === "publish-editorial") {
+      assertEditorialPlan(editorial);
+      payload = { ...blankDraft(), editorial, baseCommit, homeBefore: liveHome };
     } else if (action === "restore") {
       if (d.body.products.length || d.body.photos.length || d.body.home) throw problem(409, "Resolvé el borrador antes de restaurar.");
       const [latest] = await tx`SELECT id FROM aleatur_editorial_release WHERE status='complete' ORDER BY updated_at DESC LIMIT 1`;
@@ -178,7 +184,7 @@ export async function jobUpdate(id, update) {
         String(update.error || "No se pudo completar la publicación.").slice(0,600) : null},updated_at=now()
       WHERE id=${id} RETURNING *`;
     if (row.status === "complete" && d.version === r.version) {
-      const remainder = r.payload.visibility ? keepUnpublishedDraft(d.body, r.payload.products) : blankDraft();
+      const remainder = r.payload.editorial ? d.body : r.payload.visibility ? keepUnpublishedDraft(d.body, r.payload.products) : blankDraft();
       await tx`UPDATE aleatur_editorial_draft SET version=version+1,body=${tx.json(remainder)},updated_at=now() WHERE singleton`;
     }
     return summary(row);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readEditorial, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
 
 const valueCell = (value) => ({ userEnteredValue: typeof value === "number" ? { numberValue: value } : { stringValue: value } });
 const columns = {
@@ -90,6 +90,16 @@ test("Google master joins visible values and complete private records without co
   ]);
   assert.equal(products[0].notes, "Rose");
   assert.equal(products[0].olfactoryFamily, "Floral");
+});
+
+test("Editorial reads the original Catálogo fields by ID without writing or passing private columns", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const rows = await readEditorial();
+  assert.deepEqual(rows[0], { id: "ALE-0001", masterCategory: "Perfume", volume: "100", audience: "Mujer", olfactoryFamily: "Floral", olfactoryReference: "Reference", notes: "Rose" });
+  assert.equal(rows[1].notes, "");
+  book.sheets[1].data[0].rowData[0].values[4] = valueCell("Otro encabezado");
+  await assert.rejects(readEditorial(), (error) => error.status === 409 && error.message.includes("ML"));
+  assert.equal(requests.length, 0);
 });
 
 test("Master patch preserves lookup formulas, unrelated changes and literal leading equals", async (t) => {

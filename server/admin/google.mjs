@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { optionalFields } from "../../src/data/catalog-fields.js";
+import { editorialHeaders } from "./editorial.mjs";
 
 const defaultResources = Object.freeze({
   spreadsheetId: "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
@@ -205,6 +206,18 @@ async function readWorkbook() {
 
 export async function readMaster() {
   return (await readWorkbook()).products;
+}
+
+export async function readEditorial() {
+  const { master } = await readWorkbook();
+  for (const header of Object.values(editorialHeaders)) {
+    if (!master.headers.includes(header)) conflict(`Falta la columna ${header} de Catálogo. La web no se modificó.`);
+  }
+  return Array.from(master.byId, ([id, row]) => ({
+    id,
+    masterCategory: literal(master, row, "CATEGORIA_WEB"),
+    ...Object.fromEntries(Object.entries(editorialHeaders).map(([key, header]) => [key, literal(master, row, header)])),
+  }));
 }
 
 function normalized(key, value) {

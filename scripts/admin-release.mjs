@@ -7,6 +7,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { applyProductChanges, validateHome } from "../src/data/admin-content.js";
+import { applyEditorialPlan, assertEditorialPlan, editorialPlan, editorialToken } from "../server/admin/editorial.mjs";
 import { prepareReleasePhotos } from "./admin-release-images.mjs";
 
 const execute = promisify(execFile);
@@ -46,6 +47,11 @@ export function validateReleaseJob(job, expectedId) {
     }
   }
   if (job.restoreCommit) assert.ok(job.restoreFromCommit, "Restore needs the publication being reversed");
+  if (job.editorial != null) {
+    assertEditorialPlan(job.editorial);
+    assert.ok(!job.visibility && !job.restoreCommit && !job.home && !job.photos.length && !job.products.length,
+      "Unexpected content in editorial publication");
+  }
   if (job.visibility != null) {
     assert.ok(Array.isArray(job.visibility) && job.visibility.length > 0 && job.visibility.length <= 100, "Invalid visibility batch");
     assert.ok(!job.restoreCommit && !job.home && !job.photos.length, "Unexpected editorial content in visibility batch");
@@ -231,7 +237,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       const restoredFiles = (await git(root, ["diff", "--name-only", "--no-renames", job.restoreCommit, job.restoreFromCommit])).split("\n");
       photoIds = [...new Set(restoredFiles.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
     }
-    const { readMaster, writeMasterChanges, readPhoto, archivePhoto } = await import("../server/admin/google.mjs");
+    const { readMaster, readEditorial, writeMasterChanges, readPhoto, archivePhoto } = await import("../server/admin/google.mjs");
     await git(root, ["fetch", "origin", "main"]);
     const head = await git(root, ["rev-parse", "HEAD"]);
     assert.equal(head, await git(root, ["rev-parse", "origin/main"]), "La rama principal cambió al iniciar. Reintentá la publicación.");
@@ -247,10 +253,14 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       const baseline = await readJson(root, "src/data/catalog.generated.json");
       const beforeHome = await readJson(root, "src/data/home.generated.json");
       // Read access and scope are checked before encoding or changing the master sheet.
-      await readMaster();
+      if (!job.editorial) await readMaster();
       if (job.restoreCommit) {
         const restored = await restorePublicationFiles(root, job);
         photoIds = [...new Set(restored.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
+      } else if (job.editorial) {
+        const refreshed = editorialPlan(baseline, await readEditorial());
+        assert.equal(refreshed.token, editorialToken(job.editorial), "Cambió Catálogo en Sheets desde la revisión. Volvé a revisar los cambios.");
+        await saveJson(root, "src/data/catalog.generated.json", applyEditorialPlan(baseline, job.editorial));
       } else {
         const products = applyProductChanges(baseline, job.products);
         await prepareReleasePhotos({ root, photos: job.photos, products, readPhoto, releaseId: id });
@@ -267,7 +277,12 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
         ...(await git(root, ["ls-files", "--others", "--exclude-standard"])).split("\n"),
       ].filter(Boolean))];
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
-      await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
+      if (job.editorial) {
+        const latest = editorialPlan(baseline, await readEditorial());
+        assert.equal(latest.token, editorialToken(job.editorial), "Cambió Catálogo en Sheets mientras se preparaba la publicación. Volvé a revisar los cambios.");
+      } else {
+        await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
+      }
       synced = true;
       await git(root, ["add", "--", ...files]);
       await git(root, ["diff", "--cached", "--check"]);
@@ -278,7 +293,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
     }
     await notify({ status: "deploying", commit: pushedCommit, synced: true });
     await notify({ status: "verifying", commit: pushedCommit, synced: true });
-    const result = await verifyProduction({ root, origin: origins.public, id, photoIds, productIds: job.products.map((change) => change.id) });
+    const result = await verifyProduction({ root, origin: origins.public, id, photoIds, productIds: (job.editorial ?? job.products).map((change) => change.id) });
     const archiveErrors = [];
     for (const photo of job.photos) {
       try { await archivePhoto(photo.fileId); } catch { archiveErrors.push(photo.id); }

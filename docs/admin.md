@@ -29,6 +29,12 @@ Se usa la visibilidad guardada en el borrador si se editó ese campo; si no, se 
 
 El historial distingue el estado de Sheets del de la web. Si una tanda falla, reintentá la misma desde el historial; no generes otra para recuperarla. Si cambió el maestro o el borrador antes de confirmar, actualizá y revisá la selección. Si una ficha necesita un alta, una foto o preparar otros datos para salir, resolvé eso en el flujo editorial completo.
 
+### Actualizar las fichas desde Sheets
+
+En **Publicaciones → Fichas desde Sheets**, elegí **Revisar cambios de Sheets**. El panel compara por ID los perfumes que ya están en la tienda con las columnas **ML**, **PÚBLICO**, **FAMILIA**, **REFERENCIA** y **NOTAS** de la pestaña **Catálogo**. La revisión indica el valor en línea y el propuesto. Si vaciás un campo, deja de mostrarse al publicar. Los productos sin fila en Catálogo y las demás categorías maestras no se tocan.
+
+Con **Publicar solo estos datos**, el panel aplica exclusivamente la revisión y conserva el borrador, la portada, la visibilidad y las fotos. No escribe nada en Sheets. Si cambian los datos revisados mientras se prepara la publicación, volvé a abrir la revisión. Editar directamente en Sheets no publica por sí solo.
+
 ### Revisar el fondo de una foto
 
 En **Fotos**, después de elegir un original, compará **Tarjeta en línea** y **Tarjeta propuesta**. Usan la tarjeta del catálogo para mostrar el encuadre y el fondo seleccionado antes de guardar. Las tres muestras inferiores conservan los fondos oscuro, gris y blanco para revisar bordes, letras y reflejos.

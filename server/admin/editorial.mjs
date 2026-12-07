@@ -1,0 +1,89 @@
+import { createHash } from "node:crypto";
+import { validateAdminProduct } from "../../src/data/admin-content.js";
+import { problem } from "./drafts.mjs";
+
+export const editorialHeaders = Object.freeze({
+  volume: "ML", audience: "PÚBLICO", olfactoryFamily: "FAMILIA", olfactoryReference: "REFERENCIA", notes: "NOTAS",
+});
+const keys = Object.keys(editorialHeaders);
+
+// Preserve the reviewed pilot spelling and Lattafa's verified audience only
+// while its source cells still have the corresponding original Sheet values.
+const atlas = {
+  audience: ["Hombre", "Unisex"],
+  olfactoryFamily: ["Citrica", "Cítrica"],
+  olfactoryReference: ["Symphony de Louis Vuitton", "Symphony, de Louis Vuitton"],
+  notes: [
+    "SALIDA: Bergamota, jengibre, limón CORAZON: Muguete, notas marinas FONDO: Pachulí, musgo de roble, Ambroxan, almizcle",
+    "Salida: Bergamota, jengibre, limón. Corazón: Muguete y notas marinas. Fondo: Pachulí, musgo de roble, ambroxan y almizcle.",
+  ],
+};
+
+function sheetValue(id, key, raw) {
+  const value = String(raw ?? "").trim();
+  if (!value) return "";
+  if (key === "volume") {
+    if (!/^\d+(?:[.,]\d+)?(?:\s*ml)?$/i.test(value) || !(Number.parseFloat(value.replace(",", ".")) > 0)) {
+      throw problem(409, `Revisá el volumen (ML) de ${id} en la pestaña Catálogo.`);
+    }
+    return value.replace(/\s*ml$/i, "") + " ml";
+  }
+  if (id === "ALE-0408" && atlas[key]?.[0] === value) return atlas[key][1];
+  return value;
+}
+
+export function editorialPlan(catalog, rows) {
+  const source = new Map(rows.map((row) => [row.id, row]));
+  const changes = [];
+  for (const product of catalog) {
+    const row = source.get(product.id);
+    if (product.publish !== true || row?.masterCategory?.trim().toLowerCase() !== "perfume") continue;
+    const fields = keys.flatMap((key) => {
+      const before = product[key] ?? "";
+      const after = sheetValue(product.id, key, row[key]);
+      return before === after ? [] : [{ key, before, after }];
+    });
+    if (!fields.length) continue;
+    try {
+      validateAdminProduct({ ...product, ...Object.fromEntries(fields.map(({ key, after }) => [key, after])) }, { published: true });
+    } catch (error) {
+      throw problem(409, `Revisá los datos de ${product.id}: ${error.message}`);
+    }
+    changes.push({ id: product.id, name: product.name, fields });
+  }
+  changes.sort((a, b) => a.id.localeCompare(b.id));
+  return { changes, token: editorialToken(changes) };
+}
+
+export const editorialToken = (changes) => createHash("sha256").update(JSON.stringify(changes.map(({ id, fields }) =>
+  [id, fields.map(({ key, before, after }) => [key, before, after])]))).digest("hex");
+
+export function assertEditorialPlan(changes) {
+  if (!Array.isArray(changes) || !changes.length || new Set(changes.map((row) => row?.id)).size !== changes.length ||
+      changes.some((row) => !/^ALE-\d{4}$/.test(row?.id) || !Array.isArray(row.fields) || !row.fields.length ||
+        new Set(row.fields.map((field) => field?.key)).size !== row.fields.length ||
+        row.fields.some((field) => !keys.includes(field?.key) || typeof field.before !== "string" ||
+          typeof field.after !== "string" || field.before === field.after))) {
+    throw problem(409, "La revisión de fichas no es válida.");
+  }
+}
+
+export function applyEditorialPlan(catalog, changes) {
+  assertEditorialPlan(changes);
+  const byId = new Map(changes.map((row) => [row.id, row.fields]));
+  const products = catalog.map((product) => {
+    const fields = byId.get(product.id);
+    if (!fields) return product;
+    if (product.publish !== true) throw problem(409, `Ya no está publicada la ficha ${product.id}.`);
+    byId.delete(product.id);
+    const next = { ...product };
+    for (const { key, before, after } of fields) {
+      if ((next[key] ?? "") !== before) throw problem(409, `Cambió la ficha ${product.id}. Volvé a revisar Sheets.`);
+      if (after) next[key] = after;
+      else delete next[key];
+    }
+    return validateAdminProduct(next, { published: true });
+  });
+  if (byId.size) throw problem(409, "Cambió el catálogo publicado. Volvé a revisar Sheets.");
+  return products;
+}
