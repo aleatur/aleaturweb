@@ -198,11 +198,20 @@ const approvedBatch = [
     438,
     938,
     "0adbb95b276e7e37c3594168e0b4bc34479ed7319c24a3a49a12c38d946548db"
-  ]
+  ],
+  ["Althair de Marly",["ALE-0104","ALE-0281"],543,1066,"18caae7a0ab809381ec0de28fe970ba8a65b437a65765744ad29686b1fea9490",255],
+  ["Angels Share Anniversary Edition de Kilian",["ALE-0162"],844,1072,"a3c846395871fdf9daa11ecd65891e3f867077d8b1d313edeb439c5169fe99f9",255],
+  ["Angels Share de Kilian",["ALE-0161","ALE-0203"],798,996,"72b47aec18a2cbf48d471c7458c04d1f76bbd0640f971339217771a786921dd9",255],
+  ["Angels Share Paradise de Kilian",["ALE-0414"],847,1100,"3fe1dae4dd567b547f4f280deb5e01960a6506278fb3efa9a09c21cd8ae3bec7",255],
+  ["Bleu de Chanel Parfum de Chanel",["ALE-0549"],732,1020,"dfd7fcab518ede1e80f8f223044ebe1e0d005473429704475869665e56d5f7e3",255],
+  ["Scandal Pour Homme Absolu de Jean Paul Gaultier",["ALE-0078"],496,911,"a662d37d1b22e7a46c87b0c66ba3ae357fcc0ed49fd9a3fdebcc7dfaa0737039",255],
+  ["Scandal Pour Homme de Jean Paul Gaultier",["ALE-0229"],552,940,"163af291b4a394883f6ff2df28ed7cc8dcde0e545498087de5cdc3e154482d3d",255],
+  ["Scandal Pour Homme Le Perfum de Jean Paul Gaultier",["ALE-0071","ALE-0072"],323,568,"e5e56dc9df7f467213655953373891e76e6cb4ee5a6babb8d2c387813b49bb03",255],
+  ["So Scandal! de Jean Paul Gaultier",["ALE-0228"],428,1062,"68f49e6c1ccd545e2ee5dacf6259a5779ab5cbc719ed7f1a61931f6fdb1b8108",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
-  for (const [reference, ids, width, height, sha] of approvedBatch) {
+  for (const [reference, ids, width, height, sha, maxAlpha = 255] of approvedBatch) {
     const first = getOlfactoryReferenceImage({ id: ids[0], olfactoryReference: reference });
     for (const id of ids) {
       assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference: reference }), first);
@@ -213,7 +222,7 @@ test("the additional reference photos are scoped to reviewed IDs and exact names
     assert.equal(createHash("sha256").update(asset).digest("hex"), sha);
     const m = await sharp(asset).metadata();
     const { channels } = await sharp(asset).stats();
-    assert.deepEqual([m.width, m.height, m.hasAlpha, channels[3].min, channels[3].max], [width, height, true, 0, 255]);
+    assert.deepEqual([m.width, m.height, m.hasAlpha, channels[3].min, channels[3].max], [width, height, true, 0, maxAlpha]);
   }
 });
 
@@ -244,6 +253,15 @@ const thumbnailHashes = {
   "/references/thumbnails/y-elixir.webp": "0285b372360e50133ff6fa111d3bc79ab51fbf003cfec37c15ffb7d736c9560c",
   "/references/thumbnails/ysl-men.webp": "692aa298d964e8ea69ca10fc1d4ca3cfa636bedd7ac828d38c55424c77a8dd74",
   "/references/thumbnails/yum-pistachio-gelato-33.webp": "47f6c494b29058eb6ed378ca31415153f6940d5dd9dc2169633ba554bcc2672e",
+  "/references/thumbnails/althair.webp": "b7a9cab4cbc11ad965b896b9c1b661c8085157d45c2730c85206bd19b0eabbec",
+  "/references/thumbnails/angels-share-anniversary.webp": "97646f4cb6603d0c55f47ce27c8c194086eb5fefcdddaca65cdbf53a8156eb0b",
+  "/references/thumbnails/angels-share.webp": "9b5290765ccc4c748a3b4ed67665eb0a4ada8c4a42c962fdc8a152dae6a8782c",
+  "/references/thumbnails/angels-share-paradis.webp": "501a08f4ffaa8bfc46d45f2687187706409fc556cc44239f3141a7b412a85018",
+  "/references/thumbnails/bleu-de-chanel-parfum.webp": "2ca7ea9e40328e45c2d8ed9aebcb906b383ce26649a16b3a4e467778bb28af55",
+  "/references/thumbnails/scandal-pour-homme-absolu.webp": "946cb7ac48b02d78a958e2d3d2be3039ca916d65db5fe45383ac46d1fdabecd8",
+  "/references/thumbnails/scandal-pour-homme.webp": "8a7b506665f0f9d189ce26731b5ca5a456234a67d25f620d756bf677eca3e46f",
+  "/references/thumbnails/scandal-pour-homme-le-parfum.webp": "80bd95a2afebe7564ea581e3607cbea84023135dc80a5040152a3317e4362ffb",
+  "/references/thumbnails/so-scandal.webp": "1f85babbd3d86d2ec51f7c329aff2cb1e3e00bab46713c6eb98f3d87d9cf76df",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -264,5 +282,62 @@ test("approved reference thumbnails retain their pixels, transparency and 3x dis
     assert.equal(channels[3].min, 0);
     assert.ok(channels[3].max >= 192, `${record.name} must contain a visible subject`);
     assert.ok(thumbnail.length < source.length / 2, `${record.name} should save at least half the download`);
+  }
+});
+
+
+test("December reference photos do not cross variants or assign hidden product IDs", () => {
+  const excluded = [
+    [
+      "ALE-0010",
+      "Bleu de Chanel"
+    ],
+    [
+      "ALE-0037",
+      "Bleu de Chanel"
+    ],
+    [
+      "ALE-0010",
+      "Bleu de Chanel Parfum de Chanel"
+    ],
+    [
+      "ALE-0518",
+      "Althair de Marly"
+    ],
+    [
+      "ALE-0390",
+      "Scandal By Night de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0460",
+      "Scandal de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0314",
+      "Scandal Pour Homme Absolu de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0009",
+      "So Scandal! de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0389",
+      "So Scandal! de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0071",
+      "Scandal Pour Homme Absolu de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0078",
+      "Scandal Pour Homme de Jean Paul Gaultier"
+    ],
+    [
+      "ALE-0229",
+      "Scandal Pour Homme Le Perfum de Jean Paul Gaultier"
+    ]
+  ];
+  for (const [id, olfactoryReference] of excluded) {
+    assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
   }
 });

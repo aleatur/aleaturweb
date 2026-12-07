@@ -65,3 +65,19 @@ La revisión comparó cada frasco completo y su etiqueta con la fuente sobre sup
 | `yum-pistachio-gelato-33.webp` | 108 × 210 | 5010 |
 
 El conjunto descargable pasa de 1591864 a 129624 bytes, una reducción del 91,9 %. La carga es diferida. La ficha reserva 38 × 70 px y ajusta el frasco completo dentro de ese espacio.
+
+## Lote del 7 de diciembre
+
+Nueve frascos restaurados con alfa a partir de las fotos entregadas por Aleatur, asociados a doce fichas públicas según el ID y el texto exacto de Catálogo en Sheets. Se conservan las fuentes revisadas y se sirven los derivados de hasta 114 × 210 px. Scandal By Night y Scandal Eau de Parfum quedan en el lote privado: sus únicas fichas están ocultas. Bleu de Chanel Parfum corresponde solo a ALE-0549, no a las referencias genéricas. El nombre visible Le Parfum es el oficial; el guard conserva el texto exacto “Le Perfum” del maestro.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `althair.webp` | ALE-0104, ALE-0281 | 543 × 1066 | 107 × 210 · 5796 B | `0fdd89c073e8c2494e78007efaa0b55867a389143cf183db79e25165611377a6` | `18caae7a0ab809381ec0de28fe970ba8a65b437a65765744ad29686b1fea9490` | `b7a9cab4cbc11ad965b896b9c1b661c8085157d45c2730c85206bd19b0eabbec` |
+| `angels-share-anniversary.webp` | ALE-0162 | 844 × 1072 | 114 × 145 · 13494 B | `680d6a1d39f335b90fe42c8f56aba1b7e868c46120a1fe83be2af1cfacb25924` | `a3c846395871fdf9daa11ecd65891e3f867077d8b1d313edeb439c5169fe99f9` | `97646f4cb6603d0c55f47ce27c8c194086eb5fefcdddaca65cdbf53a8156eb0b` |
+| `angels-share.webp` | ALE-0161, ALE-0203 | 798 × 996 | 114 × 141 · 11690 B | `a43e56a3e15bf9b731153246f5b28cf824353526143ea2f464dd8d7258a7e279` | `72b47aec18a2cbf48d471c7458c04d1f76bbd0640f971339217771a786921dd9` | `9b5290765ccc4c748a3b4ed67665eb0a4ada8c4a42c962fdc8a152dae6a8782c` |
+| `angels-share-paradis.webp` | ALE-0414 | 847 × 1100 | 114 × 148 · 11066 B | `a1d9a6543359b38bb3a48415aa552d67020367f5e9de9ea4a2c7024ca9674bef` | `3fe1dae4dd567b547f4f280deb5e01960a6506278fb3efa9a09c21cd8ae3bec7` | `501a08f4ffaa8bfc46d45f2687187706409fc556cc44239f3141a7b412a85018` |
+| `bleu-de-chanel-parfum.webp` | ALE-0549 | 732 × 1020 | 114 × 159 · 5922 B | `6e4126485e0724faa638f4c9d4a23207b9116e934aa50a293dfb5eb1b49fe6e3` | `dfd7fcab518ede1e80f8f223044ebe1e0d005473429704475869665e56d5f7e3` | `2ca7ea9e40328e45c2d8ed9aebcb906b383ce26649a16b3a4e467778bb28af55` |
+| `scandal-pour-homme-absolu.webp` | ALE-0078 | 496 × 911 | 114 × 209 · 11704 B | `67b59bdd58eee946eea5149ef7d48583b78b553fdee95ef10644a9957d705f8e` | `a662d37d1b22e7a46c87b0c66ba3ae357fcc0ed49fd9a3fdebcc7dfaa0737039` | `946cb7ac48b02d78a958e2d3d2be3039ca916d65db5fe45383ac46d1fdabecd8` |
+| `scandal-pour-homme.webp` | ALE-0229 | 552 × 940 | 114 × 194 · 10074 B | `9b543725751bf578458886d04bd93e85184b2d1f542db11456ab08268b48496f` | `163af291b4a394883f6ff2df28ed7cc8dcde0e545498087de5cdc3e154482d3d` | `8a7b506665f0f9d189ce26731b5ca5a456234a67d25f620d756bf677eca3e46f` |
+| `scandal-pour-homme-le-parfum.webp` | ALE-0071, ALE-0072 | 323 × 568 | 114 × 200 · 10214 B | `471531a66a8ca7f7a944e7cfd8558f8ef50b2065bfe9d1f4d2ac99f01324f935` | `e5e56dc9df7f467213655953373891e76e6cb4ee5a6babb8d2c387813b49bb03` | `80bd95a2afebe7564ea581e3607cbea84023135dc80a5040152a3317e4362ffb` |
+| `so-scandal.webp` | ALE-0228 | 428 × 1062 | 85 × 210 · 8446 B | `650bf5576db7a45e3c8d8fbe50e6b90c9931f0bf12f08bd8d01fe0f0ca9b45cf` | `68f49e6c1ccd545e2ee5dacf6259a5779ab5cbc719ed7f1a61931f6fdb1b8108` | `1f85babbd3d86d2ec51f7c329aff2cb1e3e00bab46713c6eb98f3d87d9cf76df` |
