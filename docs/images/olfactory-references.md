@@ -359,3 +359,16 @@ Fotos suministradas por Aleatur y preparadas con fondo transparente. Solo se asi
 | `xerjoff-quattro-pizzi.webp` | ALE-0182 | 817 × 1326 | 114 × 183 · 6530 B | `7a775a22241836f7c7255195431ba9145156fcb3dee0e30f3262612b3a0e64ea` | `7b9f4651838823804bed69f810a4631c83a7b99c3b0c8563da859aa6c556c146` | `7df83b00d995e27dc9e4d89605d1bfd01c36bf26b3a49f43d78417708b059bc6` |
 | `creed-queen-of-silk.webp` | ALE-0043, ALE-0459 | 768 × 1326 | 114 × 194 · 6786 B | `5e6258e34af520d9626c074c68475ad50cf41ceb16ea538ddce284e9d81081e7` | `b98a2e94b9ccb37a7fae95083e31ab1fd8ee88f20076e7d261bdc1fb645c9c59` | `28c11781cb0b3178f40c4c501aa4f5ae232d619c3af50921d8f95a8695a8d58d` |
 | `lorenzo-pazzaglia-summer-hammer.webp` | ALE-0062 | 724 × 1326 | 114 × 205 · 9276 B | `caa132102e61cb0ccd323a62e3cb7ac1c7a669673deb70c17abadeb904453f83` | `9adadff74930aaea5f97ef902e147986e7dab78339f351a258a54246ffaf4eb9` | `7bfcd1603325f7af4451317da7a51acf7e683bdd045cbcbd98baa9f8d23749ab` |
+
+## Referencias de Thank U, Next a Torino21
+
+Fotos suministradas por Aleatur y preparadas con fondo transparente. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ariana-grande-thank-u-next.webp` | ALE-0397 | 1006 × 1088 | 114 × 123 · 3908 B | `3947c6cc290aad7115762ec834d2f1c847d5f8502c71f4e93292755f9cc5f9d6` | `12b2d752413d5cd24492435ea0e812c5e4ba380eb92a371538c58099bd83267c` | `4eb2121f437997f634e29015c1f1d904932580144523c9aef85622b34391cb58` |
+| `penhaligons-the-favourite.webp` | ALE-0179 | 1006 × 1271 | 114 × 143 · 4236 B | `4e20daf8ade2625da5a298bc44cc1b331ae125436d7a61c3895421f45ec11114` | `446c2ff41208cb0794b9a382da43f592d6e65410beaadbc2a41541df1614cacf` | `66ca3e38ce5f0eb4b8439bd74d4eb0b36a2710a0c01b2a5edbc80efcccfa9541` |
+| `dolce-gabbana-the-one-luminous-night.webp` | ALE-0128 | 830 × 1326 | 114 × 180 · 7302 B | `cde3d88dc5624c1c9af8fa5f9a0f3ae31c3189df352563e57bd91519129fa5b0` | `296879d3727b8498986672d5af69002f6f758b9f480bae70f210737dddc72120` | `2e67e32041f8fd0a20f9a97235fbbf91cc273e28146e0290ed8a3e4ba63857c9` |
+| `tom-ford-tobacco-oud.webp` | ALE-0510 | 565 × 1326 | 92 × 210 · 6572 B | `33dfb71d8f6f643cc3a6c8b1cf80e103cbdb6a58670c1e28e2244f8a7f9adb30` | `6501f2d2dd3c40c9051406da4c724fac183a1481915c614334553dd352f0f7e2` | `b4c2bc5c30cb5bfff9449bb2d936b48959abb623bbe87ba5a57d5c384b8e0ecd` |
+| `tom-ford-tobacco-vanille.webp` | ALE-0470 | 697 × 1326 | 112 × 210 · 6866 B | `4440be87fcc4b6fcfd17ffb6877ae71f9395d7c0eefeea0f83baf0fc34b57d52` | `ca49899430d53c3db5068b6f9609bfea3ec91d9afb91f5e30507482a99a89524` | `2db4b626895f7ae94d3de4c99bcfaab191659eed9caeb3601f116a156a8f10af` |
+| `xerjoff-torino21.webp` | ALE-0257 | 564 × 1326 | 92 × 210 · 6590 B | `f4d84787fe182506dfab7d74a100cfe0fead95cc89aee67ca68f474e5dbbcf9f` | `1e5d4fc6f368cdbd2d97e64260dc5e59563b7214f2982d92496f377458778bd9` | `75d0a2fd119afce42b91c4ffd784634d1034141e5cb42137a7a3925d85495f85` |

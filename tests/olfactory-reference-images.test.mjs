@@ -348,6 +348,12 @@ const approvedBatch = [
   ["Quatro Pizzi de Xerjoff",["ALE-0182"],817,1326,"7b9f4651838823804bed69f810a4631c83a7b99c3b0c8563da859aa6c556c146",255],
   ["Queen of Silk de Creed",["ALE-0043","ALE-0459"],768,1326,"b98a2e94b9ccb37a7fae95083e31ab1fd8ee88f20076e7d261bdc1fb645c9c59",255],
   ["Summer Hammer de Lorenzo Pazzaglia",["ALE-0062"],724,1326,"9adadff74930aaea5f97ef902e147986e7dab78339f351a258a54246ffaf4eb9",255],
+  ["Thank U Next de Ariana Grande",["ALE-0397"],1006,1088,"12b2d752413d5cd24492435ea0e812c5e4ba380eb92a371538c58099bd83267c",255],
+  ["The Favourite de Penhaligons",["ALE-0179"],1006,1271,"446c2ff41208cb0794b9a382da43f592d6e65410beaadbc2a41541df1614cacf",255],
+  ["The One Luminuos Night de Dolce & Gabanna",["ALE-0128"],830,1326,"296879d3727b8498986672d5af69002f6f758b9f480bae70f210737dddc72120",255],
+  ["Tobacco Oud de Tom Ford",["ALE-0510"],565,1326,"6501f2d2dd3c40c9051406da4c724fac183a1481915c614334553dd352f0f7e2",255],
+  ["Tobacco Vanille de Tom Ford",["ALE-0470"],697,1326,"ca49899430d53c3db5068b6f9609bfea3ec91d9afb91f5e30507482a99a89524",255],
+  ["Torino21 de Xerjoff",["ALE-0257"],564,1326,"1e5d4fc6f368cdbd2d97e64260dc5e59563b7214f2982d92496f377458778bd9",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -540,6 +546,12 @@ const thumbnailHashes = {
   "/references/thumbnails/xerjoff-quattro-pizzi.webp": "7df83b00d995e27dc9e4d89605d1bfd01c36bf26b3a49f43d78417708b059bc6",
   "/references/thumbnails/creed-queen-of-silk.webp": "28c11781cb0b3178f40c4c501aa4f5ae232d619c3af50921d8f95a8695a8d58d",
   "/references/thumbnails/lorenzo-pazzaglia-summer-hammer.webp": "7bfcd1603325f7af4451317da7a51acf7e683bdd045cbcbd98baa9f8d23749ab",
+  "/references/thumbnails/ariana-grande-thank-u-next.webp": "4eb2121f437997f634e29015c1f1d904932580144523c9aef85622b34391cb58",
+  "/references/thumbnails/penhaligons-the-favourite.webp": "66ca3e38ce5f0eb4b8439bd74d4eb0b36a2710a0c01b2a5edbc80efcccfa9541",
+  "/references/thumbnails/dolce-gabbana-the-one-luminous-night.webp": "2e67e32041f8fd0a20f9a97235fbbf91cc273e28146e0290ed8a3e4ba63857c9",
+  "/references/thumbnails/tom-ford-tobacco-oud.webp": "b4c2bc5c30cb5bfff9449bb2d936b48959abb623bbe87ba5a57d5c384b8e0ecd",
+  "/references/thumbnails/tom-ford-tobacco-vanille.webp": "2db4b626895f7ae94d3de4c99bcfaab191659eed9caeb3601f116a156a8f10af",
+  "/references/thumbnails/xerjoff-torino21.webp": "75d0a2fd119afce42b91c4ffd784634d1034141e5cb42137a7a3925d85495f85",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -879,5 +891,16 @@ test("Perfume flankers and unpublished products stay separate", () => {
     ["ALE-0199","Perfect de Marc Jacobs"],
     ["ALE-0156","Paradoxe Intense de Prada"],
     ["ALE-0156","Paradoxe de Prada"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("Thank U Next, The One and Tobacco reference variants stay separate", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0397","Thank U Next 2.0 de Ariana Grande"],
+    ["ALE-0128","The One de Dolce & Gabanna"],
+    ["ALE-0510","Tobacco Vanille de Tom Ford"],
+    ["ALE-0470","Tobacco Oud de Tom Ford"],
+    ["ALE-0257","Torino22 de Xerjoff"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
