@@ -283,6 +283,14 @@ const approvedBatch = [
   ["Cherry Smoke de Tom Ford",["ALE-0167","ALE-0474"],640,1400,"a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4",255],
   ["Coco Mademoiselle de Chanel",["ALE-0050","ALE-0213"],687,1182,"fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145",255],
   ["Coco Vanille de Mancera",["ALE-0186","ALE-0222"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
+  ["Code Profumo de Armani",["ALE-0008","ALE-0160"],290,931,"22d25c3605493e8d252b9b476dd7732859185e6516f550832fc5181a8306665c",255],
+  ["Delina de Marly",["ALE-0038","ALE-0234"],446,927,"5da83f9cc28882f1381464b493bcf9d7701b96475dff3f3d6f90cd4d63856a80",255],
+  ["Delina Exclusif de Marly",["ALE-0246"],516,1071,"87cdc17c4beb64e50a82dae6c686c3115c6f22e2de3898263df85b4f99caf627",255],
+  ["Devotion de Dolce&Gabbana",["ALE-0196"],384,933,"68821cc59921dc2416357ab09e356a08fbc906c7d294b013396ec12bc5ce78d2",255],
+  ["Donna Born in Roma Green Stravaganza de Valentino",["ALE-0473","ALE-0491"],630,931,"b40d3f2c09c74f364ccea7c3a188f1b6c2bdc8cb584d1044c729a95b505bfb04",255],
+  ["Eau Intense Vetiver de Hermes",["ALE-0513"],506,899,"78dc3eeeac4226a7d280e8af4987116dac0c11785e80c348ee38a3cc5ee35ebd",255],
+  ["Eden Juice Apple de Kayali",["ALE-0140"],474,935,"b5cd5f16c7ac259a837146fcf25669260a4f05119e1803041ef6e8d3c8e1772b",255],
+  ["Explorer de Montblanc",["ALE-0469"],422,890,"aaca61794c7a1a7074b7a82b681ef5f73020b7ef3f98b557a865650b7723b186",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -410,6 +418,14 @@ const thumbnailHashes = {
   "/references/thumbnails/tom-ford-cherry-smoke.webp": "966554515a7d0b698c1a941099e1572ffa38f41dcc0c12e30711d11535dad210",
   "/references/thumbnails/chanel-coco-mademoiselle.webp": "72d33a4ce04b1ba2b778419eb77c62601746c238d64784962e4ca54779212162",
   "/references/thumbnails/mancera-coco-vanille.webp": "f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457",
+  "/references/thumbnails/armani-code-profumo.webp": "7fc70ec0efdd9025fb3586c7d36a2e3b4883a4c5295725f55dcfd03d541a554c",
+  "/references/thumbnails/parfums-de-marly-delina.webp": "5b111f89ee34f44a89d65c25b4c11b1452098862973ba987726ff6b36d11b4b0",
+  "/references/thumbnails/parfums-de-marly-delina-exclusif.webp": "03c6f3228b4826a0e8951d9e42fb6293f9bbe4586cfae8f4367fb786ab397701",
+  "/references/thumbnails/dolce-gabbana-devotion.webp": "4bb6f5e4f0282a8f2ead1c8f527087f3182871e0c771e30b2fe161362454a028",
+  "/references/thumbnails/valentino-born-in-roma-donna-green-stravaganza.webp": "309fcc967cc620f568b68ddfadd457fcb82823c90773b9c653e519b4259b7a16",
+  "/references/thumbnails/hermes-terre-eau-intense-vetiver.webp": "29c15b9f3c3672ff574a17cb58a31fa291e77cfb9d9a8c2353418f2ed80b93d0",
+  "/references/thumbnails/kayali-eden-juicy-apple.webp": "4de2efcf0c3b9df755bfad0cc7433ce6776d12c87a07c17ae1658087ce08c068",
+  "/references/thumbnails/montblanc-explorer.webp": "d65b880374aee3e1e54cd5b1e64cf604785b4870e8096efe1aca83090cadf0b9",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -615,5 +631,23 @@ test("batch keeps Burberry Her editions and Creed refs separate and does not ass
     ["ALE-0191","Carmina de Creed"],
     ["ALE-0050","Coco Mademoiselle Eau de Parfum Intense de Chanel"],
     ["ALE-0213","Coco Mademoiselle Eau de Parfum Intense de Chanel"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Delina and Devotion editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0287","Delina de Marly"],
+    ["ALE-0334","Delina de Marly"],
+    ["ALE-0466","Delina de Marly"],
+    ["ALE-0481","Delina de Marly"],
+    ["ALE-0337","Delina Exclusif de Marly"],
+    ["ALE-0367","Delina Exclusif de Marly"],
+    ["ALE-0467","Devotion de Dolce&Gabbana"],
+    ["ALE-0038","Delina Exclusif de Marly"],
+    ["ALE-0246","Delina de Marly"],
+    ["ALE-0123","Devotion de Dolce&Gabbana"],
+    ["ALE-0196","My Devotion Intense de Dolce & Gabanna"],
+    ["ALE-0513","Terre d’Hermès de Hermès"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
