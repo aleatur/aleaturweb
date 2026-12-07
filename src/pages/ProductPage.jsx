@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
+import { parseNoteGroups } from "../data/olfactory-notes.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { SaveButton } from "../components/SaveButton.jsx";
@@ -17,11 +18,15 @@ export function ProductPage({ id }) {
   if (!product) return <NotFoundPage />;
   const returnUrl = safeReturnUrl(new URLSearchParams(location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
+  const notes = parseNoteGroups(product.notes);
   const attributes = [
     ["Presentación", product.presentation],
     ["Concentración", product.concentration],
+    ["Volumen", product.volume],
+    ["Público", product.audience],
     ["Familia olfativa", product.olfactoryFamily],
-    ["Notas", product.notes],
+    ["Referencia olfativa", product.olfactoryReference],
+    ["Notas", notes ? null : product.notes],
   ].filter(([, value]) => value);
   async function share() {
     const url = `${location.origin}/producto/${product.id}`;
@@ -79,13 +84,21 @@ export function ProductPage({ id }) {
           </div>
           <p className="detail-share-status" role="status">{shareStatus}</p>
 
-          {(product.description || attributes.length > 0) && (
+          {(product.description || attributes.length > 0 || notes) && (
             <div className="detail-information">
               {product.description && <p>{product.description}</p>}
               {attributes.length > 0 && (
                 <dl className="product-attributes">
                   {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                 </dl>
+              )}
+              {notes && (
+                <section className="detail-notes" aria-labelledby="olfactory-notes-title">
+                  <h2 id="olfactory-notes-title">Notas olfativas</h2>
+                  <dl className="product-attributes">
+                    {notes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                  </dl>
+                </section>
               )}
             </div>
           )}

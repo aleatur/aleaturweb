@@ -4,6 +4,9 @@ export const optionalFields = {
   DESCRIPCION: { key: "description", limit: 1200 },
   FAMILIA_OLFATIVA: { key: "olfactoryFamily", limit: 160 },
   NOTAS: { key: "notes", limit: 600 },
+  PUBLICO: { key: "audience", limit: 80 },
+  REFERENCIA_OLFATIVA: { key: "olfactoryReference", limit: 240 },
+  VOLUMEN: { key: "volume", limit: 80 },
 };
 
 export function validateOptionalFields(product) {

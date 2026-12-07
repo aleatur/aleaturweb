@@ -29,6 +29,9 @@
 .product-attributes > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--color-border); font-size: .875rem; overflow-wrap: anywhere; }
 .product-attributes dt { color: var(--color-text-muted); }
 .product-attributes dd { margin: 0; }
+.detail-notes { margin-top: 24px; }
+.detail-notes h2 { font-size: 1rem; line-height: 1.4; }
+.detail-notes .product-attributes { margin-top: 4px; }
 .image-dialog { width: min(850px, calc(100% - 24px)); padding: 12px; }
 .image-dialog > button { display: block; margin-left: auto; margin-bottom: 12px; }
 .image-dialog img { max-height: 72dvh; width: 100%; height: auto; object-fit: contain; }

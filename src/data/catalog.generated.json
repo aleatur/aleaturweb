@@ -2365,7 +2365,12 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0408",
-    "category": "PERFUMES"
+    "category": "PERFUMES",
+    "olfactoryFamily": "Cítrica",
+    "notes": "Salida: Bergamota, jengibre, limón. Corazón: Muguete y notas marinas. Fondo: Pachulí, musgo de roble, ambroxan y almizcle.",
+    "audience": "Unisex",
+    "olfactoryReference": "Symphony, de Louis Vuitton",
+    "volume": "55 ml"
   },
   {
     "id": "ALE-0409",
