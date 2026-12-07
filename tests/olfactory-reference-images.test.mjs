@@ -275,6 +275,14 @@ const approvedBatch = [
   ["Boss Bottled Elixir de Hugo Boss",["ALE-0133"],436,1004,"bf2caba8d00e58ecbeec3f7a68f60ea55b2eefa10e69fd71f67655b6a79897f5",255],
   ["Brompton Immortals Extrait de Parfum Ex Nihilo",["ALE-0253"],448,1108,"d25873ce1a05e966f52f8e5818c026a8eec82a1c766f408a8dc9454d3aa11259",255],
   ["Brown Choco de Khadlaj Perfumes",["ALE-0065"],464,927,"bc6d79f536b8b375077c3a1fde54e325ad3701bb7be6cd602ca06513a426197b",255],
+  ["Burberry Her de Burberry",["ALE-0034","ALE-0327"],532,972,"02510643e4f812457faad6a8d94a4f0fa970028c96ca0909d7d10b7a423bf8aa",255],
+  ["Burberry Her Elixir de Burberry",["ALE-0198","ALE-0260"],592,1052,"c8ffcba00ac05026e4d336f9ed05b7184288125ff1bd4f7e98b1c478f57d7413",255],
+  ["Carmina de Creed",["ALE-0195","ALE-0206"],273,470,"0149075fde90f0670b117bec44380b969cbd15441fcee1fde9388954b3145c79",255],
+  ["Centaurus de Creed",["ALE-0191"],520,930,"1248307a5f38c804903492a53c2bd305f24bbdb54acd12cc6bee3a9654e04158",255],
+  ["Chance Eau Tendre de Chanel",["ALE-0212"],878,1144,"88e467a0338c6140c0bd08f46470c820d7995482c877875e018fc5dd08b8e852",255],
+  ["Cherry Smoke de Tom Ford",["ALE-0167","ALE-0474"],640,1400,"a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4",255],
+  ["Coco Mademoiselle de Chanel",["ALE-0050","ALE-0213"],687,1182,"fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145",255],
+  ["Coco Vanille de Mancera",["ALE-0186","ALE-0222"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -394,6 +402,14 @@ const thumbnailHashes = {
   "/references/thumbnails/hugo-boss-bottled-elixir.webp": "92a0d7a27e912c9541b89f4d5a6f06ba03211e3836aabb5dd4224f232bfebfc0",
   "/references/thumbnails/ex-nihilo-brompton-immortals.webp": "f30e68aebc4f173d6e160062bcbb3868f303f0dd52b92735b17bc4ea614ea582",
   "/references/thumbnails/khadlaj-brown-choco.webp": "33d86e5196d0b3f28b067cdb4a34636ba3f5f1e1de115d75f07f1be92922081c",
+  "/references/thumbnails/burberry-her.webp": "7a3ee3f959f3ed32acdaeac12944cbf78cbd5556ba5416e8319db46c5e6d8fef",
+  "/references/thumbnails/burberry-her-elixir.webp": "090e0b3aa00038737e0d5bc004c1c1ccbff86c07012fad2baabd046ca00085af",
+  "/references/thumbnails/creed-carmina.webp": "67ba4741f3bca91cfc496f5bb1446052800fa50f81ed4a4446314f14a56873b4",
+  "/references/thumbnails/creed-centaurus.webp": "a6c47c94a7ecd813f68f17dc7c199d6478ada56e71723af8b48540d415070812",
+  "/references/thumbnails/chanel-chance-eau-tendre.webp": "71ddc397f9d5e156192ae14cc61cee610731271091af831b1f628562a891e52f",
+  "/references/thumbnails/tom-ford-cherry-smoke.webp": "966554515a7d0b698c1a941099e1572ffa38f41dcc0c12e30711d11535dad210",
+  "/references/thumbnails/chanel-coco-mademoiselle.webp": "72d33a4ce04b1ba2b778419eb77c62601746c238d64784962e4ca54779212162",
+  "/references/thumbnails/mancera-coco-vanille.webp": "f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -584,5 +600,20 @@ test("batch keeps Valentino and Ex Nihilo editions separate and does not assign 
     ["ALE-0245","Born In Rome Extradose Donna de Valentino"],
     ["ALE-0086","Born In Roma Intense Donna de Valentino"],
     ["ALE-0129","Brompton Immortals Extrait de Parfum Ex Nihilo"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Burberry Her editions and Creed refs separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0312","Carmina de Creed"],
+    ["ALE-0298","Coco Mademoiselle de Chanel"],
+    ["ALE-0317","Coco Mademoiselle de Chanel"],
+    ["ALE-0034","Burberry Her Elixir de Burberry"],
+    ["ALE-0198","Burberry Her de Burberry"],
+    ["ALE-0195","Centaurus de Creed"],
+    ["ALE-0191","Carmina de Creed"],
+    ["ALE-0050","Coco Mademoiselle Eau de Parfum Intense de Chanel"],
+    ["ALE-0213","Coco Mademoiselle Eau de Parfum Intense de Chanel"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
