@@ -24,6 +24,7 @@ export function ProductPage({ id }) {
   const returnUrl = safeReturnUrl(new URLSearchParams(location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
   const notes = parseNoteGroups(product.notes);
+  const jumpTarget = notes ? "olfactory-notes-title" : product.description ? "product-description-title" : null;
   const attributes = [
     ["Presentación", product.presentation],
     ["Concentración", product.concentration],
@@ -75,8 +76,9 @@ export function ProductPage({ id }) {
         </button>
 
         <div className="detail-copy">
-          <div className="detail-consultation">
+          <div className={jumpTarget ? "detail-consultation detail-consultation-with-jump" : "detail-consultation"}>
             <p>Consultá precio y disponibilidad.</p>
+            {jumpTarget && <a className="detail-jump" href={`#${jumpTarget}`}>Ver descripción</a>}
             <a className="button button-primary" href={createWhatsAppUrl(product)} target="_blank" rel="noreferrer">
               Consultar por WhatsApp<ArrowUpRight size={20} aria-hidden="true" />
             </a>
@@ -93,7 +95,7 @@ export function ProductPage({ id }) {
             <div className="detail-information">
               {product.description && (
                 <section className="detail-description" aria-labelledby="product-description-title">
-                  <h2 id="product-description-title">DESCRIPCIÓN</h2>
+                  <h2 id="product-description-title" className="detail-jump-target" tabIndex={-1}>DESCRIPCIÓN</h2>
                   {product.description.trim().split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
                 </section>
               )}
@@ -104,7 +106,7 @@ export function ProductPage({ id }) {
               )}
               {notes && (
                 <section className="detail-notes" aria-labelledby="olfactory-notes-title">
-                  <h2 id="olfactory-notes-title">NOTAS OLFATIVAS</h2>
+                  <h2 id="olfactory-notes-title" className="detail-jump-target" tabIndex={-1}>NOTAS OLFATIVAS</h2>
                   <dl className="product-attributes">
                     {notes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{formatNoteList(value)}</dd></div>)}
                   </dl>

@@ -20,7 +20,7 @@ Use the VNT signature with Host Grotesk, the official white logo, and a link to 
 
 ## Catalog architecture
 
-Use VNT's editorial grid, restrained typography, fine rules and image-led hierarchy as the reference for Aleatur. Use charcoal, ivory and champagne, natural vertical scrolling and full-color documentary photographs. On mobile product pages, identify the product before the photograph and keep the main consultation within reach on the initial screen at standard text size. Feature each product once on the home page.
+Use VNT's editorial grid, restrained typography, fine rules and image-led hierarchy as the reference for Aleatur. Use charcoal, ivory and champagne, natural vertical scrolling and full-color documentary photographs. On mobile product pages, identify the product before the photograph and keep the main consultation within reach on the initial screen at standard text size. Show a single “Ver descripción” shortcut on mobile when written descriptions or structured olfactory notes are available; leave desktop and the WhatsApp action unchanged. Feature each product once on the home page.
 
 Keep `/` as a concise editorial landing page and `/catalogo` as the complete discovery surface. The catalog uses search, category and brand filters plus explicit pages of at most 24 products; do not append the full inventory into one long page. Google Sheets remains the master source, `CATEGORIA_WEB` is the only product grouping field, and `PRIORIDAD_WEB` controls landing-page highlights only.
 
