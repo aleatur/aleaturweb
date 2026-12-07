@@ -238,6 +238,14 @@ const approvedBatch = [
   ["Afternoon Swin de Louis Vuitton",["ALE-0070"],290,692,"dd8791f626b4823becedea56d88c5fe35f07264bd3d94711060e89c6befa6914",255],
   ["Allure Homme Sport de Chanel",["ALE-0204"],474,729,"dcfc28478618f7b8b54626a826032da26e8846c25c66a3574a4cdd267a5ee45d",255],
   ["Angel Nova de Mugler",["ALE-0178"],796,1106,"e1ae38d9dcd2adc3827c2d50c78265c5b2c2f0990a4134175f4ff4b869b397e5",255],
+  ["Ani de Nishane",["ALE-0103"],362,578,"c9a87b4c2183b89c8dbaf679293fdaf389fb9dd6515db4aa054b39f948fa843f",255],
+  ["Arabians Tonka de Montale",["ALE-0024"],300,740,"040bcf008e2a17f3a3b154450dc8b21d745b9b19d47d9c7193ce59ae70f4c6b2",255],
+  ["Atomic Rose de Initio",["ALE-0033","ALE-0136"],548,1055,"c656c4917cd40b3111b9d26b3a8087974a520b453bd636a179077d009d4f3f57",255],
+  ["Babycat de Yves Saint Laurent",["ALE-0247"],335,1040,"a8e1dfbfcf70f367f0b7e07e2e96d06a1d9425f2458acfe86fb0b1d1db742339",255],
+  ["Bad Boy de Carolina Herrera",["ALE-0208"],460,940,"54b21343d9d7eb4ed10a0ffb7527cc5ae8d658c07a12866fe6da80ad29376811",255],
+  ["Goddess de Burberry",["ALE-0042","ALE-0122"],460,713,"2052fa3d324d8c256c43cc058c5902609521aa1ffe04e35561fcc191d67d1034",255],
+  ["Good Girl Blush de Carolina Herrera",["ALE-0138"],637,1397,"824ef2457788bdd33cce4d10563c3d0434a2588549dbb9ba75c68f3713bd415a",255],
+  ["Good Girl de Carolina Herrera",["ALE-0188","ALE-0207"],258,570,"a592bfacac5ee033077047aafae05e6c2fe2ea4b23726db06bf558ddb12eb7bd",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -321,6 +329,14 @@ const thumbnailHashes = {
   "/references/thumbnails/afternoon-swim.webp": "4ace3d45530e0103ed2c41cb147422ba9daa487874fb9205ff1927ac76a0e17f",
   "/references/thumbnails/allure-homme-sport.webp": "dcbda6fe400d795f231098c6201187f0db27cdadcd939c39375437be8c213f0b",
   "/references/thumbnails/angel-nova.webp": "19bb2c27d3206f42fe00061a6661b5a8cfd71cb7973e386e1ffc07503b69b111",
+  "/references/thumbnails/ani.webp": "11370ddb6174b18f19cd044bcf4ff2790fc8da09ed5cc3659bb5d5a0fe67f683",
+  "/references/thumbnails/arabians-tonka.webp": "64a4bbe53b8c6478aa795f463ff18d04c65c36029e545bb95290128176c69dc3",
+  "/references/thumbnails/atomic-rose.webp": "56db2368417a12110b9303219be0f9bd8ecfa7cec26cf8883757f5e4572dac27",
+  "/references/thumbnails/babycat.webp": "af97712d0e0ee767cacaae28ca6f5241809f715763a768ae664dee83de2def20",
+  "/references/thumbnails/bad-boy.webp": "0b3e4ccfcc8cff1421008ba3531cef4725fe82fbaca81d0faf12797cd1fc5cfb",
+  "/references/thumbnails/goddess.webp": "747fe9389eecb499d53ce628cefa648a7784427ede59b0da038901d5ee8aaa32",
+  "/references/thumbnails/good-girl-blush.webp": "db6a6826cedb4f55f995643699cd370a76bde9e29502da246acfe1a333de1942",
+  "/references/thumbnails/good-girl.webp": "15229449cc4a16268d0f2cc3627e0a9f3bd3ed4d26f353d7ac6a50f8cd6e9052",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -442,4 +458,18 @@ test("this batch leaves hidden records and crossed Armani variants unmapped", ()
     ["ALE-0423","Acqua di Gio Profumo de Armani"],
   ];
   for (const [id, olfactoryReference] of excluded) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Good Girl editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0478","Atomic Rose de Initio"],
+    ["ALE-0468","Babycat de Yves Saint Laurent"],
+    ["ALE-0533","Babycat de Yves Saint Laurent"],
+    ["ALE-0205","Goddess de Burberry"],
+    ["ALE-0188","Good Girl Blush de Carolina Herrera"],
+    ["ALE-0138","Good Girl de Carolina Herrera"],
+    ["ALE-0042","Goddess Intense de Burberry"],
+    ["ALE-0103","Ani X de Nishane"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

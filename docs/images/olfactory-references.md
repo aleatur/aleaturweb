@@ -145,3 +145,18 @@ Acqua di Giò Parfum corresponde a Confidential Platinum y Mayar Natural Intense
 | `afternoon-swim.webp` | ALE-0070 | 290 × 692 | 88 × 210 · 8264 B | `2be44d66431b6b77612b5da141dccf9af05dea16013bfa8bb4db7b389cd2dd45` | `dd8791f626b4823becedea56d88c5fe35f07264bd3d94711060e89c6befa6914` | `4ace3d45530e0103ed2c41cb147422ba9daa487874fb9205ff1927ac76a0e17f` |
 | `allure-homme-sport.webp` | ALE-0204 | 474 × 729 | 114 × 175 · 5196 B | `613bfac8ef20054eaad11166058fc4ead7a6f469202de17b3a71cccee994b633` | `dcfc28478618f7b8b54626a826032da26e8846c25c66a3574a4cdd267a5ee45d` | `dcbda6fe400d795f231098c6201187f0db27cdadcd939c39375437be8c213f0b` |
 | `angel-nova.webp` | ALE-0178 | 796 × 1106 | 114 × 158 · 6970 B | `be9a07eb0263cdcedddcd81cdc4009ae28a05553d2741e78d5892fb81da1d803` | `e1ae38d9dcd2adc3827c2d50c78265c5b2c2f0990a4134175f4ff4b869b397e5` | `19bb2c27d3206f42fe00061a6661b5a8cfd71cb7973e386e1ffc07503b69b111` |
+
+## Ocho referencias para once fichas del 7 de diciembre
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Good Girl y Good Girl Blush se mantienen separados. Se usan los frascos originales de Goddess y Bad Boy. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ani.webp` | ALE-0103 | 362 × 578 | 114 × 182 · 7356 B | `0b99b9b0e764493de01f6c0d373ce0975477ca2ed8bbac47cbe9372e7c4ff701` | `c9a87b4c2183b89c8dbaf679293fdaf389fb9dd6515db4aa054b39f948fa843f` | `11370ddb6174b18f19cd044bcf4ff2790fc8da09ed5cc3659bb5d5a0fe67f683` |
+| `arabians-tonka.webp` | ALE-0024 | 300 × 740 | 85 × 210 · 8556 B | `072122945323aceb6592a28126a766c8ae91a08cd14be29d7958c6aef0979441` | `040bcf008e2a17f3a3b154450dc8b21d745b9b19d47d9c7193ce59ae70f4c6b2` | `64a4bbe53b8c6478aa795f463ff18d04c65c36029e545bb95290128176c69dc3` |
+| `atomic-rose.webp` | ALE-0033, ALE-0136 | 548 × 1055 | 109 × 210 · 5922 B | `5afec29c2fac4ce28afefe21e5c684f2cc3e5dd18aa0327dc06b0c2cf9038ba0` | `c656c4917cd40b3111b9d26b3a8087974a520b453bd636a179077d009d4f3f57` | `56db2368417a12110b9303219be0f9bd8ecfa7cec26cf8883757f5e4572dac27` |
+| `babycat.webp` | ALE-0247 | 335 × 1040 | 68 × 210 · 5694 B | `d0eda69532695f8a5002a5a1bcc8d34a22f9b5fa0fd49cf848f205cfba272992` | `a8e1dfbfcf70f367f0b7e07e2e96d06a1d9425f2458acfe86fb0b1d1db742339` | `af97712d0e0ee767cacaae28ca6f5241809f715763a768ae664dee83de2def20` |
+| `bad-boy.webp` | ALE-0208 | 460 × 940 | 103 × 210 · 5912 B | `c6c297bcfeffc59a4c82aa613ae2dc13372fef29dbc4b31ee76dd37fec4465f9` | `54b21343d9d7eb4ed10a0ffb7527cc5ae8d658c07a12866fe6da80ad29376811` | `0b3e4ccfcc8cff1421008ba3531cef4725fe82fbaca81d0faf12797cd1fc5cfb` |
+| `goddess.webp` | ALE-0042, ALE-0122 | 460 × 713 | 114 × 177 · 7250 B | `90e7f097f36cb013de21e417c61a1a9f0b234fb254ad5edb90cdb000ec7b9efa` | `2052fa3d324d8c256c43cc058c5902609521aa1ffe04e35561fcc191d67d1034` | `747fe9389eecb499d53ce628cefa648a7784427ede59b0da038901d5ee8aaa32` |
+| `good-girl-blush.webp` | ALE-0138 | 637 × 1397 | 96 × 210 · 5934 B | `46645fb181e0a42097c0555d54380ddb391782326f943d97e70769a211f8dad5` | `824ef2457788bdd33cce4d10563c3d0434a2588549dbb9ba75c68f3713bd415a` | `db6a6826cedb4f55f995643699cd370a76bde9e29502da246acfe1a333de1942` |
+| `good-girl.webp` | ALE-0188, ALE-0207 | 258 × 570 | 95 × 210 · 7346 B | `e3026a8f0613ff0ef5d6742788158aba12bbef3c0bf6ffc81e5001ce33e7fae0` | `a592bfacac5ee033077047aafae05e6c2fe2ea4b23726db06bf558ddb12eb7bd` | `15229449cc4a16268d0f2cc3627e0a9f3bd3ed4d26f353d7ac6a50f8cd6e9052` |
