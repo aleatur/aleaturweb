@@ -246,6 +246,14 @@ const approvedBatch = [
   ["Goddess de Burberry",["ALE-0042","ALE-0122"],460,713,"2052fa3d324d8c256c43cc058c5902609521aa1ffe04e35561fcc191d67d1034",255],
   ["Good Girl Blush de Carolina Herrera",["ALE-0138"],637,1397,"824ef2457788bdd33cce4d10563c3d0434a2588549dbb9ba75c68f3713bd415a",255],
   ["Good Girl de Carolina Herrera",["ALE-0188","ALE-0207"],258,570,"a592bfacac5ee033077047aafae05e6c2fe2ea4b23726db06bf558ddb12eb7bd",255],
+  ["Homme Intense 2011 de Dior",["ALE-0168","ALE-0472"],366,716,"c551ebc9b5c0325d40d70131b3ae8957b124b792be7a6f100fee04386be08af1",255],
+  ["Il Padrino de Sospiro Parfums",["ALE-0409"],428,932,"feb1c946a56b993f82e5aea944dee1931d7a59467e59da0fb31bbc7dc118e58f",255],
+  ["Invictus Acqua de Paco Rabanne",["ALE-0089","ALE-0157"],622,907,"e2da78b92fbec6cc70e1e85bf67f0e011e8d2ae3848571d0e47aed28b0951f81",255],
+  ["Invictus de Paco Rabanne",["ALE-0088","ALE-0250"],760,1136,"ecc3c3e5c8061ab9300f3622ed45c45a42ba51e4df4d888e7f7aa89708b842c3",255],
+  ["Invictus Platinum de Paco Rabanne",["ALE-0060"],730,1022,"4c12a0b0f35692d516b6462a34a8509fbbacb453f287b6ec46e576c40cbf5e9f",255],
+  ["Kirke de Tiziana Terenzi",["ALE-0142"],740,1152,"bbc041898c0d22a0e9e5fc50b9febc29a51618e821fefb5f2968e1e55d6fd727",255],
+  ["La Belle Le Parfum de Jean Paul Gaultier",["ALE-0215"],392,997,"79e8b32278eef5ded1aa0a9e829aac41443b86fedd18f1c6efc11963539715e5",255],
+  ["La Nuit del Homme de Yves Saint Laurent",["ALE-0121"],556,910,"b1ab382562ecc5971f015cc0a37caa3013967bf86c9ee3e1b78322582017038b",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -337,6 +345,14 @@ const thumbnailHashes = {
   "/references/thumbnails/goddess.webp": "747fe9389eecb499d53ce628cefa648a7784427ede59b0da038901d5ee8aaa32",
   "/references/thumbnails/good-girl-blush.webp": "db6a6826cedb4f55f995643699cd370a76bde9e29502da246acfe1a333de1942",
   "/references/thumbnails/good-girl.webp": "15229449cc4a16268d0f2cc3627e0a9f3bd3ed4d26f353d7ac6a50f8cd6e9052",
+  "/references/thumbnails/dior-homme-intense-2011.webp": "1a26ebbf64954c7a9e5a315d698da64f24fcab0046909d5f6e5278f59a4ec867",
+  "/references/thumbnails/sospiro-il-padrino.webp": "753fe2d40ce034378fdf31a2de5be0cb7c5bdfa54ce673a548adae1cc6e4ece2",
+  "/references/thumbnails/rabanne-invictus-acqua.webp": "bf29fb8cc71b414bb00c1b8d8d6f0c370422982b3d9d2c7436f7a178480d1777",
+  "/references/thumbnails/rabanne-invictus.webp": "7f36a7901d75d11e7749857aca9dafe3b06910116ea53ad923c6af4cac2c75ed",
+  "/references/thumbnails/rabanne-invictus-platinum.webp": "ac5da4870e779852293fa24f1dd6231d322319745612ba17930fc36ea4e7bd2f",
+  "/references/thumbnails/tiziana-terenzi-kirke.webp": "ba1beb05f719919d66c52c67b1bddfa79d66bd3417f676c7a4e467e7c9c078cc",
+  "/references/thumbnails/jean-paul-gaultier-la-belle-le-parfum.webp": "6d44930ec7d70f3cd6d0b7e2a60fbd22d43791a757e9d6cdf286e883424ae0b3",
+  "/references/thumbnails/ysl-la-nuit-de-lhomme.webp": "fb13d1a76f69c3447bc200f51b3f717b8a00588c36e0cf5c8ef94791e46d271b",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -471,5 +487,20 @@ test("batch keeps Good Girl editions separate and does not assign hidden IDs", (
     ["ALE-0138","Good Girl de Carolina Herrera"],
     ["ALE-0042","Goddess Intense de Burberry"],
     ["ALE-0103","Ani X de Nishane"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Invictus editions separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0319","Invictus de Paco Rabanne"],
+    ["ALE-0322","Invictus de Paco Rabanne"],
+    ["ALE-0517","Invictus de Paco Rabanne"],
+    ["ALE-0286","Kirke de Tiziana Terenzi"],
+    ["ALE-0088","Invictus Acqua de Paco Rabanne"],
+    ["ALE-0089","Invictus de Paco Rabanne"],
+    ["ALE-0060","Invictus de Paco Rabanne"],
+    ["ALE-0250","Invictus Platinum de Paco Rabanne"],
+    ["ALE-0215","La Belle de Jean Paul Gaultier"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

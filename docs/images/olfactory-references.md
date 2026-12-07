@@ -160,3 +160,18 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Good Girl y 
 | `goddess.webp` | ALE-0042, ALE-0122 | 460 × 713 | 114 × 177 · 7250 B | `90e7f097f36cb013de21e417c61a1a9f0b234fb254ad5edb90cdb000ec7b9efa` | `2052fa3d324d8c256c43cc058c5902609521aa1ffe04e35561fcc191d67d1034` | `747fe9389eecb499d53ce628cefa648a7784427ede59b0da038901d5ee8aaa32` |
 | `good-girl-blush.webp` | ALE-0138 | 637 × 1397 | 96 × 210 · 5934 B | `46645fb181e0a42097c0555d54380ddb391782326f943d97e70769a211f8dad5` | `824ef2457788bdd33cce4d10563c3d0434a2588549dbb9ba75c68f3713bd415a` | `db6a6826cedb4f55f995643699cd370a76bde9e29502da246acfe1a333de1942` |
 | `good-girl.webp` | ALE-0188, ALE-0207 | 258 × 570 | 95 × 210 · 7346 B | `e3026a8f0613ff0ef5d6742788158aba12bbef3c0bf6ffc81e5001ce33e7fae0` | `a592bfacac5ee033077047aafae05e6c2fe2ea4b23726db06bf558ddb12eb7bd` | `15229449cc4a16268d0f2cc3627e0a9f3bd3ed4d26f353d7ac6a50f8cd6e9052` |
+
+## Dior, Sospiro, Rabanne, Tiziana Terenzi, JPG y YSL
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Invictus, Invictus Acqua e Invictus Platinum se mantienen separados. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `dior-homme-intense-2011.webp` | ALE-0168, ALE-0472 | 366 × 716 | 107 × 210 · 7346 B | `368c95e00f6b5b115ca3f4bd431bf8147403bee6fcabf0a3580943a1c3e92087` | `c551ebc9b5c0325d40d70131b3ae8957b124b792be7a6f100fee04386be08af1` | `1a26ebbf64954c7a9e5a315d698da64f24fcab0046909d5f6e5278f59a4ec867` |
+| `sospiro-il-padrino.webp` | ALE-0409 | 428 × 932 | 96 × 210 · 6784 B | `fc232aa36f4316f57336e7efcb4ae3ce0aa6bb3f7e83904c19dd0a65cbbef2dc` | `feb1c946a56b993f82e5aea944dee1931d7a59467e59da0fb31bbc7dc118e58f` | `753fe2d40ce034378fdf31a2de5be0cb7c5bdfa54ce673a548adae1cc6e4ece2` |
+| `rabanne-invictus-acqua.webp` | ALE-0089, ALE-0157 | 622 × 907 | 114 × 166 · 8344 B | `206ce610e3e13d0acd795824c5be5a97e1caf92e1b8bf8f02f4b8de01d468800` | `e2da78b92fbec6cc70e1e85bf67f0e011e8d2ae3848571d0e47aed28b0951f81` | `bf29fb8cc71b414bb00c1b8d8d6f0c370422982b3d9d2c7436f7a178480d1777` |
+| `rabanne-invictus.webp` | ALE-0088, ALE-0250 | 760 × 1136 | 114 × 170 · 6994 B | `fa37ac337ac5f9f80a76c066d062f41b3b033994dbc5f685f43acc0125696a8d` | `ecc3c3e5c8061ab9300f3622ed45c45a42ba51e4df4d888e7f7aa89708b842c3` | `7f36a7901d75d11e7749857aca9dafe3b06910116ea53ad923c6af4cac2c75ed` |
+| `rabanne-invictus-platinum.webp` | ALE-0060 | 730 × 1022 | 114 × 160 · 7792 B | `ac6ae12112c707d2164c7fe40036b18a4ff8272f9a2c4b9b357e4ce6830ba08d` | `4c12a0b0f35692d516b6462a34a8509fbbacb453f287b6ec46e576c40cbf5e9f` | `ac5da4870e779852293fa24f1dd6231d322319745612ba17930fc36ea4e7bd2f` |
+| `tiziana-terenzi-kirke.webp` | ALE-0142 | 740 × 1152 | 114 × 177 · 6466 B | `7023f5eb93382e9e716251865c418e58c4b74c41d78c8ba77fc9de969a2404f6` | `bbc041898c0d22a0e9e5fc50b9febc29a51618e821fefb5f2968e1e55d6fd727` | `ba1beb05f719919d66c52c67b1bddfa79d66bd3417f676c7a4e467e7c9c078cc` |
+| `jean-paul-gaultier-la-belle-le-parfum.webp` | ALE-0215 | 392 × 997 | 83 × 210 · 7628 B | `c76a112457280e92cb12795288c32226f41f456cc037fa66002031f54933537d` | `79e8b32278eef5ded1aa0a9e829aac41443b86fedd18f1c6efc11963539715e5` | `6d44930ec7d70f3cd6d0b7e2a60fbd22d43791a757e9d6cdf286e883424ae0b3` |
+| `ysl-la-nuit-de-lhomme.webp` | ALE-0121 | 556 × 910 | 114 × 187 · 6910 B | `b155433e038e94f10fe0067342476156e03548084c1a17e1f4e0df082f20d242` | `b1ab382562ecc5971f015cc0a37caa3013967bf86c9ee3e1b78322582017038b` | `fb13d1a76f69c3447bc200f51b3f717b8a00588c36e0cf5c8ef94791e46d271b` |
