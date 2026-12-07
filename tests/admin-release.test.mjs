@@ -167,3 +167,12 @@ test("GitHub App signs a bounded JWT and dispatches only the private release ID"
     for (const key of keys) { if (old[key] === undefined) delete process.env[key]; else process.env[key] = old[key]; }
   }
 });
+
+test("visibility jobs are rejected if they include unreviewed fields or other editorial content", () => {
+  const change = { id: product.id, before: product, after: { ...product, publish: false }, reconcilePublish: true };
+  const job = { id: releaseId, baseCommit: "a".repeat(40), products: [change], photos: [], home: null,
+    visibility: [{ id: product.id, master: true, online: true, publish: false }] };
+  assert.equal(validateReleaseJob(job, releaseId), job);
+  assert.throws(() => validateReleaseJob({ ...job, photos: [{ id: product.id }] }, releaseId), /editorial content/);
+  assert.throws(() => validateReleaseJob({ ...job, products: [{ ...change, after: { ...change.after, name: "Extra" } }] }, releaseId), /Unexpected fields/);
+});

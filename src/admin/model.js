@@ -64,7 +64,8 @@ export function photoUrl(fileId) {
   return `/api/admin?action=photo&fileId=${encodeURIComponent(fileId)}`;
 }
 
-export function filterProducts(products, { query = "", status = "all", category = "all" }, liveProducts, draft) {
+export function filterProducts(products, { query = "", status = "all", category = "all" }, liveProducts, draft, masterProducts = products) {
+  const master = new Map(masterProducts.map((product) => [product.id, product.publish]));
   const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
   const live = new Set(liveProducts.map((product) => product.id));
@@ -77,7 +78,7 @@ export function filterProducts(products, { query = "", status = "all", category 
     if (status === "publish" && !product.publish) return false;
     if (status === "hidden" && product.publish) return false;
     if (status === "missing-photo" && (live.has(product.id) || photos.has(product.id))) return false;
-    if (status === "differences" && product.publish === live.has(product.id)) return false;
+    if (status === "differences" && product.publish === live.has(product.id) && (master.get(product.id) ?? product.publish) === live.has(product.id)) return false;
     if (status === "draft" && !changed.has(product.id) && !photos.has(product.id)) return false;
     return true;
   });
@@ -105,4 +106,29 @@ export const releaseLabels = {
 
 export function releaseRunning(release) {
   return !["complete", "live", "published", "succeeded", "completed", "failed", "error", "cancelled"].includes(release.status);
+}
+
+export function visibilityCandidates(master, liveProducts, draft) {
+  const live = new Set(liveProducts.map(({ id }) => id));
+  const staged = new Map(draft.products.map((change) => [change.id, change]));
+  return new Map(master.flatMap((row) => {
+    const change = staged.get(row.id);
+    const publish = change && change.before?.publish !== change.after.publish ? change.after.publish : row.publish;
+    const online = live.has(row.id);
+    return change?.before === null || (publish === online && publish === row.publish) ? [] : [
+      [row.id, { id: row.id, name: row.name, master: row.publish, online, publish }],
+    ];
+  }));
+}
+
+export function visibilityBatches(items) {
+  const batches = [];
+  for (let start = 0; start < items.length; start += 100) batches.push(items.slice(start, start + 100));
+  return batches;
+}
+
+export function sheetsReleaseStatus(release) {
+  if (["deploying", "verifying", "complete"].includes(release.phase)) return "Confirmado";
+  if (release.phase === "syncing") return release.status === "failed" ? "Por verificar; puede haber cambios guardados" : "Actualizando";
+  return "Pendiente";
 }

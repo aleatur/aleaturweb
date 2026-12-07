@@ -295,7 +295,7 @@ function targetFor(workbook, key) {
 }
 
 /** The caller serializes panel writes. Google Sheets has no conditional cell update. */
-export async function writeMasterChanges(changes, { beforeWrite } = {}) {
+export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly = false } = {}) {
   if (beforeWrite !== undefined && typeof beforeWrite !== "function") invalid("La confirmación previa a la escritura es inválida.");
   if (!Array.isArray(changes) || changes.length > 100 || changes.some((change) => !change || typeof change !== "object" || Array.isArray(change)) || new Set(changes.map((change) => change.id)).size !== changes.length) invalid("La tanda de cambios es inválida.");
   if (!changes.length) return { products: await readMaster(), updatedIds: [], changedCells: 0 };
@@ -308,6 +308,10 @@ export async function writeMasterChanges(changes, { beforeWrite } = {}) {
     if (change.before !== null && (!change.before || typeof change.before !== "object")) invalid("Falta la versión anterior del producto.");
     if (!live && change.before !== null) conflict(`El producto ${change.id} ya no existe en el maestro.`);
     const keys = editableKeys.filter((key) => Object.hasOwn(change.after, key) && (change.before === null || normalized(key, change.before[key]) !== normalized(key, change.after[key])));
+    if (visibilityOnly && (!live || (keys.length && !workbook.web.byId.has(change.id)) || keys.some((key) => key !== "publish") ||
+        (live.publish !== change.before?.publish && live.publish !== change.after.publish))) {
+      conflict(`Cambió la visibilidad de ${change.id} en Sheets. Revisá la selección.`);
+    }
     const updates = [];
     for (const key of keys) {
       const next = normalized(key, change.after[key]);
@@ -355,6 +359,12 @@ export async function writeMasterChanges(changes, { beforeWrite } = {}) {
     await googleJson(sheetsBase + resources().spreadsheetId + ":batchUpdate", postBody({ requests }));
   }
   const products = await readMaster();
+  if (visibilityOnly) {
+    const confirmed = new Map(products.map((product) => [product.id, product.publish]));
+    for (const change of changes) if (confirmed.get(change.id) !== change.after.publish) {
+      conflict(`Sheets no confirmó la visibilidad de ${change.id}.`);
+    }
+  }
   for (const plan of planned) {
     const live = products.find((product) => product.id === plan.product.id);
     for (const key of plan.keys) if (normalized(key, live?.[key]) !== normalized(key, plan.product[key])) conflict(`Google guardó un valor inesperado para ${plan.product.id}.`, { id: plan.product.id, field: key });

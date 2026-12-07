@@ -14,7 +14,9 @@ test("administration HTTP routes protect private data and never cache a session"
     for (const action of ["bootstrap", "photos", "access", "history"]) {
       assert.equal((await fetch(base + "?action=" + action)).status, 401);
     }
-    assert.equal((await fetch(base + "?action=draft", { method: "POST" })).status, 401);
+    for (const action of ["draft", "publish-visibility"]) {
+      assert.equal((await fetch(base + "?action=" + action, { method: "POST" })).status, 401);
+    }
     assert.equal((await fetch(base + "?action=job")).status, 403);
     process.env.VERCEL_ENV = "preview";
     assert.equal((await fetch(base + "?action=login")).status, 403);

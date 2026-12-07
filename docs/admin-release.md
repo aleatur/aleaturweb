@@ -52,3 +52,7 @@ If the worker is interrupted before its usual callback, the final workflow step 
 Run `node --test tests/admin-release.test.mjs`. The fixtures cover source identity, atomic batch preparation, native alpha, full derivative validation, actual encoder provenance, bounded GitHub App authentication and dispatch input restrictions. These tests use disposable directories and mocked GitHub requests.
 
 Production activation requires a real authorized Admin login, a private Google connection, a configured callback secret and a repository installation that can push. Verify one approved publication from the panel, its Vercel deployment and its production photos before handing over access.
+
+### Tandas de visibilidad
+
+El panel congela en cada trabajo hasta 100 IDs con la versión del borrador y las visibilidades observadas. El trabajador verifica Sheets y solo escribe `Web.PUBLICAR`; no se incluyen fotos ni cambios de portada en este trabajo. Al confirmar el despliegue se quitan del borrador solo los cambios de visibilidad aplicados. Los cambios en otros campos de esas fichas se conservan y se actualiza su base de visibilidad. Los reintentos conservan el ID del trabajo y no vuelven a escribir celdas ya aplicadas. Si se necesita restaurar contenido, siguen vigentes los requisitos del flujo de restauración general.

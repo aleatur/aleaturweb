@@ -20,3 +20,11 @@ Ante una falla, leé el motivo en el historial. Si la sincronización del maestr
 - **Activación.** Después de configurar las variables, desplegá de nuevo el commit de `main`. Abrí el panel en una ventana privada, ingresá como propietario y verificá que las fichas de Sheets y los originales de Drive carguen. Acordá un cambio concreto antes de probar su publicación en la tienda.
 
 Las vistas previas de Vercel bloquean la API administrativa. Para desarrollo local, usá una base y copias separadas del maestro y ambas carpetas, con los IDs de prueba indicados en la guía de Google. `npm run dev` sirve la interfaz y la API. `npm run test:admin` prueba la identidad, las reglas editoriales, la integración con Google y el proceso de publicación. Definí `ADMIN_TEST_DATABASE_URL` con una base PostgreSQL local de pruebas para incluir las pruebas transaccionales.
+
+### Publicar solo visibilidad
+
+Desde **Catálogo**, una persona administradora puede marcar fichas individuales o seleccionar todas las elegibles del filtro, incluso de otras páginas. La revisión muestra qué fichas se van a publicar u ocultar y separa selecciones grandes en tandas de hasta 100. Confirmá cada tanda: la próxima se habilita cuando la anterior fue verificada en producción. La selección pendiente vive en esa pestaña; si se recarga, las tandas enviadas quedan en **Publicaciones** y podés volver a seleccionar las restantes.
+
+Se usa la visibilidad guardada en el borrador si se editó ese campo; si no, se usa el estado del maestro. No se publican otros campos, fotos ni la configuración de portada. Ocultar una ficha destacada sí la quita de los destacados visibles. Para publicar el contenido editorial completo, usá **Publicar todo el borrador** en **Publicaciones**.
+
+El historial distingue el estado de Sheets del de la web. Si una tanda falla, reintentá la misma desde el historial; no generes otra para recuperarla. Si cambió el maestro o el borrador antes de confirmar, actualizá y revisá la selección. Si una ficha necesita un alta, una foto o preparar otros datos para salir, resolvé eso en el flujo editorial completo.

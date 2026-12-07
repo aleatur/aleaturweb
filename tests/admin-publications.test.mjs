@@ -5,6 +5,8 @@ import postgres from "postgres";
 import { blankDraft, prepareDraft } from "../server/admin/drafts.mjs";
 import { applyProductChanges, DEFAULT_HOME } from "../src/data/admin-content.js";
 import { state, saveDraft, queueRelease, jobPayload, jobUpdate } from "../server/admin/publications.mjs";
+import { visibilityCandidates, visibilityBatches } from "../src/admin/model.js";
+import { visibilityRequest } from "../server/admin/visibility.mjs";
 import { getSql } from "../server/admin/store.mjs";
 
 const row = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", category: "PERFUMES", image: "ALE-0001", publish: true, priority: null };
@@ -57,11 +59,67 @@ test("Postgres serializes draft writers, freezes releases, recovers retries and 
     await jobUpdate(id, { status: "complete", commit });
     assert.deepEqual((await state()).draft, { ...blankDraft(), version: version + 1 });
     assert.equal((await queueRelease(publish)).dispatch, false);
+    const rows = Array.from({ length: 145 }, (_, index) => ({ ...row, id: `ALE-${String(index + 1).padStart(4, "0")}`,
+      image: `ALE-${String(index + 1).padStart(4, "0")}` }));
+    const live = rows.map((product) => ({ ...product, publish: true }));
+    const master = rows.map((product) => ({ ...product, publish: false }));
+    // A prior global publication/restore still behaves as before.
     process.env.ADMIN_BASE_COMMIT = commit;
     const restore = await queueRelease({ actor, action: "restore", id, liveHome: DEFAULT_HOME });
     const inverse = await jobPayload(restore.release.id);
     assert.equal(inverse.restoreCommit, base);
     assert.deepEqual(inverse.products[0], { id: row.id, before: change.after, after: row });
+    await jobUpdate(restore.release.id, { status: "complete", commit: base });
+
+    const pending = { ...blankDraft(), home: { hero: { title: "Borrador" } },
+      photos: [{ id: row.id, fileId: "held-photo" }],
+      products: master.slice(0, 39).map((p, i) => ({ id: p.id, before: p,
+        after: { ...p, ...(i < 5 ? {} : { name: "Conservar nombre" }), ...(i === 0 ? { notes: "Conservar notas" } : {}) },
+        ...(i < 5 ? { reconcilePublish: true } : {}) })) };
+    const draftAfterRestore = (await state()).draft;
+    const saved = await saveDraft(draftAfterRestore.version, pending, actor);
+    const items = [...visibilityCandidates(master, live, saved).values()];
+    const args = { actor, action: "publish-visibility", version: saved.version, liveHome: DEFAULT_HOME, master, catalog: live };
+    const five = visibilityRequest(items.slice(0, 5));
+    const results = await Promise.all([queueRelease({ ...args, visibility: five }), queueRelease({ ...args, visibility: five })]);
+    assert.equal(results.filter((result) => result.dispatch).length, 1);
+    const selectiveId = results[0].release.id;
+    assert.ok(results.every((result) => result.release.id === selectiveId));
+    await assert.rejects(queueRelease({ ...args, visibility: visibilityRequest(items.slice(5, 10)) }), { status: 409 });
+    const job = await jobPayload(selectiveId);
+    assert.deepEqual(job.photos, []);
+    assert.equal(job.home, null);
+    assert.deepEqual(job.products.map((p) => p.id), five.map((p) => p.id));
+    assert.ok(job.products.every((p) => p.after.notes === p.before.notes));
+    await jobUpdate(selectiveId, { status: "syncing" });
+    await jobUpdate(selectiveId, { status: "failed", error: "Google desconectado" });
+    await assert.rejects(saveDraft(saved.version, blankDraft(), actor), { status: 409 });
+    assert.equal((await queueRelease({ actor, id: selectiveId, action: "retry" })).release.id, selectiveId);
+    assert.deepEqual((await jobPayload(selectiveId)).products, job.products);
+    await jobUpdate(selectiveId, { status: "complete", commit });
+    const remainder = (await state()).draft;
+    assert.equal(remainder.version, saved.version + 1);
+    assert.deepEqual(remainder.photos, pending.photos);
+    assert.deepEqual(remainder.home, pending.home);
+    assert.deepEqual(remainder.products.slice(1), pending.products.slice(5));
+    assert.equal(remainder.products[0].after.notes, "Conservar notas");
+    assert.equal(remainder.products[0].reconcilePublish, undefined);
+
+    const batches = visibilityBatches(items);
+    assert.deepEqual(batches.map((batch) => batch.length), [100, 45]);
+    // A fresh plan includes rows still visible, tested against an isolated baseline.
+    let current = live;
+    let nextVersion = remainder.version;
+    for (const batch of batches) {
+      const result = await queueRelease({ ...args, version: nextVersion, catalog: current, visibility: visibilityRequest(batch) });
+      const payload = await jobPayload(result.release.id);
+      current = applyProductChanges(current, payload.products);
+      await jobUpdate(result.release.id, { status: "complete", commit });
+      nextVersion++;
+    }
+    assert.deepEqual(current, []);
+    assert.equal((await state()).draft.version, nextVersion);
+
   } finally {
     await getSql().end();
     await db`DROP SCHEMA ${db(schema)} CASCADE`;

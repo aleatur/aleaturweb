@@ -46,6 +46,20 @@ export function validateReleaseJob(job, expectedId) {
     }
   }
   if (job.restoreCommit) assert.ok(job.restoreFromCommit, "Restore needs the publication being reversed");
+  if (job.visibility != null) {
+    assert.ok(Array.isArray(job.visibility) && job.visibility.length > 0 && job.visibility.length <= 100, "Invalid visibility batch");
+    assert.ok(!job.restoreCommit && !job.home && !job.photos.length, "Unexpected editorial content in visibility batch");
+    const byId = new Map(job.visibility.map((item) => [item.id, item]));
+    assert.equal(byId.size, job.visibility.length, "Duplicate visibility selection");
+    assert.equal(job.products.length, byId.size, "Unexpected number of visibility changes");
+    for (const change of job.products) {
+      const reviewed = byId.get(change.id);
+      assert.ok(reviewed && typeof reviewed.publish === "boolean" && change.reconcilePublish === true, "Unexpected visibility change");
+      assert.equal(change.before?.publish, reviewed.master, "Visibility base differs from selection");
+      assert.deepEqual(change.after, { ...change.before, publish: reviewed.publish }, "Unexpected fields in visibility change");
+      byId.delete(change.id);
+    }
+  }
   return job;
 }
 
@@ -253,7 +267,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
         ...(await git(root, ["ls-files", "--others", "--exclude-standard"])).split("\n"),
       ].filter(Boolean))];
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
-      await writeMasterChanges(job.products, { beforeWrite: () => notify({ status: "syncing" }) });
+      await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
       synced = true;
       await git(root, ["add", "--", ...files]);
       await git(root, ["diff", "--cached", "--check"]);

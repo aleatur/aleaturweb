@@ -272,3 +272,20 @@ test("A preview fails closed until spreadsheet and both folders are isolated", a
   assert.deepEqual(getGoogleResources(), { spreadsheetId: "test_spreadsheet", photosFolderId: "test_photos_folder", pendingFolderId: "test_pending_folder" });
   assert.equal((await readMaster()).length, 2);
 });
+
+test("visibility publication changes only PUBLICAR, verifies the result and can replay after a lost reply", async (t) => {
+  const { book, requests } = installGoogleMock(t);
+  const [before] = await readMaster();
+  const patch = { id: before.id, before, after: { ...before, publish: false } };
+  await assert.rejects(writeMasterChanges([{ ...patch, after: { ...patch.after, name: "Out of scope" } }], { visibilityOnly: true }), { status: 409 });
+  assert.equal(requests.length, 0);
+  await writeMasterChanges([patch], { visibilityOnly: true });
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].updateCells.range.sheetId, 12);
+  assert.equal(requests[0].updateCells.range.startColumnIndex, 3);
+  await writeMasterChanges([patch], { visibilityOnly: true });
+  assert.equal(requests.length, 1);
+  // No-op reconciliation must still catch a directly edited visibility value.
+  await assert.rejects(writeMasterChanges([{ ...patch, after: before }], { visibilityOnly: true }), { status: 409 });
+  assert.equal(book.sheets[0].data[0].rowData[1].values[3].userEnteredValue.stringValue, "NO");
+});

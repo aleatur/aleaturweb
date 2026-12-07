@@ -3,6 +3,7 @@ import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import home from "../src/data/home.generated.json" with { type: "json" };
 import { handleAuth, requireActor, assertAdminHost, assertMutation } from "../server/admin/auth.mjs";
 import { listAccess, setAccess } from "../server/admin/store.mjs";
+import { visibilityRequest } from "../server/admin/visibility.mjs";
 import { prepareDraft, problem } from "../server/admin/drafts.mjs";
 import { state, saveDraft, queueRelease, dispatchFailure, jobPayload, jobUpdate } from "../server/admin/publications.mjs";
 import { readMaster, listPhotos, readPhoto, startUpload, getPhotoMetadata } from "../server/admin/google.mjs";
@@ -11,7 +12,7 @@ import { applyProductChanges } from "../src/data/admin-content.js";
 
 const maxBodyBytes = 2 * 1024 * 1024;
 const readActions = new Set(["bootstrap", "photos", "photo", "access", "history"]);
-const editActions = new Set(["draft", "upload", "publish", "retry", "restore", "access"]);
+const editActions = new Set(["draft", "upload", "publish", "publish-visibility", "retry", "restore", "access"]);
 const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const json = (res, body, status = 200) => {
   res.statusCode = status;
@@ -149,18 +150,22 @@ export default async function admin(req, res) {
     }
     requireAdmin(actor);
     assertProductionTarget();
-    if (action !== "publish") validRelease(data.id);
+    const publishing = action === "publish" || action === "publish-visibility";
+    if (!publishing) validRelease(data.id);
+    if (publishing && (!Number.isSafeInteger(data.version) || data.version < 0)) throw problem(400, "Versión inválida.");
+    const visibility = action === "publish-visibility" ? visibilityRequest(data.items) : undefined;
+    const master = visibility ? await readMaster() : undefined;
     let photos;
     if (action === "publish") {
       const { draft } = await state();
-      if (!Number.isSafeInteger(data.version) || data.version < 0) throw problem(400, "Versión inválida.");
       if (draft.version === data.version) photos = await freezePhotos(draft);
     }
-    const result = await queueRelease({ actor, action, id: action === "publish" ? null : data.id, version: data.version, liveHome: home, photos });
+    const result = await queueRelease({ actor, action, id: publishing ? null : data.id, version: data.version, liveHome: home, photos, visibility, master, catalog });
     if (result.dispatch) {
       try { await dispatchRelease(result.release.id); }
       catch {
         await dispatchFailure(result.release.id);
+        if (visibility) return json(res, { release: { ...result.release, status: "failed" } }, 202);
         throw problem(503, "No se pudo iniciar la publicación en GitHub. El borrador se conservó.");
       }
     }

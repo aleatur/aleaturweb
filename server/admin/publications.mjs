@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+import { freezeVisibility, keepUnpublishedDraft } from "./visibility.mjs";
 import { randomUUID } from "node:crypto";
 import { getSql } from "./store.mjs";
 import { blankDraft, assertNotEmpty, problem } from "./drafts.mjs";
@@ -34,6 +36,7 @@ function summary(row) {
   return { id: row.id, status: row.status, phase: row.phase, commit: row.commit_sha, error: row.error,
     createdAt: row.created_at, updatedAt: row.updated_at, actor: row.actor, version: row.version,
     archivePending: row.archive_pending ?? [], verification: row.verification ?? null,
+    visibilityCount: row.visibility_count ?? row.payload?.visibility?.length ?? null,
     restoredId: row.restored_id ?? row.payload?.restoredId ?? null };
 }
 
@@ -41,7 +44,8 @@ export async function state() {
   const sql = await db();
   const [[d], releases] = await Promise.all([
     sql`SELECT version,body FROM aleatur_editorial_draft WHERE singleton`,
-    sql`SELECT id,version,actor,status,phase,commit_sha,error,created_at,updated_at,archive_pending,verification,payload->>'restoredId' AS restored_id
+    sql`SELECT id,version,actor,status,phase,commit_sha,error,created_at,updated_at,archive_pending,verification,payload->>'restoredId' AS restored_id,
+        jsonb_array_length(payload->'visibility') AS visibility_count
         FROM aleatur_editorial_release ORDER BY created_at DESC LIMIT 40`,
   ]);
   return { draft: { ...d.body, version: d.version }, releases: releases.map(summary) };
@@ -83,7 +87,7 @@ function reverseChanges(changes) {
   }));
 }
 
-export async function queueRelease({ actor, version, id, action, liveHome, photos }) {
+export async function queueRelease({ actor, version, id, action, liveHome, photos, visibility, master, catalog }) {
   const sql = await db();
   return sql.begin(async (tx) => {
     const d = await lockDraft(tx);
@@ -100,16 +104,24 @@ export async function queueRelease({ actor, version, id, action, liveHome, photo
         updated_at=now() WHERE id=${previous.id} RETURNING *`;
       return { release: summary(row), dispatch: true };
     }
-    if (action === "publish") {
+    if (action === "publish" || action === "publish-visibility") {
       const [existing] = await tx`SELECT * FROM aleatur_editorial_release WHERE version=${version}
         AND NOT (payload ? 'restoredId') AND status <> 'failed' ORDER BY created_at DESC LIMIT 1`;
-      if (existing) return { release: summary(existing), dispatch: false };
+      if (existing) {
+        if (!isDeepStrictEqual(existing.payload.visibility ?? null, visibility ?? null)) {
+          throw problem(409, "Otra publicación ya tomó esta versión. Actualizá el panel antes de continuar.");
+        }
+        return { release: summary(existing), dispatch: false };
+      }
       if (d.version !== version) throw problem(409, "Revisá la versión actual del borrador.");
     }
     await checkAvailable(tx);
     const baseCommit = baseRevision();
     let payload = { ...d.body, photos: photos ?? d.body.photos, baseCommit, homeBefore: liveHome };
-    if (action === "restore") {
+    if (action === "publish-visibility") {
+      payload = { ...blankDraft(), visibility, baseCommit, homeBefore: liveHome,
+        products: freezeVisibility(visibility, d.body, master, catalog) };
+    } else if (action === "restore") {
       if (d.body.products.length || d.body.photos.length || d.body.home) throw problem(409, "Resolvé el borrador antes de restaurar.");
       const [latest] = await tx`SELECT id FROM aleatur_editorial_release WHERE status='complete' ORDER BY updated_at DESC LIMIT 1`;
       if (previous.status !== "complete" || latest?.id !== previous.id || previous.commit_sha !== baseCommit) {
@@ -166,7 +178,8 @@ export async function jobUpdate(id, update) {
         String(update.error || "No se pudo completar la publicación.").slice(0,600) : null},updated_at=now()
       WHERE id=${id} RETURNING *`;
     if (row.status === "complete" && d.version === r.version) {
-      await tx`UPDATE aleatur_editorial_draft SET version=version+1,body=${tx.json(blankDraft())},updated_at=now() WHERE singleton`;
+      const remainder = r.payload.visibility ? keepUnpublishedDraft(d.body, r.payload.products) : blankDraft();
+      await tx`UPDATE aleatur_editorial_draft SET version=version+1,body=${tx.json(remainder)},updated_at=now() WHERE singleton`;
     }
     return summary(row);
   });
