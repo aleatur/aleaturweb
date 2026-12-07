@@ -332,6 +332,14 @@ const approvedBatch = [
   ["Oud Wood de Tom Ford",["ALE-0012"],691,1326,"7e89f8785801a70bdbe25aa44f026d222386ca59d300360f0a828699f5038a69",255],
   ["Paragon de Initio",["ALE-0120"],711,1326,"f133b90042323f1a5769c1356c5a6dcd3a00cd997b3ccdd52b41a7f88f5e294d",255],
   ["Pegasus Exclusif de Marly",["ALE-0127"],679,1326,"0151f820abb76fe352f314e2ea8fcaade383191fb12fd6386dac5427817ad219",255],
+  ["Sauvage Eau Forte de Dior",["ALE-0227"],572,1326,"9067752ce9da639baefd99a5d44d9fc932407b030d0ec3ae78a0a3c75ea0023c",255],
+  ["Sauvage Elixir de Dior",["ALE-0226"],737,1326,"e843690b4e688c1a9c16081cfe56b9de6debbc37086794c691870e97c70fe1bb",255],
+  ["Sedley de Parfums de Marly",["ALE-0173"],695,1326,"74bf1d83aa953dfc979ff657a2d92ef4fb0f5c2a00733cdda88babda45361436",255],
+  ["Side Effects de Initio y Baccarat Rouge 540 de Maison",["ALE-0364"],1006,876,"1d6745c2ab8f6748980b1b6f8488f22a3f5f2d813492409a6a9697d07cfadb6b",255],
+  ["Silver Mountain Water de Creed",["ALE-0047"],670,1326,"84ad232bbb5598af7da7e47ea441d6ab039cbc8723bf858e6072154ef349145f",255],
+  ["Stellar Times de Louis Vuitton",["ALE-0430"],552,1326,"1e0613daf05ffd21cf29e3859024b22a79df3cf3cf75a4375fd7d7a51b1f137d",255],
+  ["Stricnina de V Canto",["ALE-0190"],555,1326,"1323a8e52ac5a5602594cb2278db1cf8c0de8aa545ca12dce9df7b13ccc2a266",255],
+  ["Sugar Addict de Borntostandout",["ALE-0407"],669,1326,"d1dfffa4c9cfa61e49ab1b47046439356d7b2a6c1d9ba416fcd64634f4299d96",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -356,7 +364,7 @@ test("Baccarat Eau de Parfum and Extrait never share a thumbnail", () => {
   assert.notEqual(getOlfactoryReferenceImage(edp).image, getOlfactoryReferenceImage(extrait).image);
   assert.equal(getOlfactoryReferenceImage({ ...edp, olfactoryReference: extrait.olfactoryReference }), null);
   assert.equal(getOlfactoryReferenceImage({ ...extrait, olfactoryReference: edp.olfactoryReference }), null);
-  assert.equal(getOlfactoryReferenceImage({ id: "ALE-0364", olfactoryReference: "Side Effects de Initio y Baccarat Rouge 540 de Maison" }), null);
+  assert.notEqual(getOlfactoryReferenceImage({ id: "ALE-0364", olfactoryReference: "Side Effects de Initio y Baccarat Rouge 540 de Maison" })?.thumbnail, getOlfactoryReferenceImage(extrait).thumbnail);
 });
 
 const thumbnailHashes = {
@@ -508,6 +516,14 @@ const thumbnailHashes = {
   "/references/thumbnails/tom-ford-oud-wood.webp": "7bd67e8d9d14260f129e01478b766a99115692816b3fc180e5261a7e6961aa9f",
   "/references/thumbnails/initio-paragon.webp": "81a35d8f198cb724fba0c88bf6e8401dde6dd60ed2639683204052274f6b32e7",
   "/references/thumbnails/parfums-de-marly-pegasus-exclusif.webp": "13b26fced526f5f76cdf460ed99fee8eedbd914c633ff46cc67943cb29b21b01",
+  "/references/thumbnails/dior-sauvage-eau-forte.webp": "78662556af18bd38af1eef8811d92e2e3695a7778eee8788186fc2b3057c34d2",
+  "/references/thumbnails/dior-sauvage-elixir.webp": "b52f8c9773a543aa667e6f1134a1a086656c6e789fc823f7ae90938b7897a86b",
+  "/references/thumbnails/parfums-de-marly-sedley.webp": "02e48820201eb05289a25bf62bf96fb3ce1046bc9b69a58d1f1821c8ff30ea32",
+  "/references/thumbnails/initio-side-effect-baccarat-rouge-540-edp.webp": "358d230847b0d576833819c2301c5aa1521e54bd5218a847a97b8aaf65df9a12",
+  "/references/thumbnails/creed-silver-mountain-water.webp": "0021d81b3f51b1b907f79a33de26117ac2728d759209b4cf7240e286eab22608",
+  "/references/thumbnails/louis-vuitton-stellar-times.webp": "6c568af8eac642cf8a23fdf24123999695c4e8a891cdf57969797aac59e31705",
+  "/references/thumbnails/v-canto-stricnina.webp": "5e973ac89e2839d27137b35e111fec5de5ce616e7422f613feb67b3dca561834",
+  "/references/thumbnails/borntostandout-sugar-addict.webp": "5373f04d39fbfe7055bf79afbee851ef6bcee02ffc5653a637dc63049cdc2a8d",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -816,5 +832,21 @@ test("1 Million editions and explicitly unpublished references stay separate", (
     ["ALE-0418","One Million Lucky de Paco Rabanne"],
     ["ALE-0189","Oud For Greatness de Initio"],
     ["ALE-0127","Pegasus de Marly"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("Sauvage editions and explicitly unpublished references stay separate", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0520","Sedley de Parfums de Marly"],
+    ["ALE-0425","Silver Mountain Water de Creed"],
+    ["ALE-0226","Sauvage Eau Forte de Dior"],
+    ["ALE-0227","Sauvage Elixir de Dior"],
+    ["ALE-0226","Sauvage de Dior"],
+    ["ALE-0227","Sauvage de Dior"],
+    ["ALE-0026","Silver Mountain Water de Creed"],
+    ["ALE-0364","Baccarat Rouge 540 Extrait de Maison Kurkdjian"],
+    ["ALE-0364","Side Effect de Initio"],
+    ["ALE-0364","Side Effect de Initio y Baccarat Rouge 540 Extrait de Parfum de Maison Francis Kurkdjian"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
