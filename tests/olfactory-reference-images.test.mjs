@@ -230,6 +230,14 @@ const approvedBatch = [
   ["Ultra Male de Jean Paul Galtier",["ALE-0004","ALE-0031","ALE-0076"],396,890,"0901a3e54dcc1d68dc2ac85336b76c04d6633470fa3b5cc97e59bc1a71888eab",255],
   ["Virgin Island Water de Creed",["ALE-0134","ALE-0259","ALE-0261"],694,1236,"1c4dd4c0ce7d320f576e4d95e9fd7cff9a916c749597f0f5e96f75f6857a1087",255],
   ["Yum Boujee Marshmallow de Kayali Fragrances",["ALE-0073"],462,909,"cddb41533093a1431dd4e45032f047c3b512592f6c5d9d8683faf9ea5b157f9e",255],
+  ["212 Men de Carolina Herrera",["ALE-0493"],332,871,"b98653bc74ae98e479a49defb2e029d03a822e52b60c03f524d6b194153a99fb",255],
+  ["212 VIP Rose de Carolina Herrera",["ALE-0231"],425,1182,"7b660597877c3312702e498e14d2ac5b230c6e2e56411ad1b658ec0b721334c5",255],
+  ["Acqua di Giò Parfum de Armani",["ALE-0143","ALE-0177"],470,906,"c5877702640e3a03ca897c49f5243c8a3aa32ab09f5a4ca8febbd7484aa3b4f9",255],
+  ["Acqua di Giò Profondo Parfum de Armani",["ALE-0251"],466,894,"95866cb74a4037cfe37adab204b4fb1e2b8c8a3679d30ebbb5233c91a88ba9d5",255],
+  ["Acqua Vitae Forte de Maison Francis Kurkdjian",["ALE-0001"],566,936,"279d4766568c1223caa90ddcad2f52b5f009de56a56aac50cfcc7d840a28d51b",255],
+  ["Afternoon Swin de Louis Vuitton",["ALE-0070"],290,692,"dd8791f626b4823becedea56d88c5fe35f07264bd3d94711060e89c6befa6914",255],
+  ["Allure Homme Sport de Chanel",["ALE-0204"],474,729,"dcfc28478618f7b8b54626a826032da26e8846c25c66a3574a4cdd267a5ee45d",255],
+  ["Angel Nova de Mugler",["ALE-0178"],796,1106,"e1ae38d9dcd2adc3827c2d50c78265c5b2c2f0990a4134175f4ff4b869b397e5",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -305,6 +313,14 @@ const thumbnailHashes = {
   "/references/thumbnails/ultra-male.webp": "5a530449fb0edd62db7f9180227676cfc56fa07be55dbe96b001b4558a0f070e",
   "/references/thumbnails/virgin-island-water.webp": "5c1662d39f4d420c0537c682c0e6095f4726882d799ed731c32ef02262c62d6b",
   "/references/thumbnails/yum-boujee-marshmallow.webp": "46f1e609bca74a2b197b7c4e4c36e487172b27cc3ac86c0ad4d0f40d6dcb322e",
+  "/references/thumbnails/212-men.webp": "cf26805415fd918a83c90e26ca0b68ce29d0293fb90ff942dc95882c89161475",
+  "/references/thumbnails/212-vip-rose.webp": "ce85638b02f1487244c94f6305b4831fa8ebced02bbe9b7e847809d884dae241",
+  "/references/thumbnails/acqua-di-gio-parfum.webp": "b1ce8b6cf9b147cced7f0164d53df514244a5d77b8ca2a62c348ced67b9c7b14",
+  "/references/thumbnails/acqua-di-gio-profondo-parfum.webp": "1a87cc0f4090fcdf002c836913b4be379c93930639e71d699eaa673846818a57",
+  "/references/thumbnails/aqua-vitae-forte.webp": "13aecc9e6e65c0a7b9127da5abb0940a1a75b77f6217ce8a9998b94b10e6ae47",
+  "/references/thumbnails/afternoon-swim.webp": "4ace3d45530e0103ed2c41cb147422ba9daa487874fb9205ff1927ac76a0e17f",
+  "/references/thumbnails/allure-homme-sport.webp": "dcbda6fe400d795f231098c6201187f0db27cdadcd939c39375437be8c213f0b",
+  "/references/thumbnails/angel-nova.webp": "19bb2c27d3206f42fe00061a6661b5a8cfd71cb7973e386e1ffc07503b69b111",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -414,4 +430,16 @@ test("Ultra Male accepts only its reviewed per-product spelling", () => {
   const a = getOlfactoryReferenceImage({ id: "ALE-0004", olfactoryReference: "Ultra Male de Jean Paul Galtier" });
   const b = getOlfactoryReferenceImage({ id: "ALE-0075", olfactoryReference: "Ultra Male Intense de Jean Paul Gaultier" });
   assert.equal(a.thumbnail, b.thumbnail);
+});
+
+
+test("this batch leaves hidden records and crossed Armani variants unmapped", () => {
+  const excluded = [
+    ["ALE-0457","Angel Nova de Mugler"],
+    ["ALE-0143","Acqua di Giò Profondo Parfum de Armani"],
+    ["ALE-0177","Acqua di Giò Profondo Parfum de Armani"],
+    ["ALE-0251","Acqua di Giò Parfum de Armani"],
+    ["ALE-0423","Acqua di Gio Profumo de Armani"],
+  ];
+  for (const [id, olfactoryReference] of excluded) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
