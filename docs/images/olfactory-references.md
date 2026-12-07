@@ -118,3 +118,15 @@ La foto de reemplazo entregada por Aleatur muestra el frasco original, sin “Ex
 - SHA-256 original: `4500ccf73a314826fb197b3c7e445136af9185b50b4a6e50cdc25ae97b2d2f8b`
 - SHA-256 fuente: `425030bf6ff68186d945db38751f08d2774c7d7ec19b861af3359f2e2cc94ec9`
 - SHA-256 miniatura: `256a7db968d978d5a58d7f25d776afcea0c767768c184d7b1c46d11108a52f87`
+
+## Cinco referencias adicionales del 7 de diciembre
+
+Fotos restauradas y cotejadas con los frascos suministrados por Aleatur. Todas las asociaciones están limitadas al texto exacto de referencia y al ID publicado. No se modifica el catálogo ni la visibilidad. Ultra Male Eau de Toilette Intense es el mismo frasco para las dos grafías actuales de la referencia en Sheets; cada ficha se comprueba con su texto exacto. Ramz Silver sigue fuera de la tienda y no tiene asignación.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `the-only-one-intense.webp` | ALE-0166 | 248 × 478 | 109 × 210 · 5098 B | `434df7b2879d670bd7acba7ed568f32db9b1ad7e0169c31ee8deff19db94d497` | `189525a8d59a14f07408bbc6bd4d1924552cac23cd22e45173219cc730a99e10` | `5ab32c7ebed6e5524025ef8c4f77e0eede420d8a6563ab7117998b7b329f1179` |
+| `wedding-silk-santal.webp` | ALE-0193 | 326 × 633 | 108 × 210 · 7158 B | `08d5bfaf4e8576945d139269f54cd57632832eaa7e62b77f34d60858f3b2a2d6` | `5de8200df2f16faef56bb0d496d44e3f141cb2dc5a9816811ce52017c35910ed` | `f18f086ea89780342e363ae0844c8e9cb3b433960c7a15d3e6687d01683645fe` |
+| `ultra-male.webp` | ALE-0004, ALE-0031, ALE-0075, ALE-0076 | 396 × 890 | 93 × 210 · 6046 B | `6e9963cb29a1e587270f8bfdc61a308dc08d617921e05614401affb661dbd954` | `0901a3e54dcc1d68dc2ac85336b76c04d6633470fa3b5cc97e59bc1a71888eab` | `5a530449fb0edd62db7f9180227676cfc56fa07be55dbe96b001b4558a0f070e` |
+| `virgin-island-water.webp` | ALE-0134, ALE-0259, ALE-0261 | 694 × 1236 | 114 × 203 · 7466 B | `5c266169a407c78f0da73c70e77746c588b37b3beba4f0d35d0b3395429bb3e7` | `1c4dd4c0ce7d320f576e4d95e9fd7cff9a916c749597f0f5e96f75f6857a1087` | `5c1662d39f4d420c0537c682c0e6095f4726882d799ed731c32ef02262c62d6b` |
+| `yum-boujee-marshmallow.webp` | ALE-0073 | 462 × 909 | 107 × 210 · 3042 B | `d034c3dfb081f161d549a6c53a97353bd636ac23611318654ade193586ea9487` | `cddb41533093a1431dd4e45032f047c3b512592f6c5d9d8683faf9ea5b157f9e` | `46f1e609bca74a2b197b7c4e4c36e487172b27cc3ac86c0ad4d0f40d6dcb322e` |

@@ -224,6 +224,12 @@ const approvedBatch = [
   ["Terroni de Orto Parisi",["ALE-0171"],496,1078,"ebf557b64555397b4a04732766e901ff130dbe50e294a393d56688b38b73c299",255],
   ["The Most Wanted de Azzaro",["ALE-0125","ALE-0132"],444,830,"b67c54adff802b87a7bba372de5231adff30ce2c035949f6531b664767faaf52",255],
   ["Love Don't Be Shy by Kilian Paris",["ALE-0124","ALE-0255"],553,1092,"425030bf6ff68186d945db38751f08d2774c7d7ec19b861af3359f2e2cc94ec9",255],
+  ["The Only One Intense de Dolce & Gabbana",["ALE-0166"],248,478,"189525a8d59a14f07408bbc6bd4d1924552cac23cd22e45173219cc730a99e10",255],
+  ["The Wedding Silk Santal de Kayali",["ALE-0193"],326,633,"5de8200df2f16faef56bb0d496d44e3f141cb2dc5a9816811ce52017c35910ed",255],
+  ["Ultra Male Intense de Jean Paul Gaultier",["ALE-0075"],396,890,"0901a3e54dcc1d68dc2ac85336b76c04d6633470fa3b5cc97e59bc1a71888eab",255],
+  ["Ultra Male de Jean Paul Galtier",["ALE-0004","ALE-0031","ALE-0076"],396,890,"0901a3e54dcc1d68dc2ac85336b76c04d6633470fa3b5cc97e59bc1a71888eab",255],
+  ["Virgin Island Water de Creed",["ALE-0134","ALE-0259","ALE-0261"],694,1236,"1c4dd4c0ce7d320f576e4d95e9fd7cff9a916c749597f0f5e96f75f6857a1087",255],
+  ["Yum Boujee Marshmallow de Kayali Fragrances",["ALE-0073"],462,909,"cddb41533093a1431dd4e45032f047c3b512592f6c5d9d8683faf9ea5b157f9e",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -294,6 +300,11 @@ const thumbnailHashes = {
   "/references/thumbnails/terroni.webp": "22dd8d9ffcf1a78f61a9d8f67386ae512741ad7b9cd347a9f226c692f68828ad",
   "/references/thumbnails/the-most-wanted.webp": "2b0bdb6c3b771d939c45fba8b983d006887dfb2cfc41ff0a98cf1f251cdad178",
   "/references/thumbnails/love-dont-be-shy.webp": "256a7db968d978d5a58d7f25d776afcea0c767768c184d7b1c46d11108a52f87",
+  "/references/thumbnails/the-only-one-intense.webp": "5ab32c7ebed6e5524025ef8c4f77e0eede420d8a6563ab7117998b7b329f1179",
+  "/references/thumbnails/wedding-silk-santal.webp": "f18f086ea89780342e363ae0844c8e9cb3b433960c7a15d3e6687d01683645fe",
+  "/references/thumbnails/ultra-male.webp": "5a530449fb0edd62db7f9180227676cfc56fa07be55dbe96b001b4558a0f070e",
+  "/references/thumbnails/virgin-island-water.webp": "5c1662d39f4d420c0537c682c0e6095f4726882d799ed731c32ef02262c62d6b",
+  "/references/thumbnails/yum-boujee-marshmallow.webp": "46f1e609bca74a2b197b7c4e4c36e487172b27cc3ac86c0ad4d0f40d6dcb322e",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -394,4 +405,13 @@ test("reviewed references stay off hidden records and unmatched Kilian variants"
     ["ALE-0255","Love Don't Be Shy Extreme by Kilian Paris"],
   ];
   for (const [id, olfactoryReference] of excluded) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("Ultra Male accepts only its reviewed per-product spelling", () => {
+  for (const [id, olfactoryReference] of [["ALE-0440","Ultra Male de Jean Paul Galtier"]]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+  assert.equal(getOlfactoryReferenceImage({ id: "ALE-0004", olfactoryReference: "Ultra Male Intense de Jean Paul Gaultier" }), null);
+  const a = getOlfactoryReferenceImage({ id: "ALE-0004", olfactoryReference: "Ultra Male de Jean Paul Galtier" });
+  const b = getOlfactoryReferenceImage({ id: "ALE-0075", olfactoryReference: "Ultra Male Intense de Jean Paul Gaultier" });
+  assert.equal(a.thumbnail, b.thumbnail);
 });
