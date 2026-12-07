@@ -299,3 +299,18 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. La foto de D
 | `louis-vuitton-mille-feux.webp` | ALE-0220 | 381 × 906 | 88 × 210 · 7402 B | `a857a1f0c643a1fa44393731b0f56504163403fdf44ac5ef79498be1df6d1ddb` | `a65a65b51fa8c07fc1ef08b5e28f495ae1dc7aab7413762fcc294c7acea83d27` | `5ef22e4f1e8af8285a248adeab4cce1fde8ece199c1c7a659c1316fee23ab420` |
 | `rabanne-million-gold-for-her.webp` | ALE-0055 | 538 × 902 | 114 × 191 · 9218 B | `6bf7d0becacb71a40b95a35ac8b95fb3913960d30b71a080d57a19f7901f4b4c` | `9ca39ec669f792d6a5f7708e9b56aab0a91f18a2dbf0ff701b529fb489a7e6d3` | `3ec63983c22708fa26fdf6c67b9598f49e830e371dfebe315f79e2923e25d81a` |
 | `dior-miss-dior-rose-n-roses.webp` | ALE-0084 | 336 × 762 | 93 × 210 · 8084 B | `568e932b46202d21e277093445183b34825b618accc4f309f12ee5ca351070f0` | `a1f2393dcf7f2d1b6b935b2858af7015e0889e599d42bdd2d0536526e0c8340f` | `b51a9efe9557e37f773ceaf179716ba69cf9e276b0624385f65f68b229c5c915` |
+
+## Ocho referencias, de More Than Words a One & Only
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Ombre Nomade queda en Al Qiam Gold y Bayaan. Ombré Leather y My Devotion Intense no se mezclan con variantes distintas. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `xerjoff-more-than-words.webp` | ALE-0172 | 422 × 922 | 96 × 210 · 7784 B | `87904774d71f1b9f7a0f4cb5a277f12e36e30724dd43f2cebc1e54ff590da9a2` | `3e05871ba7c411b5f96f0ca11cf2cb991f04ca4774211c2734001178717dbb5d` | `8903ec8f97b05288d9acccf508afe2a68a87d4ef590ef42181690363ddd94781` |
+| `dolce-gabbana-my-devotion-intense.webp` | ALE-0123 | 332 × 821 | 85 × 210 · 4650 B | `ad50c5aca5b03eea584170ba530b301b70be87455913a6323e0f87ed4362353b` | `501939a325d36ca7ebf169cde29051ea49d4125ba58b335965694a7c4382a33f` | `407bde6f1b36d3f165cfd1142b06c1acf1a3b57498d4b4f58ae49022a78a0402` |
+| `tom-ford-neroli-portofino.webp` | ALE-0224 | 564 × 1067 | 111 × 210 · 9716 B | `9b1ba2019603c84d98f0c4445ac1a87120c7cf763d389b5da20052d6c4a6a74a` | `d8a35d8f8d6e6599275a30cf3b07e9222e99a9c75f098f8ce800e593d873f96b` | `8323c4f695733bd75ad493f77e4236b302ebbbdba6c9b4ddf310409e850b73ad` |
+| `tom-ford-noir-extreme.webp` | ALE-0068 | 526 × 938 | 114 × 203 · 8194 B | `5bc83a82534252b87b987db3864f220a879ced8b116a198fab0804232ffa8e62` | `7ffef6ff2121aebd4ee010433db60aef152d5a0852aff5ca28ab11fdb7a8e51d` | `2a1e1783097d4c8da5dc3aece91119d22cdf0d7a1d7ac1f7943e18fe3bb1f724` |
+| `fragrance-one-office-for-men.webp` | ALE-0147 | 526 × 836 | 114 × 181 · 3766 B | `4d940003c8630e82d223ae578c51a719b2c7dffd5aab85ee950cd453440f5dd8` | `c07cc9e4932c7fba940f43ae720f95440bf36905595a4a107fba4365023b9309` | `f42eabc53feb97fa36bfbce24092bdb2c8831253a3e9d18e5c19810818301ed5` |
+| `tom-ford-ombre-leather.webp` | ALE-0194, ALE-0223 | 580 × 1069 | 114 × 210 · 4208 B | `77a16875fa43f54e65fbd48893ea802f9dcb50c82a6fd75295a703e02a42fd63` | `597574d957940c84041da0a1ee003a768f9f7926beb112b8b5dfd623cf8cca79` | `7ce91d723ea0ff5a766ec125902a1835057cf6312ed118a16dc30c6fa657894c` |
+| `louis-vuitton-ombre-nomade.webp` | ALE-0400, ALE-0141 | 450 × 1077 | 88 × 210 · 6472 B | `097462d7debe1fd50f127f75c2872c125b7a0a2a2d69b11335e6e079d2dca7b6` | `2f09de4101a76751c2f0b2ce268a890f8484a136d24815e1c5e93945ac4cbea4` | `205f7b45ef7910659cf3365a6ea0a03311364e9ddbb67f3544e433430961c6ad` |
+| `gissah-one-and-only.webp` | ALE-0064 | 266 × 906 | 62 × 210 · 4746 B | `23fdce0bfaa65ea0ef914555553a0e670efaa636f70f5e63168fd1e8114a1565` | `17198bad9f09782875cccead471f23ca3a554ecbf6622624e3c13ccdb71b3c95` | `9047c2cfdd45dc2acfc5007ade105216f3a865a48131e77a26c61bc739474e24` |

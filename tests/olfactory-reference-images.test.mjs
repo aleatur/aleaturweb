@@ -316,6 +316,14 @@ const approvedBatch = [
   ["Mille Feux de Louis Vuitton",["ALE-0220"],381,906,"a65a65b51fa8c07fc1ef08b5e28f495ae1dc7aab7413762fcc294c7acea83d27",255],
   ["Million Gold For Her de Rabanne",["ALE-0055"],538,902,"9ca39ec669f792d6a5f7708e9b56aab0a91f18a2dbf0ff701b529fb489a7e6d3",255],
   ["Miss Dior Rose N'Roses de Dior",["ALE-0084"],336,762,"a1f2393dcf7f2d1b6b935b2858af7015e0889e599d42bdd2d0536526e0c8340f",255],
+  ["More Than Words de Xerjoff",["ALE-0172"],422,922,"3e05871ba7c411b5f96f0ca11cf2cb991f04ca4774211c2734001178717dbb5d",255],
+  ["My Devotion Intense de Dolce & Gabanna",["ALE-0123"],332,821,"501939a325d36ca7ebf169cde29051ea49d4125ba58b335965694a7c4382a33f",255],
+  ["Neroli Portofino de Tom Ford",["ALE-0224"],564,1067,"d8a35d8f8d6e6599275a30cf3b07e9222e99a9c75f098f8ce800e593d873f96b",255],
+  ["Noir Extreme de Tom Ford",["ALE-0068"],526,938,"7ffef6ff2121aebd4ee010433db60aef152d5a0852aff5ca28ab11fdb7a8e51d",255],
+  ["Office For Men de Fragance One",["ALE-0147"],526,836,"c07cc9e4932c7fba940f43ae720f95440bf36905595a4a107fba4365023b9309",255],
+  ["Ombre Leather de Tom Ford",["ALE-0194","ALE-0223"],580,1069,"597574d957940c84041da0a1ee003a768f9f7926beb112b8b5dfd623cf8cca79",255],
+  ["Ombre Nomade de Louis Vuitton",["ALE-0400","ALE-0141"],450,1077,"2f09de4101a76751c2f0b2ce268a890f8484a136d24815e1c5e93945ac4cbea4",255],
+  ["One & Only de Gissah",["ALE-0064"],266,906,"17198bad9f09782875cccead471f23ca3a554ecbf6622624e3c13ccdb71b3c95",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -476,6 +484,14 @@ const thumbnailHashes = {
   "/references/thumbnails/louis-vuitton-mille-feux.webp": "5ef22e4f1e8af8285a248adeab4cce1fde8ece199c1c7a659c1316fee23ab420",
   "/references/thumbnails/rabanne-million-gold-for-her.webp": "3ec63983c22708fa26fdf6c67b9598f49e830e371dfebe315f79e2923e25d81a",
   "/references/thumbnails/dior-miss-dior-rose-n-roses.webp": "b51a9efe9557e37f773ceaf179716ba69cf9e276b0624385f65f68b229c5c915",
+  "/references/thumbnails/xerjoff-more-than-words.webp": "8903ec8f97b05288d9acccf508afe2a68a87d4ef590ef42181690363ddd94781",
+  "/references/thumbnails/dolce-gabbana-my-devotion-intense.webp": "407bde6f1b36d3f165cfd1142b06c1acf1a3b57498d4b4f58ae49022a78a0402",
+  "/references/thumbnails/tom-ford-neroli-portofino.webp": "8323c4f695733bd75ad493f77e4236b302ebbbdba6c9b4ddf310409e850b73ad",
+  "/references/thumbnails/tom-ford-noir-extreme.webp": "2a1e1783097d4c8da5dc3aece91119d22cdf0d7a1d7ac1f7943e18fe3bb1f724",
+  "/references/thumbnails/fragrance-one-office-for-men.webp": "f42eabc53feb97fa36bfbce24092bdb2c8831253a3e9d18e5c19810818301ed5",
+  "/references/thumbnails/tom-ford-ombre-leather.webp": "7ce91d723ea0ff5a766ec125902a1835057cf6312ed118a16dc30c6fa657894c",
+  "/references/thumbnails/louis-vuitton-ombre-nomade.webp": "205f7b45ef7910659cf3365a6ea0a03311364e9ddbb67f3544e433430961c6ad",
+  "/references/thumbnails/gissah-one-and-only.webp": "9047c2cfdd45dc2acfc5007ade105216f3a865a48131e77a26c61bc739474e24",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -751,5 +767,20 @@ test("batch keeps Dior Homme Parfum and Intense 2011 separate and does not assig
     ["ALE-0472","Dior Homme Parfum de Dior"],
     ["ALE-0244","Hacivat X de Nishane"],
     ["ALE-0055","Million Gold For Her Intense de Rabanne"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Devotion and both Ombre references separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0291","Ombre Leather de Tom Ford"],
+    ["ALE-0323","Ombre Leather de Tom Ford"],
+    ["ALE-0458","Ombre Leather de Tom Ford"],
+    ["ALE-0484","Ombre Nomade de Louis Vuitton"],
+    ["ALE-0123","Devotion de Dolce&Gabbana"],
+    ["ALE-0196","My Devotion Intense de Dolce & Gabanna"],
+    ["ALE-0194","Ombre Nomade de Louis Vuitton"],
+    ["ALE-0141","Ombre Leather de Tom Ford"],
+    ["ALE-0068","Noir Extreme Parfum de Tom Ford"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
