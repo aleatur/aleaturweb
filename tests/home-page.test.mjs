@@ -52,10 +52,12 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
       assert.match(html, /https:\/\/wa\.me\//);
       if (published) {
         assert.match(html, /id="hero-title"/);
+        assert.match(html, /<small>Aleatur<\/small><span class="product-display-name">Perfume 1<\/span>/);
         const { featuredProducts } = await server.ssrLoadModule("/src/data/products.js");
         const cardIds = [...html.matchAll(/class="product-card" id="producto-(ALE-\d{4})"/g)].map((match) => match[1]);
         assert.deepEqual(cardIds, featuredProducts.slice(1, 6).map((product) => product.id));
         if (cardIds.length) {
+          assert.match(html, /<h3 class="product-display-name"><a[^>]+>Perfume 2<\/a><\/h3>/);
           assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="featured-title"'));
           assert.ok(!cardIds.includes(featuredProducts[0].id));
         } else {

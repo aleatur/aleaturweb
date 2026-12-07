@@ -52,7 +52,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
             </a>
             <figcaption>
               <a href={`/producto/${featuredProduct.id}`}>
-                <span><small>{featuredProduct.brand}</small>{featuredProduct.name}</span>
+                <span><small>{featuredProduct.brand}</small><span className="product-display-name">{featuredProduct.name}</span></span>
                 <ArrowUpRight size={22} aria-hidden="true" />
               </a>
             </figcaption>

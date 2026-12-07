@@ -116,7 +116,7 @@ export function CatalogPage() {
             <button type="button" disabled={result.page === result.pages} onClick={() => update({ page: result.page + 1 }, true)}>Siguiente</button>
           </nav>
         </> : <div className="empty-state"><h2>Probemos otra búsqueda.</h2><p>Revisá el nombre o quitá un filtro. También podés buscar por marca o por código.</p>
-          {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => <button type="button" key={product.id} onClick={() => update({ query: product.name, order: "relevancia" })}>{product.name} · {product.brand}</button>)}</div></div>}
+          {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => <button type="button" key={product.id} onClick={() => update({ query: product.name, order: "relevancia" })}><span><span className="product-display-name">{product.name}</span> · {product.brand}</span></button>)}</div></div>}
           <div className="empty-actions">{filters.brand && <button className="button button-outline" type="button" onClick={() => update({ brand: "" })}>Quitar marca</button>}<button className="button button-primary" type="button" onClick={() => update(defaultFilters)}>Ver todo el catálogo</button></div></div>}
       </div>
     </section>

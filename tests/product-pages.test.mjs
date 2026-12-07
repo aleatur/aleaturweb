@@ -12,6 +12,7 @@ test("every published product has a shareable static page and sitemap entry", as
     assert.ok(html.includes(`<link rel="canonical" href="https://aleatur.vercel.app/producto/${product.id}"`));
     assert.ok(html.includes(`<meta property="og:image" content="https://aleatur.vercel.app/products/${product.id}.webp"`));
     assert.ok(html.includes('<script type="module"'));
+    assert.match(html, /<noscript><h1><span class="product-display-name">[^<]+<\/span> · /);
     assert.ok(sitemap.includes(`/producto/${product.id}</loc>`));
     assert.ok(!html.includes('content="noindex'));
   }
@@ -57,4 +58,15 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("404.html"), /name="robots" content="noindex, follow"/);
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/aleatur.vercel.app\/sitemap.xml/);
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/www\.aleaturperfumes\.com\.ar\/sitemap-info.xml/);
+});
+
+test("uppercase is a display style and the source casing is preserved", async () => {
+  const example = products.find((product) => product.name !== product.name.toLocaleUpperCase("es-AR") && /^[A-Za-z0-9 ()]+$/.test(product.name));
+  assert.ok(example);
+  const html = await read(`producto/${example.id}.html`);
+  assert.ok(html.includes(`<span class="product-display-name">${example.name}</span>`));
+  assert.ok(html.includes(`<title>${example.name} · `));
+  const sheets = [...html.matchAll(/href="(\/assets\/[^"]+\.css)"/g)].map((match) => match[1]);
+  const styles = (await Promise.all(sheets.map((file) => read(file.slice(1))))).join("\n");
+  assert.match(styles, /\.product-display-name\s*\{\s*text-transform:\s*uppercase\s*;?\s*\}/);
 });

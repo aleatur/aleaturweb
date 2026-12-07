@@ -104,6 +104,7 @@ h1, h2, h3 { font-weight: 500; }
 .category-card:hover strong { text-decoration: underline; text-underline-offset: 5px; }
 .product-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 12px; }
 .product-card { display: flex; min-width: 0; flex-direction: column; }
+.product-display-name { text-transform: uppercase; }
 .product-image { display: block; position: relative; height: 252px; background: var(--color-image); }
 .product-image picture, .product-image img { width: 100%; height: 100%; object-fit: contain; }
 .product-meta { flex: 1; padding-top: 12px; }

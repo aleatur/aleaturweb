@@ -33,7 +33,7 @@ export function SelectionPage() {
                 return (
                   <li className="selection-item" id={`producto-${product.id}`} data-selection-item key={product.id}>
                     <a className="selection-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
-                    <div className="selection-item-copy"><p>{product.brand}</p><h2><a href={href}>{product.name}</a></h2></div>
+                    <div className="selection-item-copy"><p>{product.brand}</p><h2 className="product-display-name"><a href={href}>{product.name}</a></h2></div>
                     <button className="selection-remove" type="button" data-selection-remove aria-label={`Quitar ${product.name} de mi selección`} onClick={(event) => toggle(product.id, product.name, event.currentTarget)}><X size={20} aria-hidden="true" /></button>
                   </li>
                 );

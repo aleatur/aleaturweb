@@ -46,7 +46,7 @@ export function SelectionProvider({ children }) {
       ?? row?.previousElementSibling?.querySelector("[data-selection-remove]")
       ?? trigger;
     save(removing ? currentIds.current.filter((item) => item !== id) : [...currentIds.current, id]);
-    setNotice({ text: removing ? `${name} se quitó de tu selección.` : `${name} se guardó en tu selección.`, undoId: removing ? id : null });
+    setNotice({ name, text: removing ? "se quitó de tu selección." : "se guardó en tu selección.", undoId: removing ? id : null });
     if (removing && location.pathname === "/seleccion") requestAnimationFrame(() => undoButton.current?.focus());
   };
   const notifyNavigationBlocked = (trigger) => {
@@ -59,7 +59,7 @@ export function SelectionProvider({ children }) {
     <SelectionContext.Provider value={{ ids, toggle, persistent, notifyNavigationBlocked }}>
       {children}
       {notice && <div className="selection-notice">
-        <p role="status">{notice.text}{!persistent && !notice.consultation && " El navegador no permite guardarlo para otra visita."}</p>
+        <p role="status">{notice.name && <><span className="product-display-name">{notice.name}</span>{" "}</>}{notice.text}{!persistent && !notice.consultation && " El navegador no permite guardarlo para otra visita."}</p>
         {consultationLinks.map((link, index) => <a className="button button-primary" href={link.url} target="_blank" rel="noreferrer" key={link.url}>{consultationLinks.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}</a>)}
         {notice.undoId && <button ref={undoButton} type="button" onClick={() => {
           const recoveredId = notice.undoId;

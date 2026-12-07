@@ -16,7 +16,7 @@ const catalogHash = await contentHash("../src/data/catalog.generated.json");
 const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-async function page(file, { route, title, description, origin: pageOrigin = origin, image, noindex = false }, content) {
+async function page(file, { route, title, description, origin: pageOrigin = origin, image, noindex = false, productName }, content) {
   const canonical = `${pageOrigin}${route}`;
   const tags = [
     ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
@@ -35,12 +35,15 @@ async function page(file, { route, title, description, origin: pageOrigin = orig
   const fallback = route === "/admin"
     ? '<p>Activá JavaScript para ingresar al panel.</p><a href="https://www.aleaturperfumes.com.ar/">Volver a la tienda</a>'
     : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}`;
+  const visibleHeading = productName && title.startsWith(productName)
+    ? `<span class="product-display-name">${escape(productName)}</span>${escape(title.slice(productName.length))}`
+    : escape(title);
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
     .replace('<div id="root"></div>', content
       ? `<div id="root"><main id="contenido" tabindex="-1">${content}</main></div>`
-      : `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p>${fallback}</noscript>`);
+      : `<div id="root"></div><noscript><h1>${visibleHeading}</h1><p>${escape(description)}</p>${fallback}</noscript>`);
   await writeFile(path.join(output, file), html, "utf8");
 }
 
@@ -51,7 +54,7 @@ await page("catalogo.html", pageMetadata("/catalogo"));
 await page("seleccion.html", pageMetadata("/seleccion"));
 await page("404.html", pageMetadata("/404"));
 for (const product of products) {
-  await page(`producto/${product.id}.html`, pageMetadata(`/producto/${product.id}`, product));
+  await page(`producto/${product.id}.html`, { ...pageMetadata(`/producto/${product.id}`, product), productName: product.name });
 }
 const publicPages = await createServer({
   configFile: false,

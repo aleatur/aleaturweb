@@ -13,7 +13,7 @@ export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "
       </a>}
       <div className="product-meta">
         <p>{product.brand}</p>
-        <h3>{preview ? <span className="product-title-preview">{product.name}</span> : <a href={href} onClick={() => rememberCatalog(product.id)}>{product.name}</a>}</h3>
+        <h3 className="product-display-name">{preview ? <span className="product-title-preview">{product.name}</span> : <a href={href} onClick={() => rememberCatalog(product.id)}>{product.name}</a>}</h3>
       </div>
       {preview ? <div className="product-card-actions" aria-hidden="true">
         <span className="product-action"><WhatsappLogo size={18} /> Consultar</span>
