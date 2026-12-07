@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
+import { getOlfactoryReferenceImage } from "../data/olfactory-reference-images.js";
 import { parseNoteGroups } from "../data/olfactory-notes.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
 import { ProductImage } from "../components/ProductImage.jsx";
@@ -25,13 +26,14 @@ export function ProductPage({ id }) {
   const category = categories.find((item) => item.code === product.category);
   const notes = parseNoteGroups(product.notes);
   const jumpTarget = notes ? "olfactory-notes-title" : product.description ? "product-description-title" : null;
+  const referenceImage = getOlfactoryReferenceImage(product);
   const attributes = [
     ["Presentación", product.presentation],
     ["Concentración", product.concentration],
     ["Volumen", product.volume],
     ["Público", product.audience],
     ["Familia olfativa", product.olfactoryFamily],
-    ["Referencia olfativa", product.olfactoryReference],
+    ["Referencia olfativa", referenceImage ? null : product.olfactoryReference],
     ["Notas", notes ? null : product.notes],
   ].filter(([, value]) => value);
   async function share() {
@@ -91,7 +93,7 @@ export function ProductPage({ id }) {
           </div>
           <p className="detail-share-status" role="status">{shareStatus}</p>
 
-          {(product.description || attributes.length > 0 || notes) && (
+          {(product.description || attributes.length > 0 || referenceImage || notes) && (
             <div className="detail-information">
               {product.description && (
                 <section className="detail-description" aria-labelledby="product-description-title">
@@ -103,6 +105,19 @@ export function ProductPage({ id }) {
                 <dl className="product-attributes">
                   {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                 </dl>
+              )}
+              {referenceImage && (
+                <section className="detail-reference" aria-labelledby="product-reference-title">
+                  <div className="detail-reference-image">
+                    <img src={referenceImage.image} alt="" width={referenceImage.width} height={referenceImage.height} loading="lazy" decoding="async" />
+                  </div>
+                  <div>
+                    <h2 id="product-reference-title">REFERENCIA OLFATIVA</h2>
+                    <p className="detail-reference-name">{referenceImage.name}</p>
+                    <p className="detail-reference-brand">{referenceImage.brand}</p>
+                    <p className="detail-reference-caption">Frasco de referencia</p>
+                  </div>
+                </section>
               )}
               {notes && (
                 <section className="detail-notes" aria-labelledby="olfactory-notes-title">
