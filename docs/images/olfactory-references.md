@@ -314,3 +314,18 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Ombre Nomade
 | `tom-ford-ombre-leather.webp` | ALE-0194, ALE-0223 | 580 × 1069 | 114 × 210 · 4208 B | `77a16875fa43f54e65fbd48893ea802f9dcb50c82a6fd75295a703e02a42fd63` | `597574d957940c84041da0a1ee003a768f9f7926beb112b8b5dfd623cf8cca79` | `7ce91d723ea0ff5a766ec125902a1835057cf6312ed118a16dc30c6fa657894c` |
 | `louis-vuitton-ombre-nomade.webp` | ALE-0400, ALE-0141 | 450 × 1077 | 88 × 210 · 6472 B | `097462d7debe1fd50f127f75c2872c125b7a0a2a2d69b11335e6e079d2dca7b6` | `2f09de4101a76751c2f0b2ce268a890f8484a136d24815e1c5e93945ac4cbea4` | `205f7b45ef7910659cf3365a6ea0a03311364e9ddbb67f3544e433430961c6ad` |
 | `gissah-one-and-only.webp` | ALE-0064 | 266 × 906 | 62 × 210 · 4746 B | `23fdce0bfaa65ea0ef914555553a0e670efaa636f70f5e63168fd1e8114a1565` | `17198bad9f09782875cccead471f23ca3a554ecbf6622624e3c13ccdb71b3c95` | `9047c2cfdd45dc2acfc5007ade105216f3a865a48131e77a26c61bc739474e24` |
+
+## Referencias de One Man Show a Pegasus Exclusif
+
+Fotos suministradas por Aleatur y preparadas con fondo transparente. 1 Million y 1 Million Elixir se asignan por separado. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad ni Sheets.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `jacques-bogart-one-man-show.webp` | ALE-0116 | 513 × 1326 | 84 × 210 · 6370 B | `122a9f13bf8764e791810eaeabff68cf7cc0de2a29e869e7c0a3d4619a5cb1f7` | `440f0475c0e7b434b0bef4a7e995e29ea58125b1a9ccb52d6b347c2fc8e2fa59` | `8606558b4752a5dbac313bb2100148214ce14151a1f3920b9a9e104f87b25dd7` |
+| `rabanne-one-million.webp` | ALE-0115, ALE-0151 | 508 × 1326 | 83 × 210 · 5366 B | `467bb29d890f6798a94206ef1f09a94b14777fa17e0d8ea9cfc004cf26f49ca3` | `7dd1a3c265a6a7d667c1f2b4a959059e0b5cb9d194ae1a6d2970dcdf4d589240` | `e374516dc04a8cef8b2112dbd44cbeac6f9f38c88912611fcf3b609bcf2604db` |
+| `rabanne-one-million-elixir.webp` | ALE-0169 | 520 × 1326 | 85 × 210 · 5988 B | `30f74843f1a733ac33b1e7c1992e1b06cba0f40fd416f78f1e4d83d19bc92c71` | `46d094cbf788fce59e54a5d7a27bd8dbb638657082f1ce0c2b09760af2133366` | `9193aec883f991244b7f21cb73927602113f0c937fc528db216f1084da25c610` |
+| `initio-oud-for-happiness.webp` | ALE-0189 | 709 × 1326 | 114 × 210 · 12214 B | `d32e7031814fd06c7a6e9a2ad31024526d326df8fd7ba516a5cb4a8d6b738ba5` | `6e0c7d0ad4f083e14f487f6c7f47e8067746ae79151948cc85ba01ca0b0969a9` | `2228206824da3323063c01795858444d14c9bce0118e72ea02d17dfff12ed553` |
+| `maison-crivelli-oud-maracuja.webp` | ALE-0406 | 499 × 1326 | 82 × 210 · 4276 B | `0e89ef6143b957dabaed6fdb7fd342c99ebacf073b8772b8b04ebae3441bdc74` | `143857c4415fdfdd28dfa1e4a994339cfd271f06caf48fd79fa4d8fa253514c4` | `6d91632a8d8f081106e73f36c6ddf353e1986a4cab7455176b66890193cb2bca` |
+| `tom-ford-oud-wood.webp` | ALE-0012 | 691 × 1326 | 111 × 210 · 7002 B | `41e0fc20b16cb258c8a878ec5641533fd5bfea40bae0d1e14dbe10d86766ef3f` | `7e89f8785801a70bdbe25aa44f026d222386ca59d300360f0a828699f5038a69` | `7bd67e8d9d14260f129e01478b766a99115692816b3fc180e5261a7e6961aa9f` |
+| `initio-paragon.webp` | ALE-0120 | 711 × 1326 | 114 × 209 · 5000 B | `e0a86277d78487e686ea916119c234d75dcdfce127c2979683ac11c545774518` | `f133b90042323f1a5769c1356c5a6dcd3a00cd997b3ccdd52b41a7f88f5e294d` | `81a35d8f198cb724fba0c88bf6e8401dde6dd60ed2639683204052274f6b32e7` |
+| `parfums-de-marly-pegasus-exclusif.webp` | ALE-0127 | 679 × 1326 | 109 × 210 · 5740 B | `c9ffe475b1f9a9ddbf0d95432ddbda384f41ac484eb282e8e566ff6ae2204dc1` | `0151f820abb76fe352f314e2ea8fcaade383191fb12fd6386dac5427817ad219` | `13b26fced526f5f76cdf460ed99fee8eedbd914c633ff46cc67943cb29b21b01` |

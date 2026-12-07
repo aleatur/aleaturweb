@@ -324,6 +324,14 @@ const approvedBatch = [
   ["Ombre Leather de Tom Ford",["ALE-0194","ALE-0223"],580,1069,"597574d957940c84041da0a1ee003a768f9f7926beb112b8b5dfd623cf8cca79",255],
   ["Ombre Nomade de Louis Vuitton",["ALE-0400","ALE-0141"],450,1077,"2f09de4101a76751c2f0b2ce268a890f8484a136d24815e1c5e93945ac4cbea4",255],
   ["One & Only de Gissah",["ALE-0064"],266,906,"17198bad9f09782875cccead471f23ca3a554ecbf6622624e3c13ccdb71b3c95",255],
+  ["One Man Show de Jacques Bogart",["ALE-0116"],513,1326,"440f0475c0e7b434b0bef4a7e995e29ea58125b1a9ccb52d6b347c2fc8e2fa59",255],
+  ["One Million de Paco Rabanne",["ALE-0115","ALE-0151"],508,1326,"7dd1a3c265a6a7d667c1f2b4a959059e0b5cb9d194ae1a6d2970dcdf4d589240",255],
+  ["One Million Elixir de Paco Rabanne",["ALE-0169"],520,1326,"46d094cbf788fce59e54a5d7a27bd8dbb638657082f1ce0c2b09760af2133366",255],
+  ["Oud for Happines de Initio",["ALE-0189"],709,1326,"6e0c7d0ad4f083e14f487f6c7f47e8067746ae79151948cc85ba01ca0b0969a9",255],
+  ["Oud Maracuja de Maison Crivelli",["ALE-0406"],499,1326,"143857c4415fdfdd28dfa1e4a994339cfd271f06caf48fd79fa4d8fa253514c4",255],
+  ["Oud Wood de Tom Ford",["ALE-0012"],691,1326,"7e89f8785801a70bdbe25aa44f026d222386ca59d300360f0a828699f5038a69",255],
+  ["Paragon de Initio",["ALE-0120"],711,1326,"f133b90042323f1a5769c1356c5a6dcd3a00cd997b3ccdd52b41a7f88f5e294d",255],
+  ["Pegasus Exclusif de Marly",["ALE-0127"],679,1326,"0151f820abb76fe352f314e2ea8fcaade383191fb12fd6386dac5427817ad219",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -492,6 +500,14 @@ const thumbnailHashes = {
   "/references/thumbnails/tom-ford-ombre-leather.webp": "7ce91d723ea0ff5a766ec125902a1835057cf6312ed118a16dc30c6fa657894c",
   "/references/thumbnails/louis-vuitton-ombre-nomade.webp": "205f7b45ef7910659cf3365a6ea0a03311364e9ddbb67f3544e433430961c6ad",
   "/references/thumbnails/gissah-one-and-only.webp": "9047c2cfdd45dc2acfc5007ade105216f3a865a48131e77a26c61bc739474e24",
+  "/references/thumbnails/jacques-bogart-one-man-show.webp": "8606558b4752a5dbac313bb2100148214ce14151a1f3920b9a9e104f87b25dd7",
+  "/references/thumbnails/rabanne-one-million.webp": "e374516dc04a8cef8b2112dbd44cbeac6f9f38c88912611fcf3b609bcf2604db",
+  "/references/thumbnails/rabanne-one-million-elixir.webp": "9193aec883f991244b7f21cb73927602113f0c937fc528db216f1084da25c610",
+  "/references/thumbnails/initio-oud-for-happiness.webp": "2228206824da3323063c01795858444d14c9bce0118e72ea02d17dfff12ed553",
+  "/references/thumbnails/maison-crivelli-oud-maracuja.webp": "6d91632a8d8f081106e73f36c6ddf353e1986a4cab7455176b66890193cb2bca",
+  "/references/thumbnails/tom-ford-oud-wood.webp": "7bd67e8d9d14260f129e01478b766a99115692816b3fc180e5261a7e6961aa9f",
+  "/references/thumbnails/initio-paragon.webp": "81a35d8f198cb724fba0c88bf6e8401dde6dd60ed2639683204052274f6b32e7",
+  "/references/thumbnails/parfums-de-marly-pegasus-exclusif.webp": "13b26fced526f5f76cdf460ed99fee8eedbd914c633ff46cc67943cb29b21b01",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -782,5 +798,23 @@ test("batch keeps Devotion and both Ombre references separate and does not assig
     ["ALE-0194","Ombre Nomade de Louis Vuitton"],
     ["ALE-0141","Ombre Leather de Tom Ford"],
     ["ALE-0068","Noir Extreme Parfum de Tom Ford"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("1 Million editions and explicitly unpublished references stay separate", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0480","Oud for Happines de Initio"],
+    ["ALE-0053","Oud Maracuja de Maison Crivelli"],
+    ["ALE-0374","Oud Maracuja de Maison Crivelli"],
+    ["ALE-0461","Oud Wood de Tom Ford"],
+    ["ALE-0453","Paragon de Initio"],
+    ["ALE-0497","Pegasus Exclusif de Marly"],
+    ["ALE-0115","One Million Elixir de Paco Rabanne"],
+    ["ALE-0151","One Million Elixir de Paco Rabanne"],
+    ["ALE-0169","One Million de Paco Rabanne"],
+    ["ALE-0418","One Million Lucky de Paco Rabanne"],
+    ["ALE-0189","Oud For Greatness de Initio"],
+    ["ALE-0127","Pegasus de Marly"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
