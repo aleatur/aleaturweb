@@ -4862,49 +4862,43 @@
     },
     {
       "id": "ALE-0107",
-      "file": "ALE-0107__Karseell__Mascarilla-de-colageno.jpg",
-      "sha256": "67ef6baadd821e92d4c31b0b9c83e2abf50a01b0a06c18a9cc0658f1ba6341af",
+      "collection": "acquired",
+      "file": "admin/1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs.jpg",
+      "sha256": "72efbd862e2f8ceda5ffdc3bddeebd0cedcb38c24ef76a2af27948984b167090",
+      "width": 3840,
+      "height": 3840,
+      "provenance": {
+        "fileId": "1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs",
+        "assetUrl": "https://drive.google.com/file/d/1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0107; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "67ef6baadd821e92d4c31b0b9c83e2abf50a01b0a06c18a9cc0658f1ba6341af",
+        "previousFile": "ALE-0107__Karseell__Mascarilla-de-colageno.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Hand-traced package and cosmetic cream artwork, with soft edges where the cream fades into the original backdrop.",
+          "mask": {
+            "file": "ALE-0107.png",
+            "sha256": "23f48732c1f8881b99fae65c3f9df6b22c2e50c125290019bd44527fb227e78c",
+            "sourceSha256": "67ef6baadd821e92d4c31b0b9c83e2abf50a01b0a06c18a9cc0658f1ba6341af",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
+        }
+      },
       "format": "jpeg",
-      "width": 474,
-      "height": 474,
-      "colorSpace": "srgb",
       "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 82,
-        "top": 55,
-        "width": 317,
-        "height": 346
+        "left": 290,
+        "top": 72,
+        "width": 3258,
+        "height": 3700
       },
       "cleanBackground": false,
-      "allow1200": false,
-      "pilot": true,
-      "review": {
-        "classification": "special-composition",
-        "limitedDetail": true,
-        "priority": "homepage",
-        "action": "Request a higher-resolution product photograph for large detail; preserve real pixels.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": true
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0107.avif",
-          "bytes": 11930,
-          "sha256": "4da7572cb06e50d4250b6eb1d0825db85e21af96bd2ee3cb2d7e439f575aac32"
-        },
-        "webp": {
-          "name": "ALE-0107.webp",
-          "bytes": 18988,
-          "sha256": "65054d3d8ce53ccc140facc4348b1c2f2f64de4441c9191a11f9a182337fb914"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0108",
@@ -4954,49 +4948,43 @@
     },
     {
       "id": "ALE-0109",
-      "file": "ALE-0109__Karseell__Shampoo.webp",
-      "sha256": "9085b5e3b8812515a0f0ec2f0f5f4b7c954b9f02c640683a87218cebd44e5040",
-      "format": "webp",
-      "width": 1024,
-      "height": 1280,
-      "colorSpace": "srgb",
+      "collection": "acquired",
+      "file": "admin/1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG.jpg",
+      "sha256": "4f81041b9f843fc30fd849d1ec274e51f038b452a02428d67988032482f73644",
+      "width": 3840,
+      "height": 3840,
+      "provenance": {
+        "fileId": "1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG",
+        "assetUrl": "https://drive.google.com/file/d/1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0109; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "9085b5e3b8812515a0f0ec2f0f5f4b7c954b9f02c640683a87218cebd44e5040",
+        "previousFile": "ALE-0109__Karseell__Shampoo.webp",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Hand-traced package and cosmetic cream artwork, with soft edges where the cream fades into the original backdrop.",
+          "mask": {
+            "file": "ALE-0109.png",
+            "sha256": "3554dc311afec2cf78f9ecf33cb3517b32767ade86655c7bdc25712e9af6aae8",
+            "sourceSha256": "9085b5e3b8812515a0f0ec2f0f5f4b7c954b9f02c640683a87218cebd44e5040",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
+        }
+      },
+      "format": "jpeg",
       "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 212,
-        "top": 194,
-        "width": 671,
-        "height": 844
+        "left": 1251,
+        "top": 25,
+        "width": 1217,
+        "height": 3794
       },
       "cleanBackground": false,
-      "allow1200": false,
-      "pilot": false,
-      "review": {
-        "classification": "suitable",
-        "limitedDetail": false,
-        "priority": "catalog",
-        "action": "Review contact sheet and preserve complete product.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": true
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0109.avif",
-          "bytes": 6054,
-          "sha256": "29d1a0b6da09c959d32f092682e84bc4261a0d585571ec0e32326d9b41b244a4"
-        },
-        "webp": {
-          "name": "ALE-0109.webp",
-          "bytes": 11176,
-          "sha256": "6f9107ac9c11031a83a209bb217cfcbeb5cd51f065d591d7841a14f3882a4530"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0110",
@@ -9124,49 +9112,43 @@
     },
     {
       "id": "ALE-0200",
-      "file": "ALE-0200__Lattafa__Yara-My-Collection-4-25-ml.jpg",
-      "sha256": "82e296bcbd0367ba3d64e125b9418381c0392b75581980d6a4c58527f826b5e3",
+      "collection": "acquired",
+      "file": "admin/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0.jpg",
+      "sha256": "41134e8987e9a61bf545b1b91439a4e6fd48a0e5c43afb0b45f47a8cc83a02e8",
+      "width": 3840,
+      "height": 3840,
+      "provenance": {
+        "fileId": "1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0",
+        "assetUrl": "https://drive.google.com/file/d/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0200; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "82e296bcbd0367ba3d64e125b9418381c0392b75581980d6a4c58527f826b5e3",
+        "previousFile": "ALE-0200__Lattafa__Yara-My-Collection-4-25-ml.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Hand-traced carton and four bottle silhouettes on the oriented original, with antialiased edges.",
+          "mask": {
+            "file": "ALE-0200.png",
+            "sha256": "e53795bb75868c2a20b760bc88930d49c66cf59d05463f8e87f5cf3f9fa26bfa",
+            "sourceSha256": "82e296bcbd0367ba3d64e125b9418381c0392b75581980d6a4c58527f826b5e3",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
+        }
+      },
       "format": "jpeg",
-      "width": 600,
-      "height": 600,
-      "colorSpace": "srgb",
       "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 0,
-        "top": 157,
-        "width": 600,
-        "height": 279
+        "left": 70,
+        "top": 810,
+        "width": 3700,
+        "height": 2214
       },
       "cleanBackground": false,
-      "allow1200": false,
-      "pilot": true,
-      "review": {
-        "classification": "special-composition",
-        "limitedDetail": true,
-        "priority": "catalog",
-        "action": "Request a higher-resolution product photograph for large detail; preserve real pixels.",
-        "contactSheetReviewed": true,
-        "composition": "multiple-objects",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0200.avif",
-          "bytes": 20100,
-          "sha256": "9411718268d1b375188e55e9345b763600cf98a8ede2c4c567d7a7ccbab30241"
-        },
-        "webp": {
-          "name": "ALE-0200.webp",
-          "bytes": 28676,
-          "sha256": "254fe46fe68d3210e22e6f042f42d05176d04c419c2a31b7cb72f71987349b37"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0201",
@@ -16293,37 +16275,40 @@
     {
       "id": "ALE-0406",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0406.jpg",
-      "sha256": "6c5af96afaf415054742041d8e10a7e307dee28d320fac8c89289a8ce8270a82",
-      "width": 2560,
-      "height": 2417,
-      "sourceWidth": 2560,
-      "sourceHeight": 2417,
-      "crop": {
-        "left": 59,
-        "top": 61,
-        "width": 2402,
-        "height": 2271
-      },
+      "file": "admin/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9.jpg",
+      "sha256": "33481b1b963a9123164bfb5ba4ae2fd968bd4de7ab730d62bc15130a940bce0a",
+      "width": 3840,
+      "height": 3840,
       "provenance": {
-        "pageUrl": "https://lattafa.com/product/art-of-nature-i/",
-        "assetUrl": "https://lattafa.com/wp-content/uploads/2024/09/Art-of-Nature-I-scaled.jpg",
-        "retrievedAt": "2026-09-28T02:28:12Z",
-        "match": "Sheet omits the roman numeral; official Art of Nature I page matches the sheet notes exactly and states 100 ml. Captured page text did not separately expose concentration; the official page is for the exact product, with no alternate concentration variant shown. Official Lattafa gallery image review/candidates/ALE-0406-03.jpg was reviewed; the product box visibly states “EAU DE PARFUM; 100ml; 3.4 FL.OZ.”.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Art of Nature I",
-        "sourceAttributes": {
-          "sizeText": "size:100 ml",
-          "concentrationText": "Eau de Parfum",
-          "pageDetail": "Official product page confirms exact product identity and the catalog size; concentration text was not surfaced in the captured page excerpt.",
-          "concentrationEvidenceType": "visible-packaging",
-          "packagingTextObserved": "EAU DE PARFUM; 100ml; 3.4 FL.OZ.",
-          "concentrationEvidenceFile": "review/candidates/ALE-0406-03.jpg",
-          "concentrationEvidencePageUrl": "https://lattafa.com/product/art-of-nature-i/",
-          "concentrationEvidenceAssetUrl": "https://lattafa.com/wp-content/uploads/2024/09/Art-of-Nature-I-Box-scaled.jpg",
-          "concentrationEvidenceReviewedAt": "2026-09-28T02:57:50Z"
-        },
-        "decision": "accepted"
+        "fileId": "17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9",
+        "assetUrl": "https://drive.google.com/file/d/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0406; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "6c5af96afaf415054742041d8e10a7e307dee28d320fac8c89289a8ce8270a82",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0406.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Restored the complete Art of Nature I carton and bottle side, which the initial model discarded as background. The source-coordinate polygons retain original artwork and printed label.",
+          "mask": {
+            "file": "ALE-0406.png",
+            "sha256": "61ee40ae8c92bd8c922b8cf370713b0ff4bead8da98e5d3854682875a21493a1",
+            "sourceSha256": "6c5af96afaf415054742041d8e10a7e307dee28d320fac8c89289a8ce8270a82",
+            "tool": "IS-Net general-use (ONNX Runtime, source-bound grayscale alpha), enclosed foreground protection and reviewed contour refinements; source-coordinate polygon protection",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/b/masks/ALE-0406.png"
+          }
+        }
+      },
+      "format": "jpeg",
+      "hasAlpha": false,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 707,
+        "top": 70,
+        "width": 2426,
+        "height": 3700
       },
       "cleanBackground": false,
       "allow1200": true
@@ -18353,33 +18338,43 @@
     {
       "id": "ALE-0471",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0471-clean.jpg",
-      "sha256": "0e687de05d8514bc8542784b54f838b419d815a572ed14bfd9d2c2a85bf2b0cc",
-      "width": 1080,
-      "height": 1080,
-      "sourceWidth": 1080,
-      "sourceHeight": 1080,
-      "crop": {
-        "left": 170,
-        "top": 147,
-        "width": 742,
-        "height": 802
-      },
+      "file": "admin/1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML.jpg",
+      "sha256": "5dbd50166fd3015534c0cb585d1f8a8ac3ff4eef915f5406b64e5715d6ab3feb",
+      "width": 3840,
+      "height": 3840,
       "provenance": {
-        "pageUrl": "https://silkperfumes.cl/products/maison-alhambra-exclusif-tabac-edp-100-ml",
-        "assetUrl": "https://silkperfumes.cl/cdn/shop/files/maison-alhambra-exclusif-tabac-edp-100ml-Silk-Perfumes.jpg?v=1747674248",
-        "retrievedAt": "2026-09-28T02:41:54.430Z",
-        "match": "Exact product name, Maison Alhambra brand, EDP concentration and 100 ml presentation are visible in the product page and on the package in the downloaded image.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Maison Alhambra Exclusif Tabac EDP 100 ml - Silk Perfumes",
-        "sourceAttributes": {
-          "size": "100 ml",
-          "concentration": "Eau de Parfum"
-        },
-        "decision": "accepted"
+        "fileId": "1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML",
+        "assetUrl": "https://drive.google.com/file/d/1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0471; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "0e687de05d8514bc8542784b54f838b419d815a572ed14bfd9d2c2a85bf2b0cc",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0471-clean.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
+          "mask": {
+            "file": "ALE-0471.png",
+            "sha256": "18ba6bc36d6903807dfe00ffe13441a3382b16a4e4d6d219909d0d2c14158b72",
+            "sourceSha256": "0e687de05d8514bc8542784b54f838b419d815a572ed14bfd9d2c2a85bf2b0cc",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0471.png"
+          }
+        }
+      },
+      "format": "jpeg",
+      "hasAlpha": false,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 1021,
+        "top": 47,
+        "width": 1794,
+        "height": 3771
       },
       "cleanBackground": false,
-      "allow1200": false
+      "allow1200": true
     },
     {
       "id": "ALE-0472",
@@ -18968,64 +18963,84 @@
     {
       "id": "ALE-0492",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0492.jpg",
-      "sha256": "fc992bb478f8a9f701b7c484fa80b315318f47bd14f5865c7ef6354a745d5b6d",
-      "width": 800,
-      "height": 800,
-      "sourceWidth": 800,
-      "sourceHeight": 800,
-      "crop": {
-        "left": 108,
-        "top": 71,
-        "width": 608,
-        "height": 671
-      },
+      "file": "admin/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d.jpg",
+      "sha256": "8c2bd90f2116c668f820947fed0a8efd68cec55179c4f109a9002830c5bbeec7",
+      "width": 3840,
+      "height": 3840,
       "provenance": {
-        "pageUrl": "https://fragra.de/products/maison-alhambra-parfum-montaigne-vanille-eau-de-perfume-100ml",
-        "assetUrl": "https://fragra.de/cdn/shop/files/Maison_Alhambra_Parfum_Montaigne_Vanille_Eau_de_Perfume_100ml.jpg?v=1756122816",
-        "retrievedAt": "2026-09-28T02:22:46.976Z",
-        "match": "Fragra listing names Montaigne Vanille Eau de Parfum 100 ml and its package image shows that exact name. Inventory's VAINILLA is the Spanish translation of VANILLE, not a different fragrance.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Maison Alhambra Montaigne Vanille Eau de Parfum 100ml | Fragra.de",
-        "sourceAttributes": {
-          "size": "100 ml",
-          "concentration": "Eau de Parfum"
-        },
-        "decision": "accepted"
+        "fileId": "1abiuH7mZZ8gbFlO60va9x296kCPh2C0d",
+        "assetUrl": "https://drive.google.com/file/d/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0492; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "fc992bb478f8a9f701b7c484fa80b315318f47bd14f5865c7ef6354a745d5b6d",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0492.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
+          "mask": {
+            "file": "ALE-0492.png",
+            "sha256": "683509e210f7298283d1719c1af7aa82375463676227cba7791c56134aec5a42",
+            "sourceSha256": "fc992bb478f8a9f701b7c484fa80b315318f47bd14f5865c7ef6354a745d5b6d",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0492.png"
+          }
+        }
+      },
+      "format": "jpeg",
+      "hasAlpha": false,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 1064,
+        "top": 70,
+        "width": 1714,
+        "height": 3700
       },
       "cleanBackground": false,
-      "allow1200": false
+      "allow1200": true
     },
     {
       "id": "ALE-0493",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0493.jpg",
-      "sha256": "717fb563a111f43499cc58aaffbc59a222303a5a826538e743adb39da27e1192",
-      "width": 1200,
-      "height": 630,
-      "sourceWidth": 1200,
-      "sourceHeight": 630,
-      "crop": {
-        "left": 345,
-        "top": 42,
-        "width": 502,
-        "height": 588
-      },
+      "file": "admin/1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy.jpg",
+      "sha256": "95d79ea7014f7027b239e2c071fa98ed4e79d2333683f4d50e5c3525db46b818",
+      "width": 3840,
+      "height": 3840,
       "provenance": {
-        "pageUrl": "https://www.wangiworld.com/perfumes/maison-alhambra/no-2-men/",
-        "assetUrl": "https://www.wangiworld.com/cdn/OGImage/perfumes/maison-alhambra/no2-men-maison-alhambra-perfume-lelaki-fresh-aromatic-long-lasting-80ml-edp.jpg",
-        "retrievedAt": "2026-09-28T02:22:47.584Z",
-        "match": "Wangi World names Maison Alhambra No.2 Men and gives 80 ml EDP; product image is linked from the same listing.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "No.2 Men by Maison Alhambra 80ml EDP | Wangi World",
-        "sourceAttributes": {
-          "size": "80 ml",
-          "concentration": "Eau de Parfum"
-        },
-        "decision": "accepted"
+        "fileId": "1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy",
+        "assetUrl": "https://drive.google.com/file/d/1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0493; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
+        "previousSha256": "717fb563a111f43499cc58aaffbc59a222303a5a826538e743adb39da27e1192",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0493.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original. Enclosed bright reflections and solid cap interiors remain opaque.",
+          "mask": {
+            "file": "ALE-0493.png",
+            "sha256": "bd78f2f7601f31ffd5c61d2895b15759e14f637df3f30babc22946f38810b2bd",
+            "sourceSha256": "717fb563a111f43499cc58aaffbc59a222303a5a826538e743adb39da27e1192",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0493.png"
+          }
+        }
+      },
+      "format": "jpeg",
+      "hasAlpha": false,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 1216,
+        "top": 37,
+        "width": 1408,
+        "height": 3778
       },
       "cleanBackground": false,
-      "allow1200": false
+      "allow1200": true
     },
     {
       "id": "ALE-0494",
