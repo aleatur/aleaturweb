@@ -302,6 +302,14 @@ const approvedBatch = [
   ["Megamare de Orto Parisi",["ALE-0135"],563,1242,"e8240e3b38c61990aa44c80407fb7a0c9c2e672b8c1e134415cdee7263613506",255],
   ["Meow de Katy Perry",["ALE-0057"],358,922,"5ee14ffbec19cbe5142ccaaffd9032ce3080d455d37728c6308465d5fc0971f7",255],
   ["Milesime Imperiale de Creed",["ALE-0026","ALE-0044"],588,1074,"7b5e3b9d481852929022412bc96b9238b1df8e05bea67bf043307018ac5d7df0",255],
+  ["Eros Flame de Versace",["ALE-0248"],612,840,"f52007bc482aa510dbe025abcf5869bb02a75df3e7c115e8aaed876ffe4fe860",255],
+  ["Eros Najim de Versace",["ALE-0185"],621,854,"d4c1a14b50c6ea75e918292795633eb3b23335813f1a16df65a62e7ec0762593",255],
+  ["Fame de Paco Rabanne",["ALE-0202"],686,1400,"fa84bbee336155dbfcbd5bc41f054e072835e77f46939876762468c445c18545",255],
+  ["Flamenco de Ramon Monegal",["ALE-0006"],680,1072,"7a5a7087bbe2dd8153e76cab909bfe211c45c1fb7acf1bb9adc1e4acadb2fdd0",255],
+  ["God of Fire de Stéphane Humbert Lucas 777",["ALE-0067"],441,1080,"c3f63b2ea22927e2fc91241db2618d81aa70f03a7bc98bf52a478fda20542255",255],
+  ["Grand Soir de Maison Kurkdjian",["ALE-0413"],550,910,"c3fc8e133bb5d09fe5e59d4cd0c61d9bd65664f7639da84ea8e8e9967c081294",255],
+  ["Green Irish Tweed de Creed",["ALE-0022"],574,1049,"8166a1450e5f685853fd3667d4e8a0ea3f47e0f6d230b85996056a1fae06d5fa",255],
+  ["Gucci Bloom Eau de Toilette de Gucci",["ALE-0262"],519,904,"b0809bf4e413c40f9616eba0f5f7a04d4022aa8b830599e5e647e8482928b2d1",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -448,6 +456,14 @@ const thumbnailHashes = {
   "/references/thumbnails/orto-parisi-megamare.webp": "e937d28f4f0615b99d126cce9874081885f032bcec9dc0c24dc3c25f4907eb20",
   "/references/thumbnails/katy-perry-meow.webp": "76f7df8e285ca55611b7806fe1d59570b50f180af450859a8dd787818f8785a1",
   "/references/thumbnails/creed-millesime-imperial.webp": "5f1e05dc166fe2b4af576ad59b68569e005dc17d5492c76c893e5a2402b5b643",
+  "/references/thumbnails/versace-eros-flame.webp": "bfddd785280b10f7d2d316b0d0b4106239ca65cc797b6c9996bde60897becb37",
+  "/references/thumbnails/versace-eros-najim.webp": "4a29332f34e1309c95c28193222e02c35de8508fcc28b6d262335bab619ab0cf",
+  "/references/thumbnails/rabanne-fame.webp": "d15d975ae366375bd12474bc90415a3ae19a65a81e5987a58eafa8c2c91d59c4",
+  "/references/thumbnails/ramon-monegal-flamenco.webp": "265c38abbd80d9abc84e61e853ea9d08aba64beccfd04c144e30344cf3d0bef5",
+  "/references/thumbnails/stephane-humbert-lucas-god-of-fire.webp": "7edec85e9733fcee5f40aae828d7d935a43f603618249b7d1c9337f276a6fbd8",
+  "/references/thumbnails/maison-francis-kurkdjian-grand-soir.webp": "8662889d24ef7965fcf3a15f6557f5b6f0903466c3715447f458f2d18bdca200",
+  "/references/thumbnails/creed-green-irish-tweed.webp": "5413307b42aa9bf979414723c4af6a79b29d8472fe31b7129e5c6acfdf986dfe",
+  "/references/thumbnails/gucci-bloom-eau-de-toilette.webp": "7e841ad1af15e26d08626a272ed7b93078bd1c5c24033135b9c2fb94cd2b35a0",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -697,5 +713,19 @@ test("batch keeps L’Interdit, Meow, and Atlas references separate and does not
     ["ALE-0057","Purr de Katy Perry"],
     ["ALE-0026","Silver Mountain Water de Creed"],
     ["ALE-0408","Megamare de Orto Parisi"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("batch keeps Eros and Gucci Bloom variants separate and does not assign hidden IDs", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0431","God of Fire de Stéphane Humbert Lucas 777"],
+    ["ALE-0508","God of Fire de Stéphane Humbert Lucas 777"],
+    ["ALE-0242","God of Fire de Stéphane Humbert Lucas 777"],
+    ["ALE-0300","Green Irish Tweed de Creed"],
+    ["ALE-0185","Eros Flame de Versace"],
+    ["ALE-0248","Eros Najim de Versace"],
+    ["ALE-0202","Fame Intense de Paco Rabanne"],
+    ["ALE-0262","Gucci Bloom de Gucci"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });

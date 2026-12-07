@@ -271,3 +271,18 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Las fotos de
 | `orto-parisi-megamare.webp` | ALE-0135 | 563 × 1242 | 95 × 210 · 7368 B | `7b033d36f0f06102d68dfbbd7723f521dfa52a5acbbc30013bf2ddb41ee348ef` | `e8240e3b38c61990aa44c80407fb7a0c9c2e672b8c1e134415cdee7263613506` | `e937d28f4f0615b99d126cce9874081885f032bcec9dc0c24dc3c25f4907eb20` |
 | `katy-perry-meow.webp` | ALE-0057 | 358 × 922 | 82 × 210 · 7222 B | `dda6663517c5c4f0b4e49463b5f0c7e2e790ca0cfec25f348f3ceca66d22b938` | `5ee14ffbec19cbe5142ccaaffd9032ce3080d455d37728c6308465d5fc0971f7` | `76f7df8e285ca55611b7806fe1d59570b50f180af450859a8dd787818f8785a1` |
 | `creed-millesime-imperial.webp` | ALE-0026, ALE-0044 | 588 × 1074 | 114 × 208 · 6998 B | `2d725cdc7bb84bbab13a85550249023fb95d8cdbad53cdfab7e0e12152856d10` | `7b5e3b9d481852929022412bc96b9238b1df8e05bea67bf043307018ac5d7df0` | `5f1e05dc166fe2b4af576ad59b68569e005dc17d5492c76c893e5a2402b5b643` |
+
+## Ocho referencias, de Eros Flame a Green Irish Tweed
+
+Fotos suministradas por Aleatur y mejoradas con fondo transparente. Eros Flame y Eros Najim permanecen separados. Se asigna Gucci Bloom Eau de Toilette a Ayka como confirmó Aleatur, con el maestro y la tienda alineados. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `versace-eros-flame.webp` | ALE-0248 | 612 × 840 | 114 × 156 · 9496 B | `b9383fb5421f8233e50d28c999a8194afa5261b534ae620039aa48a5111b4256` | `f52007bc482aa510dbe025abcf5869bb02a75df3e7c115e8aaed876ffe4fe860` | `bfddd785280b10f7d2d316b0d0b4106239ca65cc797b6c9996bde60897becb37` |
+| `versace-eros-najim.webp` | ALE-0185 | 621 × 854 | 114 × 157 · 9948 B | `0a8a0a676da1c5fbc43c685bb0b7b5f45de0397f1fb10f54257321e19245cc0d` | `d4c1a14b50c6ea75e918292795633eb3b23335813f1a16df65a62e7ec0762593` | `4a29332f34e1309c95c28193222e02c35de8508fcc28b6d262335bab619ab0cf` |
+| `rabanne-fame.webp` | ALE-0202 | 686 × 1400 | 103 × 210 · 15080 B | `a33dcd677b62e345a5ee83e84085ab70545e055c454460429bb23510720e80dc` | `fa84bbee336155dbfcbd5bc41f054e072835e77f46939876762468c445c18545` | `d15d975ae366375bd12474bc90415a3ae19a65a81e5987a58eafa8c2c91d59c4` |
+| `ramon-monegal-flamenco.webp` | ALE-0006 | 680 × 1072 | 114 × 180 · 7370 B | `fe9e32283d4e44b4cb4498fe1cb273b551a190dd81ef2ad1ac7bca7d24cba07f` | `7a5a7087bbe2dd8153e76cab909bfe211c45c1fb7acf1bb9adc1e4acadb2fdd0` | `265c38abbd80d9abc84e61e853ea9d08aba64beccfd04c144e30344cf3d0bef5` |
+| `stephane-humbert-lucas-god-of-fire.webp` | ALE-0067 | 441 × 1080 | 86 × 210 · 8924 B | `84dd2cc344a85b0dbbab29aead2e56a89859a8d5e490d4e71f9cd339b5ef1f1b` | `c3f63b2ea22927e2fc91241db2618d81aa70f03a7bc98bf52a478fda20542255` | `7edec85e9733fcee5f40aae828d7d935a43f603618249b7d1c9337f276a6fbd8` |
+| `maison-francis-kurkdjian-grand-soir.webp` | ALE-0413 | 550 × 910 | 114 × 189 · 8320 B | `37cac381dc64f673ca35b1678d4f997f148341d52b038e5a7080b7e1fa7b0789` | `c3fc8e133bb5d09fe5e59d4cd0c61d9bd65664f7639da84ea8e8e9967c081294` | `8662889d24ef7965fcf3a15f6557f5b6f0903466c3715447f458f2d18bdca200` |
+| `creed-green-irish-tweed.webp` | ALE-0022 | 574 × 1049 | 114 × 208 · 5402 B | `74ec7c6de3960210f96efc3428b7fcaeb8543a46553189aa6994a83137bf7449` | `8166a1450e5f685853fd3667d4e8a0ea3f47e0f6d230b85996056a1fae06d5fa` | `5413307b42aa9bf979414723c4af6a79b29d8472fe31b7129e5c6acfdf986dfe` |
+| `gucci-bloom-eau-de-toilette.webp` | ALE-0262 | 519 × 904 | 114 × 199 · 5916 B | `17871cd79477143572796f0b330f977cb335f7081a29f910e7d9a2d1af88d938` | `b0809bf4e413c40f9616eba0f5f7a04d4022aa8b830599e5e647e8482928b2d1` | `7e841ad1af15e26d08626a272ed7b93078bd1c5c24033135b9c2fb94cd2b35a0` |
