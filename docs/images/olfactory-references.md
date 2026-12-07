@@ -344,3 +344,18 @@ Fotos suministradas por Aleatur y preparadas con fondo transparente. Sauvage Eau
 | `louis-vuitton-stellar-times.webp` | ALE-0430 | 552 × 1326 | 90 × 210 · 8086 B | `629eb485bff41f96a663ad38657b9d749ebd2ff85bde7d4d63b94a49cd7e8f41` | `1e0613daf05ffd21cf29e3859024b22a79df3cf3cf75a4375fd7d7a51b1f137d` | `6c568af8eac642cf8a23fdf24123999695c4e8a891cdf57969797aac59e31705` |
 | `v-canto-stricnina.webp` | ALE-0190 | 555 × 1326 | 90 × 210 · 4596 B | `ece53147bae5118e46c0e1b0f1e3b10ae4ccf8b26da6ebebc1d55496edbc0c1a` | `1323a8e52ac5a5602594cb2278db1cf8c0de8aa545ca12dce9df7b13ccc2a266` | `5e973ac89e2839d27137b35e111fec5de5ce616e7422f613feb67b3dca561834` |
 | `borntostandout-sugar-addict.webp` | ALE-0407 | 669 × 1326 | 108 × 210 · 4710 B | `76cee131696001382c35f2b2d9eb3737985c99228104f008a76f52da3cf06728` | `d1dfffa4c9cfa61e49ab1b47046439356d7b2a6c1d9ba416fcd64634f4299d96` | `5373f04d39fbfe7055bf79afbee851ef6bcee02ffc5653a637dc63049cdc2a8d` |
+
+## Referencias de Perfect Intense a Summer Hammer
+
+Fotos suministradas por Aleatur y preparadas con fondo transparente. Solo se asignan a IDs públicos con referencia exacta; no cambia la visibilidad.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `marc-jacobs-perfect-intense.webp` | ALE-0199 | 711 × 1326 | 114 × 209 · 8762 B | `54ba3da234d6ab9a886e8c7e7762d2dddf3b85b7bc350c42ad830e86dd456326` | `15d0084a9c344dd8418f5c5d08bd8bf6356a8ccad61f36d59fd705e59b124787` | `60a1bcc53523b38f058d4436cde5458e71c6c49c4af7b2f937914ec17b127b9b` |
+| `parfums-de-marly-perseus.webp` | ALE-0130 | 677 × 1326 | 109 × 210 · 4878 B | `3dad4a54da55515c7d4a8db0228b530c754ce8111ad6e4b5b41a2320daf5852f` | `da59d8484ab33678fcfb07dbd807e8ff8595286d889ddf5f63f86862e6b6cfae` | `95afc264e042ae6136531e01103f7b2007bdbed4ac0df393a3fc6aaea9b26cc4` |
+| `rabanne-phantom.webp` | ALE-0158 | 748 × 1326 | 114 × 199 · 6524 B | `66a8460b5c998dfebe533bc0bf585ce176ed2266321d5a14356ae9950fedcb8e` | `b8aeeba60591200ddcc1a786033cb90fb3de5e460a9cf8e6f0474ecda86b627a` | `7d770669b0c6a52d3a85e30200229f68394ed783d99df1b2e767d04b1bc1be34` |
+| `rabanne-pure-xs-for-her.webp` | ALE-0447 | 875 × 1326 | 114 × 171 · 6266 B | `665648cc2697a1bd4be296e5c00ad9152924c5cf2f00af8acecaadf232f266a4` | `d7ec8894c718d8090d5742e5c9addfe310ba01d552792db767f736a5f4b0f8db` | `9fc1828c981e4f4ca9a96172499144d110d71e3a9883ce5d4cb19bf6a958a5a8` |
+| `prada-paradoxe.webp` | ALE-0156 | 1006 × 1020 | 114 × 116 · 5146 B | `34fd45f9156c38e7753532f60631667eb841f1acb3b21bc4ab9c8af9dc528455` | `5e2f7fa1000c74d49ef77b0ae920af80cb8573888a76b5c0b93a217c8fdc9832` | `d3d2cba72899755a3dc56571bf6a003bcc36124baf5241fbcb596adf479f1684` |
+| `xerjoff-quattro-pizzi.webp` | ALE-0182 | 817 × 1326 | 114 × 183 · 6530 B | `7a775a22241836f7c7255195431ba9145156fcb3dee0e30f3262612b3a0e64ea` | `7b9f4651838823804bed69f810a4631c83a7b99c3b0c8563da859aa6c556c146` | `7df83b00d995e27dc9e4d89605d1bfd01c36bf26b3a49f43d78417708b059bc6` |
+| `creed-queen-of-silk.webp` | ALE-0043, ALE-0459 | 768 × 1326 | 114 × 194 · 6786 B | `5e6258e34af520d9626c074c68475ad50cf41ceb16ea538ddce284e9d81081e7` | `b98a2e94b9ccb37a7fae95083e31ab1fd8ee88f20076e7d261bdc1fb645c9c59` | `28c11781cb0b3178f40c4c501aa4f5ae232d619c3af50921d8f95a8695a8d58d` |
+| `lorenzo-pazzaglia-summer-hammer.webp` | ALE-0062 | 724 × 1326 | 114 × 205 · 9276 B | `caa132102e61cb0ccd323a62e3cb7ac1c7a669673deb70c17abadeb904453f83` | `9adadff74930aaea5f97ef902e147986e7dab78339f351a258a54246ffaf4eb9` | `7bfcd1603325f7af4451317da7a51acf7e683bdd045cbcbd98baa9f8d23749ab` |

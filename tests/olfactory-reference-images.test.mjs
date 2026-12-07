@@ -340,6 +340,14 @@ const approvedBatch = [
   ["Stellar Times de Louis Vuitton",["ALE-0430"],552,1326,"1e0613daf05ffd21cf29e3859024b22a79df3cf3cf75a4375fd7d7a51b1f137d",255],
   ["Stricnina de V Canto",["ALE-0190"],555,1326,"1323a8e52ac5a5602594cb2278db1cf8c0de8aa545ca12dce9df7b13ccc2a266",255],
   ["Sugar Addict de Borntostandout",["ALE-0407"],669,1326,"d1dfffa4c9cfa61e49ab1b47046439356d7b2a6c1d9ba416fcd64634f4299d96",255],
+  ["Perfect Intense de Marc Jacobs",["ALE-0199"],711,1326,"15d0084a9c344dd8418f5c5d08bd8bf6356a8ccad61f36d59fd705e59b124787",255],
+  ["Perseus de Marly",["ALE-0130"],677,1326,"da59d8484ab33678fcfb07dbd807e8ff8595286d889ddf5f63f86862e6b6cfae",255],
+  ["Phantom de Paco Rabanne",["ALE-0158"],748,1326,"b8aeeba60591200ddcc1a786033cb90fb3de5e460a9cf8e6f0474ecda86b627a",255],
+  ["Pour XS for Her de Paco Rabanne",["ALE-0447"],875,1326,"d7ec8894c718d8090d5742e5c9addfe310ba01d552792db767f736a5f4b0f8db",255],
+  ["Prada de Paco Rabanne",["ALE-0156"],1006,1020,"5e2f7fa1000c74d49ef77b0ae920af80cb8573888a76b5c0b93a217c8fdc9832",255],
+  ["Quatro Pizzi de Xerjoff",["ALE-0182"],817,1326,"7b9f4651838823804bed69f810a4631c83a7b99c3b0c8563da859aa6c556c146",255],
+  ["Queen of Silk de Creed",["ALE-0043","ALE-0459"],768,1326,"b98a2e94b9ccb37a7fae95083e31ab1fd8ee88f20076e7d261bdc1fb645c9c59",255],
+  ["Summer Hammer de Lorenzo Pazzaglia",["ALE-0062"],724,1326,"9adadff74930aaea5f97ef902e147986e7dab78339f351a258a54246ffaf4eb9",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -524,6 +532,14 @@ const thumbnailHashes = {
   "/references/thumbnails/louis-vuitton-stellar-times.webp": "6c568af8eac642cf8a23fdf24123999695c4e8a891cdf57969797aac59e31705",
   "/references/thumbnails/v-canto-stricnina.webp": "5e973ac89e2839d27137b35e111fec5de5ce616e7422f613feb67b3dca561834",
   "/references/thumbnails/borntostandout-sugar-addict.webp": "5373f04d39fbfe7055bf79afbee851ef6bcee02ffc5653a637dc63049cdc2a8d",
+  "/references/thumbnails/marc-jacobs-perfect-intense.webp": "60a1bcc53523b38f058d4436cde5458e71c6c49c4af7b2f937914ec17b127b9b",
+  "/references/thumbnails/parfums-de-marly-perseus.webp": "95afc264e042ae6136531e01103f7b2007bdbed4ac0df393a3fc6aaea9b26cc4",
+  "/references/thumbnails/rabanne-phantom.webp": "7d770669b0c6a52d3a85e30200229f68394ed783d99df1b2e767d04b1bc1be34",
+  "/references/thumbnails/rabanne-pure-xs-for-her.webp": "9fc1828c981e4f4ca9a96172499144d110d71e3a9883ce5d4cb19bf6a958a5a8",
+  "/references/thumbnails/prada-paradoxe.webp": "d3d2cba72899755a3dc56571bf6a003bcc36124baf5241fbcb596adf479f1684",
+  "/references/thumbnails/xerjoff-quattro-pizzi.webp": "7df83b00d995e27dc9e4d89605d1bfd01c36bf26b3a49f43d78417708b059bc6",
+  "/references/thumbnails/creed-queen-of-silk.webp": "28c11781cb0b3178f40c4c501aa4f5ae232d619c3af50921d8f95a8695a8d58d",
+  "/references/thumbnails/lorenzo-pazzaglia-summer-hammer.webp": "7bfcd1603325f7af4451317da7a51acf7e683bdd045cbcbd98baa9f8d23749ab",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -848,5 +864,20 @@ test("Sauvage editions and explicitly unpublished references stay separate", () 
     ["ALE-0364","Baccarat Rouge 540 Extrait de Maison Kurkdjian"],
     ["ALE-0364","Side Effect de Initio"],
     ["ALE-0364","Side Effect de Initio y Baccarat Rouge 540 Extrait de Parfum de Maison Francis Kurkdjian"],
+  ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("Perfume flankers and unpublished products stay separate", () => {
+  for (const [id, olfactoryReference] of [
+    ["ALE-0489","Perseus de Marly"],
+    ["ALE-0443","Phantom de Paco Rabanne"],
+    ["ALE-0496","Phantom de Paco Rabanne"],
+    ["ALE-0283","Queen of Silk de Creed"],
+    ["ALE-0130","Pegasus Exclusif de Marly"],
+    ["ALE-0158","Phantom Parfum de Paco Rabanne"],
+    ["ALE-0199","Perfect de Marc Jacobs"],
+    ["ALE-0156","Paradoxe Intense de Prada"],
+    ["ALE-0156","Paradoxe de Prada"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
 });
