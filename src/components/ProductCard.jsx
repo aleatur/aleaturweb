@@ -1,21 +1,24 @@
-import { WhatsappLogo } from "@phosphor-icons/react";
+import { Heart, WhatsappLogo } from "@phosphor-icons/react";
 import { createWhatsAppUrl } from "../site.js";
 import { ProductImage } from "./ProductImage.jsx";
 import { SaveButton } from "./SaveButton.jsx";
 import { rememberCatalog } from "../data/catalog-query.js";
 
-export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "catalog", priority = false }) {
+export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "catalog", priority = false, preview }) {
   const href = `/producto/${product.id}?desde=${encodeURIComponent(returnUrl)}`;
   return (
-    <article className="product-card" id={`producto-${product.id}`}>
-      <a className="product-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`} onClick={() => rememberCatalog(product.id)}>
+    <article className="product-card" id={preview ? undefined : `producto-${product.id}`}>
+      {preview ? <div className="product-image">{preview.image}</div> : <a className="product-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`} onClick={() => rememberCatalog(product.id)}>
         <ProductImage product={product} context={imageContext} priority={priority} />
-      </a>
+      </a>}
       <div className="product-meta">
         <p>{product.brand}</p>
-        <h3><a href={href} onClick={() => rememberCatalog(product.id)}>{product.name}</a></h3>
+        <h3>{preview ? <span className="product-title-preview">{product.name}</span> : <a href={href} onClick={() => rememberCatalog(product.id)}>{product.name}</a>}</h3>
       </div>
-      <div className="product-card-actions">
+      {preview ? <div className="product-card-actions" aria-hidden="true">
+        <span className="product-action"><WhatsappLogo size={18} /> Consultar</span>
+        <span className="save-product save-product-compact"><Heart size={20} /></span>
+      </div> : <div className="product-card-actions">
         <a
           className="product-action"
           href={createWhatsAppUrl(product)}
@@ -27,7 +30,7 @@ export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "
           Consultar
         </a>
         <SaveButton product={product} compact />
-      </div>
+      </div>}
     </article>
   );
 }

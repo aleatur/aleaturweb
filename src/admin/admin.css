@@ -205,3 +205,12 @@
 .admin-visibility-progress, .admin-draft-visibility { display: grid; gap: .25rem; }
 .admin-draft-visibility { font-size: .78rem; }
 .admin-visibility-items { max-height: 13rem; overflow: auto; padding-inline-start: 1.4rem; }
+
+.admin-catalog-photo-preview { display: grid; gap: 8px; }
+.admin-catalog-photo-preview .admin-photo-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+.admin-catalog-photo-preview h2, .admin-catalog-photo-preview p { margin: 0; }
+.admin-photo-comparison .product-image { display: flex; align-items: center; justify-content: center; }
+.admin-photo-comparison .product-title-preview { min-height: 44px; display: flex; align-items: center; }
+.admin-photo-card-empty { padding: 12px; text-align: center; font-size: .8rem; color: var(--color-text-muted); }
+.product-image .admin-proposed-gallery canvas { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.admin-photo-warning { padding: 10px 12px; border-inline-start: 3px solid currentColor; color: var(--color-gold); margin: 0; }

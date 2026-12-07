@@ -1,21 +1,60 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { adminRequest } from "./api.js";
 import { photoUrl } from "./model.js";
+import { ProductCard } from "../components/ProductCard.jsx";
+import { ProductImage } from "../components/ProductImage.jsx";
+import { fullPhotoCrop, inspectPhotoCrop, maySavePhoto, photoFrameSize, supportsNativeBackground, validPhotoCrop } from "./photo-preview.js";
 
-function CropPreview({ image, crop, background }) {
+function PhotoCanvas({ image, crop, flatten = false, label }) {
   const canvas = useRef(null);
   useEffect(() => {
-    if (!image || !crop || crop.width <= 0 || crop.height <= 0) return;
     const target = canvas.current;
-    const scale = Math.min(1, 800 / Math.max(crop.width, crop.height));
-    target.width = Math.max(1, Math.round(crop.width * scale));
-    target.height = Math.max(1, Math.round(crop.height * scale));
+    if (!validPhotoCrop(image, crop)) {
+      target.width = target.height = 1;
+      return;
+    }
+    const { width, height } = photoFrameSize(crop, 800);
+    target.width = width;
+    target.height = height;
     const context = target.getContext("2d");
-    context.clearRect(0, 0, target.width, target.height);
+    if (!context) return;
+    context.clearRect(0, 0, width, height);
+    if (flatten) {
+      context.fillStyle = "#fff";
+      context.fillRect(0, 0, width, height);
+    }
     context.drawImage(image, crop.left, crop.top, crop.width, crop.height, 0, 0, target.width, target.height);
-  }, [image, crop]);
-  return <div className="admin-photo-surface" style={{ background }}><canvas ref={canvas} aria-label="Vista previa del encuadre" /></div>;
+  }, [image, crop, flatten]);
+  return <canvas ref={canvas} role="img" aria-label={label} />;
 }
+
+function CropPreview({ image, crop, background }) {
+  return <div className="admin-photo-surface" style={{ background }}><PhotoCanvas image={image} crop={crop} label="Vista previa del encuadre" /></div>;
+}
+
+function CatalogPhotoComparison({ product, published, proposed, loading }) {
+  if (!product) return null;
+  return <section className="admin-catalog-photo-preview" aria-labelledby="admin-photo-card-title">
+    <h2 id="admin-photo-card-title">Así se verá en el catálogo</h2>
+    <p className="admin-hint">Compará la tarjeta actual con el encuadre y el fondo que elegiste.</p>
+    <div className="admin-photo-comparison catalog-grid product-grid">
+      <figure><figcaption>Tarjeta en línea</figcaption><ProductCard product={published ?? product} preview={{
+        image: published ? <ProductImage product={{ ...published, webp: `/products/${published.id}.webp` }} />
+          : <span className="admin-photo-card-empty" data-alpha>Este producto aún no está en línea.</span>,
+      }} /></figure>
+      <figure><figcaption>Tarjeta propuesta</figcaption><ProductCard product={product} preview={{
+        image: proposed ?? <span className="admin-photo-card-empty" data-alpha>{loading ? "Abriendo original…" : "Elegí una foto y un encuadre válido."}</span>,
+      }} /></figure>
+    </div>
+  </section>;
+}
+
+const transparencyMessage = {
+  opaque: "Este encuadre no tiene transparencia. Si la foto tiene fondo blanco, vas a ver un recuadro blanco en la tienda. Para evitarlo, elegí un PNG o WebP con transparencia real.",
+  limited: "Hay muy poca transparencia en este encuadre o no llega al borde. Revisá la tarjeta: el fondo puede seguir viéndose como un recuadro.",
+  empty: "No se ve el producto en este encuadre. Revisá el archivo o ampliá el recorte.",
+  unknown: "No pudimos comprobar la transparencia del encuadre. Volvé a elegir el archivo antes de usar la opción de transparencia.",
+};
 
 export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave, onRemove }) {
   const [files, setFiles] = useState([]);
@@ -24,11 +63,14 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
   const [message, setMessage] = useState("");
   const [productId, setProductId] = useState(products[0]?.id ?? "");
   const [fileId, setFileId] = useState("");
-  const [image, setImage] = useState(null);
+  const [loadedPhoto, setLoadedPhoto] = useState(null);
+  const image = loadedPhoto?.fileId === fileId ? loadedPhoto.image : null;
   const [crop, setCrop] = useState(null);
   const [kind, setKind] = useState("photograph");
   const [reason, setReason] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [backgroundConfirmed, setBackgroundConfirmed] = useState(false);
+  const resetReview = () => { setConfirmed(false); setBackgroundConfirmed(false); };
   const [uploading, setUploading] = useState(false);
   const [sourceLoading, setSourceLoading] = useState(false);
   const [filter, setFilter] = useState("");
@@ -36,6 +78,7 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
   const uploadInput = useRef(null);
   const product = products.find((item) => item.id === productId);
   const selectedFile = files.find((file) => file.id === fileId);
+  const published = liveProducts.find((item) => item.id === productId);
   const staged = photos.find((photo) => photo.id === productId);
   const load = async () => {
     setLoading(true); setError("");
@@ -46,23 +89,17 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
   };
   useEffect(() => { load(); }, []);
   useEffect(() => {
-    if (!fileId) { setImage(null); setCrop(null); return; }
+    if (!fileId) return;
     let cancelled = false;
     const source = new Image();
-    setImage(null); setCrop(null); setConfirmed(false); setSourceLoading(true); setError("");
+    setLoadedPhoto(null); setCrop(null); setConfirmed(false); setBackgroundConfirmed(false); setReason(""); setSourceLoading(true); setError("");
     source.onload = () => {
       if (cancelled) return;
-      setImage(source);
-      setCrop({ left: 0, top: 0, width: source.naturalWidth, height: source.naturalHeight });
+      const full = fullPhotoCrop(source);
+      setLoadedPhoto({ fileId, image: source });
+      setCrop(full);
+      setKind(supportsNativeBackground(inspectPhotoCrop(source, full)) ? "native" : "photograph");
       setSourceLoading(false);
-      const target = document.createElement("canvas");
-      target.width = Math.min(240, source.naturalWidth); target.height = Math.min(240, source.naturalHeight);
-      const context = target.getContext("2d", { willReadFrequently: true });
-      context.drawImage(source, 0, 0, target.width, target.height);
-      const pixels = context.getImageData(0, 0, target.width, target.height).data;
-      let transparent = false;
-      for (let index = 3; index < pixels.length; index += 4) { if (pixels[index] < 250) { transparent = true; break; } }
-      setKind(transparent ? "native" : "photograph");
     };
     source.onerror = () => { if (!cancelled) { setSourceLoading(false); setError("No pudimos abrir el original. Volvé a elegirlo o recargá la biblioteca."); } };
     source.src = photoUrl(fileId);
@@ -88,10 +125,12 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
       setMessage("Original cargado. Revisá el encuadre antes de guardarlo.");
     } catch (failure) { setError(failure.message); } finally { setUploading(false); event.target.value = ""; }
   };
-  const cropValid = image && crop && Object.values(crop).every(Number.isInteger) && crop.left >= 0 && crop.top >= 0 && crop.width > 0 && crop.height > 0 && crop.left + crop.width <= image.naturalWidth && crop.top + crop.height <= image.naturalHeight;
+  const cropValid = validPhotoCrop(image, crop);
+  const alpha = useMemo(() => inspectPhotoCrop(image, crop), [image, crop]);
+  const eligible = cropValid && maySavePhoto({ alpha, kind, reason, confirmed, backgroundConfirmed });
   const save = async () => {
     setError(""); setMessage("");
-    if (!cropValid) { setError("El encuadre tiene que quedar dentro de la imagen original."); return; }
+    if (!eligible) { setError("Revisá el encuadre, el tipo de fondo y las confirmaciones antes de guardar."); return; }
     try {
       await onSave({ id: productId, fileId, crop, backgroundTreatment: { kind, ...(kind === "photograph" ? { reason: reason.trim() } : {}) } });
       setMessage(`La foto de ${product.name} quedó en el borrador.`);
@@ -103,30 +142,36 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
       <header className="admin-section-heading"><div><h1 id="admin-photos-title">Fotos</h1><p>Revisá el original y su encuadre antes de publicar.</p></div><button className="button button-outline" onClick={load} disabled={loading || uploading}>{loading ? "Cargando…" : "Actualizar biblioteca"}</button></header>
       <div className="admin-photo-layout">
         <div className="admin-photo-library">
-          <label>Producto<select value={productId} onChange={(event) => { setProductId(event.target.value); setMessage(""); setConfirmed(false); }}>{products.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.brand} · {item.name}</option>)}</select></label>
+          <label>Producto<select value={productId} onChange={(event) => { setProductId(event.target.value); setMessage(""); resetReview(); setReason(""); }}>{products.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.brand} · {item.name}</option>)}</select></label>
           <button type="button" className="button" onClick={() => uploadInput.current.click()} disabled={uploading || busy || !productId}>{uploading ? "Cargando original…" : "Subir una foto"}</button>
           <input ref={uploadInput} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={upload} tabIndex={-1} />
           <label>Buscar en Drive<input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Código o nombre del archivo" /></label>
           <div className="admin-file-list" aria-label="Originales de Drive" aria-busy={loading}>
-            {available.map((file) => <button type="button" className={file.id === fileId ? "admin-file active" : "admin-file"} key={file.id} onClick={() => { setFileId(file.id); setMessage(""); }} aria-pressed={file.id === fileId}><span>{file.name}</span>{file.folderName && <small>{file.folderName}</small>}</button>)}
+            {available.map((file) => <button type="button" className={file.id === fileId ? "admin-file active" : "admin-file"} key={file.id} onClick={() => { setFileId(file.id); setMessage(""); if (fileId !== file.id) resetReview(); }} aria-pressed={file.id === fileId}><span>{file.name}</span>{file.folderName && <small>{file.folderName}</small>}</button>)}
             {!loading && !available.length && <p className="admin-empty">No hay archivos para esa búsqueda.</p>}
           </div>
         </div>
         <div className="admin-photo-workspace">
-          <div className="admin-photo-comparison">
-            <figure><figcaption>Foto en línea</figcaption><div className="admin-photo-surface">{liveProducts.some((item) => item.id === productId) ? <img src={`/products/${productId}.webp`} alt={`Foto publicada de ${product?.name}`} /> : <span className="admin-hint">Todavía sin publicar</span>}</div></figure>
-            <figure><figcaption>{sourceLoading ? "Abriendo original…" : "Foto propuesta"}</figcaption><div className="admin-photo-surface">{image && cropValid ? <CropPreview image={image} crop={crop} background="transparent" /> : <span className="admin-hint">Elegí un original de Drive o subí una foto.</span>}</div></figure>
-          </div>
+          <CatalogPhotoComparison product={product} published={published} loading={sourceLoading} proposed={cropValid && (
+            <div className="gallery-picture gallery-catalog admin-proposed-gallery" data-alpha={kind === "native" && supportsNativeBackground(alpha) || undefined}
+              style={{ backgroundColor: kind === "photograph" ? "#fff" : "transparent" }}>
+              <PhotoCanvas image={image} crop={crop} flatten={kind === "photograph"} label={`Foto propuesta de ${product?.name} en la tarjeta del catálogo`} />
+            </div>
+          )} />
+
           {image && <>
-            <div className="admin-section-heading admin-compact-heading"><div><h2>Encuadre</h2><p>{image.naturalWidth} × {image.naturalHeight} px · {selectedFile?.name}</p></div><button className="text-button" onClick={() => { setCrop({ left: 0, top: 0, width: image.naturalWidth, height: image.naturalHeight }); setConfirmed(false); }}>Usar imagen completa</button></div>
-            <div className="admin-crop-fields">{[["left", "Desde la izquierda"], ["top", "Desde arriba"], ["width", "Ancho"], ["height", "Alto"]].map(([key, label]) => <label key={key}>{label}<input type="number" min={key === "width" || key === "height" ? 1 : 0} step={1} value={crop?.[key] ?? ""} onChange={(event) => { setCrop((current) => ({ ...current, [key]: Number(event.target.value) })); setConfirmed(false); }} /></label>)}</div>
+            <div className="admin-section-heading admin-compact-heading"><div><h2>Encuadre</h2><p>{image.naturalWidth} × {image.naturalHeight} px · {selectedFile?.name}</p></div><button className="text-button" onClick={() => { setCrop(fullPhotoCrop(image)); resetReview(); }}>Usar imagen completa</button></div>
+            <div className="admin-crop-fields">{[["left", "Desde la izquierda"], ["top", "Desde arriba"], ["width", "Ancho"], ["height", "Alto"]].map(([key, label]) => <label key={key}>{label}<input type="number" min={key === "width" || key === "height" ? 1 : 0} step={1} value={crop?.[key] ?? ""} onChange={(event) => { setCrop((current) => ({ ...current, [key]: Number(event.target.value) })); resetReview(); }} /></label>)}</div>
             {!cropValid && <p className="admin-error" role="alert">El encuadre excede el original.</p>}
-            <label>Fondo<select value={kind} onChange={(event) => { setKind(event.target.value); setConfirmed(false); }}><option value="native">Transparencia del original</option><option value="photograph">Conservar fondo de la fotografía</option></select></label>
+            {transparencyMessage[alpha] && <p className="admin-photo-warning" role="status">{transparencyMessage[alpha]}</p>}
+            {alpha === "transparent" && kind === "photograph" && <p className="admin-photo-warning" role="status">Con esta opción se rellenarán de blanco las zonas transparentes. Si querés que se vea el fondo oscuro de la tarjeta, elegí Transparencia del original.</p>}
+            <label>Fondo<select value={kind} onChange={(event) => { setKind(event.target.value); resetReview(); }}><option value="native" disabled={!supportsNativeBackground(alpha)}>Transparencia del original</option><option value="photograph">Conservar fondo de la fotografía</option></select></label>
             {kind === "photograph" && <label>Motivo para conservar el fondo<textarea rows={2} maxLength={600} value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Por ejemplo, conservar reflejos, etiquetas claras o un conjunto completo." required /></label>}
-            <div className="admin-photo-surfaces">{["#1c1b1f", "#808080", "#ffffff"].map((background) => <CropPreview key={background} image={image} crop={cropValid ? crop : null} background={background} />)}</div>
+            {kind === "photograph" && <label className="admin-check"><input type="checkbox" checked={backgroundConfirmed} onChange={(event) => setBackgroundConfirmed(event.target.checked)} />Revisé la tarjeta y quiero conservar el fondo como excepción.</label>}
+            {cropValid && <div className="admin-photo-surfaces">{["#1c1b1f", "#808080", "#ffffff"].map((background) => <CropPreview key={background} image={image} crop={crop} background={background} />)}</div>}
             <button type="button" className="text-button" onClick={() => zoom.current.showModal()} disabled={!cropValid}>Ampliar vista previa</button>
             <label className="admin-check"><input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />Confirmo que el código corresponde al perfume y se ven completos el frasco, la tapa, las etiquetas y las piezas del conjunto.</label>
-            <button type="button" className="button" disabled={!confirmed || !cropValid || busy || uploading || (kind === "photograph" && !reason.trim())} onClick={save}>{busy ? "Guardando…" : "Guardar foto en borrador"}</button>
+            <button type="button" className="button" disabled={!eligible || busy || uploading} onClick={save}>{busy ? "Guardando…" : "Guardar foto en borrador"}</button>
             <dialog className="admin-photo-zoom" ref={zoom}><button className="text-button" onClick={() => zoom.current.close()}>Cerrar imagen</button><CropPreview image={image} crop={cropValid ? crop : null} background="#1c1b1f" /></dialog>
           </>}
           {staged && <div><p className="admin-hint">Este producto tiene una foto guardada en el borrador.</p><button className="text-button" disabled={busy} onClick={() => onRemove(productId).then(() => setMessage("Foto retirada del borrador.")).catch((failure) => setError(failure.message))}>Quitar foto del borrador</button></div>}

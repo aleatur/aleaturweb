@@ -28,3 +28,9 @@ Desde **Catálogo**, una persona administradora puede marcar fichas individuales
 Se usa la visibilidad guardada en el borrador si se editó ese campo; si no, se usa el estado del maestro. No se publican otros campos, fotos ni la configuración de portada. Ocultar una ficha destacada sí la quita de los destacados visibles. Para publicar el contenido editorial completo, usá **Publicar todo el borrador** en **Publicaciones**.
 
 El historial distingue el estado de Sheets del de la web. Si una tanda falla, reintentá la misma desde el historial; no generes otra para recuperarla. Si cambió el maestro o el borrador antes de confirmar, actualizá y revisá la selección. Si una ficha necesita un alta, una foto o preparar otros datos para salir, resolvé eso en el flujo editorial completo.
+
+### Revisar el fondo de una foto
+
+En **Fotos**, después de elegir un original, compará **Tarjeta en línea** y **Tarjeta propuesta**. Usan la tarjeta del catálogo para mostrar el encuadre y el fondo seleccionado antes de guardar. Las tres muestras inferiores conservan los fondos oscuro, gris y blanco para revisar bordes, letras y reflejos.
+
+Si el encuadre es opaco, el panel avisa que puede aparecer un recuadro blanco y no permite marcarlo como transparencia. Elegí un PNG o WebP con transparencia real para que se vea el fondo oscuro. Si necesitás conservar la fotografía completa, elegí la excepción, explicá el motivo y confirmá que revisaste la tarjeta. Cambiar la foto, el producto, el encuadre o el fondo requiere volver a revisar.
