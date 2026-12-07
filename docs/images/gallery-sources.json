@@ -4142,29 +4142,23 @@
     {
       "id": "ALE-0107",
       "collection": "acquired",
-      "file": "admin/1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs.jpg",
-      "sha256": "72efbd862e2f8ceda5ffdc3bddeebd0cedcb38c24ef76a2af27948984b167090",
+      "file": "admin/1DJ_4Y61ioEOISNUuNrwsgVBXntvR_sbf.png",
+      "sha256": "444e9d4e58ddd22f304c046a4a378a59442abc7ad4c40b2b8ac4f8e45fca62d3",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs",
-        "assetUrl": "https://drive.google.com/file/d/1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1DJ_4Y61ioEOISNUuNrwsgVBXntvR_sbf",
+        "assetUrl": "https://drive.google.com/file/d/1DJ_4Y61ioEOISNUuNrwsgVBXntvR_sbf/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0107; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "67ef6baadd821e92d4c31b0b9c83e2abf50a01b0a06c18a9cc0658f1ba6341af",
-        "previousFile": "ALE-0107__Karseell__Mascarilla-de-colageno.jpg",
-        "previousCollection": "archive",
+        "match": "Original file explicitly identifies ALE-0107; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "72efbd862e2f8ceda5ffdc3bddeebd0cedcb38c24ef76a2af27948984b167090",
+        "previousFile": "admin/1eiF7JLhJbjwfY-Srg4cQv88dZD-j5TSs.jpg",
+        "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "Hand-traced package and cosmetic cream artwork, with soft edges where the cream fades into the original backdrop.",
-          "mask": {
-            "file": "ALE-0107.png",
-            "sha256": "23f48732c1f8881b99fae65c3f9df6b22c2e50c125290019bd44527fb227e78c",
-            "sourceSha256": "67ef6baadd821e92d4c31b0b9c83e2abf50a01b0a06c18a9cc0658f1ba6341af",
-            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -4173,16 +4167,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0108",
@@ -4224,29 +4218,23 @@
     {
       "id": "ALE-0109",
       "collection": "acquired",
-      "file": "admin/1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG.jpg",
-      "sha256": "4f81041b9f843fc30fd849d1ec274e51f038b452a02428d67988032482f73644",
+      "file": "admin/1TgpWhw_sOx72txA6U4QvJ4igp31GT2Uz.png",
+      "sha256": "02b6a068a35bcd205a711e10e6b304b529e28f02360758cdd6bd2439b0c4318e",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG",
-        "assetUrl": "https://drive.google.com/file/d/1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1TgpWhw_sOx72txA6U4QvJ4igp31GT2Uz",
+        "assetUrl": "https://drive.google.com/file/d/1TgpWhw_sOx72txA6U4QvJ4igp31GT2Uz/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0109; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "9085b5e3b8812515a0f0ec2f0f5f4b7c954b9f02c640683a87218cebd44e5040",
-        "previousFile": "ALE-0109__Karseell__Shampoo.webp",
-        "previousCollection": "archive",
+        "match": "Original file explicitly identifies ALE-0109; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "4f81041b9f843fc30fd849d1ec274e51f038b452a02428d67988032482f73644",
+        "previousFile": "admin/1zXlfkPkPahzOLmruf1CnJCOxIwAdvrDG.jpg",
+        "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "Hand-traced package and cosmetic cream artwork, with soft edges where the cream fades into the original backdrop.",
-          "mask": {
-            "file": "ALE-0109.png",
-            "sha256": "3554dc311afec2cf78f9ecf33cb3517b32767ade86655c7bdc25712e9af6aae8",
-            "sourceSha256": "9085b5e3b8812515a0f0ec2f0f5f4b7c954b9f02c640683a87218cebd44e5040",
-            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -4255,16 +4243,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0110",
@@ -7651,29 +7639,23 @@
     {
       "id": "ALE-0200",
       "collection": "acquired",
-      "file": "admin/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0.jpg",
-      "sha256": "41134e8987e9a61bf545b1b91439a4e6fd48a0e5c43afb0b45f47a8cc83a02e8",
+      "file": "admin/1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE.png",
+      "sha256": "2ee77d3e0bb043dd9172aac7b4ed112b9ed989ca8f3ae15af6085d1e545c14d2",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0",
-        "assetUrl": "https://drive.google.com/file/d/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE",
+        "assetUrl": "https://drive.google.com/file/d/1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0200; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "82e296bcbd0367ba3d64e125b9418381c0392b75581980d6a4c58527f826b5e3",
-        "previousFile": "ALE-0200__Lattafa__Yara-My-Collection-4-25-ml.jpg",
-        "previousCollection": "archive",
+        "match": "Original file explicitly identifies ALE-0200; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "41134e8987e9a61bf545b1b91439a4e6fd48a0e5c43afb0b45f47a8cc83a02e8",
+        "previousFile": "admin/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0.jpg",
+        "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "Hand-traced carton and four bottle silhouettes on the oriented original, with antialiased edges.",
-          "mask": {
-            "file": "ALE-0200.png",
-            "sha256": "e53795bb75868c2a20b760bc88930d49c66cf59d05463f8e87f5cf3f9fa26bfa",
-            "sourceSha256": "82e296bcbd0367ba3d64e125b9418381c0392b75581980d6a4c58527f826b5e3",
-            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -7682,16 +7664,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0201",
@@ -16196,30 +16178,23 @@
     {
       "id": "ALE-0406",
       "collection": "acquired",
-      "file": "admin/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9.jpg",
-      "sha256": "33481b1b963a9123164bfb5ba4ae2fd968bd4de7ab730d62bc15130a940bce0a",
+      "file": "admin/1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C.png",
+      "sha256": "cf17e3832d692bad1eb32a427c2ddcd5d6c99a8d1bdb453bfb7499784186d305",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9",
-        "assetUrl": "https://drive.google.com/file/d/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C",
+        "assetUrl": "https://drive.google.com/file/d/1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0406; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "6c5af96afaf415054742041d8e10a7e307dee28d320fac8c89289a8ce8270a82",
-        "previousFile": "2026-09-28 fuentes catalogo ampliado/lattafa/originals/ALE-0406.jpg",
+        "match": "Original file explicitly identifies ALE-0406; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "33481b1b963a9123164bfb5ba4ae2fd968bd4de7ab730d62bc15130a940bce0a",
+        "previousFile": "admin/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9.jpg",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "Restored the complete Art of Nature I carton and bottle side, which the initial model discarded as background. The source-coordinate polygons retain original artwork and printed label.",
-          "mask": {
-            "file": "ALE-0406.png",
-            "sha256": "61ee40ae8c92bd8c922b8cf370713b0ff4bead8da98e5d3854682875a21493a1",
-            "sourceSha256": "6c5af96afaf415054742041d8e10a7e307dee28d320fac8c89289a8ce8270a82",
-            "tool": "IS-Net general-use (ONNX Runtime, source-bound grayscale alpha), enclosed foreground protection and reviewed contour refinements; source-coordinate polygon protection",
-            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/b/masks/ALE-0406.png"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -16228,16 +16203,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0407",
@@ -19597,30 +19572,23 @@
     {
       "id": "ALE-0471",
       "collection": "acquired",
-      "file": "admin/1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML.jpg",
-      "sha256": "5dbd50166fd3015534c0cb585d1f8a8ac3ff4eef915f5406b64e5715d6ab3feb",
+      "file": "admin/18ecXEjvi2u7twuONKYYwm67idrEQ4bs8.png",
+      "sha256": "53567f1d85443e40f835cc21fe0b2f4874671059114ef00dca011df46b45d24d",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML",
-        "assetUrl": "https://drive.google.com/file/d/1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "18ecXEjvi2u7twuONKYYwm67idrEQ4bs8",
+        "assetUrl": "https://drive.google.com/file/d/18ecXEjvi2u7twuONKYYwm67idrEQ4bs8/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0471; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "0e687de05d8514bc8542784b54f838b419d815a572ed14bfd9d2c2a85bf2b0cc",
-        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0471-clean.jpg",
+        "match": "Original file explicitly identifies ALE-0471; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "5dbd50166fd3015534c0cb585d1f8a8ac3ff4eef915f5406b64e5715d6ab3feb",
+        "previousFile": "admin/1LZqb19YxUmm2eaaM0ayNKfwUu3PwvOML.jpg",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
-          "mask": {
-            "file": "ALE-0471.png",
-            "sha256": "18ba6bc36d6903807dfe00ffe13441a3382b16a4e4d6d219909d0d2c14158b72",
-            "sourceSha256": "0e687de05d8514bc8542784b54f838b419d815a572ed14bfd9d2c2a85bf2b0cc",
-            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
-            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0471.png"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -19629,16 +19597,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0472",
@@ -20626,30 +20594,23 @@
     {
       "id": "ALE-0492",
       "collection": "acquired",
-      "file": "admin/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d.jpg",
-      "sha256": "8c2bd90f2116c668f820947fed0a8efd68cec55179c4f109a9002830c5bbeec7",
+      "file": "admin/1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk.png",
+      "sha256": "6b9bbd1c1ff1338ecd8a863a3650b30ac5c31aee0a5e4f6298217f2d0217970b",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1abiuH7mZZ8gbFlO60va9x296kCPh2C0d",
-        "assetUrl": "https://drive.google.com/file/d/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk",
+        "assetUrl": "https://drive.google.com/file/d/1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0492; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "fc992bb478f8a9f701b7c484fa80b315318f47bd14f5865c7ef6354a745d5b6d",
-        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0492.jpg",
+        "match": "Original file explicitly identifies ALE-0492; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "8c2bd90f2116c668f820947fed0a8efd68cec55179c4f109a9002830c5bbeec7",
+        "previousFile": "admin/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d.jpg",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
-          "mask": {
-            "file": "ALE-0492.png",
-            "sha256": "683509e210f7298283d1719c1af7aa82375463676227cba7791c56134aec5a42",
-            "sourceSha256": "fc992bb478f8a9f701b7c484fa80b315318f47bd14f5865c7ef6354a745d5b6d",
-            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
-            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0492.png"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -20658,44 +20619,37 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0493",
       "collection": "acquired",
-      "file": "admin/1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy.jpg",
-      "sha256": "95d79ea7014f7027b239e2c071fa98ed4e79d2333683f4d50e5c3525db46b818",
+      "file": "admin/1RfwX5yQvTSUcugamiL6jhVp1sRQs_MZ-.png",
+      "sha256": "de26c99368a8d28ec4a7d6dc8e32652e526ef4baad544d8af46ae3f6a8a722c6",
       "width": 3840,
       "height": 3840,
       "provenance": {
-        "fileId": "1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy",
-        "assetUrl": "https://drive.google.com/file/d/1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:21:40.865Z",
+        "fileId": "1RfwX5yQvTSUcugamiL6jhVp1sRQs_MZ-",
+        "assetUrl": "https://drive.google.com/file/d/1RfwX5yQvTSUcugamiL6jhVp1sRQs_MZ-/view?usp=drivesdk",
+        "retrievedAt": "2026-12-07T02:32:37.211Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0493; selection and full-product review recorded by publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af.",
-        "previousSha256": "717fb563a111f43499cc58aaffbc59a222303a5a826538e743adb39da27e1192",
-        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0493.jpg",
+        "match": "Original file explicitly identifies ALE-0493; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
+        "previousSha256": "95d79ea7014f7027b239e2c071fa98ed4e79d2333683f4d50e5c3525db46b818",
+        "previousFile": "admin/1H8HhPfGO2f9TfdcqrpSet5-wuBp4t5oy.jpg",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original. Enclosed bright reflections and solid cap interiors remain opaque.",
-          "mask": {
-            "file": "ALE-0493.png",
-            "sha256": "bd78f2f7601f31ffd5c61d2895b15759e14f637df3f30babc22946f38810b2bd",
-            "sourceSha256": "717fb563a111f43499cc58aaffbc59a222303a5a826538e743adb39da27e1192",
-            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
-            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0493.png"
-          }
+          "kind": "photograph",
+          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
@@ -20704,16 +20658,16 @@
         "width": 3840,
         "height": 3840
       },
-      "alpha": false,
+      "alpha": true,
       "reviewed": true,
       "composition": "horizontal",
       "quality": "ready",
       "backgroundTreatment": {
-        "kind": "photograph",
-        "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 7c5bdb3f-1c76-4fa6-92ea-5a35ada922af",
-      "backgroundReview": "2026-12-07T02:21:40.865Z"
+      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
+      "backgroundReview": "2026-12-07T02:32:37.211Z"
     },
     {
       "id": "ALE-0494",
