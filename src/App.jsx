@@ -8,6 +8,7 @@ import { AdminOverviewPage, PrivacyPage } from "./pages/AdminInfoPages.jsx";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { EditorialPage } from "./pages/EditorialPage.jsx";
 import { getEditorialPage } from "./data/editorial-pages.js";
+import { PurchaseGuidePage } from "./pages/PurchaseGuidePage.jsx";
 import { ProductPage } from "./pages/ProductPage.jsx";
 import { SelectionPage } from "./pages/SelectionPage.jsx";
 import { SelectionProvider, useSelection } from "./components/SelectionProvider.jsx";
@@ -62,7 +63,7 @@ function Site() {
       const link = event.target.closest("a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href);
-      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|perfumes-arabes|brumas-victorias-secret|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|perfumes-arabes|brumas-victorias-secret|como-comprar|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
       const homeSection = isHomeSection(url);
       if (!homeSection && !inMemoryNavigation.current) return;
       if (!homeSection && url.pathname === location.pathname && url.search === location.search && url.hash) return;
@@ -158,6 +159,7 @@ function Site() {
       : currentPath === "/seleccion" ? <SelectionPage />
         : currentPath === "/aleatur-admin" ? <AdminOverviewPage />
           : currentPath === "/privacidad" ? <PrivacyPage />
+            : currentPath === "/como-comprar" ? <PurchaseGuidePage />
             : getEditorialPage(currentPath) ? <EditorialPage route={currentPath} />
             : productId ? <ProductPage key={productId} id={productId} /> : <NotFoundPage />;
 

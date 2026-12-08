@@ -35,6 +35,7 @@ export function Footer() {
         <nav className="footer-info" aria-label="Información de Aleatur">
           <a href="/perfumes-arabes">Perfumes árabes</a>
           <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a>
+          <a href="/como-comprar">Cómo comprar</a>
           <a href="/privacidad">Política de privacidad</a>
         </nav>
       </div>

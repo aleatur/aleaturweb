@@ -36,7 +36,7 @@ async function page(file, { route, title, description, origin: pageOrigin, image
   ].join("\n    ");
   const fallback = route === "/admin"
     ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
-    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/privacidad">Política de privacidad</a></p><p><a href="/perfumes-arabes">Perfumes árabes</a> · <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a></p>' : ""}`;
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/como-comprar">Cómo comprar</a> · <a href="/privacidad">Política de privacidad</a></p><p><a href="/perfumes-arabes">Perfumes árabes</a> · <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a></p>' : ""}`;
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
@@ -71,6 +71,8 @@ try {
     await page(`${route.slice(1)}.html`, pageMetadata(route),
       renderToStaticMarkup(createElement(EditorialPage, { route })));
   }
+  const { PurchaseGuidePage } = await publicPages.ssrLoadModule("/src/pages/PurchaseGuidePage.jsx");
+  await page("como-comprar.html", pageMetadata("/como-comprar"), renderToStaticMarkup(createElement(PurchaseGuidePage)));
   const { AdminOverviewPage, PrivacyPage } = await publicPages.ssrLoadModule("/src/pages/AdminInfoPages.jsx");
   for (const [route, Component] of [["/aleatur-admin", AdminOverviewPage], ["/privacidad", PrivacyPage]]) {
     await page(`${route.slice(1)}.html`, pageMetadata(route), renderToStaticMarkup(createElement(Component)));
@@ -78,7 +80,7 @@ try {
 } finally {
   await publicPages.close();
 }
-const urls = ["/", "/catalogo", ...editorialRoutes, ...products.map((product) => `/producto/${product.id}`)];
+const urls = ["/", "/catalogo", "/como-comprar", ...editorialRoutes, ...products.map((product) => `/producto/${product.id}`)];
 const sitemap = (locations) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.map((location) => `<url><loc>${location}</loc></url>`).join("")}</urlset>\n`;
 await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${storeOrigin}${route}`)));
 const informationRoutes = ["/aleatur-admin", "/privacidad"];

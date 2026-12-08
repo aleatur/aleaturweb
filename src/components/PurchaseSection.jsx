@@ -8,6 +8,7 @@ export function PurchaseSection({ content = DEFAULT_HOME.purchase } = {}) {
       <div className="shell purchase-grid">
         <div className="purchase-heading">
           <h2 id="purchase-title">{content.title}</h2>
+          <a className="text-link" href="/como-comprar">Ver envíos y formas de pago</a>
         </div>
 
         <ol className="purchase-steps">

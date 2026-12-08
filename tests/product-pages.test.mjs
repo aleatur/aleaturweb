@@ -30,7 +30,7 @@ test("every published product has a shareable static page and sitemap entry", as
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
     assert.ok(!html.includes('content="noindex'));
   }
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 2 + editorialRoutes.length);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 3 + editorialRoutes.length);
   assert.ok(!sitemap.includes("/seleccion"));
   assert.ok(!sitemap.includes("/admin"));
   for (const { id } of catalog.filter((item) => !item.publish)) {
@@ -132,4 +132,17 @@ test("the retired Hawas comparison is not published or linked and its old URL re
   assert.deepEqual(redirects.find(({ source }) => source === route), {
     source: route, destination: "/perfumes-arabes", permanent: true,
   });
+});
+
+test("the purchase guide is readable without JS, linked, and in the public sitemap", async () => {
+  const html = await read("como-comprar.html");
+  assert.ok(html.includes(`<link rel="canonical" href="${officialOrigin}/como-comprar"`));
+  assert.ok((await read("sitemap.xml")).includes(`<loc>${officialOrigin}/como-comprar</loc>`));
+  assert.match(await read("index.html"), /<noscript>.*href="\/como-comprar".*<\/noscript>/s);
+  const body = html.split("</head>")[1];
+  for (const line of ["Enviamos por correo a todo el país", "CABA, La Plata o el conurbano sur", "No ofrecemos retiro en persona", "El pago se realiza al confirmar el pedido", "Revisamos cada caso"]) {
+    assert.ok(body.includes(line), line);
+  }
+  assert.match(body, /href="https:\/\/wa\.me\/[^"]+" data-whatsapp-surface="contacto"/);
+  assert.doesNotMatch(body, /[A-Z]{3}-\d{4}|https:\/\/admin\.|\$\s*\d/);
 });

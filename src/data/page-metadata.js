@@ -13,6 +13,10 @@ const pages = {
     title: "Aleatur Perfumes | Perfumería y cuidado personal",
     description: "Descubrí perfumes y cuidado personal. Explorá el catálogo, guardá tus elegidos y consultanos por WhatsApp.",
   },
+  "/como-comprar": {
+    title: "Cómo comprar en Aleatur | Envíos a toda la Argentina",
+    description: "Conocé cómo confirmar tu pedido en Aleatur por WhatsApp, las opciones de envío a toda la Argentina y cuándo se paga.",
+  },
   "/catalogo": {
     title: "Catálogo de perfumes y brumas | Aleatur",
     description: "Explorá perfumes, brumas corporales y cuidado personal. Buscá por nombre, marca o referencia olfativa y consultanos por WhatsApp.",

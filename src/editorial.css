@@ -8,3 +8,9 @@
 .editorial-list > li { padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
 .editorial-product span { display: block; font-size: .86em; text-decoration: none; }
 .editorial-page > .button { margin-top: .5rem; }
+
+.purchase-guide-steps { padding-inline-start: 1.5rem; }
+.purchase-guide-steps > li { padding-inline-start: .35rem; }
+.purchase-guide-steps > li::marker { color: var(--color-gold); }
+.purchase-guide p { max-width: 69ch; }
+.purchase-guide > .button { margin-top: 1.5rem; }
