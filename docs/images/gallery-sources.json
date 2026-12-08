@@ -3441,40 +3441,48 @@
     },
     {
       "id": "ALE-0089",
-      "collection": "archive",
-      "file": "ALE-0089__Dumont__Nitro-White.jpg",
-      "sha256": "e5d771555675c1f641ec6813475054ffe7335146ba7317f016f687f24c57c076",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 50,
-        "top": 12,
-        "width": 277,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1zthpICn8zrXiyziZP4Az45QnFkzKAW-w.png",
+      "sha256": "0f53f65f2fb1151b0267189bd43d8f52cfae09e1aa0f7fe6ab3021839235fc48",
+      "width": 941,
+      "height": 1671,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0089",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0089.png",
-          "sha256": "018d2fb844f84b03c7badd2328335d74544e1115c2387edb2e0e6bd5fb1c4469",
-          "sourceSha256": "e5d771555675c1f641ec6813475054ffe7335146ba7317f016f687f24c57c076",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1zthpICn8zrXiyziZP4Az45QnFkzKAW-w",
+        "assetUrl": "https://drive.google.com/file/d/1zthpICn8zrXiyziZP4Az45QnFkzKAW-w/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0089; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "e5d771555675c1f641ec6813475054ffe7335146ba7317f016f687f24c57c076",
+        "previousFile": "ALE-0089__Dumont__Nitro-White.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0089.png",
+            "sha256": "018d2fb844f84b03c7badd2328335d74544e1115c2387edb2e0e6bd5fb1c4469",
+            "sourceSha256": "e5d771555675c1f641ec6813475054ffe7335146ba7317f016f687f24c57c076",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 0,
+        "top": 80,
+        "width": 941,
+        "height": 1500
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0090",
@@ -5193,40 +5201,48 @@
     },
     {
       "id": "ALE-0135",
-      "collection": "archive",
-      "file": "ALE-0135__Lattafa__Atlas.jpg",
-      "sha256": "ca5b3e7f552751a97b5d30c51cd16142de16ff362388d3e1efbb0dcc227d8133",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 47,
-        "top": 12,
-        "width": 280,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1yTRXXLDLBWu1iuGgYLDX9o21OshWEMkK.png",
+      "sha256": "e434643294120dee423f804aa1b6d490fb61b105c6d9031cccaa08cc4954c47e",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0135",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve pale lettering, frosted front panel and complete clear base.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve pale lettering, frosted front panel and complete clear base.",
-        "mask": {
-          "file": "ALE-0135.png",
-          "sha256": "d184484a407d467f28ba693b645e8bfc9206a4e82b18e5c2a7ccfffefa5faebe",
-          "sourceSha256": "ca5b3e7f552751a97b5d30c51cd16142de16ff362388d3e1efbb0dcc227d8133",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1yTRXXLDLBWu1iuGgYLDX9o21OshWEMkK",
+        "assetUrl": "https://drive.google.com/file/d/1yTRXXLDLBWu1iuGgYLDX9o21OshWEMkK/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0135; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "ca5b3e7f552751a97b5d30c51cd16142de16ff362388d3e1efbb0dcc227d8133",
+        "previousFile": "ALE-0135__Lattafa__Atlas.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve pale lettering, frosted front panel and complete clear base.",
+          "mask": {
+            "file": "ALE-0135.png",
+            "sha256": "d184484a407d467f28ba693b645e8bfc9206a4e82b18e5c2a7ccfffefa5faebe",
+            "sourceSha256": "ca5b3e7f552751a97b5d30c51cd16142de16ff362388d3e1efbb0dcc227d8133",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 31,
+        "top": 88,
+        "width": 879,
+        "height": 1547
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0136",
@@ -5742,40 +5758,48 @@
     },
     {
       "id": "ALE-0150",
-      "collection": "archive",
-      "file": "ALE-0150__Lattafa__Fakhar-Black.jpg",
-      "sha256": "cbcdd32fa5eef0f72d0cf8d8f852f05b28b7628feb5b3261c7c6b3aafd16f1a7",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 41,
-        "top": 12,
-        "width": 292,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1F6Axsmy30ULG0UzYMLTLIj0zg-fGQ2WW.png",
+      "sha256": "4a284f256f7c30bfa58002ae58ed8636def76e22987f65934f6f063cc55ba934",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0150",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve silver front plate and reflective highlights at full opacity.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve silver front plate and reflective highlights at full opacity.",
-        "mask": {
-          "file": "ALE-0150.png",
-          "sha256": "53f802e33ea7eeaaafef0bf331c4530d6779d70a08db11436e765c42d2acca23",
-          "sourceSha256": "cbcdd32fa5eef0f72d0cf8d8f852f05b28b7628feb5b3261c7c6b3aafd16f1a7",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1F6Axsmy30ULG0UzYMLTLIj0zg-fGQ2WW",
+        "assetUrl": "https://drive.google.com/file/d/1F6Axsmy30ULG0UzYMLTLIj0zg-fGQ2WW/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0150; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "cbcdd32fa5eef0f72d0cf8d8f852f05b28b7628feb5b3261c7c6b3aafd16f1a7",
+        "previousFile": "ALE-0150__Lattafa__Fakhar-Black.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve silver front plate and reflective highlights at full opacity.",
+          "mask": {
+            "file": "ALE-0150.png",
+            "sha256": "53f802e33ea7eeaaafef0bf331c4530d6779d70a08db11436e765c42d2acca23",
+            "sourceSha256": "cbcdd32fa5eef0f72d0cf8d8f852f05b28b7628feb5b3261c7c6b3aafd16f1a7",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 52,
+        "top": 174,
+        "width": 832,
+        "height": 1372
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0151",
@@ -6060,40 +6084,48 @@
     },
     {
       "id": "ALE-0158",
-      "collection": "archive",
-      "file": "ALE-0158__Lattafa__Hayaati-Al-Malecky.jpg",
-      "sha256": "03ea7bd96922498d18cd460e35d6b76139c63ce1b16a9dbc122fd66a1e641eb8",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 101,
-        "top": 13,
-        "width": 172,
-        "height": 475
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1gMDdzGuOm1XBH9i8_xzeQMpVU4I_LjuV.png",
+      "sha256": "93e29d4a0e7ffac9fd8f60cc91c1bbe1b118c99bfbc4e6a119b097a8a00911b9",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0158",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0158.png",
-          "sha256": "81b9612b184b5cad7757f32248bd18e59f5bf46b7eb39b5d9b794e4537863be4",
-          "sourceSha256": "03ea7bd96922498d18cd460e35d6b76139c63ce1b16a9dbc122fd66a1e641eb8",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1gMDdzGuOm1XBH9i8_xzeQMpVU4I_LjuV",
+        "assetUrl": "https://drive.google.com/file/d/1gMDdzGuOm1XBH9i8_xzeQMpVU4I_LjuV/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0158; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "03ea7bd96922498d18cd460e35d6b76139c63ce1b16a9dbc122fd66a1e641eb8",
+        "previousFile": "ALE-0158__Lattafa__Hayaati-Al-Malecky.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0158.png",
+            "sha256": "81b9612b184b5cad7757f32248bd18e59f5bf46b7eb39b5d9b794e4537863be4",
+            "sourceSha256": "03ea7bd96922498d18cd460e35d6b76139c63ce1b16a9dbc122fd66a1e641eb8",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "mixed",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 163,
+        "top": 32,
+        "width": 615,
+        "height": 1605
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0159",
@@ -7625,68 +7657,76 @@
     },
     {
       "id": "ALE-0199",
-      "collection": "archive",
-      "file": "ALE-0199__Lattafa__Yara-Moi.jpg",
-      "sha256": "4617266d0bb37593f577420e2141159a005f6a3221248990662ef280c277256c",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 80,
-        "top": 12,
-        "width": 210,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1i58gDP3Rc4oS_cqtFcrdtcCGWQ0BqocW.png",
+      "sha256": "d7cffdf58842ad268fd0ccb42dca036b94ff9afab572817e744cfb232b87ec90",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0199",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve the white lower bottle body and lettering.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve the white lower bottle body and lettering.",
-        "mask": {
-          "file": "ALE-0199.png",
-          "sha256": "ace247dcab0f5217a30d0f74b88af8ece7714c07baf60e6658bae76dbaf892bd",
-          "sourceSha256": "4617266d0bb37593f577420e2141159a005f6a3221248990662ef280c277256c",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1i58gDP3Rc4oS_cqtFcrdtcCGWQ0BqocW",
+        "assetUrl": "https://drive.google.com/file/d/1i58gDP3Rc4oS_cqtFcrdtcCGWQ0BqocW/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0199; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "4617266d0bb37593f577420e2141159a005f6a3221248990662ef280c277256c",
+        "previousFile": "ALE-0199__Lattafa__Yara-Moi.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve the white lower bottle body and lettering.",
+          "mask": {
+            "file": "ALE-0199.png",
+            "sha256": "ace247dcab0f5217a30d0f74b88af8ece7714c07baf60e6658bae76dbaf892bd",
+            "sourceSha256": "4617266d0bb37593f577420e2141159a005f6a3221248990662ef280c277256c",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 96,
+        "top": 18,
+        "width": 748,
+        "height": 1634
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0200",
       "collection": "acquired",
-      "file": "admin/1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE.png",
-      "sha256": "2ee77d3e0bb043dd9172aac7b4ed112b9ed989ca8f3ae15af6085d1e545c14d2",
-      "width": 3840,
-      "height": 3840,
+      "file": "admin/1NGvL6e4CqBxcz4qiL3Uk9l6jr3NFDZoO.png",
+      "sha256": "2ef8d2a3f76831de81c9a71bb79f172067ff5b8dafd21b6810cbbca98c4985b6",
+      "width": 1671,
+      "height": 941,
       "provenance": {
-        "fileId": "1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE",
-        "assetUrl": "https://drive.google.com/file/d/1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:32:37.211Z",
+        "fileId": "1NGvL6e4CqBxcz4qiL3Uk9l6jr3NFDZoO",
+        "assetUrl": "https://drive.google.com/file/d/1NGvL6e4CqBxcz4qiL3Uk9l6jr3NFDZoO/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0200; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
-        "previousSha256": "41134e8987e9a61bf545b1b91439a4e6fd48a0e5c43afb0b45f47a8cc83a02e8",
-        "previousFile": "admin/1yYWkLSvoQ-MYKZA0Wv44MdWvgz0gv4e0.jpg",
+        "match": "Original file explicitly identifies ALE-0200; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "2ee77d3e0bb043dd9172aac7b4ed112b9ed989ca8f3ae15af6085d1e545c14d2",
+        "previousFile": "admin/1ud6zTNhq59_vKOfESUsjWPsxIu-kLLEE.png",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "photograph",
-          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+          "kind": "native",
+          "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 3840,
-        "height": 3840
+        "left": 73,
+        "top": 40,
+        "width": 1526,
+        "height": 871
       },
       "alpha": true,
       "reviewed": true,
@@ -7696,8 +7736,8 @@
         "kind": "native",
         "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
-      "backgroundReview": "2026-12-07T02:32:37.211Z"
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0201",
@@ -7742,40 +7782,48 @@
     },
     {
       "id": "ALE-0202",
-      "collection": "archive",
-      "file": "ALE-0202__Lattafa__Yara-Tous.jpg",
-      "sha256": "0f4bb0551a06b48bd7706d707f8cc1d04fcf98db1c6e185578b09887d87bbd7f",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 80,
-        "top": 12,
-        "width": 213,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1yMbX4zBUu2b2vJWaZBsWHPiE3AWzFjqd.png",
+      "sha256": "2f49067ef76352739a32f2269f9a506587711ddb9f487d6c5744a3e6f52d3f9c",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0202",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0202.png",
-          "sha256": "541e9513e0e806d82a2ec95c494d443f55d529d8232be51472e3dedfa6ca15e2",
-          "sourceSha256": "0f4bb0551a06b48bd7706d707f8cc1d04fcf98db1c6e185578b09887d87bbd7f",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1yMbX4zBUu2b2vJWaZBsWHPiE3AWzFjqd",
+        "assetUrl": "https://drive.google.com/file/d/1yMbX4zBUu2b2vJWaZBsWHPiE3AWzFjqd/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0202; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "0f4bb0551a06b48bd7706d707f8cc1d04fcf98db1c6e185578b09887d87bbd7f",
+        "previousFile": "ALE-0202__Lattafa__Yara-Tous.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0202.png",
+            "sha256": "541e9513e0e806d82a2ec95c494d443f55d529d8232be51472e3dedfa6ca15e2",
+            "sourceSha256": "0f4bb0551a06b48bd7706d707f8cc1d04fcf98db1c6e185578b09887d87bbd7f",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 94,
+        "top": 22,
+        "width": 750,
+        "height": 1630
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0203",
@@ -7816,40 +7864,48 @@
     },
     {
       "id": "ALE-0204",
-      "collection": "archive",
-      "file": "ALE-0204__Maison-Alhambra__Alpine-Homme-Sport.jpg",
-      "sha256": "3f1b39ac1d567ae0072e94dd163f60c3c731703b5b8e79895ad178cb7cabd39b",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 39,
-        "top": 12,
-        "width": 297,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1ySLmyVrojIYwd7MxjQIzeYhIISKlXsmx.png",
+      "sha256": "583e43d948aef95c4a92ff0e53e8b968f095770903c6ed39b884feaca62b6eac",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0204",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve opaque white Alpine bottle and black/red typography.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve opaque white Alpine bottle and black/red typography.",
-        "mask": {
-          "file": "ALE-0204.png",
-          "sha256": "98c5af2586a52e01c37b865efd09cad64a26cef0c54126b82c389d1a83916e26",
-          "sourceSha256": "3f1b39ac1d567ae0072e94dd163f60c3c731703b5b8e79895ad178cb7cabd39b",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1ySLmyVrojIYwd7MxjQIzeYhIISKlXsmx",
+        "assetUrl": "https://drive.google.com/file/d/1ySLmyVrojIYwd7MxjQIzeYhIISKlXsmx/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0204; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "3f1b39ac1d567ae0072e94dd163f60c3c731703b5b8e79895ad178cb7cabd39b",
+        "previousFile": "ALE-0204__Maison-Alhambra__Alpine-Homme-Sport.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve opaque white Alpine bottle and black/red typography.",
+          "mask": {
+            "file": "ALE-0204.png",
+            "sha256": "98c5af2586a52e01c37b865efd09cad64a26cef0c54126b82c389d1a83916e26",
+            "sourceSha256": "3f1b39ac1d567ae0072e94dd163f60c3c731703b5b8e79895ad178cb7cabd39b",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "light",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 53,
+        "top": 155,
+        "width": 834,
+        "height": 1326
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0205",
@@ -16210,41 +16266,41 @@
     {
       "id": "ALE-0406",
       "collection": "acquired",
-      "file": "admin/1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C.png",
-      "sha256": "cf17e3832d692bad1eb32a427c2ddcd5d6c99a8d1bdb453bfb7499784186d305",
-      "width": 3840,
-      "height": 3840,
+      "file": "admin/18dlJU9s3I5awL8YRnAacOpVt4M3P-khY.png",
+      "sha256": "5139790c4ea08400d2927e781353d15d4771af4fef139324a50635de46040d40",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "fileId": "1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C",
-        "assetUrl": "https://drive.google.com/file/d/1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:32:37.211Z",
+        "fileId": "18dlJU9s3I5awL8YRnAacOpVt4M3P-khY",
+        "assetUrl": "https://drive.google.com/file/d/18dlJU9s3I5awL8YRnAacOpVt4M3P-khY/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0406; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
-        "previousSha256": "33481b1b963a9123164bfb5ba4ae2fd968bd4de7ab730d62bc15130a940bce0a",
-        "previousFile": "admin/17bOAYn_wIu3yP1kbEqCL3ylPaEzbxfv9.jpg",
+        "match": "Original file explicitly identifies ALE-0406; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "cf17e3832d692bad1eb32a427c2ddcd5d6c99a8d1bdb453bfb7499784186d305",
+        "previousFile": "admin/1YelMDEt2UX4HEBqkYBs3tljpzYWH7F4C.png",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "photograph",
-          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+          "kind": "native",
+          "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 3840,
-        "height": 3840
+        "left": 31,
+        "top": 227,
+        "width": 880,
+        "height": 1284
       },
       "alpha": true,
       "reviewed": true,
-      "composition": "horizontal",
+      "composition": "vertical",
       "quality": "ready",
       "backgroundTreatment": {
         "kind": "native",
         "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       },
-      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
-      "backgroundReview": "2026-12-07T02:32:37.211Z"
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0407",
@@ -16310,53 +16366,48 @@
     {
       "id": "ALE-0408",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0408-alt2.jpg",
-      "sha256": "5a3a508196aff2a4c7ba2197a70fad0b20ff174c4e82cd7b1c04ad325e856d1b",
-      "width": 1474,
-      "height": 1844,
-      "sourceWidth": 1474,
-      "sourceHeight": 1844,
-      "crop": {
-        "left": 395,
-        "top": 331,
-        "width": 698,
-        "height": 1198
-      },
+      "file": "admin/1F_h0T-I_VJZe3S_4drsUcICaRx7qxlFe.png",
+      "sha256": "9fdb1750f401083f0e1958189d1b9fd3f85aa406b09cf714a20c3b284d6373e7",
+      "width": 1086,
+      "height": 1448,
       "provenance": {
-        "pageUrl": "https://setaracosmetics.it/it/products/lattafa-atlas-canyon-edp",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0609/0922/4091/files/lattafa-atlas-canyon-eau-de-parfum_jpg.jpg?v=1788447067",
-        "retrievedAt": "2026-09-28T02:25:42.600Z",
-        "match": "Image shows one complete bottle on a plain light background; bottle label reads Atlas Canyon and Lattafa. Setara page identifies EDP/55 ml, matching catalog presentation.",
-        "usagePermission": "No explicit image reuse license or permission was stated on the source page; acquisition records provenance and does not establish reuse rights.",
-        "sourceTitle": "Atlas Canyon EDP",
-        "sourceAttributes": "Setara listing title identifies Atlas Canyon EDP and offers a 55 ml size; manufacturer Lattafa product page also specifies 55 ml: https://lattafa.com/product/atlas-canyon/.",
+        "fileId": "1F_h0T-I_VJZe3S_4drsUcICaRx7qxlFe",
+        "assetUrl": "https://drive.google.com/file/d/1F_h0T-I_VJZe3S_4drsUcICaRx7qxlFe/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:14:27.237Z",
         "decision": "accepted",
-        "originalDocument": {
-          "file": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0408-alt2.jpg",
-          "sha256": "5a3a508196aff2a4c7ba2197a70fad0b20ff174c4e82cd7b1c04ad325e856d1b",
-          "fileId": "1SUwQRRihw_PxW-NcUK0tNrAFPAZ7GG3r",
-          "url": "https://drive.google.com/file/d/1SUwQRRihw_PxW-NcUK0tNrAFPAZ7GG3r/view?usp=drivesdk"
-        },
-        "fileId": "1SUwQRRihw_PxW-NcUK0tNrAFPAZ7GG3r",
-        "driveUrl": "https://drive.google.com/file/d/1SUwQRRihw_PxW-NcUK0tNrAFPAZ7GG3r/view?usp=drivesdk",
-        "cutoutFileId": "1I740ctFvnPz1aoVDr1E1HmUBEEF6k0C0",
-        "cutoutUrl": "https://drive.google.com/file/d/1I740ctFvnPz1aoVDr1E1HmUBEEF6k0C0/view?usp=drivesdk"
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0408; selection and full-product review recorded by publication 3d85b745-277e-4685-83ee-1aa7071edbad.",
+        "previousSha256": "5a3a508196aff2a4c7ba2197a70fad0b20ff174c4e82cd7b1c04ad325e856d1b",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/priority/originals/ALE-0408-alt2.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Removed exterior studio background and shadow while retaining the complete photographed product, cap, label, artwork and packaging.",
+          "mask": {
+            "file": "ALE-0408.png",
+            "sha256": "86bc880b39684960ca419ca6deb7b15ef3b5aa7229b1189e22ec87d9969e1f52",
+            "sourceSha256": "5a3a508196aff2a4c7ba2197a70fad0b20ff174c4e82cd7b1c04ad325e856d1b",
+            "tool": "IS-Net general-use (ONNX Runtime, source-bound grayscale alpha), enclosed foreground protection and reviewed contour refinements",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/b/masks/ALE-0408.png"
+          }
+        }
+      },
+      "crop": {
+        "left": 130,
+        "top": 43,
+        "width": 826,
+        "height": 1382
       },
       "alpha": true,
       "reviewed": true,
+      "composition": "vertical",
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/b/review.json",
       "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Removed exterior studio background and shadow while retaining the complete photographed product, cap, label, artwork and packaging.",
-        "mask": {
-          "file": "ALE-0408.png",
-          "sha256": "86bc880b39684960ca419ca6deb7b15ef3b5aa7229b1189e22ec87d9969e1f52",
-          "sourceSha256": "5a3a508196aff2a4c7ba2197a70fad0b20ff174c4e82cd7b1c04ad325e856d1b",
-          "tool": "IS-Net general-use (ONNX Runtime, source-bound grayscale alpha), enclosed foreground protection and reviewed contour refinements",
-          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/b/masks/ALE-0408.png"
-        }
-      }
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 3d85b745-277e-4685-83ee-1aa7071edbad",
+      "backgroundReview": "2026-12-08T21:14:27.237Z"
     },
     {
       "id": "ALE-0409",
