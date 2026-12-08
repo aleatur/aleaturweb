@@ -15,7 +15,7 @@ function formatNoteList(value) {
     (_, separator, initial) => separator + initial.toLocaleUpperCase("es"));
 }
 
-export function ProductPage({ id }) {
+export function ProductPage({ id, staticPage = false }) {
   const product = products.find((item) => item.id === id);
   const zoom = useRef(null);
   const imageButton = useRef(null);
@@ -23,7 +23,7 @@ export function ProductPage({ id }) {
   const [shareStatus, setShareStatus] = useState("");
   const [zoomLoaded, setZoomLoaded] = useState(false);
   if (!product) return <NotFoundPage />;
-  const returnUrl = safeReturnUrl(new URLSearchParams(location.search).get("desde"));
+  const returnUrl = safeReturnUrl(new URLSearchParams(staticPage ? "" : location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
   const noteGroups = product.category === "BODY_MISTS" ? confirmedMistNoteGroups(product.notes) : parseNoteGroups(product.notes);
   const notes = noteGroups?.length ? noteGroups : null;
@@ -82,7 +82,9 @@ export function ProductPage({ id }) {
           <h1 id="product-title" className="product-display-name">{product.name}</h1>
         </header>
 
-        <button
+        {staticPage ? (
+          <div className="detail-image"><ProductImage product={product} context="detail" priority /></div>
+        ) : <button
           ref={imageButton}
           className="detail-image"
           type="button"
@@ -91,7 +93,7 @@ export function ProductPage({ id }) {
         >
           <ProductImage product={product} context="detail" priority />
           <span><ArrowsOutSimple size={16} aria-hidden="true" />Ampliar imagen</span>
-        </button>
+        </button>}
 
         <div className="detail-copy">
           <div className={jumpTarget ? "detail-consultation detail-consultation-with-jump" : "detail-consultation"}>
@@ -101,12 +103,12 @@ export function ProductPage({ id }) {
               Consultar por WhatsApp<ArrowUpRight size={20} aria-hidden="true" />
             </a>
           </div>
-          <div className="detail-actions">
+          {!staticPage && <div className="detail-actions">
             <SaveButton product={product} />
             <button className="text-button" type="button" onClick={share}>
               <ShareNetwork size={18} aria-hidden="true" />Compartir
             </button>
-          </div>
+          </div>}
           <p className="detail-share-status" role="status">{shareStatus}</p>
 
           {(product.description || attributes.length > 0 || referenceImage || notes) && (
@@ -148,7 +150,7 @@ export function ProductPage({ id }) {
         </div>
       </div>
 
-      <dialog
+      {!staticPage && <dialog
         className="image-dialog"
         ref={zoom}
         onPointerDown={(event) => {
@@ -168,7 +170,7 @@ export function ProductPage({ id }) {
       >
         <button className="text-button" type="button" onClick={() => zoom.current.close()}>Cerrar imagen</button>
         {zoomLoaded && <ProductImage product={product} context="zoom" priority />}
-      </dialog>
+      </dialog>}
     </section>
   );
 }

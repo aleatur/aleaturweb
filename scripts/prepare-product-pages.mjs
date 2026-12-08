@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
+import { editorialRoutes } from "../src/data/editorial-pages.js";
 import { storeOrigin } from "../src/site.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
@@ -16,9 +17,10 @@ const catalogHash = await contentHash("../src/data/catalog.generated.json");
 const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
-async function page(file, { route, title, description, origin: pageOrigin, image, noindex = false, productName }, content) {
+async function page(file, { route, title, description, origin: pageOrigin, image, noindex = false }, content) {
   const canonical = `${pageOrigin}${route}`;
   const tags = [
+    ...(route === "/" ? ['<meta name="google-site-verification" content="YLf_tkVVsGsx9e2WfAsliSVGgCj6kjyzLwLc7RhbO2o" />'] : []),
     ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
     ...(route === "/catalogo" ? [`<meta name="aleatur-catalog-revision" content="${catalogHash}" />`] : []),
     `<link rel="canonical" href="${canonical}" />`,
@@ -34,16 +36,13 @@ async function page(file, { route, title, description, origin: pageOrigin, image
   ].join("\n    ");
   const fallback = route === "/admin"
     ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
-    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/privacidad">Política de privacidad</a></p>' : ""}`;
-  const visibleHeading = productName && title.startsWith(productName)
-    ? `<span class="product-display-name">${escape(productName)}</span>${escape(title.slice(productName.length))}`
-    : escape(title);
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/privacidad">Política de privacidad</a></p><p><a href="/perfumes-arabes">Perfumes árabes</a> · <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a></p>' : ""}`;
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
     .replace('<div id="root"></div>', content
       ? `<div id="root"><main id="contenido" tabindex="-1">${content}</main></div>`
-      : `<div id="root"></div><noscript><h1>${visibleHeading}</h1><p>${escape(description)}</p>${fallback}</noscript>`);
+      : `<div id="root"></div><noscript><h1>${escape(title)}</h1><p>${escape(description)}</p>${fallback}</noscript>`);
   await writeFile(path.join(output, file), html, "utf8");
 }
 
@@ -53,9 +52,6 @@ await page("admin.html", pageMetadata("/admin"));
 await page("catalogo.html", pageMetadata("/catalogo"));
 await page("seleccion.html", pageMetadata("/seleccion"));
 await page("404.html", pageMetadata("/404"));
-for (const product of products) {
-  await page(`producto/${product.id}.html`, { ...pageMetadata(`/producto/${product.id}`, product), productName: product.name });
-}
 const publicPages = await createServer({
   configFile: false,
   root: fileURLToPath(new URL("../", import.meta.url)),
@@ -65,6 +61,17 @@ const publicPages = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
 });
 try {
+  const { ProductPage } = await publicPages.ssrLoadModule("/src/pages/ProductPage.jsx");
+  for (const product of products) {
+    await page(`producto/${product.id}.html`, pageMetadata(`/producto/${product.id}`, product),
+      renderToStaticMarkup(createElement(ProductPage, { id: product.id, staticPage: true })));
+  }
+  const { EditorialPage } = await publicPages.ssrLoadModule("/src/pages/EditorialPage.jsx");
+  await mkdir(path.join(output, "guia"), { recursive: true });
+  for (const route of editorialRoutes) {
+    await page(`${route.slice(1)}.html`, pageMetadata(route),
+      renderToStaticMarkup(createElement(EditorialPage, { route })));
+  }
   const { AdminOverviewPage, PrivacyPage } = await publicPages.ssrLoadModule("/src/pages/AdminInfoPages.jsx");
   for (const [route, Component] of [["/aleatur-admin", AdminOverviewPage], ["/privacidad", PrivacyPage]]) {
     await page(`${route.slice(1)}.html`, pageMetadata(route), renderToStaticMarkup(createElement(Component)));
@@ -72,7 +79,7 @@ try {
 } finally {
   await publicPages.close();
 }
-const urls = ["/", "/catalogo", ...products.map((product) => `/producto/${product.id}`)];
+const urls = ["/", "/catalogo", ...editorialRoutes, ...products.map((product) => `/producto/${product.id}`)];
 const sitemap = (locations) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.map((location) => `<url><loc>${location}</loc></url>`).join("")}</urlset>\n`;
 await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${storeOrigin}${route}`)));
 const informationRoutes = ["/aleatur-admin", "/privacidad"];

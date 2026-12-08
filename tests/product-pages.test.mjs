@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { products } from "../src/data/products.js";
+import catalog from "../src/data/catalog.generated.json" with { type: "json" };
+import { editorialPages, editorialRoutes } from "../src/data/editorial-pages.js";
 
 const read = (file) => readFile(new URL(`../dist/client/${file}`, import.meta.url), "utf8");
 const officialOrigin = "https://www.aleaturperfumes.com.ar";
@@ -15,13 +17,26 @@ test("every published product has a shareable static page and sitemap entry", as
     assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`));
     assert.ok(html.includes(`<meta property="og:image" content="${officialOrigin}/products/${product.id}.webp"`));
     assert.ok(html.includes('<script type="module"'));
-    assert.match(html, /<noscript><h1><span class="product-display-name">[^<]+<\/span> · /);
+    const body = html.split("</head>")[1];
+    assert.match(body, /<main id="contenido"[^>]*><section class="product-detail/);
+    assert.match(body, /<h1 id="product-title" class="product-display-name">[^<]+<\/h1>/);
+    assert.match(body, /https:\/\/wa\.me\//);
+    for (const [field, label] of [["volume", "Volumen"], ["concentration", "Concentración"], ["audience", "Público"], ["olfactoryFamily", "Familia olfativa"]]) {
+      assert.equal(body.includes(`<dt>${label}</dt>`), Boolean(product[field]), product.id + " " + label);
+    }
+    const descriptionTag = html.match(/<meta name="description"[^>]*>/)?.[0];
+    assert.ok(descriptionTag);
+    assert.doesNotMatch(descriptionTag, /\bALE-\d{4}\b/i);
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
     assert.ok(!html.includes('content="noindex'));
   }
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 2);
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, products.length + 2 + editorialRoutes.length);
   assert.ok(!sitemap.includes("/seleccion"));
   assert.ok(!sitemap.includes("/admin"));
+  for (const { id } of catalog.filter((item) => !item.publish)) {
+    assert.ok(!sitemap.includes(`/producto/${id}<`));
+    await assert.rejects(access(new URL(`../dist/client/producto/${id}.html`, import.meta.url)), { code: "ENOENT" });
+  }
 });
 
 test("Google information pages expose their complete content and canonical URLs before JavaScript", async () => {
@@ -50,7 +65,7 @@ test("Google information pages expose their complete content and canonical URLs 
   }
 });
 test("public routes have distinct titles and private selection is not indexed", async () => {
-  assert.match(await read("catalogo.html"), /<title>Catálogo \| Aleatur<\/title>/);
+  assert.match(await read("catalogo.html"), /<title>Catálogo de perfumes y brumas \| Aleatur<\/title>/);
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
   assert.match(await read("admin.html"), /name="robots" content="noindex/);
   assert.match(await read("admin.html"), /rel="canonical" href="https:\/\/admin\.aleaturperfumes\.com\.ar\/admin"/);
@@ -72,9 +87,37 @@ test("uppercase is a display style and the source casing is preserved", async ()
   const example = products.find((product) => product.name !== product.name.toLocaleUpperCase("es-AR") && /^[A-Za-z0-9 ()]+$/.test(product.name));
   assert.ok(example);
   const html = await read(`producto/${example.id}.html`);
-  assert.ok(html.includes(`<span class="product-display-name">${example.name}</span>`));
+  assert.ok(html.includes(`<h1 id="product-title" class="product-display-name">${example.name}</h1>`));
   assert.ok(html.includes(`<title>${example.name} · `));
   const sheets = [...html.matchAll(/href="(\/assets\/[^"]+\.css)"/g)].map((match) => match[1]);
   const styles = (await Promise.all(sheets.map((file) => read(file.slice(1))))).join("\n");
   assert.match(styles, /\.product-display-name\s*\{\s*text-transform:\s*uppercase\s*;?\s*\}/);
+});
+
+test("pilot perfumes and a bruma expose factual content without executing JavaScript", async () => {
+  for (const [id, note] of [["ALE-0408", "Bergamota"], ["ALE-0252", "Jengibre"], ["ALE-0267", "Cereza negra"]]) {
+    const html = await read(`producto/${id}.html`);
+    const body = html.split("</head>")[1];
+    assert.ok(body.includes("NOTAS OLFATIVAS"));
+    assert.ok(body.includes(note));
+    assert.match(body, /Referencia olfativa|REFERENCIA OLFATIVA/);
+    assert.match(body, /Volumen/);
+  }
+});
+
+test("editorial URLs have readable content and only link to products matched in the public catalog", async () => {
+  const sitemap = await read("sitemap.xml");
+  for (const route of editorialRoutes) {
+    const html = await read(`${route.slice(1)}.html`);
+    const body = html.split("</head>")[1];
+    assert.match(body, /<article class="editorial-page/);
+    assert.match(body, /<h1>[^<]+<\/h1>/);
+    assert.ok(sitemap.includes(`<loc>${officialOrigin}${route}</loc>`));
+    assert.ok(html.includes(`<link rel="canonical" href="${officialOrigin}${route}"`));
+    const ids = [...body.matchAll(/href="\/producto\/(ALE-\d{4})"/g)].map((match) => match[1]);
+    assert.deepEqual(ids, products.filter(editorialPages[route].includes).map(({ id }) => id));
+  }
+  const home = await read("index.html");
+  assert.match(home, /<meta name="google-site-verification" content="[A-Za-z0-9_-]+"/);
+  assert.doesNotMatch(await read("admin.html"), /google-site-verification/);
 });

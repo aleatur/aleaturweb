@@ -1,6 +1,8 @@
+import { editorialPages } from "./editorial-pages.js";
 import { adminOrigin, storeOrigin } from "../site.js";
 
 const pages = {
+  ...editorialPages,
   "/admin": {
     title: "Administración | Aleatur",
     description: "Administración del catálogo y la portada de Aleatur.",
@@ -8,12 +10,12 @@ const pages = {
     noindex: true,
   },
   "/": {
-    title: "Aleatur | Perfumería y cuidado personal",
+    title: "Aleatur Perfumes | Perfumería y cuidado personal",
     description: "Descubrí perfumes y cuidado personal. Explorá el catálogo, guardá tus elegidos y consultanos por WhatsApp.",
   },
   "/catalogo": {
-    title: "Catálogo | Aleatur",
-    description: "Buscá por producto, marca, código o referencia olfativa. Filtrá el catálogo de Aleatur y guardá tu selección.",
+    title: "Catálogo de perfumes y brumas | Aleatur",
+    description: "Explorá perfumes, brumas corporales y cuidado personal. Buscá por nombre, marca o referencia olfativa y consultanos por WhatsApp.",
   },
   "/aleatur-admin": {
     title: "Aleatur Admin | Gestión del catálogo y las fotos",
@@ -40,9 +42,20 @@ export function pageMetadata(route, product) {
     origin: storeOrigin,
     route: `/producto/${product.id}`,
     title: `${product.name} · ${product.brand} | Aleatur`,
-    description: product.description || `Conocé ${product.name} de ${product.brand}. Código ${product.id}. Consultá precio y disponibilidad en Aleatur.`,
+    description: productSummary(product),
     image: product.webp,
   };
   const path = Object.hasOwn(pages, route) ? route : "/404";
   return { origin: storeOrigin, route: path, ...pages[path] };
+}
+
+export function productSummary(product) {
+  const details = [product.concentration, product.volume, product.olfactoryFamily].filter(Boolean).join(" · ");
+  const name = `${product.name} de ${product.brand}`;
+  const primary = `Conocé ${name}${details ? ` (${details})` : ""}.`;
+  const reference = product.olfactoryReference ? ` Referencia olfativa: ${product.olfactoryReference}.` : "";
+  const combined = `${primary}${reference} Consultá disponibilidad por WhatsApp en Aleatur.`.replace(/\bALE-\d{4}\b/gi, "").replace(/\s+/g, " ").trim();
+  if (combined.length <= 175) return combined;
+  const suffix = "…";
+  return combined.slice(0, 174).replace(/\s+\S*$/, "").replace(/[·,:; ]+$/, "") + suffix;
 }
