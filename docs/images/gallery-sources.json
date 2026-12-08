@@ -10083,40 +10083,48 @@
     },
     {
       "id": "ALE-0264",
-      "collection": "archive",
-      "file": "ALE-0264__Rayhaan__Elixir.webp",
-      "sha256": "8e2eddb7d12c0cbdbf61b49b5360825b868f7d9f9928d92dbd413c2cfb976658",
-      "width": 600,
-      "height": 600,
-      "crop": {
-        "left": 161,
-        "top": 105,
-        "width": 278,
-        "height": 446
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1--6kKKW-m-YcKr2sdIFPh-sJIF5VBHO3.png",
+      "sha256": "97f2139e1369d92e10eae1df224858beffe175576080d591d71cf9f74b8c0567",
+      "width": 666,
+      "height": 947,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0264",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0264.png",
-          "sha256": "e8af84da07c63dd366d36fca345df8ea26a9e4eb2bfbec9ce56387dcd1d56154",
-          "sourceSha256": "8e2eddb7d12c0cbdbf61b49b5360825b868f7d9f9928d92dbd413c2cfb976658",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1--6kKKW-m-YcKr2sdIFPh-sJIF5VBHO3",
+        "assetUrl": "https://drive.google.com/file/d/1--6kKKW-m-YcKr2sdIFPh-sJIF5VBHO3/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:10:31.154Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0264.",
+        "previousSha256": "8e2eddb7d12c0cbdbf61b49b5360825b868f7d9f9928d92dbd413c2cfb976658",
+        "previousFile": "ALE-0264__Rayhaan__Elixir.webp",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0264.png",
+            "sha256": "e8af84da07c63dd366d36fca345df8ea26a9e4eb2bfbec9ce56387dcd1d56154",
+            "sourceSha256": "8e2eddb7d12c0cbdbf61b49b5360825b868f7d9f9928d92dbd413c2cfb976658",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 666,
+        "height": 947
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Real alpha inspected on Aleatur charcoal; exact product lettering and shape preserved from the original source."
+      },
+      "reviewEvidence": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation.",
+      "backgroundReview": "2026-12-08T15:10:31.154Z"
     },
     {
       "id": "ALE-0265",
@@ -16363,40 +16371,47 @@
     {
       "id": "ALE-0410",
       "collection": "acquired",
-      "file": "2026-12-05 fotos proveedor/Nuevo - Lattafa Badee al Oud Black Exposed.jpg",
-      "sha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
-      "width": 884,
-      "height": 1458,
+      "file": "admin/13pkCwRR7L0b0aQBFzs4t8tZ42eYfjUiy.png",
+      "sha256": "84e75df309f413a454a7a45d74bf3872474b669bfe21d115475c34ebaa661ed7",
+      "width": 466,
+      "height": 811,
+      "provenance": {
+        "fileId": "13pkCwRR7L0b0aQBFzs4t8tZ42eYfjUiy",
+        "assetUrl": "https://drive.google.com/file/d/13pkCwRR7L0b0aQBFzs4t8tZ42eYfjUiy/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:10:31.154Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0410.",
+        "previousSha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
+        "previousFile": "2026-12-05 fotos proveedor/Nuevo - Lattafa Badee al Oud Black Exposed.jpg",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0410.png",
+            "sha256": "d062cd6a7e1d1eb53637d7f0bd20271804273dc38af8683e313662a47d17733f",
+            "sourceSha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
+        }
+      },
       "crop": {
         "left": 0,
         "top": 0,
-        "width": 884,
-        "height": 1458
+        "width": 466,
+        "height": 811
       },
       "alpha": true,
-      "provenance": {
-        "retrievedAt": "2026-12-05",
-        "decision": "accepted",
-        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
-        "match": "Supplier filename and bottle presentation match Badee Al Oud Black Exposed."
-      },
+      "reviewed": true,
       "composition": "vertical",
       "quality": "ready",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "Supplier filename, bottle label and presentation reviewed on 2026-12-05.",
       "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0410.png",
-          "sha256": "d062cd6a7e1d1eb53637d7f0bd20271804273dc38af8683e313662a47d17733f",
-          "sourceSha256": "d1435f9796401e52e12d010f9dfcdbcf5f96e96b340bf7a0e2a50717a044e12f",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
-        }
+        "kind": "native",
+        "reason": "Real alpha inspected on Aleatur charcoal; exact product lettering and shape preserved from the original source."
       },
-      "baselinePerimeter": "mixed",
-      "backgroundReview": "2026-12-05"
+      "reviewEvidence": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation.",
+      "backgroundReview": "2026-12-08T15:10:31.154Z"
     },
     {
       "id": "ALE-0411",
