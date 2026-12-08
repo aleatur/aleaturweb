@@ -4500,49 +4500,43 @@
     },
     {
       "id": "ALE-0099",
-      "file": "ALE-0099__French-Avenue__Genesis-Sagittarius.png",
-      "sha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
+      "collection": "acquired",
+      "file": "admin/1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA.png",
+      "sha256": "7d722e7cf548c12cc938e0b061ed19ceec91631e54819bf0cb4f47da7599bed5",
+      "width": 1002,
+      "height": 1583,
+      "provenance": {
+        "fileId": "1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA",
+        "assetUrl": "https://drive.google.com/file/d/1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:17:50.475Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0099.",
+        "previousSha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
+        "previousFile": "ALE-0099__French-Avenue__Genesis-Sagittarius.png",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0099.png",
+            "sha256": "6133892c258eaf2c1dd4cacfe17aca7a376ac50ca54b200ede7f0751802d9381",
+            "sourceSha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
+        }
+      },
       "format": "png",
-      "width": 500,
-      "height": 500,
-      "colorSpace": "srgb",
       "hasAlpha": true,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 150,
-        "top": 102,
-        "width": 201,
-        "height": 302
+        "left": 3,
+        "top": 3,
+        "width": 996,
+        "height": 1577
       },
       "cleanBackground": false,
-      "allow1200": false,
-      "pilot": false,
-      "review": {
-        "classification": "limited-detail",
-        "limitedDetail": true,
-        "priority": "catalog",
-        "action": "Request a higher-resolution product photograph for large detail; preserve real pixels.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0099.avif",
-          "bytes": 21315,
-          "sha256": "175877f624042daf0398a28cbb3491b766210ae30565dcf32bd93112c23775ec"
-        },
-        "webp": {
-          "name": "ALE-0099.webp",
-          "bytes": 32048,
-          "sha256": "ec69e60d0dfa60318a3f059b20c8df0d44ddd06c4bfa6e8b1d966fa6215174a2"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0100",
@@ -7778,49 +7772,43 @@
     },
     {
       "id": "ALE-0171",
-      "file": "ALE-0171__Lattafa__Maahir-Black.jpg",
-      "sha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
-      "format": "jpeg",
-      "width": 2560,
-      "height": 2560,
-      "colorSpace": "srgb",
-      "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "collection": "acquired",
+      "file": "admin/10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX.png",
+      "sha256": "0e0b914bc4bd4f1afd4cc2cfb2e4cd8c493d6f1d9187eaf645aae7ce5b4005c3",
+      "width": 759,
+      "height": 2068,
+      "provenance": {
+        "fileId": "10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX",
+        "assetUrl": "https://drive.google.com/file/d/10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:17:50.475Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0171.",
+        "previousSha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
+        "previousFile": "ALE-0171__Lattafa__Maahir-Black.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0171.png",
+            "sha256": "f3b70adc056ed888b9ebfcf5af48970fe896dd6c10f44f9ad0d52cf01f6a0b45",
+            "sourceSha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
+        }
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 1002,
-        "top": 502,
-        "width": 589,
-        "height": 1691
+        "left": 0,
+        "top": 0,
+        "width": 759,
+        "height": 2068
       },
       "cleanBackground": false,
-      "allow1200": true,
-      "pilot": false,
-      "review": {
-        "classification": "suitable",
-        "limitedDetail": false,
-        "priority": "catalog",
-        "action": "Review contact sheet and preserve complete product.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0171.avif",
-          "bytes": 7625,
-          "sha256": "6a8daf93694f9c1a388f317538f0585014a8cadc2b1b3efe1b802d47346f81f6"
-        },
-        "webp": {
-          "name": "ALE-0171.webp",
-          "bytes": 12896,
-          "sha256": "b121ae16e171440062dc2a9f521f9b6ec80a878a1a66c9468c2817fa1c74afc1"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0172",

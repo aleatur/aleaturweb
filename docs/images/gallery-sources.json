@@ -3839,40 +3839,48 @@
     },
     {
       "id": "ALE-0099",
-      "collection": "archive",
-      "file": "ALE-0099__French-Avenue__Genesis-Sagittarius.png",
-      "sha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
-      "width": 500,
-      "height": 500,
-      "crop": {
-        "left": 150,
-        "top": 102,
-        "width": 201,
-        "height": 302
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA.png",
+      "sha256": "7d722e7cf548c12cc938e0b061ed19ceec91631e54819bf0cb4f47da7599bed5",
+      "width": 1002,
+      "height": 1583,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0099",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-2.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0099.png",
-          "sha256": "6133892c258eaf2c1dd4cacfe17aca7a376ac50ca54b200ede7f0751802d9381",
-          "sourceSha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA",
+        "assetUrl": "https://drive.google.com/file/d/1O_3ZcLN4Kc2FHOYNbvGmUpUGM8EFEVxA/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:17:50.475Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0099.",
+        "previousSha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
+        "previousFile": "ALE-0099__French-Avenue__Genesis-Sagittarius.png",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0099.png",
+            "sha256": "6133892c258eaf2c1dd4cacfe17aca7a376ac50ca54b200ede7f0751802d9381",
+            "sourceSha256": "0c60e29fce4a1e751d2531d76fb5cfd27ef1a6d9d009dd956616393f57455582",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1002,
+        "height": 1583
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Real alpha inspected on Aleatur charcoal; original product lettering and shape retained."
+      },
+      "reviewEvidence": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation.",
+      "backgroundReview": "2026-12-08T15:17:50.475Z"
     },
     {
       "id": "ALE-0100",
@@ -6535,40 +6543,48 @@
     },
     {
       "id": "ALE-0171",
-      "collection": "archive",
-      "file": "ALE-0171__Lattafa__Maahir-Black.jpg",
-      "sha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
-      "width": 2560,
-      "height": 2560,
-      "crop": {
-        "left": 1002,
-        "top": 502,
-        "width": 589,
-        "height": 1691
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX.png",
+      "sha256": "0e0b914bc4bd4f1afd4cc2cfb2e4cd8c493d6f1d9187eaf645aae7ce5b4005c3",
+      "width": 759,
+      "height": 2068,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0171",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "ready",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0171.png",
-          "sha256": "f3b70adc056ed888b9ebfcf5af48970fe896dd6c10f44f9ad0d52cf01f6a0b45",
-          "sourceSha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX",
+        "assetUrl": "https://drive.google.com/file/d/10_lMVXwwPndEDTzyT-ZctKV7XiZ2E5YX/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:17:50.475Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0171.",
+        "previousSha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
+        "previousFile": "ALE-0171__Lattafa__Maahir-Black.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0171.png",
+            "sha256": "f3b70adc056ed888b9ebfcf5af48970fe896dd6c10f44f9ad0d52cf01f6a0b45",
+            "sourceSha256": "10f39018bf52026165a2a47e98aef4a6de809f980da5fe6c3812cf9936a58ea6",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 759,
+        "height": 2068
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Real alpha inspected on Aleatur charcoal; original product lettering and shape retained."
+      },
+      "reviewEvidence": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation.",
+      "backgroundReview": "2026-12-08T15:17:50.475Z"
     },
     {
       "id": "ALE-0172",
