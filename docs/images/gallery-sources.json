@@ -5857,40 +5857,48 @@
     },
     {
       "id": "ALE-0153",
-      "collection": "archive",
-      "file": "ALE-0153__Lattafa__Fakhar-Rose.jpg",
-      "sha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 42,
-        "top": 12,
-        "width": 292,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6.png",
+      "sha256": "22363a91e6173cd54a98fc8298d3f48f2d796b855df799534ac1f8365b1ed3fb",
+      "width": 1024,
+      "height": 1536,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0153",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Restore opaque rose-gold front and continuous white bottle rim using the external silhouette.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-4.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Restore opaque rose-gold front and continuous white bottle rim using the external silhouette.",
-        "mask": {
-          "file": "ALE-0153.png",
-          "sha256": "35e0238e9904290e9cb20d361475f33eea0b054a78cc9ee755e3310f92a5eae1",
-          "sourceSha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6",
+        "assetUrl": "https://drive.google.com/file/d/1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T20:40:09.316Z",
+        "decision": "accepted",
+        "usagePermission": "Photo supplied by the Aleatur owner for replacement on the catalog website.",
+        "match": "Owner identified the original as Fakhar Rose. Background removed and bottle visually checked against the original.",
+        "previousSha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
+        "previousFile": "ALE-0153__Lattafa__Fakhar-Rose.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Restore opaque rose-gold front and continuous white bottle rim using the external silhouette.",
+          "mask": {
+            "file": "ALE-0153.png",
+            "sha256": "35e0238e9904290e9cb20d361475f33eea0b054a78cc9ee755e3310f92a5eae1",
+            "sourceSha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "width": 1024,
+        "height": 1536
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Transparent cutout requested by the owner and verified before publication."
+      },
+      "reviewEvidence": "Owner request in chat; transparency and bottle checked on a dark background.",
+      "backgroundReview": "2026-12-08T20:40:09.316Z"
     },
     {
       "id": "ALE-0154",

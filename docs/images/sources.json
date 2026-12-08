@@ -6946,49 +6946,43 @@
     },
     {
       "id": "ALE-0153",
-      "file": "ALE-0153__Lattafa__Fakhar-Rose.jpg",
-      "sha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
-      "format": "jpeg",
-      "width": 375,
-      "height": 500,
-      "colorSpace": "srgb",
-      "hasAlpha": false,
-      "hasIccProfile": false,
-      "kind": "archived-selected-source",
-      "previouslyVerifiedReplacement": false,
-      "usagePermission": "not-recorded-in-supplied-manifest",
-      "sourceHistory": "original-capture-and-prior-upscaling-unverified",
+      "collection": "acquired",
+      "file": "admin/1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6.png",
+      "sha256": "22363a91e6173cd54a98fc8298d3f48f2d796b855df799534ac1f8365b1ed3fb",
+      "width": 1024,
+      "height": 1536,
+      "provenance": {
+        "fileId": "1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6",
+        "assetUrl": "https://drive.google.com/file/d/1qRPWB5mkI4KLejWwbS0c4b7gtm34PEu6/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T20:40:09.316Z",
+        "decision": "accepted",
+        "usagePermission": "Photo supplied by the Aleatur owner for replacement on the catalog website.",
+        "match": "Owner identified the original as Fakhar Rose. Background removed and bottle visually checked against the original.",
+        "previousSha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
+        "previousFile": "ALE-0153__Lattafa__Fakhar-Rose.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Restore opaque rose-gold front and continuous white bottle rim using the external silhouette.",
+          "mask": {
+            "file": "ALE-0153.png",
+            "sha256": "35e0238e9904290e9cb20d361475f33eea0b054a78cc9ee755e3310f92a5eae1",
+            "sourceSha256": "1c4c9b8c517959fc06ccd464cf313e5732872e6d63619b8f4ee5ecafa63ffc8f",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
+        }
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
       "crop": {
-        "left": 42,
-        "top": 12,
-        "width": 292,
-        "height": 476
+        "left": 36,
+        "top": 0,
+        "width": 945,
+        "height": 1536
       },
       "cleanBackground": false,
-      "allow1200": false,
-      "pilot": false,
-      "review": {
-        "classification": "limited-detail",
-        "limitedDetail": true,
-        "priority": "catalog",
-        "action": "Request a higher-resolution product photograph for large detail; preserve real pixels.",
-        "contactSheetReviewed": true,
-        "composition": "single-product",
-        "retainedBackground": false,
-        "embeddedArtwork": false
-      },
-      "baseline": {
-        "avif": {
-          "name": "ALE-0153.avif",
-          "bytes": 19449,
-          "sha256": "9b575a8e93e9bf2d9b632db46920f238cff885e7429c1fd5298549f0f5a4d02f"
-        },
-        "webp": {
-          "name": "ALE-0153.webp",
-          "bytes": 28924,
-          "sha256": "63d49186ebd54421016a2c09e1390743455a873963c037fe2593c07474871fcb"
-        }
-      }
+      "allow1200": true
     },
     {
       "id": "ALE-0154",
