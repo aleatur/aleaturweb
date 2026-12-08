@@ -20,6 +20,7 @@ function getPageSize() {
 export function CatalogPage() {
   const [filters, setFilters] = useState(() => readFilters(window.location.search, products));
   const [draftQuery, setDraftQuery] = useState(filters.query);
+  const searchInput = useRef(null);
   const dialog = useRef(null);
   const filterToggle = useRef(null);
   const resultsHeading = useRef(null);
@@ -106,8 +107,8 @@ export function CatalogPage() {
         <div className="discovery-search-row">
           <form role="search" className="discovery-search" onSubmit={(event) => { event.preventDefault(); update({ query: draftQuery.trim(), order: draftQuery.trim() ? "relevancia" : "marca" }); }}>
             <label className="sr-only" htmlFor="catalog-search">Buscar por producto, marca, código o referencia olfativa</label>
-            <input id="catalog-search" type="search" maxLength={120} value={draftQuery} placeholder="Producto, marca, código o referencia" onChange={(event) => setDraftQuery(event.target.value)} />
-            {draftQuery && <button type="button" aria-label="Limpiar búsqueda" onClick={() => update({ query: "", order: "marca" })}><X size={18} aria-hidden="true" /></button>}
+            <input ref={searchInput} id="catalog-search" type="search" maxLength={120} value={draftQuery} placeholder="Buscar productos" onChange={(event) => setDraftQuery(event.target.value)} />
+            {draftQuery && <button type="button" aria-label="Limpiar búsqueda" onClick={() => { update({ query: "", order: "marca" }); searchInput.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
             <button type="submit" aria-label="Buscar"><MagnifyingGlass size={21} aria-hidden="true" /></button>
           </form>
           <button ref={filterToggle} className="mobile-filters" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}><SlidersHorizontal size={20} aria-hidden="true" />Filtros{active.length ? ` (${active.length})` : ""}</button>

@@ -7,14 +7,19 @@
 .discovery-toolbar { position: sticky; top: var(--header-height); z-index: 20; padding-block: 12px; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
 .discovery-controls { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); align-items: end; gap: 32px; }
 .discovery-search-row { display: flex; min-width: 0; flex-wrap: wrap; gap: 8px; }
-.discovery-search { display: flex; align-items: center; flex: 1 1 8rem; gap: 0; min-width: 0; padding-left: 14px; border: 1px solid var(--color-control-border); border-radius: 0; }
-.discovery-search input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--color-text); font-size: 1rem; }
+.discovery-search { display: flex; flex: 1 1 8rem; min-width: 0; border: 1px solid var(--color-control-border); border-radius: 2px; background: var(--color-surface); }
+.discovery-search:has(> input:focus) { outline: 2px solid var(--color-gold); outline-offset: -1px; }
+.discovery-search input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 12px; appearance: none; border: 0; border-radius: inherit; background: transparent; color: var(--color-text); caret-color: var(--color-gold); font-size: 1rem; }
+.discovery-search input:focus { outline: none; }
+.discovery-search input::placeholder { color: var(--color-text-muted); font-size: .9375rem; opacity: 1; }
+.discovery-search input:autofill { box-shadow: inset 0 0 0 100vmax var(--color-surface); -webkit-text-fill-color: var(--color-text); }
 .discovery-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.discovery-search > svg { flex-shrink: 0; color: var(--color-text-muted); }
 .discovery-search button, .mobile-filters, .filter-chips button, .catalog-pagination button, .dialog-heading button, .selection-notice button { min-width: 44px; min-height: 44px; padding: 8px 12px; border: 0; background: transparent; color: var(--color-text); font-size: .875rem; }
-.discovery-search button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 8px; }
-.discovery-search button[type="submit"] { color: var(--color-text); }
-.discovery-search button:hover, .filter-chips button:hover, .catalog-pagination button:not(:disabled):hover { background: var(--color-surface); }
+.discovery-search button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 8px; color: var(--color-text-muted); }
+.discovery-search button:focus-visible { outline-offset: -4px; }
+.discovery-search button[type="submit"] { border-inline-start: 1px solid var(--color-border); border-radius: 0 1px 1px 0; background: var(--color-background); color: var(--color-gold); }
+.discovery-search button:hover { background: color-mix(in srgb, var(--color-gold) 12%, var(--color-surface)); color: var(--color-text); }
+.filter-chips button:hover, .catalog-pagination button:not(:disabled):hover { background: var(--color-surface); }
 .mobile-filters { display: none; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--color-control-border); border-radius: 0; }
 .mobile-filters svg { flex-shrink: 0; }
 .desktop-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -94,7 +99,7 @@ dialog::backdrop { background: rgb(0 0 0 / .75); }
 @media (max-width: 560px) {
   .discovery-intro { gap: 8px; padding-block: 20px 12px; }
   .discovery-intro p { font-size: .8125rem; }
-  .discovery-search { padding-left: 10px; }
+  .discovery-search input { padding-inline: 8px; }
   .mobile-filters { padding-inline: 10px; }
   .catalog-grid .product-action { gap: 6px; }
   .catalog-grid .product-card-actions { column-gap: 4px; }
