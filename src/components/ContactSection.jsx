@@ -10,7 +10,7 @@ export function ContactSection({ content = DEFAULT_HOME.contact } = {}) {
           <h2 id="contact-title">{content.title}</h2>
           <p>{content.description}</p>
         </div>
-        <a className="button button-primary contact-button" href={whatsappUrl} target="_blank" rel="noreferrer">
+        <a className="button button-primary contact-button" href={whatsappUrl} data-whatsapp-surface="contacto" target="_blank" rel="noreferrer">
           {content.buttonLabel}
           <ArrowRight size={22} aria-hidden="true" />
         </a>

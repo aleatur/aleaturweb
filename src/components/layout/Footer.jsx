@@ -9,7 +9,7 @@ export function Footer() {
       <div className="shell footer-grid">
         <a className="brand-link" href="/" aria-label="Aleatur, volver al inicio"><Brand /></a>
         <div className="footer-links">
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp al 11 4030-2499">11 4030-2499</a>
+          <a href={whatsappUrl} data-whatsapp-surface="contacto" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp al 11 4030-2499">11 4030-2499</a>
           <a
             className="social-link"
             href="https://www.instagram.com/aleatur.perfumeria/"

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { StoreMeasurement } from "./components/WhatsAppMeasurement.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
@@ -166,6 +167,7 @@ function Site() {
       <Header currentPath={currentPath} />
       <main id="contenido" tabIndex={-1}>{page}</main>
       <Footer />
+      <StoreMeasurement />
     </>
   );
 }

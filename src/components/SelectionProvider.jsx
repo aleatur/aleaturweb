@@ -60,7 +60,7 @@ export function SelectionProvider({ children }) {
       {children}
       {notice && <div className="selection-notice">
         <p role="status">{notice.name && <><span className="product-display-name">{notice.name}</span>{" "}</>}{notice.text}{!persistent && !notice.consultation && " El navegador no permite guardarlo para otra visita."}</p>
-        {consultationLinks.map((link, index) => <a className="button button-primary" href={link.url} target="_blank" rel="noreferrer" key={link.url}>{consultationLinks.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}</a>)}
+        {consultationLinks.map((link, index) => <a className="button button-primary" href={link.url} data-whatsapp-surface="seleccion" target="_blank" rel="noreferrer" key={link.url}>{consultationLinks.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}</a>)}
         {notice.undoId && <button ref={undoButton} type="button" onClick={() => {
           const recoveredId = notice.undoId;
           if (!currentIds.current.includes(notice.undoId)) save([...currentIds.current, notice.undoId]);

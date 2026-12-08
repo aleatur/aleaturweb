@@ -27,7 +27,7 @@ export function EditorialPage({ route }) {
         )}
       </section>
       <p className="editorial-nav"><a href={page.related}>{getEditorialPage(page.related).heading}</a> · <a href="/catalogo">Ver el catálogo completo</a></p>
-      <a className="button button-primary" href={whatsappUrl} target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
+      <a className="button button-primary" href={whatsappUrl} data-whatsapp-surface="coleccion" target="_blank" rel="noreferrer">Consultar por WhatsApp</a>
     </article>
   );
 }

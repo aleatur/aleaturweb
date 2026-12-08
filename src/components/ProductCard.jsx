@@ -24,6 +24,7 @@ export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "
         <a
           className="product-action"
           href={createWhatsAppUrl(product)}
+          data-whatsapp-surface={imageContext === "featured" ? "portada" : "catalogo"}
           target="_blank"
           rel="noreferrer"
           aria-label={`Consultar por ${product.name} de ${product.brand}`}

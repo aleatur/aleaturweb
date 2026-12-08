@@ -47,7 +47,7 @@ export function SelectionPage() {
               <h2>Consultar por WhatsApp</h2>
               <p>Preguntanos por el precio y la disponibilidad de tus elegidos.</p>
               {links.length > 1 && <p className="selection-batches">Tu selección se envía en {links.length} mensajes.</p>}
-              {links.map((link, index) => <a className="button button-primary" key={link.url} href={link.url} target="_blank" rel="noreferrer">{links.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}<ArrowRight size={18} aria-hidden="true" /></a>)}
+              {links.map((link, index) => <a className="button button-primary" key={link.url} href={link.url} data-whatsapp-surface="seleccion" target="_blank" rel="noreferrer">{links.length > 1 ? `Consultar grupo ${index + 1} (${link.count})` : "Consultar selección"}<ArrowRight size={18} aria-hidden="true" /></a>)}
             </aside>
           )}
         </div>

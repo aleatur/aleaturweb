@@ -99,7 +99,7 @@ export function ProductPage({ id, staticPage = false }) {
           <div className={jumpTarget ? "detail-consultation detail-consultation-with-jump" : "detail-consultation"}>
             <p>Consultá precio y disponibilidad.</p>
             {jumpTarget && <a className="detail-jump" href={`#${jumpTarget}`} onClick={jumpToDescription}>Ver descripción</a>}
-            <a className="button button-primary" href={createWhatsAppUrl(product)} target="_blank" rel="noreferrer">
+            <a className="button button-primary" href={createWhatsAppUrl(product)} data-whatsapp-surface="ficha" target="_blank" rel="noreferrer">
               Consultar por WhatsApp<ArrowUpRight size={20} aria-hidden="true" />
             </a>
           </div>

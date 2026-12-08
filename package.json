@@ -15,7 +15,7 @@
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "validate:catalog": "node scripts/validate-catalog-assets.mjs",
     "test:catalog": "node --test tests/catalog-sync.test.mjs tests/home-page.test.mjs tests/catalog-query.test.mjs tests/olfactory-reference-images.test.mjs",
-    "test:metadata": "node --test tests/product-pages.test.mjs",
+    "test:metadata": "node --test tests/product-pages.test.mjs tests/whatsapp-measurement.test.mjs",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "generate:images": "node scripts/generate-product-images.mjs",
     "validate:images": "node scripts/validate-product-images.mjs",
