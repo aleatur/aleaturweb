@@ -77,7 +77,6 @@ export function ProductPage({ id }) {
         <header className="detail-heading">
           <div className="detail-meta">
             <a className="detail-category" href={`/catalogo?categoria=${product.category}`}>{category?.label}</a>
-            <span className="product-code">{product.id}</span>
           </div>
           <p className="detail-brand">{product.brand}</p>
           <h1 id="product-title" className="product-display-name">{product.name}</h1>

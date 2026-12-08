@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogUrl, defaultFilters, COMPACT_PAGE_SIZE, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
 import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
-import { createSelectionWhatsAppLinks } from "../src/site.js";
+import { createSelectionWhatsAppLinks, createWhatsAppUrl } from "../src/site.js";
 
 const fixtures = [
   { id: "ALE-0001", brand: "Lattafa", name: "Khamrah", category: "PERFUMES" },
@@ -171,16 +171,26 @@ test("unavailable history never prevents selection persistence or causes a throw
   assert.equal(saveSelection(["ALE-0002"], browser), false);
   assert.deepEqual(restoreSelection(browser), { ids: [], persistent: false });
 });
-test("WhatsApp batches include each chosen product once and bound message URLs", () => {
+test("WhatsApp product inquiries use only the product name and never the internal code", () => {
+  const product = { ...fixtures[0], name: "Éclat & Rosa" };
+  const link = new URL(createWhatsAppUrl(product));
+  assert.equal(link.searchParams.get("text"), "Hola, quería consultar por Éclat & Rosa.");
+  assert.doesNotMatch(link.searchParams.get("text"), /ALE-\d{4}/);
+  assert.match(new URL(createWhatsAppUrl()).searchParams.get("text"), /productos de Aleatur/);
+});
+test("WhatsApp batches include each chosen name without codes and bound message URLs", () => {
   assert.deepEqual(createSelectionWhatsAppLinks([]), []);
-  const products = Array.from({ length: 80 }, (_, i) => ({ ...fixtures[0], id: `ALE-${String(i + 1).padStart(4, "0")}` }));
+  const products = Array.from({ length: 80 }, (_, i) => ({ ...fixtures[0], id: `ALE-${String(i + 1).padStart(4, "0")}`, name: `Perfume de prueba ${i + 1}` }));
   const links = createSelectionWhatsAppLinks(products);
   assert.ok(links.length > 1);
   assert.ok(links.every((link) => link.url.length <= 1800));
   assert.equal(links.reduce((sum, link) => sum + link.count, 0), products.length);
   const messages = links.map((link) => new URL(link.url).searchParams.get("text")).join("\n");
-  for (const product of products) assert.equal(messages.split(product.id).length - 1, 1);
-  const [longName] = createSelectionWhatsAppLinks([{ ...fixtures[0], name: "a".repeat(3000) }]);
+  const lines = messages.split("\n").filter((line) => line.startsWith("• "));
+  assert.deepEqual(lines, products.map((product) => "• " + product.name));
+  assert.doesNotMatch(messages, /ALE-\d{4}/);
+  const [longName] = createSelectionWhatsAppLinks([{ ...fixtures[0], name: "🌿".repeat(3000) }]);
   assert.ok(longName.url.length <= 1800);
-  assert.match(new URL(longName.url).searchParams.get("text"), /ALE-0001/);
+  assert.match(new URL(longName.url).searchParams.get("text"), /\n• 🌿+…$/u);
+  assert.doesNotMatch(new URL(longName.url).searchParams.get("text"), /ALE-\d{4}/);
 });

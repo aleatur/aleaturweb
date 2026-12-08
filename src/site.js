@@ -4,7 +4,7 @@ export const storeOrigin = "https://www.aleaturperfumes.com.ar";
 
 export function createWhatsAppUrl(product) {
   const message = product
-    ? `Hola, quería consultar por ${product.brand} ${product.name} (${product.id}).`
+    ? `Hola, quería consultar por ${product.name}.`
     : "Hola, estuve viendo los productos de Aleatur y quería hacer una consulta.";
 
   return `https://wa.me/${contactNumber}?text=${encodeURIComponent(message)}`;
@@ -18,8 +18,19 @@ export function createSelectionWhatsAppLinks(products) {
   let lines = [];
   const urlFor = (items) => `https://wa.me/${contactNumber}?text=${encodeURIComponent(prefix + items.join("\n"))}`;
   for (const product of products) {
-    const fullLine = `• ${product.brand} ${product.name} (${product.id})`;
-    const line = urlFor([fullLine]).length > 1800 ? `• ${product.id}` : fullLine;
+    const fullLine = `• ${product.name}`;
+    let line = fullLine;
+    if (urlFor([line]).length > 1800) {
+      // Shorten the name, never fall back to an internal ID.
+      const characters = Array.from(product.name);
+      let low = 0, high = characters.length - 1;
+      while (low < high) {
+        const middle = Math.ceil((low + high) / 2);
+        if (urlFor([`• ${characters.slice(0, middle).join("")}…`]).length <= 1800) low = middle;
+        else high = middle - 1;
+      }
+      line = `• ${characters.slice(0, low).join("")}…`;
+    }
     if (lines.length && urlFor([...lines, line]).length > 1800) {
       links.push({ url: urlFor(lines), count: lines.length });
       lines = [];
