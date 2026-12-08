@@ -2,14 +2,15 @@ import { resolveHomeProducts } from "./admin-content.js";
 
 const slotCount = 6;
 const idPattern = /^ALE-\d{4}$/;
+const numberedHighlight = /^(?:DESTACADO |DEST-)([1-5])$/;
 
 const key = (value) => String(value ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .trim().toUpperCase().replace(/\s+/g, " ");
 
-function slotFor(value) {
-  const label = key(value);
+function slotFor(label) {
   if (label === "PERFUME PRINCIPAL" || label === "PRINCIPAL") return 0;
-  const match = /^(?:DESTACADO |DEST-)([1-5])$/.exec(label);
+  if (label === "DESTACADO") return 1;
+  const match = numberedHighlight.exec(label);
   return match ? Number(match[1]) : -1;
 }
 
@@ -37,17 +38,20 @@ export function rotationFromColumns(ids, publish, positions, products) {
     throw new Error("Faltan encabezados para la rotación de portada.");
   }
   const liveIds = publishedHomeIds(ids, publish, products);
-  const pools = Array.from({ length: slotCount }, () => []);
+  const roles = positions.map(key);
+  // During migration, any generic highlight joins the numbered highlights in one pool.
+  const grouped = roles.includes("DESTACADO") || !roles.some((role) => numberedHighlight.test(role));
+  const pools = Array.from({ length: grouped ? 2 : slotCount }, () => []);
   const used = new Set();
   for (let index = 1; index < ids.length; index++) {
     const id = String(ids[index] ?? "").trim();
-    const slot = slotFor(positions[index]);
+    const slot = slotFor(roles[index]);
     if (slot < 0 || key(publish[index]) !== "SI" || !liveIds.has(id)) continue;
     if (used.has(id)) throw new Error("Hay un ID repetido en la lista de portada.");
     used.add(id);
-    pools[slot].push(id);
+    pools[grouped ? Math.min(slot, 1) : slot].push(id);
   }
-  // Keep the fixed design if any of the six reserved positions has no eligible product.
+  if (grouped) return pools.some((group) => group.length) ? pools : null;
   return pools.every((group) => group.length) ? pools : null;
 }
 
@@ -60,9 +64,16 @@ function pickFromPool(pool, live, seen, previousId, random) {
 }
 
 export function pickHomeRotation(pools, products, previousIds, random = Math.random) {
-  if (!Array.isArray(pools) || pools.length !== slotCount) return null;
+  if (!Array.isArray(pools) || (pools.length !== 2 && pools.length !== slotCount)) return null;
   const live = new Map(products.filter((p) => p.publish === true).map((p) => [p.id, p]));
   const seen = new Set();
+  if (pools.length === 2) {
+    const hero = pickFromPool(pools[0], live, seen, previousIds?.[0], random) ?? resolveHomeProducts([...live.values()]).hero;
+    if (!hero) return null;
+    const featured = [];
+    fillFeatured(hero, featured, pools, live, previousIds, random);
+    return { hero, featured };
+  }
   const slots = [];
   for (const [index, pool] of pools.entries()) {
     const product = pickFromPool(pool, live, seen, previousIds?.[index], random);
@@ -81,32 +92,37 @@ function shuffle(items, random) {
   return items;
 }
 
-export function pickStockHomeRotation(stockIds, pools, products, previousIds, random = Math.random) {
-  if (!Array.isArray(stockIds) || !stockIds.length) return null;
-  const live = new Map(products.filter((product) => product.publish === true).map((product) => [product.id, product]));
-  const eligibleStock = [...new Set(stockIds)].filter((id) => live.has(id));
-  if (!eligibleStock.length) return null;
-  const [hero, ...featured] = shuffle(eligibleStock, random).slice(0, slotCount).map((id) => live.get(id));
+function fillFeatured(hero, featured, pools, live, previousIds, random) {
   const seen = new Set([hero.id, ...featured.map(({ id }) => id)]);
-
-  // Only fill the spaces left after stock, using the existing editorial positions first.
-  const editorialSlots = shuffle(Array.from({ length: slotCount - 1 }, (_, index) => index + 1), random);
+  const grouped = pools?.length === 2;
+  const slots = Array.from({ length: slotCount - 1 }, (_, index) => index + 1);
+  const editorialSlots = grouped ? slots : shuffle(slots, random);
   for (const slot of editorialSlots) {
     if (featured.length === slotCount - 1) break;
-    const product = pickFromPool(pools?.[slot], live, seen, previousIds?.[slot], random);
+    const product = pickFromPool(pools?.[grouped ? 1 : slot], live, seen, previousIds?.[slot], random);
     if (!product) continue;
     featured.push(product);
     seen.add(product.id);
   }
   if (featured.length < slotCount - 1) {
     const fallback = resolveHomeProducts([...live.values()]);
+    const principals = new Set(grouped ? pools[0] : []);
     for (const product of [...fallback.featured, fallback.hero].filter(Boolean)) {
-      if (seen.has(product.id)) continue;
+      if (seen.has(product.id) || principals.has(product.id)) continue;
       featured.push(product);
       seen.add(product.id);
       if (featured.length === slotCount - 1) break;
     }
   }
+}
+
+export function pickStockHomeRotation(stockIds, pools, products, previousIds, random = Math.random) {
+  if (!Array.isArray(stockIds) || !stockIds.length) return null;
+  const live = new Map(products.filter((product) => product.publish === true).map((product) => [product.id, product]));
+  const eligibleStock = [...new Set(stockIds)].filter((id) => live.has(id));
+  if (!eligibleStock.length) return null;
+  const [hero, ...featured] = shuffle(eligibleStock, random).slice(0, slotCount).map((id) => live.get(id));
+  fillFeatured(hero, featured, pools, live, previousIds, random);
 
   // The fifth card is either surplus stock or editorial, so compact layouts keep priority.
   const wideOnly = featured[slotCount - 2];

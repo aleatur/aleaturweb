@@ -10,7 +10,7 @@ import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
 import gallery from "../src/data/product-gallery.json" with { type: "json" };
 import { DEFAULT_HOME } from "../src/data/admin-content.js";
-import { pickStockHomeRotation, publishedHomeIds, stockFromColumns } from "../src/data/home-rotation.js";
+import { pickHomeRotation, pickStockHomeRotation, publishedHomeIds, rotationFromColumns, stockFromColumns } from "../src/data/home-rotation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = Object.keys(gallery).slice(0, 2).map((id, i) => ({
@@ -116,8 +116,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
   });
 }
 
-test("PORTADA keeps six Sheet slots distinct, eligible and changes each slot when possible", async () => {
-  const { rotationFromColumns, pickHomeRotation } = await import("../src/data/home-rotation.js");
+test("PORTADA keeps six legacy Sheet slots distinct, eligible and changes each slot when possible", () => {
   const groups = ["Perfume Principal", ...Array.from({ length: 5 }, (_, index) => `Destacado ${index + 1}`)];
   const products = Array.from({ length: 12 }, (_, i) => ({ id: `ALE-${String(i + 100).padStart(4, "0")}`, publish: true }));
   const ids = ["ID", ...products.map((p) => p.id), "ALE-9998", "ALE-9999", products[0].id];
@@ -136,6 +135,34 @@ test("PORTADA keeps six Sheet slots distinct, eligible and changes each slot whe
   assert.equal(rotationFromColumns(ids, publish, roles.map(x => /^Destacado 5$|^DEST-5$/.test(x) ? "" : x), products), null);
   assert.throws(() => rotationFromColumns(ids, publish, ["PRIORIDAD_WEB", ...roles.slice(1)], products));
   assert.throws(() => rotationFromColumns(ids, publish.map((x, i) => i === publish.length - 1 ? "SÍ" : x), roles, products), /repetido/);
+});
+
+test("PORTADA draws up to five editorial cards from one DESTACADO pool alongside stock", () => {
+  const products = Array.from({ length: 10 }, (_, index) => ({
+    id: `ALE-${String(110 + index).padStart(4, "0")}`,
+    publish: index !== 9,
+  }));
+  const [firstPrincipal, secondPrincipal, ...rest] = products;
+  const highlights = rest.slice(0, 6);
+  const stockOnly = rest[6];
+  const workbookIds = ["ID", ...products.map(({ id }) => id)];
+  const published = ["PUBLICAR", ...products.map(() => "SÍ")];
+  for (const [principalLabel, secondHighlightLabel] of [["PRINCIPAL", "DESTACADO"], ["Perfume Principal", "DEST-4"]]) {
+    const roles = ["PORTADA", principalLabel, "PRINCIPAL", "DESTACADO", secondHighlightLabel, ...Array(4).fill("DESTACADO"), "", "DESTACADO"];
+    const pools = rotationFromColumns(workbookIds, published, roles, products);
+    assert.deepEqual(pools, [[firstPrincipal.id, secondPrincipal.id], highlights.map(({ id }) => id)]);
+    const first = pickHomeRotation(pools, products, [], () => 0);
+    const last = pickHomeRotation(pools, products, [], () => 0.99);
+    assert.equal(first.hero.id, firstPrincipal.id);
+    assert.equal(last.hero.id, secondPrincipal.id);
+    assert.deepEqual(first.featured, highlights.slice(0, 5));
+    assert.deepEqual(last.featured, highlights.slice(1).reverse());
+    const withStock = pickStockHomeRotation([stockOnly.id, highlights[0].id], pools, products, [], () => 0);
+    const compact = [withStock.hero, ...withStock.featured.filter((_, index) => index !== withStock.wideOnlyFeaturedIndex)];
+    assert.deepEqual(new Set(compact.filter(({ id }) => id === stockOnly.id || id === highlights[0].id)), new Set([stockOnly, highlights[0]]));
+    assert.equal(new Set([withStock.hero, ...withStock.featured].map(({ id }) => id)).size, 6);
+    assert.ok(withStock.featured.every(({ id }) => [stockOnly, ...highlights].some((product) => product.id === id)));
+  }
 });
 
 test("Movimientos stock joins published Web and catalog rows by ID and that exact state", () => {
