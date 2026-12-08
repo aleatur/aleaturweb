@@ -20223,6 +20223,33 @@
       },
       "cleanBackground": false,
       "allow1200": true
+    },
+    {
+      "id": "ALE-0552",
+      "collection": "acquired",
+      "file": "admin/1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW.png",
+      "sha256": "68e504a840192c3660626ce265697fbf9505d10d10647ddfa9adaef098655924",
+      "width": 1192,
+      "height": 1319,
+      "provenance": {
+        "fileId": "1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW",
+        "assetUrl": "https://drive.google.com/file/d/1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T16:56:05.560Z",
+        "decision": "accepted",
+        "usagePermission": "Owner supplied and approved this photo in ChatGPT for publication in the Aleatur catalog.",
+        "match": "Owner supplied the Erba Pura photo for ALE-0552. The edited asset removes the background while retaining the complete bottle."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 336,
+        "top": 96,
+        "width": 516,
+        "height": 1123
+      },
+      "cleanBackground": false,
+      "allow1200": true
     }
   ],
   "collections": {

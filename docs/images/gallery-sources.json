@@ -22759,6 +22759,38 @@
       },
       "baselinePerimeter": "mixed",
       "backgroundReview": "2026-12-05"
+    },
+    {
+      "id": "ALE-0552",
+      "collection": "acquired",
+      "file": "admin/1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW.png",
+      "sha256": "68e504a840192c3660626ce265697fbf9505d10d10647ddfa9adaef098655924",
+      "width": 1192,
+      "height": 1319,
+      "provenance": {
+        "fileId": "1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW",
+        "assetUrl": "https://drive.google.com/file/d/1KSZNnAxfcu7dan4qjAOAbc9I_gwu_8TW/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T16:56:05.560Z",
+        "decision": "accepted",
+        "usagePermission": "Owner supplied and approved this photo in ChatGPT for publication in the Aleatur catalog.",
+        "match": "Owner supplied the Erba Pura photo for ALE-0552. The edited asset removes the background while retaining the complete bottle."
+      },
+      "crop": {
+        "left": 302,
+        "top": 59,
+        "width": 584,
+        "height": 1200
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native alpha reviewed on the catalog background; the owner supplied and approved the photo for public use."
+      },
+      "reviewEvidence": "Owner approval in ChatGPT; catalog photo reviewed at original size and on charcoal.",
+      "backgroundReview": "2026-12-08T16:56:05.560Z"
     }
   ],
   "maskCollection": "04 Media/01 Productos/2026-12-05 mascaras de galeria",

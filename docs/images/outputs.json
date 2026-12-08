@@ -39390,6 +39390,123 @@
           "sha256": "29ab779f1ec901df452d74f6a3ce4bada672e835b79069c5b6af284f84249c48"
         }
       ]
+    },
+    {
+      "id": "ALE-0552",
+      "sourceSha256": "68e504a840192c3660626ce265697fbf9505d10d10647ddfa9adaef098655924",
+      "encoder": {
+        "aom": "3.15.1",
+        "archive": "3.8.9",
+        "cairo": "1.18.6",
+        "cgif": "0.5.4",
+        "exif": "0.6.26",
+        "expat": "2.8.5",
+        "ffi": "3.8.0",
+        "fontconfig": "2.18.3",
+        "freetype": "2.14.3",
+        "fribidi": "1.0.17",
+        "glib": "2.90.0",
+        "harfbuzz": "14.5.0",
+        "heif": "1.23.5",
+        "highway": "1.4.0",
+        "imagequant": "2.4.1",
+        "lcms": "2.19.1",
+        "mozjpeg": "0826579",
+        "pango": "1.58.2",
+        "pixman": "0.46.4",
+        "png": "1.6.58",
+        "proxy-libintl": "0.5",
+        "rsvg": "2.63.2",
+        "tiff": "4.7.2",
+        "uhdr": "2.0.2",
+        "vips": "8.18.7",
+        "webp": "1.6.0",
+        "xml2": "2.15.4",
+        "zlib-ng": "2.3.3",
+        "sharp": "0.35.5"
+      },
+      "files": [
+        {
+          "path": "products/responsive/ALE-0552-160.avif",
+          "width": 160,
+          "height": 160,
+          "format": "avif",
+          "bytes": 1545,
+          "sha256": "02bc5fdb3913f183cf61098f89f82ac0e878bee19c4e238865b225aafa4a4b2b"
+        },
+        {
+          "path": "products/responsive/ALE-0552-160.webp",
+          "width": 160,
+          "height": 160,
+          "format": "webp",
+          "bytes": 2176,
+          "sha256": "654622c6b0d2813d0f93b0212f74213a2d06f51a18b30bf94b5310d46af03055"
+        },
+        {
+          "path": "products/responsive/ALE-0552-320.avif",
+          "width": 320,
+          "height": 320,
+          "format": "avif",
+          "bytes": 3142,
+          "sha256": "4cadefb65d50cdee189ddeb803030becb01ea04727d4211f473a9f9d03b19334"
+        },
+        {
+          "path": "products/responsive/ALE-0552-320.webp",
+          "width": 320,
+          "height": 320,
+          "format": "webp",
+          "bytes": 5296,
+          "sha256": "597db2d78feeabb8ec652e008bc46d3a601d02e00f4009c552ed4817fd51a03c"
+        },
+        {
+          "path": "products/responsive/ALE-0552-480.avif",
+          "width": 480,
+          "height": 480,
+          "format": "avif",
+          "bytes": 5259,
+          "sha256": "91b491d72dad9f6bb520c04e5d187210352da2e31e9a56ecc0b46a8aee0905ce"
+        },
+        {
+          "path": "products/responsive/ALE-0552-480.webp",
+          "width": 480,
+          "height": 480,
+          "format": "webp",
+          "bytes": 9000,
+          "sha256": "2d7ddddc24d7b1d2038acede48d580a3041e7858584c380088cb7abee35b4a3a"
+        },
+        {
+          "path": "products/ALE-0552.avif",
+          "width": 800,
+          "height": 800,
+          "format": "avif",
+          "bytes": 9860,
+          "sha256": "b03fa2d59d1a229f9c4a3d308f294eec67aa32201ba7fd6fbfe00820a2c6beb4"
+        },
+        {
+          "path": "products/ALE-0552.webp",
+          "width": 800,
+          "height": 800,
+          "format": "webp",
+          "bytes": 18206,
+          "sha256": "0ac92276f52134de2a46ee7c6e9b79d1c0fe7590abee21044b21ff65fdc9baaf"
+        },
+        {
+          "path": "products/responsive/ALE-0552-1200.avif",
+          "width": 1200,
+          "height": 1200,
+          "format": "avif",
+          "bytes": 15717,
+          "sha256": "01a67fdbf47bdfac6761763b33ae7511cd3ae34141b676a7bd7fbd77729ae022"
+        },
+        {
+          "path": "products/responsive/ALE-0552-1200.webp",
+          "width": 1200,
+          "height": 1200,
+          "format": "webp",
+          "bytes": 30688,
+          "sha256": "ed1b9caaaa95a12624c4b52891ad118235fcbaae69e22ec06daea9630111eea1"
+        }
+      ]
     }
   ]
 }

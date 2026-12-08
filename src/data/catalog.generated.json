@@ -4340,5 +4340,19 @@
     "olfactoryReference": "Bleu de Chanel Parfum de Chanel",
     "notes": "SALIDA: sándalo; CORAZON: ámbar; FONDO: notas amaderadas y ládano.",
     "concentration": "Eau de Parfum"
+  },
+  {
+    "id": "ALE-0552",
+    "brand": "XERJOFF",
+    "name": "ERBA PURA",
+    "publish": true,
+    "priority": null,
+    "image": "ALE-0552",
+    "category": "PERFUMES",
+    "concentration": "Eau de Parfum",
+    "notes": "SALIDA: Naranja siciliana, Bergamota de Calabria, Limón siciliano CORAZON: Frutas FONDO: Almizcle blanco, Vainilla de Madagascar, Ámbar",
+    "audience": "Hombre",
+    "olfactoryReference": "Erba Pura",
+    "volume": "100 ml"
   }
 ]
