@@ -10,12 +10,13 @@ import { promisify } from "node:util";
 import sharp from "sharp";
 import { githubAppJwt, dispatchRelease, getMainCommit } from "../server/admin/github.mjs";
 import { reviewedCrop, prepareReleasePhotos } from "../scripts/admin-release-images.mjs";
-import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles, verifyProduction } from "../scripts/admin-release.mjs";
+import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles, verifyProduction, assertCurrentMain, assertPhotoValidationScope, publicationPushFailure, publicationValidationArgs } from "../scripts/admin-release.mjs";
 import { prepareVercelBuild } from "../scripts/prepare-vercel-build.mjs";
 import { IMAGE_RECIPE, sha256 } from "../scripts/lib/product-images.mjs";
 import { GALLERY_RECIPE } from "../scripts/lib/gallery-images.mjs";
 import { validateProductImages } from "../scripts/validate-product-images.mjs";
 import { validateGallery } from "../scripts/validate-gallery-images.mjs";
+import { readImageVerificationScope } from "../scripts/lib/catalog-inventory.mjs";
 
 const releaseId = "80da461b-7e32-47d3-ac05-448c6e5b89db";
 const product = { id: "ALE-0999", brand: "Fixture", name: "Reviewed perfume", publish: true, category: "PERFUMES", priority: null, image: "ALE-0999" };
@@ -85,6 +86,57 @@ test("approved native photo generates complete hashes and records its actual enc
     await validateProductImages({ catalog: [product], inventory, manifest, availability: await load("src/data/product-image-widths.json"), publicDir: path.join(f.root, "public") });
     await validateGallery({ catalog: [product], inventory: galleryInventory, manifest: galleryManifest, availability: await load("src/data/product-gallery.json"), publicDir: path.join(f.root, "public") });
     assert.equal((await readdir(path.join(f.root, "public/products"))).includes("ALE-0999.webp"), true);
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});
+
+test("the release scopes file checks to approved IDs, but keeps full validation for restores", async () => {
+  assert.deepEqual(publicationValidationArgs("validate:images", [product.id]), ["run", "validate:images", "--", "--decode-ids=ALE-0999"]);
+  assert.deepEqual(publicationValidationArgs("validate:gallery", []), ["run", "validate:gallery", "--", "--decode-ids="]);
+  assert.deepEqual(publicationValidationArgs("validate:gallery", undefined), ["run", "validate:gallery"]);
+  assert.deepEqual(publicationValidationArgs("test:images", []), ["run", "test:images"]);
+  assert.equal(readImageVerificationScope([]), undefined);
+  assert.deepEqual(readImageVerificationScope(["--decode-ids="]), []);
+  assert.throws(() => readImageVerificationScope(["--decode-ids=", "--decode-ids=ALE-0999"]), /one/);
+  assert.doesNotThrow(() => assertPhotoValidationScope(["public/products/gallery/ALE-0999-280.avif", "docs/images/gallery-outputs.json", "docs/images/gallery-masks/ALE-0999.png"], [product.id]));
+  assert.throws(() => assertPhotoValidationScope(["public/products/gallery/ALE-0998-280.avif"], [product.id]), /fuera/);
+  assert.throws(() => assertPhotoValidationScope(["src/App.jsx"], [product.id]), /fuera/);
+});
+
+test("main drift stops a release and Git errors do not expose their command or output", async () => {
+  const initial = "a".repeat(40), advanced = "b".repeat(40);
+  await assert.doesNotReject(assertCurrentMain(".", initial, "antes de validar", async () => initial));
+  await assert.rejects(assertCurrentMain(".", initial, "antes de validar", async () => advanced), /Main cambió antes de validar/);
+  await assert.rejects(assertCurrentMain(".", initial, "antes del envío", async () => { throw new Error("secret"); }), { message: /No se pudo consultar main antes del envío/ });
+  const failure = publicationPushFailure({ stderr: "non-fast-forward token=secret" });
+  assert.match(failure, /avanzó/);
+  assert.doesNotMatch(failure, /secret|token/);
+  assert.match(publicationPushFailure({ stderr: "GH013 secret" }), /reglas del repositorio/);
+  assert.match(publicationPushFailure({ stderr: "remote message with secret" }), /confirmar el envío/);
+});
+
+test("selective image checks still validate all metadata and read the selected bytes", async () => {
+  const f = await fixture();
+  const load = async (file) => JSON.parse(await readFile(path.join(f.root, file), "utf8"));
+  try {
+    await prepareReleasePhotos({ root: f.root, photos: [f.photo], products: [product], readPhoto: f.readPhoto, releaseId });
+    const common = { catalog: [product], publicDir: path.join(f.root, "public") };
+    for (const [validate, sources, outputs, availability] of [
+      [validateProductImages, "docs/images/sources.json", "docs/images/outputs.json", "src/data/product-image-widths.json"],
+      [validateGallery, "docs/images/gallery-sources.json", "docs/images/gallery-outputs.json", "src/data/product-gallery.json"],
+    ]) {
+      const opts = { ...common, inventory: await load(sources), manifest: await load(outputs), availability: await load(availability) };
+      const files = opts.manifest.products[0].files;
+      assert.equal((await validate({ ...opts, decodeIds: [product.id] })).decoded, files.length);
+      await assert.rejects(validate({ ...opts, decodeIds: ["ALE-0998"] }), /missing from output/);
+      await assert.rejects(validate({ ...opts, decodeIds: [product.id, product.id] }), /Duplicate/);
+      await writeFile(path.join(opts.publicDir, files[0].path), "corrupt");
+      assert.equal((await validate({ ...opts, decodeIds: [] })).decoded, 0);
+      await assert.rejects(validate({ ...opts, decodeIds: [product.id] }), /byte|Expected/i);
+      await assert.rejects(validate(opts), /byte|Expected/i);
+      const bad = structuredClone(opts.manifest);
+      bad.products[0].files[0].width++;
+      await assert.rejects(validate({ ...opts, manifest: bad, decodeIds: [] }), /Expected/i);
+    }
   } finally { await rm(f.root, { recursive: true, force: true }); }
 });
 

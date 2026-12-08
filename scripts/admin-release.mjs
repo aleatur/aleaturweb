@@ -94,17 +94,63 @@ async function saveJson(root, file, value) {
   await writeFile(path.join(root, file), JSON.stringify(value, null, 2) + "\n");
 }
 
-async function validateWorkspace(root) {
+export function publicationValidationArgs(script, photoIds) {
+  const scoped = photoIds !== undefined && ["validate:images", "validate:gallery"].includes(script);
+  return ["run", script, ...(scoped ? ["--", `--decode-ids=${photoIds.join(",")}`] : [])];
+}
+
+async function validateWorkspace(root, photoIds) {
   const scripts = ["validate:catalog", "test:catalog", "validate:images", "validate:gallery", "test:images", "build:vercel", "test:sites", "test:metadata"];
   const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL)/i.test(key)));
   for (const script of scripts) {
+    const started = Date.now();
     try {
-      await execute(process.platform === "win32" ? "npm.cmd" : "npm", ["run", script], { cwd: root, maxBuffer: 8 * 1024 * 1024, env: environment });
+      await execute(process.platform === "win32" ? "npm.cmd" : "npm", publicationValidationArgs(script, photoIds), { cwd: root, maxBuffer: 8 * 1024 * 1024, env: environment });
     } catch {
       throw new Error(`Falló la verificación ${script}. La versión pública anterior sigue disponible.`);
     }
-    console.log(`Verified ${script}`);
+    console.log(`Verified ${script} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
   }
+}
+
+export async function assertCurrentMain(root, expected, stage, readMain = async () => {
+  const remote = await git(root, ["ls-remote", "--exit-code", "origin", "refs/heads/main"]);
+  return remote.split(/\s+/)[0];
+}) {
+  let actual;
+  try { actual = await readMain(); } catch {
+    throw new Error(`No se pudo consultar main ${stage}. Revisá la conexión con GitHub antes de volver a publicar.`);
+  }
+  assert.match(actual, revisionPattern, "GitHub no devolvió una revisión válida de main.");
+  assert.equal(actual, expected, `Main cambió ${stage}. Revisá el borrador y volvé a publicarlo desde la versión actual.`);
+}
+
+export function publicationPushFailure(error) {
+  // Git's stderr is used only to classify a failure; it can contain credentials/URLs.
+  const detail = String(error?.stderr ?? "");
+  if (/non-fast-forward|fetch first|stale info|cannot lock ref ['"]?refs\/heads\/main/i.test(detail)) {
+    return "Main avanzó durante el envío a GitHub. Revisá el borrador y volvé a publicar desde la versión actual.";
+  }
+  if (/GH006|GH013|protected branch|repository rule/i.test(detail)) {
+    return "GitHub rechazó el envío a main por las reglas del repositorio. Revisá los permisos de publicación.";
+  }
+  return "No se pudo confirmar el envío a main. Revisá el historial de GitHub antes de volver a publicar.";
+}
+
+export function assertPhotoValidationScope(files, photoIds) {
+  const selected = new Set(photoIds);
+  for (const file of files) {
+    if (generatedFiles.has(file)) continue;
+    const id = /ALE-\d{4}/.exec(file)?.[0];
+    assert.ok(allowedReleasePath(file) && selected.has(id), "Hay un archivo de imagen modificado fuera de las fotos aprobadas.");
+  }
+}
+
+async function changedReleaseFiles(root) {
+  return [...new Set([
+    ...(await git(root, ["diff", "--name-only", "--no-renames", "HEAD"])).split("\n"),
+    ...(await git(root, ["ls-files", "--others", "--exclude-standard"])).split("\n"),
+  ].filter(Boolean))];
 }
 
 async function pushPublication(root) {
@@ -118,6 +164,8 @@ async function pushPublication(root) {
       cwd: root, maxBuffer: 1024 * 1024,
       env: { ...process.env, GIT_ASKPASS: askpass, GIT_TERMINAL_PROMPT: "0" },
     });
+  } catch (error) {
+    throw new Error(publicationPushFailure(error));
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
@@ -260,6 +308,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       const reviewedItems = job.editorial?.map((change) => ({ id: change.id, token: editorialToken([change]) }));
       // Read access and scope are checked before encoding or changing the master sheet.
       if (!job.editorial) await readMaster();
+      await assertCurrentMain(root, head, "antes de preparar los cambios");
       if (job.restoreCommit) {
         const restored = await restorePublicationFiles(root, job);
         photoIds = [...new Set(restored.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
@@ -275,23 +324,30 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       const catalogBytes = await readFile(path.join(root, "src/data/catalog.generated.json"));
       const homeBytes = await readFile(path.join(root, "src/data/home.generated.json"));
       await saveJson(root, "public/admin-release.json", { id, catalogSha256: hash(catalogBytes), homeSha256: hash(homeBytes) });
+      await assertCurrentMain(root, head, "antes de validar");
+      const photoScope = job.restoreCommit ? undefined : photoIds;
+      if (photoScope !== undefined) assertPhotoValidationScope(await changedReleaseFiles(root), photoScope);
       await notify({ status: "validating" });
-      await validateWorkspace(root);
-      const files = [...new Set([
-        ...(await git(root, ["diff", "--name-only"])).split("\n"),
-        ...(await git(root, ["ls-files", "--others", "--exclude-standard"])).split("\n"),
-      ].filter(Boolean))];
+      await validateWorkspace(root, photoScope);
+      const files = await changedReleaseFiles(root);
+      if (photoScope !== undefined) assertPhotoValidationScope(files, photoScope);
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
+      await assertCurrentMain(root, head, "antes de sincronizar");
       if (job.editorial) {
         selectEditorialPlan(baseline, await readEditorial(), reviewedItems);
       } else {
         await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
       }
       synced = true;
-      await git(root, ["add", "--", ...files]);
-      await git(root, ["diff", "--cached", "--check"]);
-      await git(root, ["-c", "user.name=Aleatur Admin", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", job.restoreCommit ? "fix: restore catalog publication" : "feat: publish catalog changes", "-m", trailer]);
+      try {
+        await git(root, ["add", "--", ...files]);
+        await git(root, ["diff", "--cached", "--check"]);
+        await git(root, ["-c", "user.name=Aleatur Admin", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit", "-m", job.restoreCommit ? "fix: restore catalog publication" : "feat: publish catalog changes", "-m", trailer]);
+      } catch {
+        throw new Error("No se pudo preparar el commit del catálogo. Los cambios no se enviaron a GitHub; revisá los archivos del borrador.");
+      }
       const preparedCommit = await git(root, ["rev-parse", "HEAD"]);
+      await assertCurrentMain(root, head, "antes del envío a GitHub");
       await pushPublication(root);
       pushedCommit = preparedCommit;
     }
