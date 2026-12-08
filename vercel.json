@@ -13,6 +13,9 @@
     "api/admin.js": { "includeFiles": "server/admin/schema.sql" },
     "api/home-rotation.js": { "maxDuration": 10 }
   },
+  "redirects": [
+    { "source": "/guia/hawas-kobra-vs-hawas-malibu", "destination": "/perfumes-arabes", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/admin/callback", "destination": "/api/admin?action=callback" },
     { "source": "/admin/:section+", "destination": "/admin" }

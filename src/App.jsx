@@ -61,7 +61,7 @@ function Site() {
       const link = event.target.closest("a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href);
-      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|perfumes-arabes|brumas-victorias-secret|guia\/hawas-kobra-vs-hawas-malibu|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
+      if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|perfumes-arabes|brumas-victorias-secret|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
       const homeSection = isHomeSection(url);
       if (!homeSection && !inMemoryNavigation.current) return;
       if (!homeSection && url.pathname === location.pathname && url.search === location.search && url.hash) return;

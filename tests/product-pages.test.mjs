@@ -121,3 +121,15 @@ test("editorial URLs have readable content and only link to products matched in 
   assert.match(home, /<meta name="google-site-verification" content="[A-Za-z0-9_-]+"/);
   assert.doesNotMatch(await read("admin.html"), /google-site-verification/);
 });
+
+test("the retired Hawas comparison is not published or linked and its old URL redirects", async () => {
+  const route = "/guia/hawas-kobra-vs-hawas-malibu";
+  for (const file of ["sitemap.xml", "perfumes-arabes.html", "brumas-victorias-secret.html"]) {
+    assert.ok(!(await read(file)).includes(route));
+  }
+  await assert.rejects(access(new URL(`../dist/client${route}.html`, import.meta.url)), { code: "ENOENT" });
+  const { redirects } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.deepEqual(redirects.find(({ source }) => source === route), {
+    source: route, destination: "/perfumes-arabes", permanent: true,
+  });
+});

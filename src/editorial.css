@@ -3,11 +3,8 @@
 .editorial-page h2 { margin-block: 2rem 1rem; }
 .editorial-nav { margin-block: 1rem; }
 .editorial-nav a, .editorial-product { text-decoration: underline; text-underline-offset: .24em; }
-.editorial-list, .editorial-comparison { list-style: none; padding: 0; display: grid; column-gap: 2rem; }
+.editorial-list { list-style: none; padding: 0; display: grid; column-gap: 2rem; }
 .editorial-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.editorial-list > li, .editorial-comparison > li { padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
-.editorial-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.editorial-list > li { padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
 .editorial-product span { display: block; font-size: .86em; text-decoration: none; }
-.editorial-comparison .product-attributes { margin-top: 1rem; }
 .editorial-page > .button { margin-top: .5rem; }
-@media (max-width: 640px) { .editorial-comparison { grid-template-columns: 1fr; } }

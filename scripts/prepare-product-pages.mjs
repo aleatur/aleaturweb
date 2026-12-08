@@ -67,7 +67,6 @@ try {
       renderToStaticMarkup(createElement(ProductPage, { id: product.id, staticPage: true })));
   }
   const { EditorialPage } = await publicPages.ssrLoadModule("/src/pages/EditorialPage.jsx");
-  await mkdir(path.join(output, "guia"), { recursive: true });
   for (const route of editorialRoutes) {
     await page(`${route.slice(1)}.html`, pageMetadata(route),
       renderToStaticMarkup(createElement(EditorialPage, { route })));
