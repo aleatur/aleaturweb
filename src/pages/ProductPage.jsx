@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phospho
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
 import { getOlfactoryReferenceImage } from "../data/olfactory-reference-images.js";
-import { parseNoteGroups } from "../data/olfactory-notes.js";
+import { confirmedMistNoteGroups, parseNoteGroups } from "../data/olfactory-notes.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { SaveButton } from "../components/SaveButton.jsx";
@@ -24,7 +24,8 @@ export function ProductPage({ id }) {
   if (!product) return <NotFoundPage />;
   const returnUrl = safeReturnUrl(new URLSearchParams(location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
-  const notes = parseNoteGroups(product.notes);
+  const noteGroups = product.category === "BODY_MISTS" ? confirmedMistNoteGroups(product.notes) : parseNoteGroups(product.notes);
+  const notes = noteGroups?.length ? noteGroups : null;
   const jumpTarget = notes ? "olfactory-notes-title" : product.description ? "product-description-title" : null;
   const referenceImage = getOlfactoryReferenceImage(product);
   const attributes = [
@@ -34,7 +35,7 @@ export function ProductPage({ id }) {
     ["Público", product.audience],
     ["Familia olfativa", product.olfactoryFamily],
     ["Referencia olfativa", referenceImage ? null : product.olfactoryReference],
-    ["Notas", notes ? null : product.notes],
+    ["Notas", noteGroups ? null : product.notes],
   ].filter(([, value]) => value);
   async function share() {
     const url = `${storeOrigin}/producto/${product.id}`;

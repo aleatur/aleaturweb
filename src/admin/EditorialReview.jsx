@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { adminRequest } from "./api.js";
 import { Modal } from "./Modal.jsx";
 
-const labels = { volume: "Volumen", audience: "Público", olfactoryFamily: "Familia olfativa", olfactoryReference: "Referencia olfativa", notes: "Notas olfativas" };
+const labels = { volume: "Volumen", audience: "Público", olfactoryFamily: "Familia olfativa", olfactoryReference: "Referencia olfativa", notes: "Notas olfativas", concentration: "Concentración", presentation: "Presentación", description: "Descripción" };
 const pageSize = 20;
 const value = (text) => text || "No se muestra";
 
@@ -63,7 +63,7 @@ export function EditorialReview({ busy, version, onPublish }) {
   };
   return <section className="admin-panel admin-editorial-review" aria-labelledby="editorial-review-title">
     <h2 id="editorial-review-title">Fichas desde Sheets</h2>
-    <p>Revisá volumen, público, familia, referencia y notas de la pestaña Catálogo. Elegí las fichas que querés actualizar en la tienda.</p>
+    <p>Revisá los datos de la pestaña Catálogo, incluida la concentración cuando corresponda. Elegí las fichas que querés actualizar en la tienda.</p>
     <button className="button button-outline" disabled={!!busy || !!pending} onClick={preview}>{pending === "review" ? "Consultando Sheets…" : "Revisar cambios de Sheets"}</button>
     {notice && <p role="status" className="admin-success">{notice}</p>}
     {pending === "publish" && <p role="status">Iniciando publicación de las fichas elegidas…</p>}

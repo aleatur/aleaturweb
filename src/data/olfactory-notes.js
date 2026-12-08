@@ -10,3 +10,10 @@ export function parseNoteGroups(value) {
   const sections = matches.map((match, index) => input.slice(match.index + match[0].length, matches[index + 1]?.index).trim().replace(/[;|]\s*$/, "").trim());
   return sections.every(Boolean) ? labels.map((label, index) => [label, sections[index]]) : null;
 }
+
+
+export function confirmedMistNoteGroups(value) {
+  const groups = parseNoteGroups(value);
+  if (!groups) return null;
+  return groups.filter(([, notes]) => !/^(?:no (?:confirmad[oa]s?|desglosad[oa]s?))[. ]*$/iu.test(notes));
+}

@@ -11,7 +11,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Citrica Oriental",
     "olfactoryReference": "Acqua Vitae Forte de Maison Francis Kurkdjian",
-    "notes": "SALIDA: Mandarina, cidra, cardamomo, pimienta rosa CORAZON: Lavanda, azahar, rosa, manzana verde FONDO: Cedro, musgo, pachulí, almizcle"
+    "notes": "SALIDA: Mandarina, cidra, cardamomo, pimienta rosa CORAZON: Lavanda, azahar, rosa, manzana verde FONDO: Cedro, musgo, pachulí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0002",
@@ -25,7 +26,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "YSL Men de Yves Saint Laurent",
-    "notes": "SALIDA: Limón, pimienta rosa, menta, grosella negra CORAZON: Manzana, incienso, cedro FONDO: Pachulí, jazmín, jengibre, sándalo"
+    "notes": "SALIDA: Limón, pimienta rosa, menta, grosella negra CORAZON: Manzana, incienso, cedro FONDO: Pachulí, jazmín, jengibre, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0003",
@@ -39,7 +41,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "My Way de Giorgio Armani",
-    "notes": "SALIDA: Mandarina, bergamota, pomelo CORAZON: Grosella negra, frambuesa FONDO: Almizcle, naranja, ámbar"
+    "notes": "SALIDA: Mandarina, bergamota, pomelo CORAZON: Grosella negra, frambuesa FONDO: Almizcle, naranja, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0004",
@@ -53,7 +56,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Ultra Male de Jean Paul Galtier",
-    "notes": "SALIDA: Bergamota, lavandín, canela, manzana CORAZON: Muguete, azahar FONDO: Pachulí, ámbar, vainilla, haba tonka"
+    "notes": "SALIDA: Bergamota, lavandín, canela, manzana CORAZON: Muguete, azahar FONDO: Pachulí, ámbar, vainilla, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0005",
@@ -67,7 +71,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Le Male Elixir de Jean Paul Gaultier",
-    "notes": "SALIDA: Nuez moscada, elemí, cardamomo CORAZON: Pimienta de Jamaica, lavandín, cuero FONDO: Jara, ládano, pachulí, vainilla"
+    "notes": "SALIDA: Nuez moscada, elemí, cardamomo CORAZON: Pimienta de Jamaica, lavandín, cuero FONDO: Jara, ládano, pachulí, vainilla",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0006",
@@ -81,7 +86,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Flamenco de Ramon Monegal",
-    "notes": "SALIDA: Frambuesa, manzana, violeta, naranja CORAZON: Rosa, peonía, Iris, jazmín FONDO: Cedro, ciprés, pino, ámbar"
+    "notes": "SALIDA: Frambuesa, manzana, violeta, naranja CORAZON: Rosa, peonía, Iris, jazmín FONDO: Cedro, ciprés, pino, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0007",
@@ -95,7 +101,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Le Male Elixir de Jean Paul Gaultier",
-    "notes": "SALIDA: Pitahaya, bergamota, coñac, lavanda, manzana CORAZON: Cardamomo, Mahonial, gamuza, Toffee, cedro FONDO: Haba tonka, Akigalawood, Ambrofix, pachulí"
+    "notes": "SALIDA: Pitahaya, bergamota, coñac, lavanda, manzana CORAZON: Cardamomo, Mahonial, gamuza, Toffee, cedro FONDO: Haba tonka, Akigalawood, Ambrofix, pachulí",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0008",
@@ -109,7 +116,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "Code Profumo de Armani",
-    "notes": "SALIDA: Mandarina, ananá, manzana Granny Smith CORAZON: Cedro, musgo de roble, vainilla FONDO: Caramelo, maderas secas, ámbar gris, almizcle"
+    "notes": "SALIDA: Mandarina, ananá, manzana Granny Smith CORAZON: Cedro, musgo de roble, vainilla FONDO: Caramelo, maderas secas, ámbar gris, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0010",
@@ -123,7 +131,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "Bleu de Chanel",
-    "notes": "SALIDA: Pimienta rosa, cardamomo, enebro, pomelo CORAZON: Bergamota de Calabria, cedro, nuez moscada, jazmín FONDO: Pachulí, manzana, ámbar gris, almizcle"
+    "notes": "SALIDA: Pimienta rosa, cardamomo, enebro, pomelo CORAZON: Bergamota de Calabria, cedro, nuez moscada, jazmín FONDO: Pachulí, manzana, ámbar gris, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0012",
@@ -137,7 +146,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Oud Wood de Tom Ford",
-    "notes": "SALIDA: Ylang-ylang-ylang-ylang, Neroli CORAZON: Vetiver, almizcle blanco, vainilla FONDO: Jazmín, almizcle, sándalo"
+    "notes": "SALIDA: Ylang-ylang-ylang-ylang, Neroli CORAZON: Vetiver, almizcle blanco, vainilla FONDO: Jazmín, almizcle, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0013",
@@ -151,7 +161,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "Oud For Greatness de Initio",
-    "notes": "SALIDA: Azafrán, lavanda, nuez moscada CORAZON: Oud, notas dulces FONDO: Almizcle, pachulí"
+    "notes": "SALIDA: Azafrán, lavanda, nuez moscada CORAZON: Oud, notas dulces FONDO: Almizcle, pachulí",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0022",
@@ -165,7 +176,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Green Irish Tweed de Creed",
-    "notes": "SALIDA: Bergamota, lavanda, romero CORAZON: Geranio, salvia, acorde marino FONDO: Musgo, cedro, Vetiver, ámbar"
+    "notes": "SALIDA: Bergamota, lavanda, romero CORAZON: Geranio, salvia, acorde marino FONDO: Musgo, cedro, Vetiver, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0023",
@@ -179,7 +191,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "Imagination de Louis Vuitton",
-    "notes": "SALIDA: Bergamota, mandarina, notas verdes CORAZON: Ámbar, melón, grosella negra, ananá FONDO: Almizcle, Petitgrain, gálbano, vainilla"
+    "notes": "SALIDA: Bergamota, mandarina, notas verdes CORAZON: Ámbar, melón, grosella negra, ananá FONDO: Almizcle, Petitgrain, gálbano, vainilla",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0024",
@@ -193,7 +206,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Arabians Tonka de Montale",
-    "notes": "SALIDA: Azafrán, bergamota CORAZON: Oud, rosa búlgara (Bulgarian Damascena rosa) FONDO: Haba tonka, caña de azúcar, ámbar, almizcle blanco, musgo de roble"
+    "notes": "SALIDA: Azafrán, bergamota CORAZON: Oud, rosa búlgara (Bulgarian Damascena rosa) FONDO: Haba tonka, caña de azúcar, ámbar, almizcle blanco, musgo de roble",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0025",
@@ -207,7 +221,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Erba Pura de Xerjoff",
-    "notes": "SALIDA: Bergamota, notas verdes CORAZON: Melón, ananá, Gourmand FONDO: Maderas, vainilla, almizcle"
+    "notes": "SALIDA: Bergamota, notas verdes CORAZON: Melón, ananá, Gourmand FONDO: Maderas, vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0026",
@@ -221,7 +236,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "Milesime Imperiale de Creed",
-    "notes": "SALIDA: Cítricos, bergamota, limón verde CORAZON: Hojas de violeta, té de jazmín, lavanda FONDO: Sándalo, ámbar gris, almizcle"
+    "notes": "SALIDA: Cítricos, bergamota, limón verde CORAZON: Hojas de violeta, té de jazmín, lavanda FONDO: Sándalo, ámbar gris, almizcle",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0027",
@@ -235,7 +251,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Roses Musk de Montale",
-    "notes": "SALIDA: Bergamota, grosella negra, bayas rosadas, ananá CORAZON: Rosa, fresia, cedro FONDO: Sándalo, pachulí, ámbar, almizcle"
+    "notes": "SALIDA: Bergamota, grosella negra, bayas rosadas, ananá CORAZON: Rosa, fresia, cedro FONDO: Sándalo, pachulí, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0028",
@@ -249,7 +266,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Chipre Floral",
     "olfactoryReference": "Aventus de Creed",
-    "notes": "SALIDA: Elemí, limón, bergamota CORAZON: Jazmín, muguete, acorde amaderado FONDO: Pachulí, ámbar, almizcle"
+    "notes": "SALIDA: Elemí, limón, bergamota CORAZON: Jazmín, muguete, acorde amaderado FONDO: Pachulí, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0029",
@@ -263,7 +281,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Roses Musk de Montale",
-    "notes": "SALIDA: Rosa, cítricos, frutos rojos CORAZON: Rosa, jazmín FONDO: Ámbar, almizcle"
+    "notes": "SALIDA: Rosa, cítricos, frutos rojos CORAZON: Rosa, jazmín FONDO: Ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0030",
@@ -277,7 +296,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "Woman de Ralph Lauren",
-    "notes": "SALIDA: Cítricos, notas verdes, almizcle CORAZON: Notas amaderadas, notas frescas FONDO: Notas especiadas frescas, notas empolvadas"
+    "notes": "SALIDA: Cítricos, notas verdes, almizcle CORAZON: Notas amaderadas, notas frescas FONDO: Notas especiadas frescas, notas empolvadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0031",
@@ -291,7 +311,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Ultra Male de Jean Paul Galtier",
-    "notes": "SALIDA: Lavanda, bergamota, limón, menta, pera CORAZON: Canela, salvia esclarea, alcaravea FONDO: Ámbar, pachulí, cedro, vaina de vainilla negra"
+    "notes": "SALIDA: Lavanda, bergamota, limón, menta, pera CORAZON: Canela, salvia esclarea, alcaravea FONDO: Ámbar, pachulí, cedro, vaina de vainilla negra",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0032",
@@ -305,7 +326,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Oud For Greatness de Initio",
-    "notes": "SALIDA: Azafrán, lavanda CORAZON: Oud notas florales FONDO: Pachulí, almizcle"
+    "notes": "SALIDA: Azafrán, lavanda CORAZON: Oud notas florales FONDO: Pachulí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0033",
@@ -319,7 +341,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Atomic Rose de Initio",
-    "notes": "SALIDA: Pimienta rosa, bergamota, ámbar CORAZON: Rosa, jazmín FONDO: Vainilla"
+    "notes": "SALIDA: Pimienta rosa, bergamota, ámbar CORAZON: Rosa, jazmín FONDO: Vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0034",
@@ -333,7 +356,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Burberry Her de Burberry",
-    "notes": "SALIDA: Frutos rojos, grosella negra, arándano, cereza, frutilla CORAZON: Jazmín, hoja de violeta FONDO: Ámbar, almizcle, vainilla, pachulí, madera de cachemira, musgo de roble"
+    "notes": "SALIDA: Frutos rojos, grosella negra, arándano, cereza, frutilla CORAZON: Jazmín, hoja de violeta FONDO: Ámbar, almizcle, vainilla, pachulí, madera de cachemira, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0035",
@@ -347,7 +371,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Linterdit de Givenchy",
-    "notes": "SALIDA: Mandarina, pimienta rosa CORAZON: Cacao, azahar, jazmín FONDO: Vainilla, pachulí, haba tonka"
+    "notes": "SALIDA: Mandarina, pimienta rosa CORAZON: Cacao, azahar, jazmín FONDO: Vainilla, pachulí, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0036",
@@ -361,7 +386,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Yum Pistachio Gelato 33 de Kayali",
-    "notes": "SALIDA: Pistacho, caramelo CORAZON: Sésamo, tonka, cardamomo FONDO: Chocolate, vainilla, notas empolvadas, ámbar"
+    "notes": "SALIDA: Pistacho, caramelo CORAZON: Sésamo, tonka, cardamomo FONDO: Chocolate, vainilla, notas empolvadas, ámbar",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0037",
@@ -375,7 +401,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Citrica Amaderada",
     "olfactoryReference": "Bleu de Chanel",
-    "notes": "SALIDA: Pomelo, limón, menta, pimienta rosa, cilantro CORAZON: Jengibre, nuez moscada, jazmín, melón FONDO: Incienso, ámbar, cedro, sándalo, pachulí, ládano, maderas"
+    "notes": "SALIDA: Pomelo, limón, menta, pimienta rosa, cilantro CORAZON: Jengibre, nuez moscada, jazmín, melón FONDO: Incienso, ámbar, cedro, sándalo, pachulí, ládano, maderas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0038",
@@ -389,7 +416,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Aromatica",
     "olfactoryReference": "Delina de Marly",
-    "notes": "SALIDA: Lichi, bergamota, nuez moscada CORAZON: Rosa turca, peonía, almizcle, vainilla FONDO: Cashmeran, cedro, incienso, Vetiver"
+    "notes": "SALIDA: Lichi, bergamota, nuez moscada CORAZON: Rosa turca, peonía, almizcle, vainilla FONDO: Cashmeran, cedro, incienso, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0039",
@@ -403,7 +431,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Aventus de Creed",
-    "notes": "SALIDA: Manzana, bergamota, grosella negra, ananá, limón CORAZON: Rosa, abedul, jazmín FONDO: Almizcle, ámbar gris, pachulí, vainilla"
+    "notes": "SALIDA: Manzana, bergamota, grosella negra, ananá, limón CORAZON: Rosa, abedul, jazmín FONDO: Almizcle, ámbar gris, pachulí, vainilla",
+    "concentration": "Eau de Toilette"
   },
   {
     "id": "ALE-0041",
@@ -417,7 +446,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Le Male Elixir de Jean Paul Gaultier",
-    "notes": "SALIDA: Lavanda, menta CORAZON: Benjuí, vainilla FONDO: Miel, haba tonka, tabaco"
+    "notes": "SALIDA: Lavanda, menta CORAZON: Benjuí, vainilla FONDO: Miel, haba tonka, tabaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0042",
@@ -431,7 +461,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Goddess de Burberry",
-    "notes": "SALIDA: Vainilla, lavanda CORAZON: Cacao, jengibre FONDO: Absoluto de vainilla"
+    "notes": "SALIDA: Vainilla, lavanda CORAZON: Cacao, jengibre FONDO: Absoluto de vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0043",
@@ -445,7 +476,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Queen of Silk de Creed",
-    "notes": "SALIDA: Lichi, bergamota, pimienta rosa CORAZON: Raíz de iris FONDO: Praliné, sándalo, Ambroxan"
+    "notes": "SALIDA: Lichi, bergamota, pimienta rosa CORAZON: Raíz de iris FONDO: Praliné, sándalo, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0044",
@@ -459,7 +491,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "Milesime Imperiale de Creed",
-    "notes": "SALIDA: Bergamota, frutos rojos, acordes marinos CORAZON: Violeta, sándalo, madera blanca FONDO: Vetiver, almizcle, Ambroxan"
+    "notes": "SALIDA: Bergamota, frutos rojos, acordes marinos CORAZON: Violeta, sándalo, madera blanca FONDO: Vetiver, almizcle, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0045",
@@ -473,7 +506,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Frutal Dulce",
     "olfactoryReference": "Baccarat Rouge 540 de Maison Kurkdjian",
-    "notes": "SALIDA: Bergamota, ananá, durazno, maracuyá, pera, ciruela CORAZON: Jazmín, fresia, hoja de violeta, madera de cachemira FONDO: Sándalo, oud de Camboya, cipriol, ámbar, almizcle, vainilla"
+    "notes": "SALIDA: Bergamota, ananá, durazno, maracuyá, pera, ciruela CORAZON: Jazmín, fresia, hoja de violeta, madera de cachemira FONDO: Sándalo, oud de Camboya, cipriol, ámbar, almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0047",
@@ -487,7 +521,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "Silver Mountain Water de Creed",
-    "notes": "SALIDA: Bergamota, limón, lima, jengibre, grosella negra, hojas de violeta CORAZON: Jazmín, Iris, rosa FONDO: Sándalo, cedro, almizcle, Ambroxan"
+    "notes": "SALIDA: Bergamota, limón, lima, jengibre, grosella negra, hojas de violeta CORAZON: Jazmín, Iris, rosa FONDO: Sándalo, cedro, almizcle, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0048",
@@ -501,7 +536,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Baccarat Rouge 540 de Maison Kurkdjian",
-    "notes": "SALIDA: Azafrán, jazmín CORAZON: Madera ambarada, ámbar gris FONDO: Resina de abeto, cedro"
+    "notes": "SALIDA: Azafrán, jazmín CORAZON: Madera ambarada, ámbar gris FONDO: Resina de abeto, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0049",
@@ -515,7 +551,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Aromatica",
     "olfactoryReference": "Sauvage de Dior",
-    "notes": "SALIDA: Bergamota, pimienta rosa, azahar, jazmín CORAZON: Lavanda, tagete, geranio, Vetiver, elemí, azafrán FONDO: Ambroxan, ámbar, pachulí, cedro, ládano"
+    "notes": "SALIDA: Bergamota, pimienta rosa, azahar, jazmín CORAZON: Lavanda, tagete, geranio, Vetiver, elemí, azafrán FONDO: Ambroxan, ámbar, pachulí, cedro, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0050",
@@ -529,7 +566,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Coco Mademoiselle de Chanel",
-    "notes": "SALIDA: Bergamota, pomelo, durazno, naranja CORAZON: Geranio, jazmín, lichi, rosa FONDO: Almizcle, pachulí, vainilla, Vetiver"
+    "notes": "SALIDA: Bergamota, pomelo, durazno, naranja CORAZON: Geranio, jazmín, lichi, rosa FONDO: Almizcle, pachulí, vainilla, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0054",
@@ -543,7 +581,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Oriental",
     "olfactoryReference": "Red Tobacco de Mancera",
-    "notes": "SALIDA: Canela, azafrán, nuez moscada, incienso, manzana verde, pimienta CORAZON: Jazmín, pachulí, lavanda FONDO: Tabaco, vainilla, ámbar, Vetiver, madera de guayaco"
+    "notes": "SALIDA: Canela, azafrán, nuez moscada, incienso, manzana verde, pimienta CORAZON: Jazmín, pachulí, lavanda FONDO: Tabaco, vainilla, ámbar, Vetiver, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0055",
@@ -557,7 +596,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "Million Gold For Her de Rabanne",
-    "notes": "SALIDA: Pera, lavanda, rosa CORAZON: Ylang-ylang, jazmín FONDO: Vainilla, almizcle, musgo"
+    "notes": "SALIDA: Pera, lavanda, rosa CORAZON: Ylang-ylang, jazmín FONDO: Vainilla, almizcle, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0056",
@@ -571,7 +611,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "L'Homme Ultime de Yves Saint Laurent",
-    "notes": "SALIDA: Bergamota, jengibre, pomelo CORAZON: Rosa rosada, geranio, manzana, cardamomo FONDO: Cedro, vetiver, madera de cachemira"
+    "notes": "SALIDA: Bergamota, jengibre, pomelo CORAZON: Rosa rosada, geranio, manzana, cardamomo FONDO: Cedro, vetiver, madera de cachemira",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0057",
@@ -585,7 +626,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Meow de Katy Perry",
-    "notes": "SALIDA: Frutos del bosque, notas verdes CORAZON: Coco, azahar, lactonas, nenúfar FONDO: Vainilla, haba tonka, almizcle"
+    "notes": "SALIDA: Frutos del bosque, notas verdes CORAZON: Coco, azahar, lactonas, nenúfar FONDO: Vainilla, haba tonka, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0058",
@@ -599,7 +641,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Fougere",
     "olfactoryReference": "Match Point de Lacoste Fragances",
-    "notes": "SALIDA: Ananá, bergamota, cardamomo CORAZON: Lavanda, geranio, canela FONDO: Pachulí, cedro, almizcle"
+    "notes": "SALIDA: Ananá, bergamota, cardamomo CORAZON: Lavanda, geranio, canela FONDO: Pachulí, cedro, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0059",
@@ -613,7 +656,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Oud For Greatness de Initio",
-    "notes": "SALIDA: Azafrán, nuez moscada, lavanda CORAZON: Oud, notas amaderadas FONDO: Pachulí, almizcle, Ambroxan"
+    "notes": "SALIDA: Azafrán, nuez moscada, lavanda CORAZON: Oud, notas amaderadas FONDO: Pachulí, almizcle, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0060",
@@ -627,7 +671,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Invictus Platinum de Paco Rabanne",
-    "notes": "SALIDA: Pomelo, naranja, artemisa CORAZON: Lavanda, menta FONDO: Ciprés, pachulí, Ambroxan"
+    "notes": "SALIDA: Pomelo, naranja, artemisa CORAZON: Lavanda, menta FONDO: Ciprés, pachulí, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0061",
@@ -641,7 +686,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Le Beau de Jean P. Gaultier",
-    "notes": "SALIDA: Bergamota, notas de frutos secos, salvia CORAZON: Coco, frutas tropicales, canela FONDO: Ámbar, vainilla, haba tonka"
+    "notes": "SALIDA: Bergamota, notas de frutos secos, salvia CORAZON: Coco, frutas tropicales, canela FONDO: Ámbar, vainilla, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0062",
@@ -655,7 +701,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "Summer Hammer de Lorenzo Pazzaglia",
-    "notes": "SALIDA: Pera asiática, ciruela, manzana Granny Smith, melón cantalupo, sal, algas marinas CORAZON: Notas acuáticas, nenúfar, musgo de roble, incienso olíbano FONDO: Cedro, ámbar, almizcle, azúcar blanco"
+    "notes": "SALIDA: Pera asiática, ciruela, manzana Granny Smith, melón cantalupo, sal, algas marinas CORAZON: Notas acuáticas, nenúfar, musgo de roble, incienso olíbano FONDO: Cedro, ámbar, almizcle, azúcar blanco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0063",
@@ -669,7 +716,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Lost Cherry de Tom Ford",
-    "notes": "SALIDA: Caramelo, cereza, canela, lactonas, flores blancas CORAZON: Dátiles, miel, nuez moscada FONDO: Praliné, haba tonka, vainilla, notas amaderadas, almizcle"
+    "notes": "SALIDA: Caramelo, cereza, canela, lactonas, flores blancas CORAZON: Dátiles, miel, nuez moscada FONDO: Praliné, haba tonka, vainilla, notas amaderadas, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0064",
@@ -683,7 +731,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Dulce",
     "olfactoryReference": "One & Only de Gissah",
-    "notes": "SALIDA: Notas verdes, naranja CORAZON: Madreselva, nardo, jazmín egipcio FONDO: Vainilla, raíz de iris, sándalo"
+    "notes": "SALIDA: Notas verdes, naranja CORAZON: Madreselva, nardo, jazmín egipcio FONDO: Vainilla, raíz de iris, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0065",
@@ -697,7 +746,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Brown Choco de Khadlaj Perfumes",
-    "notes": "SALIDA: Café, pistacho, avellana, praliné, knafeh CORAZON: Chocolate, vainilla, cardamomo FONDO: Caramelo, haba tonka, madera ambarada"
+    "notes": "SALIDA: Café, pistacho, avellana, praliné, knafeh CORAZON: Chocolate, vainilla, cardamomo FONDO: Caramelo, haba tonka, madera ambarada",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0066",
@@ -711,7 +761,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Valaya Exclusif de Parfums de Marly",
-    "notes": "SALIDA: Almendra, lactonas, especias CORAZON: Flores blancas FONDO: Vainilla, sándalo, almizcle, Cacao"
+    "notes": "SALIDA: Almendra, lactonas, especias CORAZON: Flores blancas FONDO: Vainilla, sándalo, almizcle, Cacao",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0067",
@@ -725,7 +776,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "God of Fire de Stéphane Humbert Lucas 777",
-    "notes": "SALIDA: Limón, pimienta rosa, jengibre, flores blancas CORAZON: Mango, haba tonka, madera seca FONDO: Vainilla, ámbar, madera de guayaco, almizcle, notas de frutos secos"
+    "notes": "SALIDA: Limón, pimienta rosa, jengibre, flores blancas CORAZON: Mango, haba tonka, madera seca FONDO: Vainilla, ámbar, madera de guayaco, almizcle, notas de frutos secos",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0068",
@@ -739,7 +791,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Noir Extreme de Tom Ford",
-    "notes": "SALIDA: Cardamomo, mandarina, Neroli CORAZON: Azahar, rosa FONDO: Vainilla, notas amaderadas, ámbar, sándalo"
+    "notes": "SALIDA: Cardamomo, mandarina, Neroli CORAZON: Azahar, rosa FONDO: Vainilla, notas amaderadas, ámbar, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0069",
@@ -753,7 +806,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Stronger With You de Armani",
-    "notes": "SALIDA: Menta, pimienta rosa, cardamomo CORAZON: Salvia, ananá, acordes acuáticos FONDO: Cedro, madera ambarada, vainilla"
+    "notes": "SALIDA: Menta, pimienta rosa, cardamomo CORAZON: Salvia, ananá, acordes acuáticos FONDO: Cedro, madera ambarada, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0070",
@@ -767,7 +821,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Citrica Especiada",
     "olfactoryReference": "Afternoon Swin de Louis Vuitton",
-    "notes": "SALIDA: Limón, naranja dulce, bergamota, mandarina CORAZON: Jengibre, azahar, notas marinas FONDO: Ámbar, almizcle, té azul"
+    "notes": "SALIDA: Limón, naranja dulce, bergamota, mandarina CORAZON: Jengibre, azahar, notas marinas FONDO: Ámbar, almizcle, té azul",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0071",
@@ -781,7 +836,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Scandal Pour Homme Le Perfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Salvia, mandarina, naranja, azafrán CORAZON: Caramelo, haba tonka, tagete FONDO: Vetiver, cedro, Ambroxan"
+    "notes": "SALIDA: Salvia, mandarina, naranja, azafrán CORAZON: Caramelo, haba tonka, tagete FONDO: Vetiver, cedro, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0072",
@@ -795,7 +851,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Scandal Pour Homme Le Perfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Salvia, mandarina, naranja, azafrán CORAZON: Caramelo, haba tonka, tagete FONDO: Vetiver, cedro, Ambroxan"
+    "notes": "SALIDA: Salvia, mandarina, naranja, azafrán CORAZON: Caramelo, haba tonka, tagete FONDO: Vetiver, cedro, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0073",
@@ -809,7 +866,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Yum Boujee Marshmallow de Kayali Fragrances",
-    "notes": "SALIDA: Coco, manzana, limón, peonía, muguete CORAZON: Malvavisco, frutilla, durazno, damasco, frambuesa, azahar FONDO: Queso mascarpone, praliné, vainilla, almizcle, haba tonka, ámbar"
+    "notes": "SALIDA: Coco, manzana, limón, peonía, muguete CORAZON: Malvavisco, frutilla, durazno, damasco, frambuesa, azahar FONDO: Queso mascarpone, praliné, vainilla, almizcle, haba tonka, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0074",
@@ -823,7 +881,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Ambar Amaderada",
     "olfactoryReference": "YSL Men de Yves Saint Laurent",
-    "notes": "SALIDA: Jengibre, bergamota, naranja, limón, menta CORAZON: Ananá, salvia, enebro, geranio FONDO: Almizcle, cedro, Vetiver, haba tonka"
+    "notes": "SALIDA: Jengibre, bergamota, naranja, limón, menta CORAZON: Ananá, salvia, enebro, geranio FONDO: Almizcle, cedro, Vetiver, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0075",
@@ -837,7 +896,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "Ultra Male Intense de Jean Paul Gaultier",
-    "notes": "SALIDA: Ananá, grosella negra, naranja sanguina, salvia CORAZON: Praliné, vainilla, ciruela, cardamomo FONDO: Pachulí, haba tonka"
+    "notes": "SALIDA: Ananá, grosella negra, naranja sanguina, salvia CORAZON: Praliné, vainilla, ciruela, cardamomo FONDO: Pachulí, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0076",
@@ -851,7 +911,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Ultra Male de Jean Paul Galtier",
-    "notes": "SALIDA: Canela, bergamota, manzana CORAZON: Lavanda, canela, muguete, azahar FONDO: Tabaco, ámbar, haba tonka, pachulí, vainilla"
+    "notes": "SALIDA: Canela, bergamota, manzana CORAZON: Lavanda, canela, muguete, azahar FONDO: Tabaco, ámbar, haba tonka, pachulí, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0077",
@@ -865,7 +926,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Tygar de Bvlgari",
-    "notes": "SALIDA: Pomelo, notas cítricas CORAZON: Pimienta, lavanda, geranio, elemí FONDO: Vetiver, cedro, notas amaderadas, Ambroxan"
+    "notes": "SALIDA: Pomelo, notas cítricas CORAZON: Pimienta, lavanda, geranio, elemí FONDO: Vetiver, cedro, notas amaderadas, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0078",
@@ -879,7 +941,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Scandal Pour Homme Absolu de Jean Paul Gaultier",
-    "notes": "SALIDA: Mandarina, cítricos CORAZON: Especias, notas florales FONDO: Notas amaderadas, ámbar"
+    "notes": "SALIDA: Mandarina, cítricos CORAZON: Especias, notas florales FONDO: Notas amaderadas, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0079",
@@ -893,7 +956,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Sauvage de Dior",
-    "notes": "SALIDA: Bergamota, pimienta, limón, menta CORAZON: Pimienta rosa, lavanda, Vetiver, jengibre FONDO: Pachulí, sándalo, Vetiver, cedro, elemí, almizcle"
+    "notes": "SALIDA: Bergamota, pimienta, limón, menta CORAZON: Pimienta rosa, lavanda, Vetiver, jengibre FONDO: Pachulí, sándalo, Vetiver, cedro, elemí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0080",
@@ -907,7 +971,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Very Good Girl Glam de Carolina Herrera",
-    "notes": "SALIDA: Frutos del bosque, cereza, naranja, bergamota CORAZON: Rosa, flores blancas, vainilla FONDO: Notas empolvadas, almizcle, ámbar"
+    "notes": "SALIDA: Frutos del bosque, cereza, naranja, bergamota CORAZON: Rosa, flores blancas, vainilla FONDO: Notas empolvadas, almizcle, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0083",
@@ -921,7 +986,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Erba Pura de Xerjoff",
-    "notes": "SALIDA: Naranja siciliana, bergamota de Calabria, limón siciliano CORAZON: Frutos rojos FONDO: Almizcle blanco, vainilla de Madagascar"
+    "notes": "SALIDA: Naranja siciliana, bergamota de Calabria, limón siciliano CORAZON: Frutos rojos FONDO: Almizcle blanco, vainilla de Madagascar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0084",
@@ -935,7 +1001,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Miss Dior Rose N'Roses de Dior",
-    "notes": "SALIDA: Bergamota, notas solares, flores transparentes, limón CORAZON: Flores blancas, muguete, violeta, flores frescas, rosa FONDO: Caramelo, vainilla, ámbar, sándalo, pachulí"
+    "notes": "SALIDA: Bergamota, notas solares, flores transparentes, limón CORAZON: Flores blancas, muguete, violeta, flores frescas, rosa FONDO: Caramelo, vainilla, ámbar, sándalo, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0085",
@@ -949,7 +1016,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Frutal Floral",
     "olfactoryReference": "Born In Rome Extradose Donna de Valentino",
-    "notes": "SALIDA: Bergamota, limón CORAZON: Casis, coco, ciruela, jazmín, rosa FONDO: Benjuí, ámbar, vainilla, sándalo, tonka"
+    "notes": "SALIDA: Bergamota, limón CORAZON: Casis, coco, ciruela, jazmín, rosa FONDO: Benjuí, ámbar, vainilla, sándalo, tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0086",
@@ -963,7 +1031,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Born In Rome Extradose Uomo de Valentino",
-    "notes": "SALIDA: Notas especiadas CORAZON: Lavanda silvestre FONDO: Notas amaderadas"
+    "notes": "SALIDA: Notas especiadas CORAZON: Lavanda silvestre FONDO: Notas amaderadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0087",
@@ -977,7 +1046,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Santal 33 de Le Labo",
-    "notes": "SALIDA: Cardamomo, zanahoria, elemí, olíbano CORAZON: Jazmín, muguete, raíz de iris, violeta FONDO: Ámbar seco, almizcle, Nagarmotha, sándalo, vainilla"
+    "notes": "SALIDA: Cardamomo, zanahoria, elemí, olíbano CORAZON: Jazmín, muguete, raíz de iris, violeta FONDO: Ámbar seco, almizcle, Nagarmotha, sándalo, vainilla",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0088",
@@ -991,7 +1061,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "Invictus de Paco Rabanne",
-    "notes": "SALIDA: Bergamota, lavanda, manzana CORAZON: Sandía, cedro, cálamo FONDO: Sándalo, pachulí, ámbar"
+    "notes": "SALIDA: Bergamota, lavanda, manzana CORAZON: Sandía, cedro, cálamo FONDO: Sándalo, pachulí, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0089",
@@ -1005,7 +1076,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Cuero",
     "olfactoryReference": "Invictus Acqua de Paco Rabanne",
-    "notes": "SALIDA: Ciprés, iris, bayas de enebro CORAZON: Pachulí, mirra FONDO: Almizcle, ámbar, miel, vainilla, cuero"
+    "notes": "SALIDA: Ciprés, iris, bayas de enebro CORAZON: Pachulí, mirra FONDO: Almizcle, ámbar, miel, vainilla, cuero",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0090",
@@ -1019,7 +1091,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Santal 33 de Le Labo",
-    "notes": "SALIDA: Cardamomo, violeta CORAZON: Ámbar, Iris FONDO: Sándalo, cuero, cedro de Virginia, papiro"
+    "notes": "SALIDA: Cardamomo, violeta CORAZON: Ámbar, Iris FONDO: Sándalo, cuero, cedro de Virginia, papiro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0091",
@@ -1033,7 +1106,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Perfumista Miroslav Petkov",
-    "notes": "SALIDA: Algas marinas, pimienta CORAZON: Ámbar gris, bálsamo de abeto FONDO: Maderas, oud, estoraque"
+    "notes": "SALIDA: Algas marinas, pimienta CORAZON: Ámbar gris, bálsamo de abeto FONDO: Maderas, oud, estoraque",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0092",
@@ -1047,7 +1121,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Perfumista Elodie Bernard",
-    "notes": "SALIDA: Granada, pimienta rosa, grosella negra, mandarina CORAZON: Jazmín, Magnolia, fresia, rosa, manzana, peonía, madera de cachemira, grosella negra FONDO: Almizcles, ámbar mineral, frambuesa"
+    "notes": "SALIDA: Granada, pimienta rosa, grosella negra, mandarina CORAZON: Jazmín, Magnolia, fresia, rosa, manzana, peonía, madera de cachemira, grosella negra FONDO: Almizcles, ámbar mineral, frambuesa",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0093",
@@ -1061,7 +1136,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Citrica Aromatica",
     "olfactoryReference": "Perfumista Santosh Shinde",
-    "notes": "SALIDA: Bergamota, naranja, mandarina CORAZON: Azahar, lavanda FONDO: Vainilla, ámbar"
+    "notes": "SALIDA: Bergamota, naranja, mandarina CORAZON: Azahar, lavanda FONDO: Vainilla, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0094",
@@ -1075,7 +1151,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Perfumista Dalia Izem",
-    "notes": "SALIDA: Incienso, humo CORAZON: Ládano de jara, bálsamo de abeto FONDO: Benjuí, vainilla, ámbar seco, madera de guayaco"
+    "notes": "SALIDA: Incienso, humo CORAZON: Ládano de jara, bálsamo de abeto FONDO: Benjuí, vainilla, ámbar seco, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0095",
@@ -1089,7 +1166,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Perfumista Jean-Louis Sieuzac",
-    "notes": "SALIDA: Bergamota, jengibre CORAZON: Gálbano, cedro FONDO: Sándalo, Ambroxan"
+    "notes": "SALIDA: Bergamota, jengibre CORAZON: Gálbano, cedro FONDO: Sándalo, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0096",
@@ -1103,7 +1181,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Perfumista Santosh Shinde",
-    "notes": "SALIDA: Raíz de iris, bergamota, naranja, limón CORAZON: Pimienta negra, Cashmeran, vainilla, acorde gourmand FONDO: Ámbar, cedro, sándalo, almizcle"
+    "notes": "SALIDA: Raíz de iris, bergamota, naranja, limón CORAZON: Pimienta negra, Cashmeran, vainilla, acorde gourmand FONDO: Ámbar, cedro, sándalo, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0097",
@@ -1117,7 +1196,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Perfumista Anne-Louise Gautier",
-    "notes": "SALIDA: Cereza, azafrán, pimienta rosa CORAZON: Rosa, violeta FONDO: Mirra, incienso, almizcle, ámbar gris"
+    "notes": "SALIDA: Cereza, azafrán, pimienta rosa CORAZON: Rosa, violeta FONDO: Mirra, incienso, almizcle, ámbar gris",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0098",
@@ -1131,7 +1211,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Perfumista Shinichiro Oba",
-    "notes": "SALIDA: Margarita, grosella negra, cardamomo CORAZON: Jengibre, baya de enebro FONDO: Pachulí, vetiver, haba tonka"
+    "notes": "SALIDA: Margarita, grosella negra, cardamomo CORAZON: Jengibre, baya de enebro FONDO: Pachulí, vetiver, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0099",
@@ -1145,7 +1226,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Perfumista Miroslav Petkov",
-    "notes": "SALIDA: Flor de cerezo CORAZON: Heliotropo, Iris FONDO: Almizcle"
+    "notes": "SALIDA: Flor de cerezo CORAZON: Heliotropo, Iris FONDO: Almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0100",
@@ -1159,7 +1241,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Perfumista Jean-Christophe Hérault",
-    "notes": "SALIDA: Pimienta rosa, Neroli, limón, Davana CORAZON: Ron, Vetiver, salvia esclarea FONDO: Vaina de vainilla, tabaco, estoraque"
+    "notes": "SALIDA: Pimienta rosa, Neroli, limón, Davana CORAZON: Ron, Vetiver, salvia esclarea FONDO: Vaina de vainilla, tabaco, estoraque",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0101",
@@ -1173,7 +1256,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "Perfumista Nathalie Templer",
-    "notes": "SALIDA: Ralladura de bergamota, trébol de cuatro hojas, jengibre CORAZON: Madera de cachemira, fresia, madera de amyris FONDO: Ámbar seco, ámbar vegetal, almizcle empolvado"
+    "notes": "SALIDA: Ralladura de bergamota, trébol de cuatro hojas, jengibre CORAZON: Madera de cachemira, fresia, madera de amyris FONDO: Ámbar seco, ámbar vegetal, almizcle empolvado",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0102",
@@ -1187,7 +1271,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Perfumista Amandine Galliano",
-    "notes": "SALIDA: Bergamota, jengibre, maracuyá CORAZON: Osmanthus, oud, jazmín FONDO: Papiro, pachulí, ládano de jara, Vetiver"
+    "notes": "SALIDA: Bergamota, jengibre, maracuyá CORAZON: Osmanthus, oud, jazmín FONDO: Papiro, pachulí, ládano de jara, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0103",
@@ -1201,7 +1286,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Ani de Nishane",
-    "notes": "SALIDA: Jengibre, bergamota, pimienta rosa, notas verdes CORAZON: Cardamomo, grosella negra, rosa turca FONDO: Vainilla, benjuí, sándalo, cedro, ámbar gris, pachulí, almizcle"
+    "notes": "SALIDA: Jengibre, bergamota, pimienta rosa, notas verdes CORAZON: Cardamomo, grosella negra, rosa turca FONDO: Vainilla, benjuí, sándalo, cedro, ámbar gris, pachulí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0104",
@@ -1215,7 +1301,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada",
     "olfactoryReference": "Althair de Marly",
-    "notes": "SALIDA: Canela, cardamomo, azahar, bergamota CORAZON: Vainilla bourbon, elemí FONDO: Praliné, almizcle, Ambroxan, madera de guayaco"
+    "notes": "SALIDA: Canela, cardamomo, azahar, bergamota CORAZON: Vainilla bourbon, elemí FONDO: Praliné, almizcle, Ambroxan, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0106",
@@ -1273,7 +1360,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Salida: grosellas negras, bergamota y fresia",
-    "notes": "SALIDA: Grosella negra, bergamota, fresia CORAZON: Pachulí, rosa, jazmín FONDO: Almizcle, vainilla"
+    "notes": "SALIDA: Grosella negra, bergamota, fresia CORAZON: Pachulí, rosa, jazmín FONDO: Almizcle, vainilla",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0111",
@@ -1287,7 +1375,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Gourmand",
     "olfactoryReference": "Salida: chocolate oscuro, avellana y dulce de leche",
-    "notes": "SALIDA: Chocolate amargo, avellana, Dulce de leche CORAZON: Dulce de chocolate, Baileys Irish crema, caramelo, almendra amarga FONDO: Praliné, absoluto de vainilla, madera ambarada, sándalo"
+    "notes": "SALIDA: Chocolate amargo, avellana, Dulce de leche CORAZON: Dulce de chocolate, Baileys Irish crema, caramelo, almendra amarga FONDO: Praliné, absoluto de vainilla, madera ambarada, sándalo",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0112",
@@ -1301,7 +1390,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Salida: leche de coco; Corazón: algodón de azúcar",
-    "notes": "SALIDA: Leche de coco CORAZON: Caramelo, algodón de azúcar FONDO: Vainilla, almizcle"
+    "notes": "SALIDA: Leche de coco CORAZON: Caramelo, algodón de azúcar FONDO: Vainilla, almizcle",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0113",
@@ -1315,7 +1405,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Salida: coco, durazno, muguete y sándalo",
-    "notes": "SALIDA: Muguete, durazno, coco, sándalo CORAZON: Flores blancas, arroz, caramelo FONDO: Leche, almizcle, sándalo, tonka"
+    "notes": "SALIDA: Muguete, durazno, coco, sándalo CORAZON: Flores blancas, arroz, caramelo FONDO: Leche, almizcle, sándalo, tonka",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0114",
@@ -1329,7 +1420,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Salida: cheescake fresa; Corazón: vainilla y crema",
-    "notes": "SALIDA: Grosella negra, bergamota, pera CORAZON: Azahar, ylang-ylang, jazmín, violeta, lirio FONDO: Cedro, ámbar, almizcle, musgo"
+    "notes": "SALIDA: Grosella negra, bergamota, pera CORAZON: Azahar, ylang-ylang, jazmín, violeta, lirio FONDO: Cedro, ámbar, almizcle, musgo",
+    "concentration": "Parfum"
   },
   {
     "id": "ALE-0115",
@@ -1343,7 +1435,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "One Million de Paco Rabanne",
-    "notes": "SALIDA: Oud, azafrán, canela CORAZON: Rosa, sándalo FONDO: Incienso, ámbar, cuero, almizcle, vainilla"
+    "notes": "SALIDA: Oud, azafrán, canela CORAZON: Rosa, sándalo FONDO: Incienso, ámbar, cuero, almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0116",
@@ -1357,7 +1450,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada",
     "olfactoryReference": "One Man Show de Jacques Bogart",
-    "notes": "SALIDA: Tabaco, canela, vainilla CORAZON: Tomillo, humo, especias, notas herbales, Oud, clavo de olor FONDO: Pachulí, almizcle, cedro, sándalo, ámbar negro"
+    "notes": "SALIDA: Tabaco, canela, vainilla CORAZON: Tomillo, humo, especias, notas herbales, Oud, clavo de olor FONDO: Pachulí, almizcle, cedro, sándalo, ámbar negro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0117",
@@ -1371,7 +1465,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Yum Pistachio Gelato 33 de Kayali",
-    "notes": "SALIDA: Pistacho, avellana, grosella negra CORAZON: Lactonas, jazmín, muguete, frambuesa FONDO: Lactonas, vainilla, haba tonka"
+    "notes": "SALIDA: Pistacho, avellana, grosella negra CORAZON: Lactonas, jazmín, muguete, frambuesa FONDO: Lactonas, vainilla, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0120",
@@ -1385,7 +1480,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Chipre Frutal",
     "olfactoryReference": "Paragon de Initio",
-    "notes": "SALIDA: Bergamota, pimienta rosa, salvia CORAZON: Ciruela, pimienta negra, jazmín FONDO: Cuero saffiano, ámbar, pachulí, musgo"
+    "notes": "SALIDA: Bergamota, pimienta rosa, salvia CORAZON: Ciruela, pimienta negra, jazmín FONDO: Cuero saffiano, ámbar, pachulí, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0121",
@@ -1399,7 +1495,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "La Nuit del Homme de Yves Saint Laurent",
-    "notes": "SALIDA: Cardamomo, jengibre, bergamota, limón CORAZON: Lavanda, geranio, menta FONDO: Ámbar, cedro, pachulí, Vetiver"
+    "notes": "SALIDA: Cardamomo, jengibre, bergamota, limón CORAZON: Lavanda, geranio, menta FONDO: Ámbar, cedro, pachulí, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0122",
@@ -1413,7 +1510,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Goddess de Burberry",
-    "notes": "SALIDA: Jengibre, mandarina, pimienta rosa CORAZON: Lavanda, praliné, Cacao, jazmín FONDO: Vainilla, ámbar, almizcle"
+    "notes": "SALIDA: Jengibre, mandarina, pimienta rosa CORAZON: Lavanda, praliné, Cacao, jazmín FONDO: Vainilla, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0123",
@@ -1427,7 +1525,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "My Devotion Intense de Dolce & Gabanna",
-    "notes": "SALIDA: Bergamota, pera CORAZON: Azahar, peonía, praliné FONDO: Vainilla, haba tonka, Ambroxan, almizcle"
+    "notes": "SALIDA: Bergamota, pera CORAZON: Azahar, peonía, praliné FONDO: Vainilla, haba tonka, Ambroxan, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0124",
@@ -1441,7 +1540,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Love Don't Be Shy by Kilian Paris",
-    "notes": "SALIDA: Mandarina, pera CORAZON: Notas dulces, jazmín, rosa FONDO: Vainilla, almizcle, frambuesa"
+    "notes": "SALIDA: Mandarina, pera CORAZON: Notas dulces, jazmín, rosa FONDO: Vainilla, almizcle, frambuesa",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0125",
@@ -1455,7 +1555,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "The Most Wanted de Azzaro",
-    "notes": "SALIDA: Cardamomo, bergamota CORAZON: Lavanda, Davana FONDO: Vainilla, ámbar, pachulí"
+    "notes": "SALIDA: Cardamomo, bergamota CORAZON: Lavanda, Davana FONDO: Vainilla, ámbar, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0126",
@@ -1469,7 +1570,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Citrica Aromatica",
     "olfactoryReference": "Imagination de Louis Vuitton",
-    "notes": "SALIDA: Bergamota, menta CORAZON: Té negro, jengibre, lavanda FONDO: Ambroxan, incienso olíbano, canela"
+    "notes": "SALIDA: Bergamota, menta CORAZON: Té negro, jengibre, lavanda FONDO: Ambroxan, incienso olíbano, canela",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0127",
@@ -1483,7 +1585,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Pegasus Exclusif de Marly",
-    "notes": "SALIDA: Heliotropo, pimienta rosa, cardamomo, bergamota CORAZON: Almendra, jazmín, lavanda FONDO: Oud, vainilla, sándalo, madera de guayaco"
+    "notes": "SALIDA: Heliotropo, pimienta rosa, cardamomo, bergamota CORAZON: Almendra, jazmín, lavanda FONDO: Oud, vainilla, sándalo, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0128",
@@ -1497,7 +1600,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "The One Luminuos Night de Dolce & Gabanna",
-    "notes": "SALIDA: Olíbano, Davana, bergamota CORAZON: Dátiles, tabaco, sándalo, nardo FONDO: Mirra, vainilla, haba tonka, ládano, pachulí"
+    "notes": "SALIDA: Olíbano, Davana, bergamota CORAZON: Dátiles, tabaco, sándalo, nardo FONDO: Mirra, vainilla, haba tonka, ládano, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0129",
@@ -1511,7 +1615,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Citrica Aromatica",
     "olfactoryReference": "Blue Talisman de Ex Nihilo",
-    "notes": "SALIDA: Mandarina, bergamota, menta, jengibre CORAZON: Pera, azahar FONDO: Almizcle, ámbar, cedro"
+    "notes": "SALIDA: Mandarina, bergamota, menta, jengibre CORAZON: Pera, azahar FONDO: Almizcle, ámbar, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0130",
@@ -1525,7 +1630,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Perseus de Marly",
-    "notes": "SALIDA: Pomelo, bergamota, pimienta rosa CORAZON: Cedro, pachulí, rosa FONDO: Vainilla, Vetiver, musgo de roble"
+    "notes": "SALIDA: Pomelo, bergamota, pimienta rosa CORAZON: Cedro, pachulí, rosa FONDO: Vainilla, Vetiver, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0131",
@@ -1539,7 +1645,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Sauvage de Dior",
-    "notes": "SALIDA: Pimienta negra, tabaco, ananá CORAZON: Pachulí, café, Iris FONDO: Vainilla, ámbar, madera seca, benjuí, ládano"
+    "notes": "SALIDA: Pimienta negra, tabaco, ananá CORAZON: Pachulí, café, Iris FONDO: Vainilla, ámbar, madera seca, benjuí, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0132",
@@ -1553,7 +1660,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "The Most Wanted de Azzaro",
-    "notes": "SALIDA: Pimienta rosa, lavanda, ciruela mirabel CORAZON: Cacao, Davana, nuez moscada FONDO: Vetiver, vainilla bourbon, ámbar"
+    "notes": "SALIDA: Pimienta rosa, lavanda, ciruela mirabel CORAZON: Cacao, Davana, nuez moscada FONDO: Vetiver, vainilla bourbon, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0133",
@@ -1567,7 +1675,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Boss Bottled Elixir de Hugo Boss",
-    "notes": "SALIDA: Pimienta rosa, azafrán, pomelo CORAZON: Tabaco, cedro, vainilla FONDO: Pachulí, olíbano, Cashmeran, ámbar seco"
+    "notes": "SALIDA: Pimienta rosa, azafrán, pomelo CORAZON: Tabaco, cedro, vainilla FONDO: Pachulí, olíbano, Cashmeran, ámbar seco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0134",
@@ -1581,7 +1690,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Floral Amaderada",
     "olfactoryReference": "Virgin Island Water de Creed",
-    "notes": "SALIDA: Lavanda, pimienta negra CORAZON: Agua de coco, Iris, sal FONDO: Vainilla, incienso"
+    "notes": "SALIDA: Lavanda, pimienta negra CORAZON: Agua de coco, Iris, sal FONDO: Vainilla, incienso",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0135",
@@ -1595,7 +1705,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "Megamare de Orto Parisi",
-    "notes": "SALIDA: Sal, notas marinas, limón CORAZON: Iris, Davana FONDO: Ámbar gris, sándalo, musgo de roble"
+    "notes": "SALIDA: Sal, notas marinas, limón CORAZON: Iris, Davana FONDO: Ámbar gris, sándalo, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0136",
@@ -1609,7 +1720,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Atomic Rose de Initio",
-    "notes": "SALIDA: Pimienta rosa, bergamota CORAZON: Rosa turca, rosa búlgara, jazmín FONDO: Oud, ámbar, vainilla"
+    "notes": "SALIDA: Pimienta rosa, bergamota CORAZON: Rosa turca, rosa búlgara, jazmín FONDO: Oud, ámbar, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0137",
@@ -1623,7 +1735,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Tribecca de Bond Nro 9",
-    "notes": "SALIDA: Ananá, crème brûlée CORAZON: Canela, cúrcuma, pimienta negra, benjuí FONDO: Vainilla, sándalo, Cashmeran, musgo"
+    "notes": "SALIDA: Ananá, crème brûlée CORAZON: Canela, cúrcuma, pimienta negra, benjuí FONDO: Vainilla, sándalo, Cashmeran, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0138",
@@ -1637,7 +1750,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Good Girl Blush de Carolina Herrera",
-    "notes": "SALIDA: Leche de rosa CORAZON: Merengue, almendra FONDO: Vainilla, almizcle, sándalo"
+    "notes": "SALIDA: Leche de rosa CORAZON: Merengue, almendra FONDO: Vainilla, almizcle, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0139",
@@ -1651,7 +1765,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Oud For Greatness de Initio",
-    "notes": "SALIDA: Azafrán, nuez moscada, lavanda CORAZON: Oud, pachulí FONDO: Oud, pachulí, almizcle"
+    "notes": "SALIDA: Azafrán, nuez moscada, lavanda CORAZON: Oud, pachulí FONDO: Oud, pachulí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0140",
@@ -1665,7 +1780,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Eden Juicy Apple | 01 de Kayali",
-    "notes": "SALIDA: Manzana, lichi, rosa CORAZON: Ciruela, jazmín FONDO: Vainilla, musgo, pachulí"
+    "notes": "SALIDA: Manzana, lichi, rosa CORAZON: Ciruela, jazmín FONDO: Vainilla, musgo, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0141",
@@ -1679,7 +1795,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Ombre Nomade de Louis Vuitton",
-    "notes": "SALIDA: Lichi, pimienta rosa, casis CORAZON: Rosa, praliné, cardamomo FONDO: Oud, vainilla, musgo"
+    "notes": "SALIDA: Lichi, pimienta rosa, casis CORAZON: Rosa, praliné, cardamomo FONDO: Oud, vainilla, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0142",
@@ -1693,7 +1810,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Chipre Frutal",
     "olfactoryReference": "Kirke de Tiziana Terenzi",
-    "notes": "SALIDA: Durazno, pera, maracuyá, frambuesa, casis CORAZON: Muguete FONDO: Almizcle, vainilla, sándalo, pachulí, heliotropo"
+    "notes": "SALIDA: Durazno, pera, maracuyá, frambuesa, casis CORAZON: Muguete FONDO: Almizcle, vainilla, sándalo, pachulí, heliotropo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0143",
@@ -1707,7 +1825,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Acqua di Giò Parfum de Armani",
-    "notes": "SALIDA: Cítricos, bergamota, ciprés, pimienta negra CORAZON: Notas marinas, notas amaderadas, olíbano FONDO: Ámbar gris, almizcle, ládano, musgo"
+    "notes": "SALIDA: Cítricos, bergamota, ciprés, pimienta negra CORAZON: Notas marinas, notas amaderadas, olíbano FONDO: Ámbar gris, almizcle, ládano, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0144",
@@ -1721,7 +1840,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "L'Red Tea Vetiver de Clive Christian",
-    "notes": "SALIDA: Bergamota, jengibre, salvia esclarea, nuez moscada, frambuesa CORAZON: Té rooibos, gamuza FONDO: Madera ambarada, cedro, Cashmeran"
+    "notes": "SALIDA: Bergamota, jengibre, salvia esclarea, nuez moscada, frambuesa CORAZON: Té rooibos, gamuza FONDO: Madera ambarada, cedro, Cashmeran",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0145",
@@ -1735,7 +1855,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Bianco Latte de Giardini Di Toscana",
-    "notes": "SALIDA: Caramelo, leche, azúcar CORAZON: Miel, flores blancas FONDO: Vainilla, praliné, almizcle"
+    "notes": "SALIDA: Caramelo, leche, azúcar CORAZON: Miel, flores blancas FONDO: Vainilla, praliné, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0146",
@@ -1749,7 +1870,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Yum Pistachio Gelato 33 de Kayali",
-    "notes": "SALIDA: Crema de pistacho, pistacho tostado CORAZON: Coco, Cacao, crema batida FONDO: Vainilla, leche, almizcle"
+    "notes": "SALIDA: Crema de pistacho, pistacho tostado CORAZON: Coco, Cacao, crema batida FONDO: Vainilla, leche, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0147",
@@ -1763,7 +1885,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Office For Men de Fragance One",
-    "notes": "SALIDA: Cítricos, lavanda, naranja, cardamomo, mirto CORAZON: Pimienta, pachulí, muguete, hoja de canela FONDO: Ambroxan, notas amaderadas, ámbar, cedro, musgo de roble, Vetiver"
+    "notes": "SALIDA: Cítricos, lavanda, naranja, cardamomo, mirto CORAZON: Pimienta, pachulí, muguete, hoja de canela FONDO: Ambroxan, notas amaderadas, ámbar, cedro, musgo de roble, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0148",
@@ -1777,7 +1900,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Chipre Floral",
     "olfactoryReference": "My Way de Giorgio Armani",
-    "notes": "SALIDA: Azahar, bergamota, grosella negra CORAZON: Nardo, jazmín, tagete FONDO: Vainilla, almizcle, pachulí, cedro"
+    "notes": "SALIDA: Azahar, bergamota, grosella negra CORAZON: Nardo, jazmín, tagete FONDO: Vainilla, almizcle, pachulí, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0149",
@@ -1791,7 +1915,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Town & Country de Clive Christian",
-    "notes": "SALIDA: Bayas de enebro, salvia esclarea, bergamota, limón CORAZON: Sándalo, olíbano, té blanco, cardamomo FONDO: Pachulí, ámbar gris, Cashmeran, cedro"
+    "notes": "SALIDA: Bayas de enebro, salvia esclarea, bergamota, limón CORAZON: Sándalo, olíbano, té blanco, cardamomo FONDO: Pachulí, ámbar gris, Cashmeran, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0150",
@@ -1805,7 +1930,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "YSL Men de Yves Saint Laurent",
-    "notes": "SALIDA: Manzana, bergamota, jengibre CORAZON: Lavanda, salvia, bayas de enebro, geranio FONDO: Haba tonka, cedro, madera ambarada, Vetiver"
+    "notes": "SALIDA: Manzana, bergamota, jengibre CORAZON: Lavanda, salvia, bayas de enebro, geranio FONDO: Haba tonka, cedro, madera ambarada, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0151",
@@ -1819,7 +1945,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "One Million de Paco Rabanne",
-    "notes": "SALIDA: Cardamomo, pomelo, pimienta rosa CORAZON: Nardo, notas solares, artemisa FONDO: Ámbar, Cashmeran, cuero, ládano"
+    "notes": "SALIDA: Cardamomo, pomelo, pimienta rosa CORAZON: Nardo, notas solares, artemisa FONDO: Ámbar, Cashmeran, cuero, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0152",
@@ -1833,7 +1960,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Fougere",
     "olfactoryReference": "Y Elixir de Yves Saint Laurent",
-    "notes": "SALIDA: Bergamota, pimienta rosa, cardamomo CORAZON: Jengibre, lavanda, guayaba FONDO: Palo Santo, incienso, sándalo"
+    "notes": "SALIDA: Bergamota, pimienta rosa, cardamomo CORAZON: Jengibre, lavanda, guayaba FONDO: Palo Santo, incienso, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0153",
@@ -1847,7 +1975,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Linterdit de Givenchy",
-    "notes": "SALIDA: Frutas, lirio, granada, aldehídos CORAZON: Nardo, jazmín, Gardenia, ylang-ylang, madreselva, rosa, peonía FONDO: Vainilla, almizcle blanco, sándalo, Ambroxan"
+    "notes": "SALIDA: Frutas, lirio, granada, aldehídos CORAZON: Nardo, jazmín, Gardenia, ylang-ylang, madreselva, rosa, peonía FONDO: Vainilla, almizcle blanco, sándalo, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0154",
@@ -1861,7 +1990,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Le Male Essence de Parfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Cardamomo, pimienta, artemisa, bergamota CORAZON: Salvia, lavanda, canela FONDO: Sándalo, pachulí, haba tonka, madera ambarada, almizcle"
+    "notes": "SALIDA: Cardamomo, pimienta, artemisa, bergamota CORAZON: Salvia, lavanda, canela FONDO: Sándalo, pachulí, haba tonka, madera ambarada, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0155",
@@ -1875,7 +2005,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Pour Femme Dylan Purple de Versace",
-    "notes": "SALIDA: Bergamota, pera CORAZON: Jazmín, muguete, fresia FONDO: Almizcle, ámbar seco, musgo de roble"
+    "notes": "SALIDA: Bergamota, pera CORAZON: Jazmín, muguete, fresia FONDO: Almizcle, ámbar seco, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0156",
@@ -1889,7 +2020,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Prada de Paco Rabanne",
-    "notes": "SALIDA: Champagne, frutilla, mandarina, naranja sanguina, rosa CORAZON: Gardenia, jazmín, orquídea de vainilla FONDO: Ámbar, sándalo, castaña"
+    "notes": "SALIDA: Champagne, frutilla, mandarina, naranja sanguina, rosa CORAZON: Gardenia, jazmín, orquídea de vainilla FONDO: Ámbar, sándalo, castaña",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0157",
@@ -1903,7 +2035,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Invictus Acqua de Paco Rabanne",
-    "notes": "SALIDA: Manzana, bergamota CORAZON: Canela, notas amaderadas FONDO: Almizcle, vainilla"
+    "notes": "SALIDA: Manzana, bergamota CORAZON: Canela, notas amaderadas FONDO: Almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0158",
@@ -1917,7 +2050,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Phantom de Paco Rabanne",
-    "notes": "SALIDA: Pimienta rosa, nuez moscada, bergamota, jengibre CORAZON: Cedro, notas amaderadas, incienso, ládano FONDO: Almizcle, ámbar, ámbar gris"
+    "notes": "SALIDA: Pimienta rosa, nuez moscada, bergamota, jengibre CORAZON: Cedro, notas amaderadas, incienso, ládano FONDO: Almizcle, ámbar, ámbar gris",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0159",
@@ -1931,7 +2065,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Very Good Girl de Carolina Herrera",
-    "notes": "SALIDA: Lichi, pomelo, grosella roja CORAZON: Rosa, durazno, cedro FONDO: Vainilla, praliné, ámbar"
+    "notes": "SALIDA: Lichi, pomelo, grosella roja CORAZON: Rosa, durazno, cedro FONDO: Vainilla, praliné, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0160",
@@ -1945,7 +2080,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Code Profumo de Armani",
-    "notes": "SALIDA: Bergamota, pomelo, casis CORAZON: Cuero, durazno, azafrán FONDO: Vainilla, ámbar, almizcle, Vetiver"
+    "notes": "SALIDA: Bergamota, pomelo, casis CORAZON: Cuero, durazno, azafrán FONDO: Vainilla, ámbar, almizcle, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0161",
@@ -1959,7 +2095,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Angels Share de Kilian",
-    "notes": "SALIDA: Canela, nuez moscada, bergamota CORAZON: Dátiles, praliné, nardo, Mahonial FONDO: Vainilla, haba tonka, madera ambarada, mirra, benjuí, Akigalawood"
+    "notes": "SALIDA: Canela, nuez moscada, bergamota CORAZON: Dátiles, praliné, nardo, Mahonial FONDO: Vainilla, haba tonka, madera ambarada, mirra, benjuí, Akigalawood",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0162",
@@ -1973,7 +2110,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Angels Share Anniversary Edition de Kilian",
-    "notes": "SALIDA: Especias, pimienta de Jamaica, mandarina CORAZON: Incienso, ládano, azahar, pachulí FONDO: Tabaco, praliné, ámbar, haba tonka, benjuí"
+    "notes": "SALIDA: Especias, pimienta de Jamaica, mandarina CORAZON: Incienso, ládano, azahar, pachulí FONDO: Tabaco, praliné, ámbar, haba tonka, benjuí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0163",
@@ -1987,7 +2125,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Uomo de Salvatore Ferragno",
-    "notes": "SALIDA: Canela, cardamomo, jengibre CORAZON: Praliné, frutas confitadas, flores blancas FONDO: Vainilla, café, haba tonka, benjuí, almizcle"
+    "notes": "SALIDA: Canela, cardamomo, jengibre CORAZON: Praliné, frutas confitadas, flores blancas FONDO: Vainilla, café, haba tonka, benjuí, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0164",
@@ -2001,7 +2140,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "Blue Moon Ginger Dash de Kilian",
-    "notes": "SALIDA: Bergamota, enebro, Yuzu, jengibre CORAZON: Iris, pepino, salvia, acorde de sal marina FONDO: Akigalawood™, haba tonka, vainilla, almizcle, Ambrofix"
+    "notes": "SALIDA: Bergamota, enebro, Yuzu, jengibre CORAZON: Iris, pepino, salvia, acorde de sal marina FONDO: Akigalawood™, haba tonka, vainilla, almizcle, Ambrofix",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0166",
@@ -2015,7 +2155,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "The Only One Intense de Dolce & Gabbana",
-    "notes": "SALIDA: Coco, bergamota CORAZON: Ylang-ylang-ylang-ylang, jazmín, azahar FONDO: Almizcle, Ambroxan, vainilla"
+    "notes": "SALIDA: Coco, bergamota CORAZON: Ylang-ylang-ylang-ylang, jazmín, azahar FONDO: Almizcle, Ambroxan, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0167",
@@ -2029,7 +2170,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "Cherry Smoke de Tom Ford",
-    "notes": "SALIDA: Cereza negra, azafrán CORAZON: Osmanthus, olíbano, Amyris FONDO: Bálsamo, estoraque, cipriol, madera de guayaco"
+    "notes": "SALIDA: Cereza negra, azafrán CORAZON: Osmanthus, olíbano, Amyris FONDO: Bálsamo, estoraque, cipriol, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0168",
@@ -2043,7 +2185,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Homme Intense 2011 de Dior",
-    "notes": "SALIDA: Bergamota, Mate CORAZON: Corteza de canela, jazmín, raíz de iris, habas tonka, salvado FONDO: Vainilla, almizcle blanco, chocolate blanco, tabaco blanco, pachulí"
+    "notes": "SALIDA: Bergamota, Mate CORAZON: Corteza de canela, jazmín, raíz de iris, habas tonka, salvado FONDO: Vainilla, almizcle blanco, chocolate blanco, tabaco blanco, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0169",
@@ -2057,7 +2200,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "One Million Elixir de Paco Rabanne",
-    "notes": "SALIDA: Rosa, manzana, Davana CORAZON: Osmanthus, cedro FONDO: Haba tonka, vainilla, pachulí"
+    "notes": "SALIDA: Rosa, manzana, Davana CORAZON: Osmanthus, cedro FONDO: Haba tonka, vainilla, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0170",
@@ -2071,7 +2215,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Bloom Intense de Gucci",
-    "notes": "SALIDA: Notas frutales, notas especiadas, cítricos CORAZON: Jazmín, miel, Gardenia, orquídea FONDO: Almizcle, sándalo, caramelo, ámbar"
+    "notes": "SALIDA: Notas frutales, notas especiadas, cítricos CORAZON: Jazmín, miel, Gardenia, orquídea FONDO: Almizcle, sándalo, caramelo, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0171",
@@ -2085,7 +2230,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Terroni de Orto Parisi",
-    "notes": "SALIDA: Pimienta negra, pimienta rosa, azafrán CORAZON: Aceite de cade, ládano, bálsamo de gurjun, ruibarbo FONDO: Cuero, cedro, madera de guayaco, pachulí, almizcle, musgo"
+    "notes": "SALIDA: Pimienta negra, pimienta rosa, azafrán CORAZON: Aceite de cade, ládano, bálsamo de gurjun, ruibarbo FONDO: Cuero, cedro, madera de guayaco, pachulí, almizcle, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0172",
@@ -2099,7 +2245,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "More Than Words de Xerjoff",
-    "notes": "SALIDA: Frutos rojos, durazno, bergamota CORAZON: Jazmín, peonía, lirio rojo FONDO: Sándalo, flor de vainilla, almizcle"
+    "notes": "SALIDA: Frutos rojos, durazno, bergamota CORAZON: Jazmín, peonía, lirio rojo FONDO: Sándalo, flor de vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0173",
@@ -2113,7 +2260,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Aromatica",
     "olfactoryReference": "Sedley de Parfums de Marly",
-    "notes": "SALIDA: Lima, menta, pomelo, lavanda, ananá CORAZON: Pimienta negra, baya de enebro, romero, geranio, incienso olíbano FONDO: Ambroxan, Vetiver, musgo de roble, haba tonka, Cashmeran"
+    "notes": "SALIDA: Lima, menta, pomelo, lavanda, ananá CORAZON: Pimienta negra, baya de enebro, romero, geranio, incienso olíbano FONDO: Ambroxan, Vetiver, musgo de roble, haba tonka, Cashmeran",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0174",
@@ -2127,7 +2275,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Aventus de Creed",
-    "notes": "SALIDA: Manzana, ananá, bergamota CORAZON: Hoja de violeta, salvia esclarea FONDO: Cashmeran, ládano"
+    "notes": "SALIDA: Manzana, ananá, bergamota CORAZON: Hoja de violeta, salvia esclarea FONDO: Cashmeran, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0176",
@@ -2141,7 +2290,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Black Opium Over Red de Yves Saint Laurent",
-    "notes": "SALIDA: Frutilla, bergamota CORAZON: Mermelada de cereza, Cacao FONDO: Vainilla, pachulí, ámbar"
+    "notes": "SALIDA: Frutilla, bergamota CORAZON: Mermelada de cereza, Cacao FONDO: Vainilla, pachulí, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0177",
@@ -2155,7 +2305,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Gourmand",
     "olfactoryReference": "Acqua di Giò Parfum de Armani",
-    "notes": "SALIDA: Higo, mandarina verde, melón, agua de coco CORAZON: Loto, nenúfar, jazmín FONDO: Ambroxan, almizcle, sándalo, vainilla"
+    "notes": "SALIDA: Higo, mandarina verde, melón, agua de coco CORAZON: Loto, nenúfar, jazmín FONDO: Ambroxan, almizcle, sándalo, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0178",
@@ -2169,7 +2320,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Angel Nova de Mugler",
-    "notes": "SALIDA: Frambuesa, lichi, hoja de violeta CORAZON: Peonía, rosa blanca, jazmín FONDO: Almizcle, vainilla"
+    "notes": "SALIDA: Frambuesa, lichi, hoja de violeta CORAZON: Peonía, rosa blanca, jazmín FONDO: Almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0179",
@@ -2183,7 +2335,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Oriental",
     "olfactoryReference": "The Favourite de Penhaligons",
-    "notes": "SALIDA: Rosa, pimienta rosa, lichi CORAZON: Rosa, almizcle, muguete FONDO: Vainilla, almizcle, pachulí"
+    "notes": "SALIDA: Rosa, pimienta rosa, lichi CORAZON: Rosa, almizcle, muguete FONDO: Vainilla, almizcle, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0180",
@@ -2197,7 +2350,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Citrica",
     "olfactoryReference": "Le Beau Paradise Garden de Jean Paul Gaultier",
-    "notes": "SALIDA: Ananá, manzana, menta, jengibre CORAZON: Notas marinas, lavanda, geranio FONDO: Sándalo, haba tonka, almizcle, pachulí"
+    "notes": "SALIDA: Ananá, manzana, menta, jengibre CORAZON: Notas marinas, lavanda, geranio FONDO: Sándalo, haba tonka, almizcle, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0182",
@@ -2211,7 +2365,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Quatro Pizzi de Xerjoff",
-    "notes": "SALIDA: Ciruela, ron CORAZON: Nardo, coco FONDO: Praliné, almizcle, vainilla"
+    "notes": "SALIDA: Ciruela, ron CORAZON: Nardo, coco FONDO: Praliné, almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0184",
@@ -2225,7 +2380,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Black XS de Paco Rabanne",
-    "notes": "SALIDA: Ananá, azafrán CORAZON: Abeto balsámico, jazmín FONDO: Ámbar, cedro, Oud"
+    "notes": "SALIDA: Ananá, azafrán CORAZON: Abeto balsámico, jazmín FONDO: Ámbar, cedro, Oud",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0185",
@@ -2239,7 +2395,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Eros Najim de Versace",
-    "notes": "SALIDA: Canela, cardamomo, mandarina, nuez moscada CORAZON: Caramelo, lavanda, salvia esclarea, geranio, ciprés FONDO: Ámbar, cedro, incienso olíbano, ládano, Vetiver"
+    "notes": "SALIDA: Canela, cardamomo, mandarina, nuez moscada CORAZON: Caramelo, lavanda, salvia esclarea, geranio, ciprés FONDO: Ámbar, cedro, incienso olíbano, ládano, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0186",
@@ -2253,7 +2410,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Coco Vanille de Mancera",
-    "notes": "SALIDA: Ananá, cítricos, coco CORAZON: Jazmín, Frangipani, ylang-ylang FONDO: Vainilla, almizcle blanco, sándalo, notas dulces"
+    "notes": "SALIDA: Ananá, cítricos, coco CORAZON: Jazmín, Frangipani, ylang-ylang FONDO: Vainilla, almizcle blanco, sándalo, notas dulces",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0187",
@@ -2267,7 +2425,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada",
     "olfactoryReference": "Prada L'Homme de Prada",
-    "notes": "SALIDA: Oud, cedro CORAZON: Lavanda, salvia, romero FONDO: Pachulí, Vetiver"
+    "notes": "SALIDA: Oud, cedro CORAZON: Lavanda, salvia, romero FONDO: Pachulí, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0188",
@@ -2281,7 +2440,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Good Girl de Carolina Herrera",
-    "notes": "SALIDA: Almendra, café CORAZON: Jazmín, nardo, tonka FONDO: Vainilla, Cacao, sándalo"
+    "notes": "SALIDA: Almendra, café CORAZON: Jazmín, nardo, tonka FONDO: Vainilla, Cacao, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0189",
@@ -2295,7 +2455,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Oud for Happines de Initio",
-    "notes": "SALIDA: Jengibre, pimienta negra, bergamota, pomelo CORAZON: Heliotropo, jazmín, caramelo FONDO: Almizcle, cipriol, acorde de cachemira, ámbar gris, vainilla, madera de guayaco"
+    "notes": "SALIDA: Jengibre, pimienta negra, bergamota, pomelo CORAZON: Heliotropo, jazmín, caramelo FONDO: Almizcle, cipriol, acorde de cachemira, ámbar gris, vainilla, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0190",
@@ -2309,7 +2470,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Stricnina de V Canto",
-    "notes": "SALIDA: Maracuyá, notas ozónicas, mandarina CORAZON: Frambuesa, rosa, sal marina, azahar FONDO: Toffee, praliné, vainilla, almizcle"
+    "notes": "SALIDA: Maracuyá, notas ozónicas, mandarina CORAZON: Frambuesa, rosa, sal marina, azahar FONDO: Toffee, praliné, vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0191",
@@ -2323,7 +2485,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Centaurus de Creed",
-    "notes": "SALIDA: Ámbar, cardamomo, canela, benjuí CORAZON: Acorde de cachemira, heliotropo, jazmín, tabaco FONDO: Vainilla, haba tonka, pachulí"
+    "notes": "SALIDA: Ámbar, cardamomo, canela, benjuí CORAZON: Acorde de cachemira, heliotropo, jazmín, tabaco FONDO: Vainilla, haba tonka, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0192",
@@ -2337,7 +2500,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Le Male Elixir de Jean Paul Gaultier",
-    "notes": "SALIDA: Lavanda, menta, salvia CORAZON: Vainilla, tabaco, azahar FONDO: Tonka, benjuí, ládano"
+    "notes": "SALIDA: Lavanda, menta, salvia CORAZON: Vainilla, tabaco, azahar FONDO: Tonka, benjuí, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0193",
@@ -2351,7 +2515,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "The Wedding Silk Santal de Kayali",
-    "notes": "SALIDA: Grosella negra, peonía, pera CORAZON: Jazmín, praliné, haba tonka FONDO: Vainilla, sándalo, ámbar, almizcle"
+    "notes": "SALIDA: Grosella negra, peonía, pera CORAZON: Jazmín, praliné, haba tonka FONDO: Vainilla, sándalo, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0194",
@@ -2365,7 +2530,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Ombre Leather de Tom Ford",
-    "notes": "SALIDA: Cardamomo, bergamota CORAZON: Hoja de violeta, pachulí FONDO: Gamuza, Oud, ámbar, almizcle, musgo de roble"
+    "notes": "SALIDA: Cardamomo, bergamota CORAZON: Hoja de violeta, pachulí FONDO: Gamuza, Oud, ámbar, almizcle, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0195",
@@ -2379,7 +2545,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Carmina de Creed",
-    "notes": "SALIDA: Rosa, pachulí CORAZON: Almizcle, ládano FONDO: Almizcle, ámbar"
+    "notes": "SALIDA: Rosa, pachulí CORAZON: Almizcle, ládano FONDO: Almizcle, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0196",
@@ -2393,7 +2560,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Devotion de Dolce&Gabbana",
-    "notes": "SALIDA: Tarta de limón con merengue CORAZON: Neroli FONDO: Vainilla"
+    "notes": "SALIDA: Tarta de limón con merengue CORAZON: Neroli FONDO: Vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0197",
@@ -2407,7 +2575,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Vanilla Candy de Kayali",
-    "notes": "SALIDA: Grosella negra, mandarina verde CORAZON: Caramelo efervescente de frutilla, Gardenia FONDO: Vainilla, almizcle, ámbar, sándalo"
+    "notes": "SALIDA: Grosella negra, mandarina verde CORAZON: Caramelo efervescente de frutilla, Gardenia FONDO: Vainilla, almizcle, ámbar, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0198",
@@ -2421,7 +2590,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Burberry Her Elixir de Burberry",
-    "notes": "SALIDA: S'mores de frutilla, grosella negra CORAZON: Jazmín, azahar FONDO: Vainilla, caramelo, ámbar, almizcle"
+    "notes": "SALIDA: S'mores de frutilla, grosella negra CORAZON: Jazmín, azahar FONDO: Vainilla, caramelo, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0199",
@@ -2435,7 +2605,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Oriental",
     "olfactoryReference": "Perfect Intense de Marc Jacobs",
-    "notes": "SALIDA: Pera, pimienta rosa, grosella negra CORAZON: Nardo, jazmín, almendra FONDO: Vainilla, Cashmeran, pachulí"
+    "notes": "SALIDA: Pera, pimienta rosa, grosella negra CORAZON: Nardo, jazmín, almendra FONDO: Vainilla, Cashmeran, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0200",
@@ -2444,7 +2615,12 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0200",
-    "category": "PERFUMES"
+    "category": "PERFUMES",
+    "volume": "100 ml",
+    "audience": "Mujer",
+    "concentration": "Eau de Parfum",
+    "presentation": "4 × 25 ml",
+    "description": "Es un set de 4 perfumes en tamaño viaje de 25 ml c/u (EdP) que reúne las fragancias más populares de la línea Yara\n\nEs una opción práctica para probar las distintas versiones antes de comprar un frasco de 100 ml, llevar en la cartera o regalar.\n\n¿Qué incluye el set?\n\n• Yara (Rosa / Original): Dulce, cremoso y atalcado.\n\n• Yara Moi (Blanco): Cálido y envolvente\n\n• Yara Tous (Amarillo): Tropical y floral.\n\n• Yara Candy (Fucsia): Goloso, frutal y chispeante."
   },
   {
     "id": "ALE-0201",
@@ -2458,7 +2634,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Poison Girl de Dior",
-    "notes": "SALIDA: Orquídea, heliotropo, mandarina CORAZON: Acorde gourmand, frutas tropicales FONDO: Vainilla, almizcle, sándalo"
+    "notes": "SALIDA: Orquídea, heliotropo, mandarina CORAZON: Acorde gourmand, frutas tropicales FONDO: Vainilla, almizcle, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0202",
@@ -2472,7 +2649,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Fame de Paco Rabanne",
-    "notes": "SALIDA: Mango, coco, maracuyá CORAZON: Jazmín, azahar, heliotropo FONDO: Vainilla, almizcle, Cashmeran"
+    "notes": "SALIDA: Mango, coco, maracuyá CORAZON: Jazmín, azahar, heliotropo FONDO: Vainilla, almizcle, Cashmeran",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0203",
@@ -2486,7 +2664,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Angels Share de Kilian",
-    "notes": "SALIDA: Coñac CORAZON: Canela, haba tonka, musgo de roble FONDO: Praliné, vainilla, sándalo"
+    "notes": "SALIDA: Coñac CORAZON: Canela, haba tonka, musgo de roble FONDO: Praliné, vainilla, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0204",
@@ -2500,7 +2679,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Allure Homme Sport de Chanel",
-    "notes": "SALIDA: Mandarina, menta, ciprés, salvia CORAZON: Cedro, pimienta FONDO: Haba tonka, almizcle, sándalo"
+    "notes": "SALIDA: Mandarina, menta, ciprés, salvia CORAZON: Cedro, pimienta FONDO: Haba tonka, almizcle, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0206",
@@ -2514,7 +2694,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Frutal Especiado",
     "olfactoryReference": "Carmina de Creed",
-    "notes": "SALIDA: Neroli, cereza, pimienta rosa CORAZON: Rosa, violeta, cachemira suave FONDO: Almizcle, frambuesa, incienso ahumado"
+    "notes": "SALIDA: Neroli, cereza, pimienta rosa CORAZON: Rosa, violeta, cachemira suave FONDO: Almizcle, frambuesa, incienso ahumado",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0207",
@@ -2528,7 +2709,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Good Girl de Carolina Herrera",
-    "notes": "SALIDA: Bergamota, almendra, café, limón CORAZON: Nardo, rosa búlgara, azahar, jazmín sambac, raíz de iris FONDO: Haba tonka, vainilla, Cacao, almizcle, madera de cachemira, sándalo, praliné, cedro, ámbar, pachulí, canela"
+    "notes": "SALIDA: Bergamota, almendra, café, limón CORAZON: Nardo, rosa búlgara, azahar, jazmín sambac, raíz de iris FONDO: Haba tonka, vainilla, Cacao, almizcle, madera de cachemira, sándalo, praliné, cedro, ámbar, pachulí, canela",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0208",
@@ -2542,7 +2724,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "Bad Boy de Carolina Herrera",
-    "notes": "SALIDA: Limón, pimienta blanca, pimienta rosa CORAZON: Cedro, salvia FONDO: Cacao, haba tonka"
+    "notes": "SALIDA: Limón, pimienta blanca, pimienta rosa CORAZON: Cedro, salvia FONDO: Cacao, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0209",
@@ -2556,7 +2739,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Baccarat Rouge 540 de Maison Kurkdjian",
-    "notes": "SALIDA: Jazmín grandiflorum de Egipto, azafrán CORAZON: Almendra amarga, cedro FONDO: Almizcle amaderado, ámbar gris"
+    "notes": "SALIDA: Jazmín grandiflorum de Egipto, azafrán CORAZON: Almendra amarga, cedro FONDO: Almizcle amaderado, ámbar gris",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0210",
@@ -2570,7 +2754,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Baccarat Rouge 540 Extrait de Maison Kurkdjian",
-    "notes": "SALIDA: Azafrán, almendra CORAZON: Cedro, jazmín FONDO: Ámbar, notas amaderadas, almizcle"
+    "notes": "SALIDA: Azafrán, almendra CORAZON: Cedro, jazmín FONDO: Ámbar, notas amaderadas, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0212",
@@ -2584,7 +2769,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Chance Eau Tendre de Chanel",
-    "notes": "SALIDA: Bergamota, durazno, flor de pomelo CORAZON: Jazmín, rosa, Iris FONDO: Almizcle blanco, Vetiver, vainilla, pachulí"
+    "notes": "SALIDA: Bergamota, durazno, flor de pomelo CORAZON: Jazmín, rosa, Iris FONDO: Almizcle blanco, Vetiver, vainilla, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0213",
@@ -2598,7 +2784,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Coco Mademoiselle de Chanel",
-    "notes": "SALIDA: Naranja, mandarina, bergamota, azahar CORAZON: Rosa turca, jazmín, Mimosa, ylang-ylang FONDO: Pachulí, almizcle blanco, vainilla, Vetiver, haba tonka, opopónaco"
+    "notes": "SALIDA: Naranja, mandarina, bergamota, azahar CORAZON: Rosa turca, jazmín, Mimosa, ylang-ylang FONDO: Pachulí, almizcle blanco, vainilla, Vetiver, haba tonka, opopónaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0214",
@@ -2612,7 +2799,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Bitter Peach de Tom Ford",
-    "notes": "SALIDA: Durazno CORAZON: Aceite de naranja sanguina FONDO: Durazno, pachulí"
+    "notes": "SALIDA: Durazno CORAZON: Aceite de naranja sanguina FONDO: Durazno, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0215",
@@ -2626,7 +2814,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "La Belle Le Parfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Bergamota, pera CORAZON: Notas florales, cuero FONDO: Ámbar, almizcle, vainilla, Vetiver"
+    "notes": "SALIDA: Bergamota, pera CORAZON: Notas florales, cuero FONDO: Ámbar, almizcle, vainilla, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0216",
@@ -2640,7 +2829,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Le Male Le Parfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Cardamomo CORAZON: Lavanda, Iris FONDO: Vainilla, notas orientales, notas amaderadas"
+    "notes": "SALIDA: Cardamomo CORAZON: Lavanda, Iris FONDO: Vainilla, notas orientales, notas amaderadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0217",
@@ -2654,7 +2844,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Le Male de Jean Paul Gaultier",
-    "notes": "SALIDA: Lavanda, menta, cardamomo, bergamota CORAZON: Canela, azahar, alcaravea FONDO: Vainilla, haba tonka, sándalo, ámbar"
+    "notes": "SALIDA: Lavanda, menta, cardamomo, bergamota CORAZON: Canela, azahar, alcaravea FONDO: Vainilla, haba tonka, sándalo, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0218",
@@ -2668,7 +2859,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Especiada",
     "olfactoryReference": "Herod de Marly",
-    "notes": "SALIDA: Canela, pimienta CORAZON: Hoja de tabaco, incienso, Osmanthus, ládano FONDO: Vainilla, almizcle, cedro, Vetiver, Iso E, papiro paraguas"
+    "notes": "SALIDA: Canela, pimienta CORAZON: Hoja de tabaco, incienso, Osmanthus, ládano FONDO: Vainilla, almizcle, cedro, Vetiver, Iso E, papiro paraguas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0220",
@@ -2682,7 +2874,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Mille Feux de Louis Vuitton",
-    "notes": "SALIDA: Ládano, pachulí, sándalo CORAZON: Jengibre, jazmín, melón, almizcle FONDO: Ámbar, sándalo"
+    "notes": "SALIDA: Ládano, pachulí, sándalo CORAZON: Jengibre, jazmín, melón, almizcle FONDO: Ámbar, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0221",
@@ -2696,7 +2889,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "My Way de Giorgio Armani",
-    "notes": "SALIDA: Azahar, bergamota CORAZON: Nardo, jazmín de India FONDO: Vainilla de Madagascar, almizcle blanco, cedro de Virginia"
+    "notes": "SALIDA: Azahar, bergamota CORAZON: Nardo, jazmín de India FONDO: Vainilla de Madagascar, almizcle blanco, cedro de Virginia",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0222",
@@ -2710,7 +2904,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Coco Vanille de Mancera",
-    "notes": "SALIDA: Coco, durazno CORAZON: Flor de tiaré, ylang-ylang, jazmín FONDO: Vainilla, almizcle blanco, notas amaderadas"
+    "notes": "SALIDA: Coco, durazno CORAZON: Flor de tiaré, ylang-ylang, jazmín FONDO: Vainilla, almizcle blanco, notas amaderadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0223",
@@ -2724,7 +2919,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Cuero",
     "olfactoryReference": "Ombre Leather de Tom Ford",
-    "notes": "SALIDA: Cardamomo CORAZON: Cuero, jazmín sambac FONDO: Ámbar, musgo, pachulí"
+    "notes": "SALIDA: Cardamomo CORAZON: Cuero, jazmín sambac FONDO: Ámbar, musgo, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0224",
@@ -2738,7 +2934,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Acuatica",
     "olfactoryReference": "Neroli Portofino de Tom Ford",
-    "notes": "SALIDA: Neroli, limón, mandarina, naranja amarga, jazmín CORAZON: Azahar, lavanda, sal marina FONDO: Notas herbales, ámbar, ajenjo"
+    "notes": "SALIDA: Neroli, limón, mandarina, naranja amarga, jazmín CORAZON: Azahar, lavanda, sal marina FONDO: Notas herbales, ámbar, ajenjo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0225",
@@ -2752,7 +2949,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Sauvage de Dior",
-    "notes": "SALIDA: Bergamota CORAZON: Lavanda, pimienta de Sichuan, anís estrellado, nuez moscada FONDO: Ambroxan, vainilla"
+    "notes": "SALIDA: Bergamota CORAZON: Lavanda, pimienta de Sichuan, anís estrellado, nuez moscada FONDO: Ambroxan, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0226",
@@ -2766,7 +2964,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Sauvage Elixir de Dior",
-    "notes": "SALIDA: Pimienta negra, tabaco, ananá CORAZON: Pachulí, Iris, café FONDO: Notas amaderadas, ámbar, vainilla, benjuí, ládano"
+    "notes": "SALIDA: Pimienta negra, tabaco, ananá CORAZON: Pachulí, Iris, café FONDO: Notas amaderadas, ámbar, vainilla, benjuí, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0227",
@@ -2780,7 +2979,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Sauvage Eau Forte de Dior",
-    "notes": "SALIDA: Bergamota CORAZON: Lavanda, pimienta de Sichuan, anís estrellado, nuez moscada FONDO: Ambroxan, vainilla"
+    "notes": "SALIDA: Bergamota CORAZON: Lavanda, pimienta de Sichuan, anís estrellado, nuez moscada FONDO: Ambroxan, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0228",
@@ -2794,7 +2994,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Olfativa Floral",
     "olfactoryReference": "So Scandal! de Jean Paul Gaultier",
-    "notes": "SALIDA: Azahar CORAZON: Jazmín, nardo FONDO: Notas lácteas"
+    "notes": "SALIDA: Azahar CORAZON: Jazmín, nardo FONDO: Notas lácteas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0229",
@@ -2808,7 +3009,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Scandal Pour Homme de Jean Paul Gaultier",
-    "notes": "SALIDA: Salvia esclarea, mandarina CORAZON: Haba tonka, caramelo FONDO: Vetiver"
+    "notes": "SALIDA: Salvia esclarea, mandarina CORAZON: Haba tonka, caramelo FONDO: Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0231",
@@ -2822,7 +3024,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Olfativa Floral",
     "olfactoryReference": "212 VIP Rose de Carolina Herrera",
-    "notes": "SALIDA: Pimienta rosa, Champagne Rosé CORAZON: Rosa, flor de duraznero FONDO: Almizcle blanco, notas amaderadas"
+    "notes": "SALIDA: Pimienta rosa, Champagne Rosé CORAZON: Rosa, flor de duraznero FONDO: Almizcle blanco, notas amaderadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0232",
@@ -2836,7 +3039,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Frutal",
     "olfactoryReference": "YSL Men de Yves Saint Laurent",
-    "notes": "SALIDA: Manzana, bergamota, jengibre CORAZON: Salvia, bayas de enebro, geranio FONDO: Haba tonka, madera ambarada, cedro, Vetiver, olíbano"
+    "notes": "SALIDA: Manzana, bergamota, jengibre CORAZON: Salvia, bayas de enebro, geranio FONDO: Haba tonka, madera ambarada, cedro, Vetiver, olíbano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0233",
@@ -2850,7 +3054,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Baccarat Rouge 540 de Maison Kurkdjian",
-    "notes": "SALIDA: Azafrán, jazmín CORAZON: Madera ambarada, ámbar gris FONDO: Cedro, resina de abeto"
+    "notes": "SALIDA: Azafrán, jazmín CORAZON: Madera ambarada, ámbar gris FONDO: Cedro, resina de abeto",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0234",
@@ -2864,7 +3069,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Delina de Marly",
-    "notes": "SALIDA: Duraznero, bergamota, pomelo, nuez moscada CORAZON: Rosa, peonía rosada, violeta FONDO: Ámbar, almizcle, benjuí, Vetiver"
+    "notes": "SALIDA: Duraznero, bergamota, pomelo, nuez moscada CORAZON: Rosa, peonía rosada, violeta FONDO: Ámbar, almizcle, benjuí, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0235",
@@ -2878,7 +3084,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Erba Pura de Xerjoff",
-    "notes": "SALIDA: Bergamota, notas verdes CORAZON: Melón, ananá, Gourmand, notas orientales FONDO: Maderas, vainilla, almizcle"
+    "notes": "SALIDA: Bergamota, notas verdes CORAZON: Melón, ananá, Gourmand, notas orientales FONDO: Maderas, vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0236",
@@ -2892,7 +3099,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Layton de Parfums de Marly",
-    "notes": "SALIDA: Bergamota, lavanda, manzana verde, mandarina, azahar, pimienta CORAZON: Violeta, jazmín, geranio, cardamomo FONDO: Pachulí, sándalo, vainilla, almizcle"
+    "notes": "SALIDA: Bergamota, lavanda, manzana verde, mandarina, azahar, pimienta CORAZON: Violeta, jazmín, geranio, cardamomo FONDO: Pachulí, sándalo, vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0239",
@@ -2906,7 +3114,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Vanilla Candy Rock Sugar de Kayali",
-    "notes": "SALIDA: Pera, crema batida CORAZON: Jazmín, ylang-ylang, Cashmeran FONDO: Sándalo, malvavisco, vainilla"
+    "notes": "SALIDA: Pera, crema batida CORAZON: Jazmín, ylang-ylang, Cashmeran FONDO: Sándalo, malvavisco, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0240",
@@ -2920,7 +3129,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Floral Frutal Gourmand",
     "olfactoryReference": "Yum Pistachio Gelato 33 de Kayali",
-    "notes": "SALIDA: Bergamota italiana, helado de pistacho, avellana, ron dulce, cardamomo CORAZON: Geranio, peonía blanca, muguete, jazmín, frambuesa, durazno blanco, pera FONDO: Crema batida, malvavisco, algodón de azúcar, acorde de delicia turca, cacao, cedro, sándalo, tonka"
+    "notes": "SALIDA: Bergamota italiana, helado de pistacho, avellana, ron dulce, cardamomo CORAZON: Geranio, peonía blanca, muguete, jazmín, frambuesa, durazno blanco, pera FONDO: Crema batida, malvavisco, algodón de azúcar, acorde de delicia turca, cacao, cedro, sándalo, tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0244",
@@ -2934,7 +3144,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Oriental",
     "olfactoryReference": "Hacivat de Nishane",
-    "notes": "SALIDA: Bergamota, ananá, pomelo CORAZON: Cedro, pachulí, jazmín FONDO: Musgo de roble, notas amaderadas, ámbar"
+    "notes": "SALIDA: Bergamota, ananá, pomelo CORAZON: Cedro, pachulí, jazmín FONDO: Musgo de roble, notas amaderadas, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0245",
@@ -2948,7 +3159,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Born In Roma Intense Donna de Valentino",
-    "notes": "SALIDA: Frutos rojos, ruibarbo, lichi CORAZON: Rosa, incienso olíbano, cedro FONDO: Vainilla, ámbar gris, almizcle"
+    "notes": "SALIDA: Frutos rojos, ruibarbo, lichi CORAZON: Rosa, incienso olíbano, cedro FONDO: Vainilla, ámbar gris, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0246",
@@ -2962,7 +3174,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Delina Exclusif de Marly",
-    "notes": "SALIDA: Lichi, bergamota, pera, pistacho CORAZON: Rosa, incienso FONDO: Vainilla, ámbar, almizcle"
+    "notes": "SALIDA: Lichi, bergamota, pera, pistacho CORAZON: Rosa, incienso FONDO: Vainilla, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0247",
@@ -2976,7 +3189,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Babycat de Yves Saint Laurent",
-    "notes": "SALIDA: Lavanda, menta CORAZON: Vainilla, benjuí FONDO: Miel, haba tonka, tabaco"
+    "notes": "SALIDA: Lavanda, menta CORAZON: Vainilla, benjuí FONDO: Miel, haba tonka, tabaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0248",
@@ -2990,7 +3204,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "Eros Flame de Versace",
-    "notes": "SALIDA: Salvia esclarea CORAZON: Jazmín egipcio, notas marinas FONDO: Ámbar, notas minerales, ámbar gris"
+    "notes": "SALIDA: Salvia esclarea CORAZON: Jazmín egipcio, notas marinas FONDO: Ámbar, notas minerales, ámbar gris",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0249",
@@ -3004,7 +3219,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "La Vie Est Belle de Lancome",
-    "notes": "SALIDA: Manzana, pomelo, granada CORAZON: Jazmín sambac, iris natural, cítricos FONDO: Pachulí, Vetiver, praliné"
+    "notes": "SALIDA: Manzana, pomelo, granada CORAZON: Jazmín sambac, iris natural, cítricos FONDO: Pachulí, Vetiver, praliné",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0250",
@@ -3018,7 +3234,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Aromatica Acuática",
     "olfactoryReference": "Invictus de Paco Rabanne",
-    "notes": "SALIDA: Manzana, bergamota, limón, canela CORAZON: Notas acuáticas, ciruela, azahar, cardamomo FONDO: Ámbar gris, almizcle, pachulí, madera flotante"
+    "notes": "SALIDA: Manzana, bergamota, limón, canela CORAZON: Notas acuáticas, ciruela, azahar, cardamomo FONDO: Ámbar gris, almizcle, pachulí, madera flotante",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0251",
@@ -3032,7 +3249,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Acqua di Giò Profondo Parfum de Armani",
-    "notes": "SALIDA: Manzana helada, bergamota italiana, limón italiano, anís estrellado CORAZON: Azahar, ciruela, cardamomo FONDO: Musgo, madera flotante, ámbar, almizcle"
+    "notes": "SALIDA: Manzana helada, bergamota italiana, limón italiano, anís estrellado CORAZON: Azahar, ciruela, cardamomo FONDO: Musgo, madera flotante, ámbar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0252",
@@ -3046,7 +3264,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Imagination de Louis Vuitton",
-    "notes": "SALIDA: Jengibre, bergamota, mandarina CORAZON: Canela, té verde, Neroli FONDO: Almizcle, notas amaderadas, ámbar"
+    "notes": "SALIDA: Jengibre, bergamota, mandarina CORAZON: Canela, té verde, Neroli FONDO: Almizcle, notas amaderadas, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0253",
@@ -3060,7 +3279,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Brompton Immortals Extrait de Parfum Ex Nihilo",
-    "notes": "SALIDA: Pimienta rosa, azafrán, pera CORAZON: Rosa, incienso olíbano, flores blancas FONDO: Maderas claras, ámbar, almizcle, vainilla"
+    "notes": "SALIDA: Pimienta rosa, azafrán, pera CORAZON: Rosa, incienso olíbano, flores blancas FONDO: Maderas claras, ámbar, almizcle, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0254",
@@ -3074,7 +3294,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Le Beau Le Parfum de Jean Paul Gaultier",
-    "notes": "SALIDA: Ananá, naranja, pomelo CORAZON: Raíz de iris, ámbar, lavanda FONDO: Haba tonka, almizcle, Cashmeran, pachulí"
+    "notes": "SALIDA: Ananá, naranja, pomelo CORAZON: Raíz de iris, ámbar, lavanda FONDO: Haba tonka, almizcle, Cashmeran, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0255",
@@ -3088,7 +3309,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Love Don't Be Shy by Kilian Paris",
-    "notes": "SALIDA: Aceite esencial de neroli de Egipto, canela, nuez moscada CORAZON: Azahar, nardo, malvavisco dorado FONDO: Algodón de azúcar, vainilla, absoluto de haba tonka"
+    "notes": "SALIDA: Aceite esencial de neroli de Egipto, canela, nuez moscada CORAZON: Azahar, nardo, malvavisco dorado FONDO: Algodón de azúcar, vainilla, absoluto de haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0256",
@@ -3102,7 +3324,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Le Beau Paradise Garden de Jean Paul Gaultier",
-    "notes": "SALIDA: Hoja de higuera, agua de coco, jengibre CORAZON: Coco, higo, menta FONDO: Haba tonka, almizcle, sándalo"
+    "notes": "SALIDA: Hoja de higuera, agua de coco, jengibre CORAZON: Coco, higo, menta FONDO: Haba tonka, almizcle, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0257",
@@ -3130,7 +3353,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Aventus de Creed",
-    "notes": "SALIDA: Ananá, grosella negra, bergamota, manzana CORAZON: Rosa, abedul seco, jazmín marroquí, pachulí FONDO: Almizcle, vainilla, musgo de roble, ámbar gris"
+    "notes": "SALIDA: Ananá, grosella negra, bergamota, manzana CORAZON: Rosa, abedul seco, jazmín marroquí, pachulí FONDO: Almizcle, vainilla, musgo de roble, ámbar gris",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0259",
@@ -3144,7 +3368,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Citrica",
     "olfactoryReference": "Virgin Island Water de Creed",
-    "notes": "SALIDA: Pomelo, bergamota CORAZON: Manzana verde, pachulí FONDO: Almizcle, Cashmeran, ámbar"
+    "notes": "SALIDA: Pomelo, bergamota CORAZON: Manzana verde, pachulí FONDO: Almizcle, Cashmeran, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0260",
@@ -3158,7 +3383,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Burberry Her Elixir de Burberry",
-    "notes": "SALIDA: Frutos rojos, naranja CORAZON: Muguete, malvavisco, jazmín FONDO: Musgo, vainilla, almizcle"
+    "notes": "SALIDA: Frutos rojos, naranja CORAZON: Muguete, malvavisco, jazmín FONDO: Musgo, vainilla, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0261",
@@ -3172,7 +3398,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Cítrica Gourmand",
     "olfactoryReference": "Virgin Island Water de Creed",
-    "notes": "SALIDA: Coco, lima, bergamota, mandarina CORAZON: Jengibre, ylang-ylang, jazmín, hibisco FONDO: Ron blanco, caña de azúcar, almizcle"
+    "notes": "SALIDA: Coco, lima, bergamota, mandarina CORAZON: Jengibre, ylang-ylang, jazmín, hibisco FONDO: Ron blanco, caña de azúcar, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0262",
@@ -3186,7 +3413,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Gucci Bloom Eau de Toilette de Gucci",
-    "notes": "SALIDA: Mandarina, cítricos, peonía CORAZON: Rosa, Osmanthus FONDO: Sándalo, pachulí, pimienta rosa"
+    "notes": "SALIDA: Mandarina, cítricos, peonía CORAZON: Rosa, Osmanthus FONDO: Sándalo, pachulí, pimienta rosa",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0263",
@@ -3200,7 +3428,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Fougere",
     "olfactoryReference": "Stronger With You de Armani",
-    "notes": "SALIDA: Castaña, especias, elemí CORAZON: Salvia FONDO: Vainilla, cuero, Oud"
+    "notes": "SALIDA: Castaña, especias, elemí CORAZON: Salvia FONDO: Vainilla, cuero, Oud",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0264",
@@ -3214,7 +3443,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Le Male Elixir de Jean Paul Gaultier",
-    "notes": "SALIDA: Bergamota, lavanda CORAZON: Artemisa, miel FONDO: Benjuí, vainilla, tonka"
+    "notes": "SALIDA: Bergamota, lavanda CORAZON: Artemisa, miel FONDO: Benjuí, vainilla, tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0265",
@@ -3228,7 +3458,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "XJ 1861 Naxos de Xerjoff",
-    "notes": "SALIDA: Lavanda, limón, bergamota CORAZON: Miel, canela, Cashmeran, jazmín FONDO: Vainilla, hoja de tabaco, haba tonka"
+    "notes": "SALIDA: Lavanda, limón, bergamota CORAZON: Miel, canela, Cashmeran, jazmín FONDO: Vainilla, hoja de tabaco, haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0266",
@@ -3242,7 +3473,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Acuática",
     "olfactoryReference": "Santal Greenery de Dries Van Noten",
-    "notes": "SALIDA: Higo, pomelo, bergamota CORAZON: Hoja de higuera, hoja de violeta, musgo de roble FONDO: Sándalo, almizcle blanco, pachulí"
+    "notes": "SALIDA: Higo, pomelo, bergamota CORAZON: Hoja de higuera, hoja de violeta, musgo de roble FONDO: Sándalo, almizcle blanco, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0267",
@@ -3251,7 +3483,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0267",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: ambar, azucar y vainilla",
+    "notes": "SALIDA: Cereza negra, damasco dorado CORAZON: Leche especiada, canela FONDO: No confirmado"
   },
   {
     "id": "ALE-0268",
@@ -3260,7 +3496,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0268",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: margarita, fresia y vainilla",
+    "notes": "SALIDA: Pomelo rosado, fresia CORAZON: Nenúfar, pera FONDO: Ámbar blanco, almizcle mineral"
   },
   {
     "id": "ALE-0269",
@@ -3269,7 +3509,11 @@
     "publish": true,
     "priority": 60,
     "image": "ALE-0269",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: vainilla batida y cachemira suave",
+    "notes": "SALIDA: Bergamota, flor de manzano CORAZON: Orquídea blanca, azúcar hilado FONDO: Vainilla batida, ámbar"
   },
   {
     "id": "ALE-0270",
@@ -3278,7 +3522,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0270",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: coco, vainilla, lirio y mazanilla",
+    "notes": "SALIDA: Mora, leche de coco CORAZON: Lirio silvestre, flor de frambueso FONDO: Ámbar azucarado, arena cálida"
   },
   {
     "id": "ALE-0271",
@@ -3287,7 +3535,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0271",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: cerezo, durazno y jazmin",
+    "notes": "SALIDA: Manzana roja, flor de cerezo CORAZON: Lirio, durazno FONDO: Almizcle aireado, maderas claras"
   },
   {
     "id": "ALE-0272",
@@ -3296,7 +3548,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0272",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: flor de luna y maderas cremosas",
+    "notes": "SALIDA: Fresia rosada, frutos rojos CORAZON: Flor de luna, praliné batido FONDO: Maderas luminosas, vainilla cremosa"
   },
   {
     "id": "ALE-0273",
@@ -3305,7 +3561,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0273",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: pera, melón, gardenia, vainilla y almizcle",
+    "notes": "SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"
   },
   {
     "id": "ALE-0274",
@@ -3314,7 +3574,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0274",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: ciruela, fresia y manzanilla",
+    "notes": "SALIDA: Melón casaba, ciruela roja CORAZON: Ciclamen, fresia FONDO: Almizcle suave, palisandro"
   },
   {
     "id": "ALE-0275",
@@ -3323,7 +3587,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0275",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: petalos de rosa y almizcle",
+    "notes": "SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"
   },
   {
     "id": "ALE-0276",
@@ -3332,7 +3600,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0276",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: madera sensual y mandarina nocturna",
+    "notes": "SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"
   },
   {
     "id": "ALE-0277",
@@ -3341,7 +3613,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0277",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: fresas, champaa y grosellas",
+    "notes": "SALIDA: Frutilla silvestre, grosella negra CORAZON: Champagne, jazmín FONDO: No confirmado"
   },
   {
     "id": "ALE-0278",
@@ -3350,7 +3626,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0278",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: manzana fresca, flor de cactus y notas florales",
+    "notes": "SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"
   },
   {
     "id": "ALE-0279",
@@ -3359,7 +3639,11 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0279",
-    "category": "BODY_MISTS"
+    "category": "BODY_MISTS",
+    "volume": "250 ml",
+    "audience": "Mujer",
+    "olfactoryReference": "Notas: florales y praline",
+    "notes": "SALIDA: Frutos rojos maduros, néctar de frambuesa, mandarina CORAZON: Leche de almendra, coco, pétalos de jazmín FONDO: Ámbar dorado, sándalo cremoso, musgo cálido"
   },
   {
     "id": "ALE-0281",
@@ -3373,7 +3657,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Althair de Marly",
-    "notes": "SALIDA: Bergamota, canela, cardamomo CORAZON: Elemí, vainilla, azúcar FONDO: Almizcle, almendra, tonka, madera, praliné, Ambroxan"
+    "notes": "SALIDA: Bergamota, canela, cardamomo CORAZON: Elemí, vainilla, azúcar FONDO: Almizcle, almendra, tonka, madera, praliné, Ambroxan",
+    "concentration": "Extrait de Parfum"
   },
   {
     "id": "ALE-0327",
@@ -3387,7 +3672,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral Frutal",
     "olfactoryReference": "Burberry Her de Burberry",
-    "notes": "SALIDA: Mandarina, durazno, frambuesa, frutilla, ananá, manzana CORAZON: Azahar, jazmín, Magnolia, rosa, ámbar, coco FONDO: Vainilla, sándalo, almizcle, ámbar"
+    "notes": "SALIDA: Mandarina, durazno, frambuesa, frutilla, ananá, manzana CORAZON: Azahar, jazmín, Magnolia, rosa, ámbar, coco FONDO: Vainilla, sándalo, almizcle, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0364",
@@ -3401,7 +3687,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Side Effects de Initio y Baccarat Rouge 540 de Maison",
-    "notes": "SALIDA: Ron, pimienta negra, bergamota, pimienta rosa, cardamomo CORAZON: Pachulí, tabaco, haba tonka, ámbar, aceite de cipriol FONDO: Caramelo, vainilla, sándalo, cedro, musgo"
+    "notes": "SALIDA: Ron, pimienta negra, bergamota, pimienta rosa, cardamomo CORAZON: Pachulí, tabaco, haba tonka, ámbar, aceite de cipriol FONDO: Caramelo, vainilla, sándalo, cedro, musgo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0366",
@@ -3415,7 +3702,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Valero de Parfums de Marly",
-    "notes": "SALIDA: Bergamota, pimienta rosa, cardamomo, enebro CORAZON: Lavanda, geranio, nuez moscada FONDO: Pachulí, sándalo, Ambroxan, Sandalwave, Aromalide"
+    "notes": "SALIDA: Bergamota, pimienta rosa, cardamomo, enebro CORAZON: Lavanda, geranio, nuez moscada FONDO: Pachulí, sándalo, Ambroxan, Sandalwave, Aromalide",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0392",
@@ -3509,7 +3797,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Thank U Next de Ariana Grande",
-    "notes": "SALIDA: Durazno, pimienta rosa, bergamota CORAZON: Nardo, jazmín, azahar FONDO: Sándalo, ámbar, praliné, pachulí"
+    "notes": "SALIDA: Durazno, pimienta rosa, bergamota CORAZON: Nardo, jazmín, azahar FONDO: Sándalo, ámbar, praliné, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0400",
@@ -3523,7 +3812,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Ombre Nomade de Louis Vuitton",
-    "notes": "SALIDA: Frambuesa, azafrán CORAZON: Cuero, pachulí FONDO: Oud, ámbar, benjuí, madera de guayaco, Vetiver"
+    "notes": "SALIDA: Frambuesa, azafrán CORAZON: Cuero, pachulí FONDO: Oud, ámbar, benjuí, madera de guayaco, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0401",
@@ -3537,7 +3827,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Citrica Aromatica",
     "olfactoryReference": "Tygar de Bvlgari",
-    "notes": "SALIDA: Pomelo, jengibre CORAZON: Ambroxan, sándalo FONDO: Almizcle, Vetiver"
+    "notes": "SALIDA: Pomelo, jengibre CORAZON: Ambroxan, sándalo FONDO: Almizcle, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0405",
@@ -3551,7 +3842,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Gris Charnel Extrait de BDK Parfums",
-    "notes": "SALIDA: Cardamomo, higo, coco, leche, té negro CORAZON: Iris, Vetiver, jazmín FONDO: Ámbar, sándalo, haba tonka, caramelo, almizcle"
+    "notes": "SALIDA: Cardamomo, higo, coco, leche, té negro CORAZON: Iris, Vetiver, jazmín FONDO: Ámbar, sándalo, haba tonka, caramelo, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0406",
@@ -3565,7 +3857,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Oud Maracuja de Maison Crivelli",
-    "notes": "SALIDA: Higo, ciruela, grosella negra CORAZON: Cuero, ruibarbo, rosa FONDO: Oud, ámbar gris, vainilla"
+    "notes": "SALIDA: Higo, ciruela, grosella negra CORAZON: Cuero, ruibarbo, rosa FONDO: Oud, ámbar gris, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0407",
@@ -3579,7 +3872,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Sugar Addict de Borntostandout",
-    "notes": "SALIDA: Ron, canela, azúcar CORAZON: Caramelo, Cacao, café, musgo de roble FONDO: Vainilla, madera de cachemira, haba tonka, ládano"
+    "notes": "SALIDA: Ron, canela, azúcar CORAZON: Caramelo, Cacao, café, musgo de roble FONDO: Vainilla, madera de cachemira, haba tonka, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0408",
@@ -3593,7 +3887,8 @@
     "notes": "Salida: Bergamota, jengibre, limón. Corazón: Muguete y notas marinas. Fondo: Pachulí, musgo de roble, ambroxan y almizcle.",
     "audience": "Unisex",
     "olfactoryReference": "Symphony, de Louis Vuitton",
-    "volume": "55 ml"
+    "volume": "55 ml",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0409",
@@ -3607,7 +3902,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Il Padrino de Sospiro Parfums",
-    "notes": "SALIDA: Ron, mandarina, Amaretto CORAZON: Ámbar, pachulí, caramelo FONDO: Benjuí, sándalo, vainilla"
+    "notes": "SALIDA: Ron, mandarina, Amaretto CORAZON: Ámbar, pachulí, caramelo FONDO: Benjuí, sándalo, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0410",
@@ -3621,7 +3917,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Tales of Amber de Goldfields & Banks Australia",
-    "notes": "SALIDA: Incienso olíbano, pimienta rosa, Toffee CORAZON: Cacao en polvo, Healingwood, raíz de iris FONDO: Edenolide, ládano, vainilla"
+    "notes": "SALIDA: Incienso olíbano, pimienta rosa, Toffee CORAZON: Cacao en polvo, Healingwood, raíz de iris FONDO: Edenolide, ládano, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0412",
@@ -3635,7 +3932,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Anatole Lebreton de Tiziana Terenzi",
-    "notes": "SALIDA: Brioche, bergamota, fresia CORAZON: Abeto balsámico, heliotropo FONDO: Vainilla, benjuí, praliné"
+    "notes": "SALIDA: Brioche, bergamota, fresia CORAZON: Abeto balsámico, heliotropo FONDO: Vainilla, benjuí, praliné",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0413",
@@ -3649,7 +3947,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Grand Soir de Maison Kurkdjian",
-    "notes": "SALIDA: Ciruela, pomelo CORAZON: Heliotropo, orquídea FONDO: Benjuí, ámbar, vainilla, ládano, haba tonka, Oud"
+    "notes": "SALIDA: Ciruela, pomelo CORAZON: Heliotropo, orquídea FONDO: Benjuí, ámbar, vainilla, ládano, haba tonka, Oud",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0414",
@@ -3663,7 +3962,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Angels Share Paradise de Kilian",
-    "notes": "SALIDA: Frambuesa negra, canela, coñac (Liquor) CORAZON: Pétalos de rosa helados, caramelo, musgo FONDO: Madera de roble, mirra, cedro, Ambroxan"
+    "notes": "SALIDA: Frambuesa negra, canela, coñac (Liquor) CORAZON: Pétalos de rosa helados, caramelo, musgo FONDO: Madera de roble, mirra, cedro, Ambroxan",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0415",
@@ -3677,7 +3977,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Chipre Dulce",
     "olfactoryReference": "Blanche Bete de Les Liquides Imaginaires",
-    "notes": "SALIDA: Mystikal, canela CORAZON: Nardo, jazmín, incienso, Mahonial FONDO: Vainilla, tonka, almizcle"
+    "notes": "SALIDA: Mystikal, canela CORAZON: Nardo, jazmín, incienso, Mahonial FONDO: Vainilla, tonka, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0416",
@@ -3691,7 +3992,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Dior Homme Parfum de Dior",
-    "notes": "SALIDA: Canela, lavanda, mandarina CORAZON: Iris, benjuí, ciprés, Mahonial FONDO: Vainilla, tonka, ámbar, cedro, incienso, pachulí"
+    "notes": "SALIDA: Canela, lavanda, mandarina CORAZON: Iris, benjuí, ciprés, Mahonial FONDO: Vainilla, tonka, ámbar, cedro, incienso, pachulí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0430",
@@ -3705,7 +4007,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Stellar Times de Louis Vuitton",
-    "notes": "SALIDA: Especias, bergamota, naranja CORAZON: Coco, ylang-ylang, Ambroxan, Mahonial FONDO: Sándalo, almizcle, benjuí"
+    "notes": "SALIDA: Especias, bergamota, naranja CORAZON: Coco, ylang-ylang, Ambroxan, Mahonial FONDO: Sándalo, almizcle, benjuí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0446",
@@ -3719,7 +4022,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Almizcle Floral Amaderada",
     "olfactoryReference": "L'Imperatrice 3 de Dolce&Gabbana",
-    "notes": "SALIDA: Kiwi, grosella roja, ruibarbo, pimienta rosa CORAZON: Sandía, ciclamen, jazmín FONDO: Almizcle, cedro, sándalo, notas amaderadas"
+    "notes": "SALIDA: Kiwi, grosella roja, ruibarbo, pimienta rosa CORAZON: Sandía, ciclamen, jazmín FONDO: Almizcle, cedro, sándalo, notas amaderadas",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0447",
@@ -3733,7 +4037,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Pour XS for Her de Paco Rabanne",
-    "notes": "SALIDA: Caramelo, almendra amarga, damasco, pimienta rosa CORAZON: Miel, ruibarbo, flores blancas, rosa FONDO: Cuero, vainilla, almizcle, Vetiver, ládano"
+    "notes": "SALIDA: Caramelo, almendra amarga, damasco, pimienta rosa CORAZON: Miel, ruibarbo, flores blancas, rosa FONDO: Cuero, vainilla, almizcle, Vetiver, ládano",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0448",
@@ -3747,7 +4052,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Plum Japonais de Tom Ford",
-    "notes": "SALIDA: Azafrán, bergamota CORAZON: Licor de ciruela, canela FONDO: Ámbar, haba tonka, benjuí"
+    "notes": "SALIDA: Azafrán, bergamota CORAZON: Licor de ciruela, canela FONDO: Ámbar, haba tonka, benjuí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0451",
@@ -3761,7 +4067,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Amaderada Aromática",
     "olfactoryReference": "Velvet Oriental Musk by Dolce&Gabbana",
-    "notes": "SALIDA: Té negro, almizcle blanco CORAZON: Iris, vainilla FONDO: Cedro, cumarina, ámbar"
+    "notes": "SALIDA: Té negro, almizcle blanco CORAZON: Iris, vainilla FONDO: Cedro, cumarina, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0455",
@@ -3775,7 +4082,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Frutal Amaderada",
     "olfactoryReference": "Velvet Iris de Pana Dora",
-    "notes": "SALIDA: Menta, naranja, enebro, bergamota CORAZON: Chocolate, caramelo, Iris, pera, frambuesa FONDO: Ámbar, cedro, vainilla, almizcle, sándalo, Vetiver"
+    "notes": "SALIDA: Menta, naranja, enebro, bergamota CORAZON: Chocolate, caramelo, Iris, pera, frambuesa FONDO: Ámbar, cedro, vainilla, almizcle, sándalo, Vetiver",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0459",
@@ -3789,7 +4097,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Floral",
     "olfactoryReference": "Queen of Silk de Creed",
-    "notes": "SALIDA: Cítricos, azafrán, mirra CORAZON: Nardo, azahar, cipriol, pachulí FONDO: Ámbar, vainilla, almizcle, cedro"
+    "notes": "SALIDA: Cítricos, azafrán, mirra CORAZON: Nardo, azahar, cipriol, pachulí FONDO: Ámbar, vainilla, almizcle, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0469",
@@ -3803,7 +4112,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica Fougere",
     "olfactoryReference": "Explorer de Montblanc",
-    "notes": "SALIDA: Violeta, lavanda, pomelo CORAZON: Salvia esclarea, jazmín, pachulí FONDO: Cedro, madera seca, ámbar"
+    "notes": "SALIDA: Violeta, lavanda, pomelo CORAZON: Salvia esclarea, jazmín, pachulí FONDO: Cedro, madera seca, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0470",
@@ -3817,7 +4127,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental",
     "olfactoryReference": "Tobacco Vanille de Tom Ford",
-    "notes": "SALIDA: Hoja de tabaco, bergamota CORAZON: Jazmín, jengibre FONDO: Pachulí, vainilla"
+    "notes": "SALIDA: Hoja de tabaco, bergamota CORAZON: Jazmín, jengibre FONDO: Pachulí, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0471",
@@ -3831,7 +4142,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Red Tobacco de Mancera",
-    "notes": "SALIDA: Cítricos, artemisa, Osmanthus, jengibre CORAZON: Tabaco, pachulí, Vetiver, madera de guayaco FONDO: Haba tonka"
+    "notes": "SALIDA: Cítricos, artemisa, Osmanthus, jengibre CORAZON: Tabaco, pachulí, Vetiver, madera de guayaco FONDO: Haba tonka",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0472",
@@ -3845,7 +4157,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Ambar Amaderada",
     "olfactoryReference": "Homme Intense 2011 de Dior",
-    "notes": "SALIDA: Bergamota, naranja, ron CORAZON: Iris, jazmín, violeta, rosa FONDO: Vainilla, cedro, pachulí, musgo de roble"
+    "notes": "SALIDA: Bergamota, naranja, ron CORAZON: Iris, jazmín, violeta, rosa FONDO: Vainilla, cedro, pachulí, musgo de roble",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0473",
@@ -3859,7 +4172,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Fougere",
     "olfactoryReference": "Donna Born in Roma Green Stravaganza de Valentino",
-    "notes": "SALIDA: Bergamota, manzana, café, ananá CORAZON: Geranio, madera de guayaco, flores blancas FONDO: Ámbar, Vetiver, haba tonka, caramelo, almizcle"
+    "notes": "SALIDA: Bergamota, manzana, café, ananá CORAZON: Geranio, madera de guayaco, flores blancas FONDO: Ámbar, Vetiver, haba tonka, caramelo, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0474",
@@ -3873,7 +4187,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Cherry Smoke de Tom Ford",
-    "notes": "SALIDA: Especias CORAZON: Ámbar, flores FONDO: Notas amaderadas, resina"
+    "notes": "SALIDA: Especias CORAZON: Ámbar, flores FONDO: Notas amaderadas, resina",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0477",
@@ -3887,7 +4202,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Especiada",
     "olfactoryReference": "Le Beau de Jean Paul Gaultier",
-    "notes": "SALIDA: Menta, bergamota, lavanda, cardamomo CORAZON: Canela, azahar, comino FONDO: Vainilla, ámbar, haba tonka, sándalo"
+    "notes": "SALIDA: Menta, bergamota, lavanda, cardamomo CORAZON: Canela, azahar, comino FONDO: Vainilla, ámbar, haba tonka, sándalo",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0488",
@@ -3901,7 +4217,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Libre de Yves Saint Laurent",
-    "notes": "SALIDA: Mandarina, Neroli CORAZON: Lavanda, azahar FONDO: Ámbar gris, vainilla"
+    "notes": "SALIDA: Mandarina, Neroli CORAZON: Lavanda, azahar FONDO: Ámbar gris, vainilla",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0491",
@@ -3915,7 +4232,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Ambar Floral",
     "olfactoryReference": "Donna Born in Roma Green Stravaganza de Valentino",
-    "notes": "SALIDA: Limón, mandarina, pimienta rosa CORAZON: Jazmín, muguete, azúcar, rosa FONDO: Ámbar, vainilla, madera de cachemira, cedro, almizcle"
+    "notes": "SALIDA: Limón, mandarina, pimienta rosa CORAZON: Jazmín, muguete, azúcar, rosa FONDO: Ámbar, vainilla, madera de cachemira, cedro, almizcle",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0492",
@@ -3929,7 +4247,8 @@
     "audience": "Mujer",
     "olfactoryFamily": "Floral",
     "olfactoryReference": "Roses Vanille de Mancera",
-    "notes": "SALIDA: Limón CORAZON: Rosa turca FONDO: Vainilla, almizcle blanco, cedro"
+    "notes": "SALIDA: Limón CORAZON: Rosa turca FONDO: Vainilla, almizcle blanco, cedro",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0493",
@@ -3943,7 +4262,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "212 Men de Carolina Herrera",
-    "notes": "SALIDA: Bergamota, lavanda CORAZON: Jengibre, cardamomo FONDO: Vetiver, incienso, almizcle, sándalo, ládano, madera de guayaco"
+    "notes": "SALIDA: Bergamota, lavanda CORAZON: Jengibre, cardamomo FONDO: Vetiver, incienso, almizcle, sándalo, ládano, madera de guayaco",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0510",
@@ -3957,7 +4277,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Amaderada Especiada",
     "olfactoryReference": "Tobacco Oud de Tom Ford",
-    "notes": "SALIDA: Cuero, tabaco CORAZON: Madera, especias FONDO: Cuero, ámbar, benjuí"
+    "notes": "SALIDA: Cuero, tabaco CORAZON: Madera, especias FONDO: Cuero, ámbar, benjuí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0513",
@@ -3971,7 +4292,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Aromatica",
     "olfactoryReference": "Eau Intense Vetiver de Hermes",
-    "notes": "SALIDA: Naranja, pomelo CORAZON: Pimienta, Pelargonium, sílex FONDO: Vetiver, cedro, pachulí, benjuí"
+    "notes": "SALIDA: Naranja, pomelo CORAZON: Pimienta, Pelargonium, sílex FONDO: Vetiver, cedro, pachulí, benjuí",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0523",
@@ -3985,7 +4307,8 @@
     "audience": "Unisex",
     "olfactoryFamily": "Oriental Vainilla",
     "olfactoryReference": "Stronger With You Intense de Armani",
-    "notes": "SALIDA: Violeta, pimienta rosa, enebro CORAZON: Toffee, salvia esclarea, lavanda, canela FONDO: Gamuza, haba tonka, vainilla, ámbar"
+    "notes": "SALIDA: Violeta, pimienta rosa, enebro CORAZON: Toffee, salvia esclarea, lavanda, canela FONDO: Gamuza, haba tonka, vainilla, ámbar",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0547",
@@ -3999,7 +4322,8 @@
     "audience": "Hombre",
     "olfactoryFamily": "Cítrica Aromática",
     "olfactoryReference": "Wild Vetiver de Creed",
-    "notes": "SALIDA: pimienta de Sichuan, bergamota, pimienta rosa, té verde y manzana; CORAZON: son rosa de mayo, grosellas negras, Notas aromáticas, geranio y Notas terrosas; FONDO: vetiver, almizcle, cedro, cachemira y ámbar."
+    "notes": "SALIDA: pimienta de Sichuan, bergamota, pimienta rosa, té verde y manzana; CORAZON: son rosa de mayo, grosellas negras, Notas aromáticas, geranio y Notas terrosas; FONDO: vetiver, almizcle, cedro, cachemira y ámbar.",
+    "concentration": "Eau de Parfum"
   },
   {
     "id": "ALE-0549",
@@ -4013,15 +4337,7 @@
     "audience": "Hombre",
     "olfactoryFamily": "Oriental Amaderada",
     "olfactoryReference": "Bleu de Chanel Parfum de Chanel",
-    "notes": "SALIDA: sándalo; CORAZON: ámbar; FONDO: notas amaderadas y ládano."
-  },
-  {
-    "id": "ALE-0550",
-    "brand": "Victoria's Secret",
-    "name": "Pure Seduction Shimmer",
-    "publish": true,
-    "priority": null,
-    "image": "ALE-0550",
-    "category": "BODY_MISTS"
+    "notes": "SALIDA: sándalo; CORAZON: ámbar; FONDO: notas amaderadas y ládano.",
+    "concentration": "Eau de Parfum"
   }
 ]

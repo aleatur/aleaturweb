@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { applyEditorialPlan, editorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
+import { confirmedMistNoteGroups } from "../src/data/olfactory-notes.js";
 import { validateReleaseJob } from "../scripts/admin-release.mjs";
 
 const id = "ALE-0001";
@@ -85,4 +86,35 @@ test("release worker refuses an editorial payload containing a draft, photos or 
   for (const extra of [{ products: [{}] }, { photos: [{}] }, { home: {} }, { visibility: [{}] }, { editorial: [] }]) {
     assert.throws(() => validateReleaseJob({ ...release, ...extra }, release.id));
   }
+});
+
+test("Sheet publishes concentrations and keeps brumas and Yara copy in the intended fields", () => {
+  const mist = { ...product, id: "ALE-0267", image: "ALE-0267", category: "BODY_MISTS" };
+  const yara = { ...product, id: "ALE-0200", image: "ALE-0200", category: "PERFUMES" };
+  const capillary = { ...product, id: "ALE-0107", image: "ALE-0107", category: "CUIDADO_CAPILAR" };
+  const rows = [
+    { ...sheet, concentration: "Eau de Toilette" },
+    { ...sheet, id: mist.id, masterCategory: "Fragrance Mist", volume: "250", concentration: "Body Mist", notes: "Salida: Cereza Corazón: Rosa Fondo: No confirmado" },
+    { ...sheet, id: yara.id, masterCategory: "Gift Set", olfactoryFamily: "Set de viaje", olfactoryReference: "Ideal para regalar.", notes: "Incluye: • Rosa • Candy", presentation: "4 × 25 ml", concentration: "Eau de Parfum" },
+    { ...sheet, id: capillary.id, masterCategory: "Mascarilla capilar", concentration: "N/A" },
+  ];
+  const catalog = [product, mist, yara, capillary];
+  const next = applyEditorialPlan(catalog, editorialPlan(catalog, rows).changes);
+  assert.equal(next[0].concentration, "Eau de Toilette");
+  assert.equal(next[1].volume, "250 ml");
+  assert.equal(next[1].olfactoryReference, "Referencia");
+  assert.equal(next[1].notes, rows[1].notes);
+  assert.equal(next[1].concentration, undefined);
+  assert.equal(next[2].presentation, "4 × 25 ml");
+  assert.equal(next[2].concentration, "Eau de Parfum");
+  assert.equal(next[2].description, "Set de viaje\n\nIdeal para regalar.\n\nIncluye:\n\n• Rosa\n\n• Candy");
+  assert.equal(next[2].olfactoryReference, undefined);
+  assert.equal(next[3], capillary);
+  assert.deepEqual(editorialPlan(next, rows).changes, []);
+});
+
+test("body mist notes omit unknown groups without inventing a pyramid", () => {
+  assert.deepEqual(confirmedMistNoteGroups("SALIDA: Cereza CORAZON: Rosa FONDO: No confirmado"), [["Salida", "Cereza"], ["Corazón", "Rosa"]]);
+  assert.deepEqual(confirmedMistNoteGroups("SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"), []);
+  assert.equal(confirmedMistNoteGroups("Cereza y rosa"), null);
 });

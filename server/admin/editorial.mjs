@@ -4,8 +4,27 @@ import { problem } from "./drafts.mjs";
 
 export const editorialHeaders = Object.freeze({
   volume: "ML", audience: "PÚBLICO", olfactoryFamily: "FAMILIA", olfactoryReference: "REFERENCIA", notes: "NOTAS",
+  concentration: "CONCENTRACION", presentation: "PRESENTACION",
 });
-const keys = Object.keys(editorialHeaders);
+const perfumeKeys = ["volume", "audience", "olfactoryFamily", "olfactoryReference", "notes", "concentration"];
+const mistKeys = ["volume", "audience", "olfactoryReference", "notes"];
+const yaraKeys = ["volume", "audience", "concentration", "presentation", "description"];
+const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys])];
+
+function detailKeys(product, row) {
+  const category = row?.masterCategory?.trim().toLowerCase();
+  if (category === "perfume") return perfumeKeys;
+  if (category === "fragrance mist" && product.category === "BODY_MISTS") return mistKeys;
+  if (category === "gift set" && product.id === "ALE-0200") return yaraKeys;
+  return [];
+}
+
+function yaraDescription(row) {
+  // This set stores introductory copy and box contents in FAMILIA, REFERENCIA and NOTAS.
+  return [row.olfactoryFamily, row.olfactoryReference, row.notes]
+    .map((part) => String(part ?? "").trim().replace(/\s*•\s*/gu, "\n\n• "))
+    .filter(Boolean).join("\n\n");
+}
 
 // Preserve the reviewed pilot spelling and Lattafa's verified audience only
 // while its source cells still have the corresponding original Sheet values.
@@ -21,7 +40,7 @@ const atlas = {
 
 function sheetValue(id, key, raw) {
   const value = String(raw ?? "").trim();
-  if (!value) return "";
+  if (!value || (key === "concentration" && /^(?:N\/?A|no aplica)$/i.test(value))) return "";
   if (key === "volume") {
     if (!/^\d+(?:[.,]\d+)?(?:\s*ml)?$/i.test(value) || !(Number.parseFloat(value.replace(",", ".")) > 0)) {
       throw problem(409, `Revisá el volumen (ML) de ${id} en la pestaña Catálogo.`);
@@ -37,10 +56,10 @@ export function editorialPlan(catalog, rows) {
   const changes = [];
   for (const product of catalog) {
     const row = source.get(product.id);
-    if (product.publish !== true || row?.masterCategory?.trim().toLowerCase() !== "perfume") continue;
-    const fields = keys.flatMap((key) => {
+    if (product.publish !== true) continue;
+    const fields = detailKeys(product, row).flatMap((key) => {
       const before = product[key] ?? "";
-      const after = sheetValue(product.id, key, row[key]);
+      const after = key === "description" ? yaraDescription(row) : sheetValue(product.id, key, row[key]);
       return before === after ? [] : [{ key, before, after }];
     });
     if (!fields.length) continue;
