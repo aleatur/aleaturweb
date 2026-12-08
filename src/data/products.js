@@ -19,11 +19,18 @@ const sortByBrandAndName = (left, right) => (
 
 export const products = catalog
   .filter((product) => product.publish)
-  .map((product) => ({
-    ...product,
-    ...getProductImageSources(product.image),
-    searchText: normalizeForSearch(`${product.brand} ${product.name}`),
-  }))
+  .map((product) => {
+    // The master keeps the names used by Movimientos; the storefront already shows the brand separately.
+    const name = /^tubbees$/i.test(product.brand)
+      ? product.name.replace(/^tubbees\s+(?=\S)/i, "")
+      : product.name;
+    return {
+      ...product,
+      name,
+      ...getProductImageSources(product.image),
+      searchText: normalizeForSearch(`${product.brand} ${name}`),
+    };
+  })
   .sort(sortByBrandAndName);
 
 export const featuredProducts = products

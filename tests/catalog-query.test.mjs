@@ -3,6 +3,7 @@ import test from "node:test";
 import { catalogUrl, defaultFilters, COMPACT_PAGE_SIZE, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
 import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
 import { createSelectionWhatsAppLinks, createWhatsAppUrl } from "../src/site.js";
+import { products as publishedProducts } from "../src/data/products.js";
 
 const fixtures = [
   { id: "ALE-0001", brand: "Lattafa", name: "Khamrah", category: "PERFUMES" },
@@ -193,4 +194,24 @@ test("WhatsApp batches include each chosen name without codes and bound message 
   assert.ok(longName.url.length <= 1800);
   assert.match(new URL(longName.url).searchParams.get("text"), /\n• 🌿+…$/u);
   assert.doesNotMatch(new URL(longName.url).searchParams.get("text"), /ALE-\d{4}/);
+});
+
+
+test("Tubbees names do not repeat the brand and their links, search and audience are unchanged", () => {
+  const expected = new Map([
+    ["ALE-0392", "BUBBLE GUM"], ["ALE-0393", "CANDY POP"],
+    ["ALE-0394", "CHERRY LUXE"], ["ALE-0395", "COOKIES Y CREAM"],
+    ["ALE-0396", "UNICORN VAINILLA"],
+  ]);
+  const items = publishedProducts.filter((product) => product.brand === "Tubbees");
+  assert.equal(items.length, 10);
+  for (const product of items) {
+    assert.doesNotMatch(product.name, /^tubbees\s+/i);
+    assert.equal(product.category, "INFANTIL");
+    assert.equal(product.audience, "Kids");
+    if (expected.has(product.id)) assert.equal(product.name, expected.get(product.id));
+  }
+  assert.equal(queryCatalog(publishedProducts, {
+    ...defaultFilters, query: "Tubbees Cherry Luxe", order: "relevancia",
+  }).items[0]?.id, "ALE-0394");
 });
