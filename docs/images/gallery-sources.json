@@ -4313,40 +4313,48 @@
     },
     {
       "id": "ALE-0111",
-      "collection": "archive",
-      "file": "ALE-0111__Tubbees__Chocolate-Fudge.jpg",
-      "sha256": "d8d85854018af72bf6a322225c85fc40138dd98c62c8782a07255ab6df1764d8",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 74,
-        "top": 12,
-        "width": 226,
-        "height": 477
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1fpUnpmTMGjCHYlWHDNgcbLTPjOEQ9tIS.png",
+      "sha256": "97b703014c9fe14b35005c4cdef33af7d3c1c4a8f1ddb9b256932de7269665d2",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0111",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve the cream neck and printed pink drip illustration.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-3.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve the cream neck and printed pink drip illustration.",
-        "mask": {
-          "file": "ALE-0111.png",
-          "sha256": "42993ebd0e1be91b2cb0bae27122118bbfb3f90e9bf75db3ed42b359a30b6fb2",
-          "sourceSha256": "d8d85854018af72bf6a322225c85fc40138dd98c62c8782a07255ab6df1764d8",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1fpUnpmTMGjCHYlWHDNgcbLTPjOEQ9tIS",
+        "assetUrl": "https://drive.google.com/file/d/1fpUnpmTMGjCHYlWHDNgcbLTPjOEQ9tIS/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0111; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "d8d85854018af72bf6a322225c85fc40138dd98c62c8782a07255ab6df1764d8",
+        "previousFile": "ALE-0111__Tubbees__Chocolate-Fudge.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve the cream neck and printed pink drip illustration.",
+          "mask": {
+            "file": "ALE-0111.png",
+            "sha256": "42993ebd0e1be91b2cb0bae27122118bbfb3f90e9bf75db3ed42b359a30b6fb2",
+            "sourceSha256": "d8d85854018af72bf6a322225c85fc40138dd98c62c8782a07255ab6df1764d8",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 79,
+        "top": 22,
+        "width": 782,
+        "height": 1630
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0112",
@@ -7983,40 +7991,48 @@
     },
     {
       "id": "ALE-0207",
-      "collection": "archive",
-      "file": "ALE-0207__Maison-Alhambra__B-A-D-Femme.jpg",
-      "sha256": "baaa30c652da2be1821a762de228654c150851c4e94524952cc12f5f0966893f",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 108,
-        "top": 13,
-        "width": 158,
-        "height": 475
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1o5QKl2ExKmaZle4yC8H5v5Ogk-QuEbyk.png",
+      "sha256": "4f923c9a66cdd5c24ce75c6bb3039280ea5452bae2a78e49e44564757d4a493b",
+      "width": 724,
+      "height": 2172,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0207",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0207.png",
-          "sha256": "519e7d12a017f2bbc74c92a9806f1d4bf269534c6ee05789e1dc952b342ef006",
-          "sourceSha256": "baaa30c652da2be1821a762de228654c150851c4e94524952cc12f5f0966893f",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1o5QKl2ExKmaZle4yC8H5v5Ogk-QuEbyk",
+        "assetUrl": "https://drive.google.com/file/d/1o5QKl2ExKmaZle4yC8H5v5Ogk-QuEbyk/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0207; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "baaa30c652da2be1821a762de228654c150851c4e94524952cc12f5f0966893f",
+        "previousFile": "ALE-0207__Maison-Alhambra__B-A-D-Femme.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0207.png",
+            "sha256": "519e7d12a017f2bbc74c92a9806f1d4bf269534c6ee05789e1dc952b342ef006",
+            "sourceSha256": "baaa30c652da2be1821a762de228654c150851c4e94524952cc12f5f0966893f",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 40,
+        "top": 84,
+        "width": 645,
+        "height": 1840
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0208",
@@ -8581,77 +8597,93 @@
     },
     {
       "id": "ALE-0222",
-      "collection": "archive",
-      "file": "ALE-0222__Maison-Alhambra__Montaigne-Coco.jpg",
-      "sha256": "ef7de1c03a3f50ed2abcf37b88e3b03623f52029ec4c42b0e92aa6b4219031ac",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 74,
-        "top": 12,
-        "width": 226,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1iV3kYy5FSPlch6gUvIFftQ2FfEzKmmMk.png",
+      "sha256": "5e4f2efa5419582802913798208cc16fd05e9ecd04a56dad8dadc8acbe54dd1f",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0222",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0222.png",
-          "sha256": "dc8dd0c042c807754dd5a762dde2eadeb94339dcc6399bea584f2a7fd0c68293",
-          "sourceSha256": "ef7de1c03a3f50ed2abcf37b88e3b03623f52029ec4c42b0e92aa6b4219031ac",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1iV3kYy5FSPlch6gUvIFftQ2FfEzKmmMk",
+        "assetUrl": "https://drive.google.com/file/d/1iV3kYy5FSPlch6gUvIFftQ2FfEzKmmMk/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0222; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "ef7de1c03a3f50ed2abcf37b88e3b03623f52029ec4c42b0e92aa6b4219031ac",
+        "previousFile": "ALE-0222__Maison-Alhambra__Montaigne-Coco.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0222.png",
+            "sha256": "dc8dd0c042c807754dd5a762dde2eadeb94339dcc6399bea584f2a7fd0c68293",
+            "sourceSha256": "ef7de1c03a3f50ed2abcf37b88e3b03623f52029ec4c42b0e92aa6b4219031ac",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 84,
+        "top": 41,
+        "width": 774,
+        "height": 1613
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0223",
-      "collection": "archive",
-      "file": "ALE-0223__Maison-Alhambra__Opulence-Leather.webp",
-      "sha256": "6691528400520f8e88ed784d8ec3d28c9765ff834cfb98bf1a82d78ea779f0d5",
-      "width": 800,
-      "height": 800,
-      "crop": {
-        "left": 188,
-        "top": 40,
-        "width": 415,
-        "height": 708
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1ATEGjxu7KdYH6CwLG1nAhPPBsqh2x2Vd.png",
+      "sha256": "4b69863c1d496e36704c41381022ab3eeecfdb573723ca982e8d75c8f7d59fb3",
+      "width": 1086,
+      "height": 1448,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0223",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "ready",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0223.png",
-          "sha256": "d0291caace407b0347331d97997c4ee5da1e46110385a995f5d9999f1f3a88ed",
-          "sourceSha256": "6691528400520f8e88ed784d8ec3d28c9765ff834cfb98bf1a82d78ea779f0d5",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1ATEGjxu7KdYH6CwLG1nAhPPBsqh2x2Vd",
+        "assetUrl": "https://drive.google.com/file/d/1ATEGjxu7KdYH6CwLG1nAhPPBsqh2x2Vd/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0223; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "6691528400520f8e88ed784d8ec3d28c9765ff834cfb98bf1a82d78ea779f0d5",
+        "previousFile": "ALE-0223__Maison-Alhambra__Opulence-Leather.webp",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0223.png",
+            "sha256": "d0291caace407b0347331d97997c4ee5da1e46110385a995f5d9999f1f3a88ed",
+            "sourceSha256": "6691528400520f8e88ed784d8ec3d28c9765ff834cfb98bf1a82d78ea779f0d5",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "mixed",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 153,
+        "top": 55,
+        "width": 779,
+        "height": 1343
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0224",
@@ -8844,40 +8876,48 @@
     },
     {
       "id": "ALE-0229",
-      "collection": "archive",
-      "file": "ALE-0229__Maison-Alhambra__So-Candid-pour-Masc.jpg",
-      "sha256": "101774691bb42262dd939cd5b383031bec937acc4af35b26344cfb2f93f582b8",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 84,
-        "top": 13,
-        "width": 212,
-        "height": 474
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1LvTUDeHqOxH47CoDO99Ip8zbc_gv-D5U.png",
+      "sha256": "4fe33a0c7ba2216e763d342f777e2a3ec8d5d6b9b5021f536f3be4bde37b7065",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0229",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "The exterior mask separates the product from its studio background within the approved crop.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-5.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-        "mask": {
-          "file": "ALE-0229.png",
-          "sha256": "f613192b557c0a5735a891ff451e843496e106b68ea0d305d5547b9169289f38",
-          "sourceSha256": "101774691bb42262dd939cd5b383031bec937acc4af35b26344cfb2f93f582b8",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+        "fileId": "1LvTUDeHqOxH47CoDO99Ip8zbc_gv-D5U",
+        "assetUrl": "https://drive.google.com/file/d/1LvTUDeHqOxH47CoDO99Ip8zbc_gv-D5U/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0229; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "101774691bb42262dd939cd5b383031bec937acc4af35b26344cfb2f93f582b8",
+        "previousFile": "ALE-0229__Maison-Alhambra__So-Candid-pour-Masc.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
+          "mask": {
+            "file": "ALE-0229.png",
+            "sha256": "f613192b557c0a5735a891ff451e843496e106b68ea0d305d5547b9169289f38",
+            "sourceSha256": "101774691bb42262dd939cd5b383031bec937acc4af35b26344cfb2f93f582b8",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 90,
+        "top": 34,
+        "width": 761,
+        "height": 1606
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0230",
@@ -9703,40 +9743,48 @@
     },
     {
       "id": "ALE-0252",
-      "collection": "archive",
-      "file": "ALE-0252__Rasasi__Hawas-Kobra.jpg",
-      "sha256": "98ab2c0e512a83a652f80788be32e92cf6db073d218c830391619dbff29806f2",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 53,
-        "top": 12,
-        "width": 268,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1RAnGH6o8KXIu5nQmJrN69iPuPmtbAOzj.png",
+      "sha256": "e986ac9dbf797146fcea046886b50a3d3c4aa75a55ade25deec015f59da45f28",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0252",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Restore silver neck on both sides of black reflection below serpent cap.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Restore silver neck on both sides of black reflection below serpent cap.",
-        "mask": {
-          "file": "ALE-0252.png",
-          "sha256": "a8562d81b72984334b996a6bef18d6e777e5fdec2db7ea0cd47e7339c262a0ec",
-          "sourceSha256": "98ab2c0e512a83a652f80788be32e92cf6db073d218c830391619dbff29806f2",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1RAnGH6o8KXIu5nQmJrN69iPuPmtbAOzj",
+        "assetUrl": "https://drive.google.com/file/d/1RAnGH6o8KXIu5nQmJrN69iPuPmtbAOzj/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0252; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "98ab2c0e512a83a652f80788be32e92cf6db073d218c830391619dbff29806f2",
+        "previousFile": "ALE-0252__Rasasi__Hawas-Kobra.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Restore silver neck on both sides of black reflection below serpent cap.",
+          "mask": {
+            "file": "ALE-0252.png",
+            "sha256": "a8562d81b72984334b996a6bef18d6e777e5fdec2db7ea0cd47e7339c262a0ec",
+            "sourceSha256": "98ab2c0e512a83a652f80788be32e92cf6db073d218c830391619dbff29806f2",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "mixed",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 24,
+        "top": 54,
+        "width": 892,
+        "height": 1561
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0253",
@@ -9781,40 +9829,48 @@
     },
     {
       "id": "ALE-0254",
-      "collection": "archive",
-      "file": "ALE-0254__Rasasi__Hawas-Malibu.jpg",
-      "sha256": "abc7edcc59ad05a444de8ee5ba966b5968267cd0a9db1fd58649c40195ffa8d0",
-      "width": 375,
-      "height": 500,
-      "crop": {
-        "left": 54,
-        "top": 12,
-        "width": 267,
-        "height": 476
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1pZbioj55yrgOgNXtaktul1wgTb7P55q7.png",
+      "sha256": "2a9d4cda1f881deb649fced901958849fe131a4610246fda9537f966a64dcf7f",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0254",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Restore silver neck and preserve turquoise body gradient.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Restore silver neck and preserve turquoise body gradient.",
-        "mask": {
-          "file": "ALE-0254.png",
-          "sha256": "cfe208d97edf832d2c218b1743f30da6152fad78b0d35ca3bd34edd02da908d5",
-          "sourceSha256": "abc7edcc59ad05a444de8ee5ba966b5968267cd0a9db1fd58649c40195ffa8d0",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1pZbioj55yrgOgNXtaktul1wgTb7P55q7",
+        "assetUrl": "https://drive.google.com/file/d/1pZbioj55yrgOgNXtaktul1wgTb7P55q7/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0254; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "abc7edcc59ad05a444de8ee5ba966b5968267cd0a9db1fd58649c40195ffa8d0",
+        "previousFile": "ALE-0254__Rasasi__Hawas-Malibu.jpg",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Restore silver neck and preserve turquoise body gradient.",
+          "mask": {
+            "file": "ALE-0254.png",
+            "sha256": "cfe208d97edf832d2c218b1743f30da6152fad78b0d35ca3bd34edd02da908d5",
+            "sourceSha256": "abc7edcc59ad05a444de8ee5ba966b5968267cd0a9db1fd58649c40195ffa8d0",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "light",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 32,
+        "top": 73,
+        "width": 876,
+        "height": 1530
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0255",
@@ -9970,40 +10026,48 @@
     },
     {
       "id": "ALE-0259",
-      "collection": "archive",
-      "file": "ALE-0259__Rave__Rave-Now-White.webp",
-      "sha256": "28396b33f653940a54752c791e926d73189124d50c5ca177fc9bb96ff53a665e",
-      "width": 900,
-      "height": 900,
-      "crop": {
-        "left": 261,
-        "top": 155,
-        "width": 388,
-        "height": 606
-      },
-      "alpha": true,
+      "collection": "acquired",
+      "file": "admin/1PzMKdbikftvWgqmywaIDpXO9-VwQYSZn.png",
+      "sha256": "32b5ab7457a11093fae03978c1e6872a3258990fb740e863d9afc716d8e58ff6",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "decision": "retain-documentary-source",
-        "reference": "sources.json#ALE-0259",
-        "usagePermission": "not-recorded-in-supplied-manifest"
-      },
-      "composition": "vertical",
-      "quality": "card-use-only",
-      "action": "Preserve white rectangular cap and bottle body.",
-      "reviewed": true,
-      "reviewEvidence": "gallery-review/batch-6.webp",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserve white rectangular cap and bottle body.",
-        "mask": {
-          "file": "ALE-0259.png",
-          "sha256": "33724df653e367d387150065090d825bd5e89f34d2aefbe73f285e209ff6024d",
-          "sourceSha256": "28396b33f653940a54752c791e926d73189124d50c5ca177fc9bb96ff53a665e",
-          "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+        "fileId": "1PzMKdbikftvWgqmywaIDpXO9-VwQYSZn",
+        "assetUrl": "https://drive.google.com/file/d/1PzMKdbikftvWgqmywaIDpXO9-VwQYSZn/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0259; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "28396b33f653940a54752c791e926d73189124d50c5ca177fc9bb96ff53a665e",
+        "previousFile": "ALE-0259__Rave__Rave-Now-White.webp",
+        "previousCollection": "archive",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Preserve white rectangular cap and bottle body.",
+          "mask": {
+            "file": "ALE-0259.png",
+            "sha256": "33724df653e367d387150065090d825bd5e89f34d2aefbe73f285e209ff6024d",
+            "sourceSha256": "28396b33f653940a54752c791e926d73189124d50c5ca177fc9bb96ff53a665e",
+            "tool": "Reviewed contour correction (Pillow 13.0 / OpenCV 5.1)"
+          }
         }
       },
-      "baselinePerimeter": "white",
-      "backgroundReview": "2026-12-05"
+      "crop": {
+        "left": 104,
+        "top": 342,
+        "width": 733,
+        "height": 1149
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0260",
@@ -19034,56 +19098,48 @@
     {
       "id": "ALE-0459",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0459.png",
-      "sha256": "bcb9fbea3fade0f6416c72ef7142030ad5c2b7a2eae549a1e0c668de45b5186c",
-      "width": 1016,
-      "height": 1016,
-      "sourceWidth": 1016,
-      "sourceHeight": 1016,
-      "crop": {
-        "left": 209,
-        "top": 0,
-        "width": 594,
-        "height": 1016
-      },
+      "file": "admin/13r7PBt1U3kwZ0BJwLODKJ5tOauY8_BWs.png",
+      "sha256": "1ccb4c32844e881053edd600b248d3d9704c4d20824722dccf10b1b8b0d127ba",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "pageUrl": "https://maisonalhambra-usa.com/products/maison-alhambra-avant-silk-eau-de-parfum-for-everyone",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0670/2311/0340/files/059kavfhaq.png?v=1778260510",
-        "retrievedAt": "2026-09-28T02:05:08.940Z",
-        "match": "Maison Alhambra USA catalog page title names AVANT SILK; product data gives 3.4 oz / 100 ml and Eau de Parfum. Visual review confirms the front label/package identity.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Maison Alhambra Avant Silk Eau de Parfum for Everyone",
-        "sourceAttributes": {
-          "size": "3.4 oz / 100 ml",
-          "concentration": "Eau de Parfum"
-        },
+        "fileId": "13r7PBt1U3kwZ0BJwLODKJ5tOauY8_BWs",
+        "assetUrl": "https://drive.google.com/file/d/13r7PBt1U3kwZ0BJwLODKJ5tOauY8_BWs/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
         "decision": "accepted",
-        "originalDocument": {
-          "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0459.png",
-          "sha256": "bcb9fbea3fade0f6416c72ef7142030ad5c2b7a2eae549a1e0c668de45b5186c",
-          "fileId": "1cihfm-wvXxijknr-HEfig20SjHtPOK3A",
-          "url": "https://drive.google.com/file/d/1cihfm-wvXxijknr-HEfig20SjHtPOK3A/view?usp=drivesdk"
-        },
-        "fileId": "1cihfm-wvXxijknr-HEfig20SjHtPOK3A",
-        "driveUrl": "https://drive.google.com/file/d/1cihfm-wvXxijknr-HEfig20SjHtPOK3A/view?usp=drivesdk",
-        "cutoutFileId": "1_DWGlOKX1GN62sYpcckIJ7YwZQf7A1uF",
-        "cutoutUrl": "https://drive.google.com/file/d/1_DWGlOKX1GN62sYpcckIJ7YwZQf7A1uF/view?usp=drivesdk"
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0459; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "bcb9fbea3fade0f6416c72ef7142030ad5c2b7a2eae549a1e0c668de45b5186c",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0459.png",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
+          "mask": {
+            "file": "ALE-0459.png",
+            "sha256": "7e4633efe12bc9f87d1f33ef9c82705325ce47bfb1e1480883bb876a3272f6d6",
+            "sourceSha256": "bcb9fbea3fade0f6416c72ef7142030ad5c2b7a2eae549a1e0c668de45b5186c",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0459.png"
+          }
+        }
+      },
+      "crop": {
+        "left": 45,
+        "top": 31,
+        "width": 851,
+        "height": 1587
       },
       "alpha": true,
       "reviewed": true,
+      "composition": "vertical",
       "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/review.json",
       "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "The complete original bottle, cap, printed labels and all accompanying packaging remain visible. Background removal changes only alpha. Compared on charcoal, gray and white against the accepted original.",
-        "mask": {
-          "file": "ALE-0459.png",
-          "sha256": "7e4633efe12bc9f87d1f33ef9c82705325ce47bfb1e1480883bb876a3272f6d6",
-          "sourceSha256": "bcb9fbea3fade0f6416c72ef7142030ad5c2b7a2eae549a1e0c668de45b5186c",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha mask with preserved lower enclosed interiors",
-          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/c/masks/ALE-0459.png"
-        }
-      }
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0460",
@@ -21626,56 +21682,48 @@
     {
       "id": "ALE-0510",
       "collection": "acquired",
-      "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0510.png",
-      "sha256": "fab91dfaf9630d986c82a7e2f715e71dc0f77cf2916fedc76f38dfb9cb15ee3a",
-      "width": 706,
-      "height": 706,
-      "sourceWidth": 706,
-      "sourceHeight": 706,
-      "crop": {
-        "left": 205,
-        "top": 0,
-        "width": 319,
-        "height": 706
-      },
+      "file": "admin/1n-wogqaZtaWC5s-RhmCD4llXEEjKTmjS.png",
+      "sha256": "b55635a32b558d0b3da5f096a5542a3010a806dc2e1aa11903d79bc80a45073a",
+      "width": 941,
+      "height": 1672,
       "provenance": {
-        "pageUrl": "https://maisonalhambra-usa.com/products/maison-alhambra-smoky-touch-eau-de-parfum-for-everyone",
-        "assetUrl": "https://cdn.shopify.com/s/files/1/0670/2311/0340/files/01549hfatq.png?v=1750713244",
-        "retrievedAt": "2026-09-28T02:05:34.549Z",
-        "match": "Maison Alhambra USA catalog page title names SMOKY TOUCH; product data gives 2.7 oz / 80 ml and Eau de Parfum. Visual review confirms the front label/package identity.",
-        "usagePermission": "not-explicit",
-        "sourceTitle": "Maison Alhambra Smoky Touch Eau de Parfum for Everyone",
-        "sourceAttributes": {
-          "size": "2.7 oz / 80 ml",
-          "concentration": "Eau de Parfum"
-        },
+        "fileId": "1n-wogqaZtaWC5s-RhmCD4llXEEjKTmjS",
+        "assetUrl": "https://drive.google.com/file/d/1n-wogqaZtaWC5s-RhmCD4llXEEjKTmjS/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T21:45:47.786Z",
         "decision": "accepted",
-        "originalDocument": {
-          "file": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0510.png",
-          "sha256": "fab91dfaf9630d986c82a7e2f715e71dc0f77cf2916fedc76f38dfb9cb15ee3a",
-          "fileId": "1HB88zBD-RgM0tck_3B1rGL6UuzKMR-g4",
-          "url": "https://drive.google.com/file/d/1HB88zBD-RgM0tck_3B1rGL6UuzKMR-g4/view?usp=drivesdk"
-        },
-        "fileId": "1HB88zBD-RgM0tck_3B1rGL6UuzKMR-g4",
-        "driveUrl": "https://drive.google.com/file/d/1HB88zBD-RgM0tck_3B1rGL6UuzKMR-g4/view?usp=drivesdk",
-        "cutoutFileId": "1tA4AMr9DGtdWlvGHaG4tD-w_1_NwMRff",
-        "cutoutUrl": "https://drive.google.com/file/d/1tA4AMr9DGtdWlvGHaG4tD-w_1_NwMRff/view?usp=drivesdk"
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0510; selection and full-product review recorded by publication 2e38ad9d-ede8-4804-9247-6a74ab212747.",
+        "previousSha256": "fab91dfaf9630d986c82a7e2f715e71dc0f77cf2916fedc76f38dfb9cb15ee3a",
+        "previousFile": "2026-09-28 fuentes catalogo ampliado/alhambra/originals/ALE-0510.png",
+        "previousCollection": "acquired",
+        "previousBackgroundTreatment": {
+          "kind": "mask",
+          "reason": "Remove the photographic backdrop while retaining the complete original bottle, cap, label and any pictured packaging. Original RGB remains byte-identical.",
+          "mask": {
+            "file": "ALE-0510.png",
+            "sha256": "9a575d023f75b2d449b4c7d8e3dd48d4f2f488ad668a66db1cacc789a524e1c9",
+            "sourceSha256": "fab91dfaf9630d986c82a7e2f715e71dc0f77cf2916fedc76f38dfb9cb15ee3a",
+            "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha with enclosed foreground protection and reviewed original-coordinate refinements",
+            "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/d/masks/ALE-0510.png"
+          }
+        }
+      },
+      "crop": {
+        "left": 198,
+        "top": 221,
+        "width": 545,
+        "height": 1277
       },
       "alpha": true,
       "reviewed": true,
-      "quality": "card-use-only",
-      "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/d/review.json",
+      "composition": "vertical",
+      "quality": "ready",
       "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Remove the photographic backdrop while retaining the complete original bottle, cap, label and any pictured packaging. Original RGB remains byte-identical.",
-        "mask": {
-          "file": "ALE-0510.png",
-          "sha256": "9a575d023f75b2d449b4c7d8e3dd48d4f2f488ad668a66db1cacc789a524e1c9",
-          "sourceSha256": "fab91dfaf9630d986c82a7e2f715e71dc0f77cf2916fedc76f38dfb9cb15ee3a",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0), source-bound alpha with enclosed foreground protection and reviewed original-coordinate refinements",
-          "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/d/masks/ALE-0510.png"
-        }
-      }
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication 2e38ad9d-ede8-4804-9247-6a74ab212747",
+      "backgroundReview": "2026-12-08T21:45:47.786Z"
     },
     {
       "id": "ALE-0512",
