@@ -230,7 +230,7 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen
 | `chanel-chance-eau-tendre.webp` | ALE-0212 | 878 × 1144 | 114 × 149 · 4126 B | `36397d8c9b5bcbd14ade0ec9f7d82f5639e6d644f994a2770f65d810f5df6875` | `88e467a0338c6140c0bd08f46470c820d7995482c877875e018fc5dd08b8e852` | `71ddc397f9d5e156192ae14cc61cee610731271091af831b1f628562a891e52f` |
 | `tom-ford-cherry-smoke.webp` | ALE-0167, ALE-0474 | 640 × 1400 | 96 × 210 · 8036 B | `956ce69eb09d91359f3867439ef59a5829f77b63d891656a130fbb99396e922f` | `a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4` | `966554515a7d0b698c1a941099e1572ffa38f41dcc0c12e30711d11535dad210` |
 | `chanel-coco-mademoiselle.webp` | ALE-0050, ALE-0213 | 687 × 1182 | 114 × 196 · 7252 B | `195527a9979db54d8ab9e9425de027513f60128123aa2c88e084113b6cca7d82` | `fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145` | `72d33a4ce04b1ba2b778419eb77c62601746c238d64784962e4ca54779212162` |
-| `mancera-coco-vanille.webp` | ALE-0186, ALE-0222, ALE-0492 | 380 × 790 | 101 × 210 · 6710 B | `708c43557181494489d62f4ecbf8a777c3bc46bbdef463bf40dbb4ed0dbf4034` | `06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113` | `f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457` |
+| `mancera-coco-vanille.webp` | ALE-0186, ALE-0222 | 380 × 790 | 101 × 210 · 6710 B | `708c43557181494489d62f4ecbf8a777c3bc46bbdef463bf40dbb4ed0dbf4034` | `06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113` | `f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457` |
 
 ## Ocho referencias, de Armani Code Profumo a Explorer
 
@@ -389,3 +389,11 @@ Fotos provistas por Aleatur. Se usa el frasco rosado de Vanilla Candy Rock Sugar
 | `dolce-gabbana-velvet-oriental-musk.webp` | ALE-0451 | 565 × 1326 | 92 × 210 · 6020 B | `0bdad38977090b1ed4293af0717c0ba18140582ebf216dadf7c2c91af1c1222c` | `5534a69cc133f8fabc1d402c3bc4a587c5ea01b878120140fd45cc220eb7f037` | `f7df2774661c9099b0e116a0348262739598e78fb6fa0010dc28a8a43da480c8` |
 | `carolina-herrera-very-good-girl.webp` | ALE-0159 | 665 × 1326 | 107 × 210 · 6516 B | `a2f5bdd0c15d2884f2eaec3055d87d4a16e153dcdd3d0644e5db516ee1849c35` | `9d3e69edc3e838555315bf0a4a1110f9fc3700bc89daeb92ce3cd8ee890d2e75` | `c5912996240429d947c28d55876af67a44779e1c922669605d67e6718258a929` |
 | `carolina-herrera-very-good-girl-glam.webp` | ALE-0080 | 704 × 1326 | 113 × 210 · 7196 B | `a4154bcfe49b244444a992aaf2755ad1380e87de0bc2c70eaf901af605b98d1d` | `d2f7e69924065c064159baee4c867498aceb237478736bf2e1893c9c1020ebbc` | `bfbd739348b08b10a92e6a537f5f0574344ee49b7ebec5033142478fdb1ff95e` |
+
+## Corrección de la referencia de Montaigne Vainilla
+
+Únicamente ALE-0492 cambia a Roses Vanille de Mancera en el maestro y la tienda. La visibilidad no cambia.
+
+| Archivo | Ficha | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mancera-roses-vanille.webp` | ALE-0492 | 560 × 1326 | 91 × 210 · 6268 B | `77e62d439f493027a0cf2bd1c01130c66e8b112da7378ed6e726a657b2e8de92` | `8812d758dc6e3180ab64f124364a6a73d5f45f014278065b24577582d234cb4e` | `8b62c8895e83df62e3f03d554e41660816b6acc823adb842fe8859af56cf2dd1` |

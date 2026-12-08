@@ -912,7 +912,7 @@ const approvedReferences = [
     image: "/references/mancera-coco-vanille.webp",
     width: 380,
     height: 790,
-    ids: ["ALE-0186","ALE-0222","ALE-0492"],
+    ids: ["ALE-0186","ALE-0222"],
   },
   {
     reference: "Code Profumo de Armani",
@@ -1651,6 +1651,15 @@ const approvedReferences = [
     width: 704,
     height: 1326,
     ids: ["ALE-0080"],
+  },
+  {
+    reference: "Roses Vanille de Mancera",
+    name: "Roses Vanille",
+    brand: "Mancera",
+    image: "/references/mancera-roses-vanille.webp",
+    width: 560,
+    height: 1326,
+    ids: ["ALE-0492"],
   },
 ];
 const imageByProductId = new Map([...yslMenProducts].map((id) => [id, yslMen]));

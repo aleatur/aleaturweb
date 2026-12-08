@@ -282,7 +282,7 @@ const approvedBatch = [
   ["Chance Eau Tendre de Chanel",["ALE-0212"],878,1144,"88e467a0338c6140c0bd08f46470c820d7995482c877875e018fc5dd08b8e852",255],
   ["Cherry Smoke de Tom Ford",["ALE-0167","ALE-0474"],640,1400,"a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4",255],
   ["Coco Mademoiselle de Chanel",["ALE-0050","ALE-0213"],687,1182,"fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145",255],
-  ["Coco Vanille de Mancera",["ALE-0186","ALE-0222","ALE-0492"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
+  ["Coco Vanille de Mancera",["ALE-0186","ALE-0222"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
   ["Code Profumo de Armani",["ALE-0008","ALE-0160"],290,931,"22d25c3605493e8d252b9b476dd7732859185e6516f550832fc5181a8306665c",255],
   ["Delina de Marly",["ALE-0038","ALE-0234"],446,927,"5da83f9cc28882f1381464b493bcf9d7701b96475dff3f3d6f90cd4d63856a80",255],
   ["Delina Exclusif de Marly",["ALE-0246"],516,1071,"87cdc17c4beb64e50a82dae6c686c3115c6f22e2de3898263df85b4f99caf627",255],
@@ -365,6 +365,7 @@ const approvedBatch = [
   ["Velvet Oriental Musk by Dolce&Gabbana",["ALE-0451"],565,1326,"5534a69cc133f8fabc1d402c3bc4a587c5ea01b878120140fd45cc220eb7f037",255],
   ["Very Good Girl de Carolina Herrera",["ALE-0159"],665,1326,"9d3e69edc3e838555315bf0a4a1110f9fc3700bc89daeb92ce3cd8ee890d2e75",255],
   ["Very Good Girl Glam de Carolina Herrera",["ALE-0080"],704,1326,"d2f7e69924065c064159baee4c867498aceb237478736bf2e1893c9c1020ebbc",255],
+  ["Roses Vanille de Mancera",["ALE-0492"],560,1326,"8812d758dc6e3180ab64f124364a6a73d5f45f014278065b24577582d234cb4e",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -573,6 +574,7 @@ const thumbnailHashes = {
   "/references/thumbnails/dolce-gabbana-velvet-oriental-musk.webp": "f7df2774661c9099b0e116a0348262739598e78fb6fa0010dc28a8a43da480c8",
   "/references/thumbnails/carolina-herrera-very-good-girl.webp": "c5912996240429d947c28d55876af67a44779e1c922669605d67e6718258a929",
   "/references/thumbnails/carolina-herrera-very-good-girl-glam.webp": "bfbd739348b08b10a92e6a537f5f0574344ee49b7ebec5033142478fdb1ff95e",
+  "/references/thumbnails/mancera-roses-vanille.webp": "8b62c8895e83df62e3f03d554e41660816b6acc823adb842fe8859af56cf2dd1",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -929,4 +931,11 @@ test("Thank U Next, The One and Tobacco reference variants stay separate", () =>
 
 test("Verified Valaya and Kayali editions do not assign hidden products or other editions", () => {
   for(const [id,olfactoryReference] of [["ALE-0372","Tribecca de Bond Nro 9"],["ALE-0066","Valaya de Marly"],["ALE-0197","Vanilla | 28 de Kayali"],["ALE-0366","Perseus de Marly"],["ALE-0163","Uomo Signature de Salvatore Ferragamo"]]) assert.equal(getOlfactoryReferenceImage({id,olfactoryReference}),null,id);
+});
+
+
+test("Montaigne Vainilla uses Roses Vanille; Coco Vanille stays on its original fiches", () => {
+  assert.equal(getOlfactoryReferenceImage({id:"ALE-0492",olfactoryReference:"Coco Vanille de Mancera"}),null);
+  assert.equal(getOlfactoryReferenceImage({id:"ALE-0119",olfactoryReference:"Roses Vanille de Mancera"}),null);
+  for(const id of ["ALE-0186","ALE-0222"]) assert.equal(getOlfactoryReferenceImage({id,olfactoryReference:"Coco Vanille de Mancera"})?.name,"Coco Vanille");
 });
