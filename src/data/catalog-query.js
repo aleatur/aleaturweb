@@ -10,7 +10,10 @@ export function normalize(value) {
 export function readFilters(search, products) {
   const params = new URLSearchParams(search);
   const category = products.some((item) => item.category === params.get("categoria")) ? params.get("categoria") : "";
-  const brand = products.some((item) => (!category || item.category === category) && item.brand === params.get("marca")) ? params.get("marca") : "";
+  const requestedBrand = params.get("marca") ?? "";
+  const brandKey = normalize(requestedBrand);
+  const brands = products.filter((item) => !category || item.category === category).map((item) => item.brand);
+  const brand = brands.includes(requestedBrand) ? requestedBrand : brands.find((name) => brandKey && normalize(name) === brandKey) ?? "";
   const query = (params.get("q") ?? "").slice(0, 120);
   const order = ["marca", "nombre", "relevancia"].includes(params.get("orden")) ? params.get("orden") : query.trim() ? "relevancia" : "marca";
   const requestedPage = Number(params.get("pagina"));

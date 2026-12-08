@@ -107,6 +107,16 @@ test("URL state round trips, rejects invalid values and preserves explicit sorti
   assert.equal(readFilters("?q=9pm", fixtures).order, "relevancia");
   assert.equal(readFilters("?pagina=Infinity", fixtures).page, 1);
 });
+test("saved brand filters use the current label across capitalization and apostrophe changes", () => {
+  const filters = readFilters("?marca=XERJOFF", publishedProducts);
+  assert.equal(filters.brand, "Xerjoff");
+  assert.deepEqual(queryCatalog(publishedProducts, filters).items.map(({ id }) => id), ["ALE-0552"]);
+
+  const bodyMists = readFilters("?categoria=BODY_MISTS&marca=Victoria%27s+Secret", publishedProducts);
+  assert.equal(bodyMists.brand, "Victoria’s Secret");
+  assert.ok(queryCatalog(publishedProducts, bodyMists).items.length > 0);
+});
+
 test("return links only allow internal catalog or selection routes", () => {
   for (const unsafe of ["https://evil.test/catalogo", "//evil.test/catalogo", "javascript:alert(1)", "/other", "\\\\evil.test/catalogo"]) assert.equal(safeReturnUrl(unsafe), "/catalogo");
   assert.equal(safeReturnUrl("/catalogo?marca=Lattafa&pagina=2"), "/catalogo?marca=Lattafa&pagina=2");
