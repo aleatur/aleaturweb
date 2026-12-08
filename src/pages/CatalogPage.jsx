@@ -1,11 +1,12 @@
 import { MagnifyingGlass, SlidersHorizontal, X } from "@phosphor-icons/react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { categories, products } from "../data/products.js";
 import { catalogUrl, defaultFilters, FIVE_COLUMN_PAGE_SIZE, COMPACT_PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
 
 // Matches the two- and four-column product grids in styles.css.
 const compactGridQuery = "(max-width: 1312px)";
+const searchDelay = 200;
 
 function subscribeToGridSize(onChange) {
   const media = window.matchMedia(compactGridQuery);
@@ -21,23 +22,29 @@ export function CatalogPage() {
   const [filters, setFilters] = useState(() => readFilters(window.location.search, products));
   const [draftQuery, setDraftQuery] = useState(filters.query);
   const searchInput = useRef(null);
+  const searchTimer = useRef(null);
+  const composing = useRef(false);
+  const searchHistoryEntry = useRef(false);
   const dialog = useRef(null);
   const filterToggle = useRef(null);
   const resultsHeading = useRef(null);
   const pageSize = useSyncExternalStore(subscribeToGridSize, getPageSize);
-  const result = queryCatalog(products, filters, pageSize);
+  const result = useMemo(() => queryCatalog(products, filters, pageSize), [filters, pageSize]);
   const current = { ...filters, page: result.page };
   if (filters.page !== result.page) setFilters(current);
   const url = catalogUrl(current);
-  const suggestions = result.total ? [] : suggestProducts(products, filters);
+  const suggestions = useMemo(() => result.total ? [] : suggestProducts(products, filters), [result.total, filters]);
   const brands = [...new Set(products.filter((item) => !filters.category || item.category === filters.category).map((item) => item.brand))];
 
   useEffect(() => {
+    if (url === location.pathname + location.search) return;
     try { history.replaceState(history.state, "", url); }
     catch { /* Filters remain usable when the browser blocks URL updates. */ }
   }, [url]);
   useEffect(() => {
     const restore = () => {
+      window.clearTimeout(searchTimer.current);
+      searchHistoryEntry.current = false;
       const next = readFilters(location.search, products);
       setFilters(next);
       setDraftQuery(next.query);
@@ -54,22 +61,48 @@ export function CatalogPage() {
         });
       }
     } catch { /* Browser history can still restore the position when storage is unavailable. */ }
-    return () => { window.removeEventListener("popstate", restore); cancelAnimationFrame(frame); };
+    return () => {
+      window.removeEventListener("popstate", restore);
+      window.clearTimeout(searchTimer.current);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  function update(patch, focusResults = false) {
-    const next = { ...current, page: 1, ...patch };
-    next.page = queryCatalog(products, next, pageSize).page;
+  function update(patch, { focusResults = false, liveSearch = false } = {}) {
+    window.clearTimeout(searchTimer.current);
+    const query = (patch.query ?? (composing.current ? current.query : draftQuery)).trim();
+    const queryChanged = query !== current.query.trim();
+    if (liveSearch && !queryChanged) return;
+
+    const previousDefaultOrder = current.query.trim() ? "relevancia" : "marca";
+    const automaticOrder = query ? "relevancia" : "marca";
+    const order = patch.order ?? (current.order === previousDefaultOrder ? automaticOrder : current.order);
+    const next = { ...current, ...patch, query, order, page: queryChanged ? 1 : patch.page ?? 1 };
+    if (next.page > 1) next.page = queryCatalog(products, next, pageSize).page;
     const nextUrl = catalogUrl(next);
+    if (!liveSearch) searchHistoryEntry.current = false;
     try {
-      if (nextUrl !== location.pathname + location.search) history.pushState({ ...history.state }, "", nextUrl);
+      if (nextUrl !== location.pathname + location.search) {
+        // Keep the state from before typing reachable without recording each partial query.
+        if (liveSearch && searchHistoryEntry.current) history.replaceState(history.state, "", nextUrl);
+        else history.pushState({ ...history.state }, "", nextUrl);
+        searchHistoryEntry.current = liveSearch;
+      }
     } catch { /* The current filter state still updates without history access. */ }
     setFilters(next);
-    setDraftQuery(next.query);
-    if (focusResults) requestAnimationFrame(() => {
+    if (!liveSearch && patch.query !== undefined) setDraftQuery(query);
+    if (focusResults && !queryChanged) requestAnimationFrame(() => {
       resultsHeading.current?.focus({ preventScroll: true });
       resultsHeading.current?.scrollIntoView({ block: "start" });
     });
+  }
+
+  function changeQuery(value) {
+    setDraftQuery(value);
+    window.clearTimeout(searchTimer.current);
+    if (!composing.current) {
+      searchTimer.current = window.setTimeout(() => update({ query: value }, { liveSearch: true }), searchDelay);
+    }
   }
 
   function filterFields(prefix) {
@@ -93,7 +126,7 @@ export function CatalogPage() {
     </>;
   }
   const active = [
-    filters.query && { label: `Búsqueda: ${filters.query}`, patch: { query: "", order: "marca" } },
+    filters.query && { label: `Búsqueda: ${filters.query}`, patch: { query: "" } },
     filters.category && { label: categories.find((item) => item.code === filters.category)?.label, patch: { category: "" } },
     filters.brand && { label: filters.brand, patch: { brand: "" } },
   ].filter(Boolean);
@@ -105,11 +138,17 @@ export function CatalogPage() {
     <section className="catalog discovery-catalog" aria-label="Productos">
       <div className="discovery-toolbar"><div className="shell discovery-controls">
         <div className="discovery-search-row">
-          <form role="search" className="discovery-search" onSubmit={(event) => { event.preventDefault(); update({ query: draftQuery.trim(), order: draftQuery.trim() ? "relevancia" : "marca" }); }}>
+          <form role="search" className="discovery-search" onSubmit={(event) => {
+            event.preventDefault();
+            if (!composing.current) update({ query: draftQuery }, { liveSearch: true });
+          }}>
+            <MagnifyingGlass className="discovery-search-icon" size={19} aria-hidden="true" />
             <label className="sr-only" htmlFor="catalog-search">Buscar por producto, marca, código o referencia olfativa</label>
-            <input ref={searchInput} id="catalog-search" type="search" maxLength={120} value={draftQuery} placeholder="Buscar productos" onChange={(event) => setDraftQuery(event.target.value)} />
-            {draftQuery && <button type="button" aria-label="Limpiar búsqueda" onClick={() => { update({ query: "", order: "marca" }); searchInput.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
-            <button type="submit" aria-label="Buscar"><MagnifyingGlass size={21} aria-hidden="true" /></button>
+            <input ref={searchInput} id="catalog-search" type="search" enterKeyHint="search" maxLength={120} value={draftQuery} placeholder="Buscar productos"
+              onChange={(event) => changeQuery(event.target.value)}
+              onCompositionStart={() => { composing.current = true; window.clearTimeout(searchTimer.current); }}
+              onCompositionEnd={(event) => { composing.current = false; changeQuery(event.currentTarget.value); }} />
+            {draftQuery && <button type="button" aria-label="Limpiar búsqueda" onClick={() => { update({ query: "" }); searchInput.current?.focus(); }}><X size={18} aria-hidden="true" /></button>}
           </form>
           <button ref={filterToggle} className="mobile-filters" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}><SlidersHorizontal size={20} aria-hidden="true" />Filtros{active.length ? ` (${active.length})` : ""}</button>
         </div>
@@ -123,13 +162,13 @@ export function CatalogPage() {
       </dialog>
       <div className="shell">
         {active.length > 0 && <div className="filter-chips" aria-label="Filtros activos">{active.map((item) => <button key={item.label} type="button" aria-label={`Quitar filtro ${item.label}`} onClick={() => update(item.patch)}>{item.label}<X size={16} aria-hidden="true" /></button>)}<button type="button" onClick={() => update(defaultFilters)}>Limpiar todo</button></div>}
-        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite">{result.total ? `${(result.page - 1) * pageSize + 1}–${Math.min(result.page * pageSize, result.total)} de ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Sin resultados"}</h2>{result.total > 0 && <span>Página {result.page} de {result.pages}</span>}</div>
+        <div className="discovery-summary"><h2 ref={resultsHeading} tabIndex={-1} id="catalog-results" aria-live="polite" aria-atomic="true">{result.total ? `${(result.page - 1) * pageSize + 1}–${Math.min(result.page * pageSize, result.total)} de ${result.total} ${result.total === 1 ? "producto" : "productos"}` : "Sin resultados"}</h2>{result.total > 0 && <span>Página {result.page} de {result.pages}</span>}</div>
         {result.total > 0 ? <>
           <div className="product-grid catalog-grid">{result.items.map((product, index) => <ProductCard key={product.id} product={product} returnUrl={url} priority={index === 0} showReference={result.showReferences} />)}</div>
           <nav className="catalog-pagination" aria-label="Páginas del catálogo">
-            <button type="button" disabled={result.page === 1} onClick={() => update({ page: result.page - 1 }, true)}>Anterior</button>
-            <label> Página <select aria-label="Ir a la página" value={result.page} onChange={(event) => update({ page: Number(event.target.value) }, true)}>{Array.from({ length: result.pages }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select> de {result.pages}</label>
-            <button type="button" disabled={result.page === result.pages} onClick={() => update({ page: result.page + 1 }, true)}>Siguiente</button>
+            <button type="button" disabled={result.page === 1} onClick={() => update({ page: result.page - 1 }, { focusResults: true })}>Anterior</button>
+            <label> Página <select aria-label="Ir a la página" value={result.page} onChange={(event) => update({ page: Number(event.target.value) }, { focusResults: true })}>{Array.from({ length: result.pages }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select> de {result.pages}</label>
+            <button type="button" disabled={result.page === result.pages} onClick={() => update({ page: result.page + 1 }, { focusResults: true })}>Siguiente</button>
           </nav>
         </> : <div className="empty-state"><h2>Probemos otra búsqueda.</h2><p>Revisá el nombre o quitá un filtro. También podés buscar por marca, código o referencia olfativa.</p>
           {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => <button type="button" key={product.id} onClick={() => update({ query: product.name, order: "relevancia" })}><span><span className="product-display-name">{product.name}</span> · {product.brand}</span></button>)}</div></div>}
