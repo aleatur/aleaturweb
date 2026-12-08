@@ -1,5 +1,3 @@
-import { adminOrigin } from "../site.js";
-
 const contact = "perfumeria.aleatur@gmail.com";
 
 export function AdminOverviewPage() {
@@ -10,7 +8,6 @@ export function AdminOverviewPage() {
           <h1 id="admin-overview-title">Aleatur Admin</h1>
           <p className="info-lead">El espacio de trabajo de la perfumería para editar las fichas, elegir sus fotos y decidir qué se muestra en la portada.</p>
           <div className="info-actions">
-            <a className="button" href={`${adminOrigin}/`}>Ir al panel privado <span aria-hidden="true">↗</span></a>
             <a className="info-link" href="/privacidad">Política de privacidad</a>
           </div>
         </div>
@@ -94,7 +91,7 @@ export function PrivacyPage() {
     <article className="info-page shell" aria-labelledby="privacy-title">
       <header className="privacy-heading">
         <h1 id="privacy-title">Política de privacidad</h1>
-        <p className="info-lead">Aleatur Perfumería es responsable del uso de los datos en este sitio y en <a href="/aleatur-admin">Aleatur Admin</a>, el panel de su equipo.</p>
+        <p className="info-lead">Aleatur Perfumería es responsable del uso de los datos en este sitio y en Aleatur Admin, el panel de su equipo.</p>
         <p className="info-date">Vigente desde el <time dateTime="2026-12-06">6 de diciembre de 2026</time></p>
       </header>
       <div className="privacy-layout">

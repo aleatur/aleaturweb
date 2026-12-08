@@ -34,7 +34,7 @@ async function page(file, { route, title, description, origin: pageOrigin, image
   ].join("\n    ");
   const fallback = route === "/admin"
     ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
-    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/aleatur-admin">Aleatur Admin</a> · <a href="/privacidad">Política de privacidad</a></p>' : ""}`;
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/privacidad">Política de privacidad</a></p>' : ""}`;
   const visibleHeading = productName && title.startsWith(productName)
     ? `<span class="product-display-name">${escape(productName)}</span>${escape(title.slice(productName.length))}`
     : escape(title);

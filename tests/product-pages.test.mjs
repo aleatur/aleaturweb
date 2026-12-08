@@ -34,13 +34,15 @@ test("Google information pages expose their complete content and canonical URLs 
     assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
     assert.match(html, /<div id="root"><main id="contenido"[^>]*>.+<h1[\s>]/s);
     assert.match(html, /<h2[\s>]/);
+    assert.doesNotMatch(html, /href="(?:https:\/\/admin\.aleaturperfumes\.com\.ar\b|\/(?:admin|aleatur-admin)(?:["/#?]))/);
     if (route === "aleatur-admin") {
       assert.match(html, /href="(?:https:\/\/www\.aleaturperfumes\.com\.ar)?\/privacidad(?:#[^"]*)?"/);
-      assert.match(html, /href="https:\/\/admin\.aleaturperfumes\.com\.ar\/"/);
     }
     assert.ok(!html.includes('content="noindex'));
   }
-  assert.match(await read("index.html"), /<noscript>.*href="\/aleatur-admin".*href="\/privacidad".*<\/noscript>/s);
+  const home = await read("index.html");
+  assert.match(home, /<noscript>.*href="\/privacidad".*<\/noscript>/s);
+  assert.doesNotMatch(home, /href="\/aleatur-admin"/);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 2);
   for (const file of ["sitemap.xml", "sitemap-info.xml"]) {
     const locations = [...(await read(file)).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]).origin);

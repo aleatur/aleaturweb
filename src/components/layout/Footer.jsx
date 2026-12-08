@@ -32,7 +32,6 @@ export function Footer() {
           <img src={vntLogo} alt="" width="2150" height="589" loading="lazy" decoding="async" />
         </a>
         <nav className="footer-info" aria-label="Información de Aleatur">
-          <a href="/aleatur-admin">Aleatur Admin</a>
           <a href="/privacidad">Política de privacidad</a>
         </nav>
       </div>
