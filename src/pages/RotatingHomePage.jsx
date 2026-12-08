@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { HomePage } from "./HomePage.jsx";
-import { pickHomeRotation } from "../data/home-rotation.js";
+import { pickHomeRotation, pickStockHomeRotation } from "../data/home-rotation.js";
 import { products } from "../data/products.js";
 
 const previousKey = "aleatur.home.previous-products";
@@ -17,17 +17,21 @@ export function RotatingHomePage() {
       try {
         const response = await fetch("/api/home-rotation", { credentials: "omit", signal: controller.signal });
         if (response.ok) {
-          const { pools } = await response.json();
+          const { pools, stockIds } = await response.json();
           try { previous = JSON.parse(sessionStorage.getItem(previousKey)); } catch { /* Storage is optional. */ }
-          const previousIds = Array.isArray(previous) ? previous : previous?.ids;
-          if (active) next = pickHomeRotation(pools, products, Array.isArray(previousIds) ? previousIds : []);
+          const savedIds = Array.isArray(previous) ? previous : previous?.ids;
+          const previousIds = Array.isArray(savedIds) ? savedIds : [];
+          if (active) next = pickStockHomeRotation(stockIds, pools, products, previousIds)
+            ?? pickHomeRotation(pools, products, previousIds);
         }
         if (active && next) {
           const previousIndex = previous?.wideOnlyFeaturedIndex;
           const featuredCount = next.featured.length;
-          const wideOnlyFeaturedIndex = Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < featuredCount
-            ? (previousIndex + 1) % featuredCount
-            : Math.floor(Math.random() * featuredCount);
+          const wideOnlyFeaturedIndex = next.wideOnlyFeaturedIndex ?? (
+            Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < featuredCount
+              ? (previousIndex + 1) % featuredCount
+              : Math.floor(Math.random() * featuredCount)
+          );
           next = { ...next, wideOnlyFeaturedIndex };
           try {
             sessionStorage.setItem(previousKey, JSON.stringify({

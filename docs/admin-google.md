@@ -34,6 +34,10 @@ The names and parent paths can change while the IDs remain stable. Configure exp
 
 Every Vercel preview requires all three overrides and rejects each corresponding production ID. Provision a test spreadsheet and two separate test folders before enabling Google in a preview. Preview deployments must also have publishing disabled in the Admin API.
 
+## Homepage stock
+
+Set `GOOGLE_MOVEMENTS_SPREADSHEET_ID` in Vercel Production to the Movimientos workbook ID. The existing Google connection needs read access to that workbook. The homepage reads `CÓDIGO` and `ESTADO` from columns B and I of the current Buenos Aires bimonthly tab, with headers on row 2. Carry rows that remain in `STOCK` into the next period's tab, for example `Ene-Feb 2027`. Test the homepage with fixture data locally. Vercel previews use editorial rotation without reading production Movimientos.
+
 ## Import and editing behavior
 
 `readMaster()` joins `Web` and `Catálogo` by immutable product ID and includes products that have no Web row. `name` is the visible Web product name. `masterName` and `masterCategory` retain the original master values. Optional attributes use an existing Web column when present and otherwise use the equivalent master column.

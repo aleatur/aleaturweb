@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readEditorial, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readEditorial, readHomeStockColumns, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+import homeRotation from "../api/home-rotation.js";
 
 const valueCell = (value) => ({ userEnteredValue: typeof value === "number" ? { numberValue: value } : { stringValue: value } });
 const columns = {
@@ -281,6 +282,69 @@ test("A preview fails closed until spreadsheet and both folders are isolated", a
   process.env.GOOGLE_PENDING_FOLDER_ID = "test_pending_folder";
   assert.deepEqual(getGoogleResources(), { spreadsheetId: "test_spreadsheet", photosFolderId: "test_photos_folder", pendingFolderId: "test_pending_folder" });
   assert.equal((await readMaster()).length, 2);
+});
+
+test("Homepage reads the Buenos Aires stock period and recovers independently of editorial rotation", async (t) => {
+  const keys = ["VERCEL_ENV", "GOOGLE_MOVEMENTS_SPREADSHEET_ID"];
+  const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  t.after(() => {
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  });
+  const workbook = "movements_fixture_id";
+  process.env.VERCEL_ENV = "production";
+  process.env.GOOGLE_MOVEMENTS_SPREADSHEET_ID = workbook;
+  const ids = ["ALE-0001", "ALE-0002", "ALE-0003", "ALE-0004", "ALE-0005", "ALE-0006"];
+  const warnings = t.mock.method(console, "warn", () => {});
+  const ranges = [];
+  let state = "STOCK";
+  let fail = false;
+  const columnsResponse = (...columns) => Response.json({ valueRanges: columns.map((column) => ({ values: [column] })) });
+  installGoogleMock(t, (url, options) => {
+    assert.equal(options.method, undefined);
+    assert.equal(url.searchParams.get("majorDimension"), "COLUMNS");
+    if (url.pathname.includes(workbook)) {
+      ranges.push(url.searchParams.getAll("ranges"));
+      if (fail) return new Response(null, { status: 403 });
+      return columnsResponse(["CÓDIGO", "ALE-0552", "ALE-9999"], ["ESTADO", state, "STOCK"]);
+    }
+    return columnsResponse(["ID", ...ids, "ALE-0552"], ["PUBLICAR", ...ids.map(() => "SÍ"), "SÍ"], [
+      "PORTADA", "Principal", "DEST-1", "DEST-2", "DEST-3", "DEST-4", "DEST-5",
+    ]);
+  });
+
+  await readHomeStockColumns(new Date("2027-01-01T02:59:59Z"));
+  await readHomeStockColumns(new Date("2027-01-01T03:00:00Z"));
+  assert.deepEqual(ranges, [
+    ["'Nov-Dic 2026'!B2:B", "'Nov-Dic 2026'!I2:I"],
+    ["'Ene-Feb 2027'!B2:B", "'Ene-Feb 2027'!I2:I"],
+  ]);
+  const requestRotation = async () => {
+    const headers = {};
+    const response = {
+      setHeader(name, value) { headers[name] = value; },
+      status(code) { assert.equal(code, 200); return this; },
+      json(body) { return body; },
+    };
+    return { body: await homeRotation({ method: "GET" }, response), headers };
+  };
+  const stocked = await requestRotation();
+  assert.deepEqual(stocked.body, { pools: ids.map((id) => [id]), stockIds: ["ALE-0552"] });
+  assert.match(stocked.headers["Vercel-CDN-Cache-Control"], /s-maxage=120/);
+  state = "VENDIDO";
+  assert.deepEqual((await requestRotation()).body.stockIds, []);
+  assert.equal(warnings.mock.callCount(), 0);
+  fail = true;
+  const degraded = await requestRotation();
+  assert.deepEqual(degraded.body, { pools: stocked.body.pools, stockIds: [] });
+  assert.match(degraded.headers["Vercel-CDN-Cache-Control"], /s-maxage=15$/);
+  assert.deepEqual(warnings.mock.calls[0].arguments, ["Homepage stock read failed", "GOOGLE_HTTP_403"]);
+  const stockReads = ranges.length;
+  process.env.VERCEL_ENV = "preview";
+  assert.equal(await readHomeStockColumns(), null);
+  assert.equal(ranges.length, stockReads);
 });
 
 test("visibility publication changes only PUBLICAR, verifies the result and can replay after a lost reply", async (t) => {

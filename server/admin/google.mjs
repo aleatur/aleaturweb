@@ -53,7 +53,7 @@ function conflict(message, details) {
   throw new GoogleIntegrationError(message, 409, "GOOGLE_CONFLICT", details);
 }
 
-async function accessToken(force = false) {
+async function accessToken(force = false, signal) {
   resources();
   const credentials = [process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET, process.env.GOOGLE_REFRESH_TOKEN];
   if (credentials.some((value) => !value)) {
@@ -67,7 +67,7 @@ async function accessToken(force = false) {
     body: new URLSearchParams({
       client_id: credentials[0], client_secret: credentials[1], refresh_token: credentials[2], grant_type: "refresh_token",
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: signal ?? AbortSignal.timeout(20_000),
   });
   if (!response.ok) {
     throw new GoogleIntegrationError("Google requiere volver a autorizar la conexión.", 503, "GOOGLE_REAUTHORIZE");
@@ -81,8 +81,8 @@ async function accessToken(force = false) {
 async function googleRequest(url, options = {}) {
   const request = async (force) => fetch(url, {
     ...options,
-    headers: { ...options.headers, Authorization: `Bearer ${await accessToken(force)}` },
-    signal: AbortSignal.timeout(45_000),
+    headers: { ...options.headers, Authorization: `Bearer ${await accessToken(force, options.signal)}` },
+    signal: options.signal ?? AbortSignal.timeout(45_000),
     redirect: "error",
   });
   let response = await request(false);
@@ -209,6 +209,32 @@ export async function readHomeRotationColumns() {
   const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
   for (const column of ["A", "D", "J"]) params.append("ranges", `Web!${column}1:${column}`);
   const data = await googleJson(sheetsBase + resources().spreadsheetId + "/values:batchGet?" + params);
+  return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
+}
+
+const movementPeriods = ["Ene-Feb", "Mar-Abr", "May-Jun", "Jul-Ago", "Sep-Oct", "Nov-Dic"];
+const movementDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Argentina/Buenos_Aires",
+  month: "numeric",
+  year: "numeric",
+});
+
+export async function readHomeStockColumns(date = new Date()) {
+  const spreadsheetId = process.env.GOOGLE_MOVEMENTS_SPREADSHEET_ID;
+  if (!spreadsheetId || process.env.VERCEL_ENV === "preview") return null;
+  if (!/^[\w-]{10,128}$/.test(spreadsheetId)) {
+    throw new GoogleIntegrationError("El identificador de Movimientos es inválido.", 503, "GOOGLE_MOVEMENTS_CONFIG");
+  }
+
+  const parts = movementDate.formatToParts(date);
+  const month = Number(parts.find(({ type }) => type === "month").value);
+  const year = parts.find(({ type }) => type === "year").value;
+  const tab = `'${movementPeriods[Math.floor((month - 1) / 2)]} ${year}'`;
+  const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
+  for (const column of ["B", "I"]) params.append("ranges", `${tab}!${column}2:${column}`);
+  const data = await googleJson(sheetsBase + spreadsheetId + "/values:batchGet?" + params, {
+    signal: AbortSignal.timeout(1_100),
+  });
   return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
 }
 

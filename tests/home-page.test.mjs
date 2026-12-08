@@ -10,6 +10,7 @@ import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
 import gallery from "../src/data/product-gallery.json" with { type: "json" };
 import { DEFAULT_HOME } from "../src/data/admin-content.js";
+import { pickStockHomeRotation, publishedHomeIds, stockFromColumns } from "../src/data/home-rotation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = Object.keys(gallery).slice(0, 2).map((id, i) => ({
@@ -135,4 +136,60 @@ test("PORTADA keeps six Sheet slots distinct, eligible and changes each slot whe
   assert.equal(rotationFromColumns(ids, publish, roles.map(x => /^Destacado 5$|^DEST-5$/.test(x) ? "" : x), products), null);
   assert.throws(() => rotationFromColumns(ids, publish, ["PRIORIDAD_WEB", ...roles.slice(1)], products));
   assert.throws(() => rotationFromColumns(ids, publish.map((x, i) => i === publish.length - 1 ? "SÍ" : x), roles, products), /repetido/);
+});
+
+test("Movimientos stock joins published Web and catalog rows by ID and that exact state", () => {
+  const publicId = "ALE-0552";
+  const hiddenInWeb = "ALE-0153";
+  const hiddenInCatalog = "ALE-0001";
+  const missing = "ALE-9999";
+  const noStock = "ALE-0004";
+  const ids = ["ID", publicId, hiddenInWeb, hiddenInCatalog, missing, noStock];
+  const eligible = publishedHomeIds(ids, ["PUBLICAR", "SÍ", "NO", "SÍ", "SÍ", "SÍ"], [
+    { id: publicId, publish: true }, { id: hiddenInWeb, publish: true },
+    { id: hiddenInCatalog, publish: false }, { id: noStock, publish: true },
+  ]);
+  const codes = ["CÓDIGO", " ale-0552 ", publicId, publicId, hiddenInWeb, hiddenInCatalog, missing, noStock, ""];
+  const states = ["ESTADO", " stock ", "STOCK", "VENDIDO", "STOCK", "STOCK", "STOCK", "SIN STOCK", "STOCK"];
+  assert.deepEqual(stockFromColumns(codes, states, eligible), [publicId]);
+  assert.deepEqual(stockFromColumns(codes, states.map((state, index) => index === 1 || index === 2 ? "VENDIDO" : state), eligible), []);
+  assert.throws(() => stockFromColumns(codes, ["OTRA COLUMNA"], eligible), /Movimientos/);
+});
+
+test("The principal and compact cards maximize stock within one distinct, shuffled selection", () => {
+  const products = Array.from({ length: 14 }, (_, index) => ({
+    id: `ALE-${String(100 + index).padStart(4, "0")}`,
+    publish: true,
+    priority: index < 6 ? index + 1 : null,
+  }));
+  const stock = products.slice(6).map(({ id }) => id);
+  const editorial = products.slice(0, 6).map(({ id }) => [id]);
+  for (const count of [0, 1, 2, 5, 6, 8]) {
+    const requested = stock.slice(0, count);
+    const selection = pickStockHomeRotation(requested, editorial, products, [], () => 0);
+    if (!count) {
+      assert.equal(selection, null);
+      continue;
+    }
+    const { hero, featured, wideOnlyFeaturedIndex } = selection;
+    assert.ok(requested.includes(hero.id));
+    const fullIds = [hero, ...featured].map(({ id }) => id);
+    assert.equal(fullIds.length, 6);
+    assert.equal(new Set(fullIds).size, 6);
+    assert.equal(fullIds.filter((id) => requested.includes(id)).length, Math.min(count, 6));
+    const compact = [hero, ...featured.filter((_, index) => index !== wideOnlyFeaturedIndex)];
+    assert.equal(compact.length, 5);
+    assert.equal(compact.filter(({ id }) => requested.includes(id)).length, Math.min(count, 5));
+  }
+  const first = pickStockHomeRotation(stock, null, products, [], () => 0);
+  const second = pickStockHomeRotation(stock, null, products, [], () => 0.99);
+  assert.notEqual(first.hero.id, second.hero.id);
+  assert.notDeepEqual(
+    [first.hero, ...first.featured].map(({ id }) => id).sort(),
+    [second.hero, ...second.featured].map(({ id }) => id).sort(),
+  );
+  const fallback = pickStockHomeRotation([stock[0], stock[0], "ALE-9999"], null, products, [], () => 0);
+  assert.equal(fallback.hero.id, stock[0]);
+  assert.equal(fallback.featured.length, 5);
+  assert.ok(fallback.featured.every(({ priority }) => priority !== null));
 });
