@@ -282,7 +282,7 @@ const approvedBatch = [
   ["Chance Eau Tendre de Chanel",["ALE-0212"],878,1144,"88e467a0338c6140c0bd08f46470c820d7995482c877875e018fc5dd08b8e852",255],
   ["Cherry Smoke de Tom Ford",["ALE-0167","ALE-0474"],640,1400,"a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4",255],
   ["Coco Mademoiselle de Chanel",["ALE-0050","ALE-0213"],687,1182,"fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145",255],
-  ["Coco Vanille de Mancera",["ALE-0186","ALE-0222"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
+  ["Coco Vanille de Mancera",["ALE-0186","ALE-0222","ALE-0492"],380,790,"06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113",255],
   ["Code Profumo de Armani",["ALE-0008","ALE-0160"],290,931,"22d25c3605493e8d252b9b476dd7732859185e6516f550832fc5181a8306665c",255],
   ["Delina de Marly",["ALE-0038","ALE-0234"],446,927,"5da83f9cc28882f1381464b493bcf9d7701b96475dff3f3d6f90cd4d63856a80",255],
   ["Delina Exclusif de Marly",["ALE-0246"],516,1071,"87cdc17c4beb64e50a82dae6c686c3115c6f22e2de3898263df85b4f99caf627",255],
@@ -354,6 +354,17 @@ const approvedBatch = [
   ["Tobacco Oud de Tom Ford",["ALE-0510"],565,1326,"6501f2d2dd3c40c9051406da4c724fac183a1481915c614334553dd352f0f7e2",255],
   ["Tobacco Vanille de Tom Ford",["ALE-0470"],697,1326,"ca49899430d53c3db5068b6f9609bfea3ec91d9afb91f5e30507482a99a89524",255],
   ["Torino21 de Xerjoff",["ALE-0257"],564,1326,"1e5d4fc6f368cdbd2d97e64260dc5e59563b7214f2982d92496f377458778bd9",255],
+  ["Town & Country de Clive Christian",["ALE-0149"],505,1326,"65de234c449edae7b239a0043712773c6bb33356540b08546c79e09dd71fe880",255],
+  ["Tribecca de Bond Nro 9",["ALE-0137"],819,1326,"433e0b5ea4aca7b66a69dfb9f7a627d5ed2f4345d7c1ef7720a865a2302ab6fe",255],
+  ["Uomo de Salvatore Ferragno",["ALE-0163"],763,1326,"8cecd62448d211c3dcd0196295141398ca05e35fddbe1f7a00eb7e7b92071fe1",255],
+  ["Valaya Exclusif de Parfums de Marly",["ALE-0066"],635,1326,"21a2b4429179b88f4acb882024a47f212e48cb3c9c934f1de3c6c374d922a206",255],
+  ["Valero de Parfums de Marly",["ALE-0366"],748,1326,"bb08f5faa67d2dcad6acb2ba02b821420b36dfe968833c3c37e02349795ae578",255],
+  ["Vanilla Candy de Kayali",["ALE-0197"],669,1326,"1ade1eb285df22a9d8b8f6d127cbaf44d1b07adc512f0915ea9eb3670757b08f",255],
+  ["Vanilla Candy Rock Sugar de Kayali",["ALE-0239"],669,1326,"1ade1eb285df22a9d8b8f6d127cbaf44d1b07adc512f0915ea9eb3670757b08f",255],
+  ["Velvet Iris de Pana Dora",["ALE-0455"],495,1326,"285eef48c91eb1e2663a92cdaae946f5b85d6dcd6cc1fead842c0a9b91db5ca9",255],
+  ["Velvet Oriental Musk by Dolce&Gabbana",["ALE-0451"],565,1326,"5534a69cc133f8fabc1d402c3bc4a587c5ea01b878120140fd45cc220eb7f037",255],
+  ["Very Good Girl de Carolina Herrera",["ALE-0159"],665,1326,"9d3e69edc3e838555315bf0a4a1110f9fc3700bc89daeb92ce3cd8ee890d2e75",255],
+  ["Very Good Girl Glam de Carolina Herrera",["ALE-0080"],704,1326,"d2f7e69924065c064159baee4c867498aceb237478736bf2e1893c9c1020ebbc",255],
 ];
 
 test("the additional reference photos are scoped to reviewed IDs and exact names, with true alpha", async () => {
@@ -552,6 +563,16 @@ const thumbnailHashes = {
   "/references/thumbnails/tom-ford-tobacco-oud.webp": "b4c2bc5c30cb5bfff9449bb2d936b48959abb623bbe87ba5a57d5c384b8e0ecd",
   "/references/thumbnails/tom-ford-tobacco-vanille.webp": "2db4b626895f7ae94d3de4c99bcfaab191659eed9caeb3601f116a156a8f10af",
   "/references/thumbnails/xerjoff-torino21.webp": "75d0a2fd119afce42b91c4ffd784634d1034141e5cb42137a7a3925d85495f85",
+  "/references/thumbnails/clive-christian-town-and-country.webp": "557c3e672378f9cc562e7f256a77d4142b77aed7177738415f81891be345fbc8",
+  "/references/thumbnails/bond-no-9-tribeca.webp": "a796a55157ea0f3e845b8a3b88adc81334aa37426baaf1d280c38270452c83fd",
+  "/references/thumbnails/ferragamo-uomo.webp": "2ea0e95f1fb6b243eeac71fd53e8bf2b650421c1a6b01cb817ee308242504504",
+  "/references/thumbnails/parfums-de-marly-valaya-exclusif.webp": "ea4a683bf6ea711cf6618ea25a2418e801d8554edd76233efe9bfb065e14a0b6",
+  "/references/thumbnails/parfums-de-marly-valero.webp": "ec81010f9ed9c2ca69e9c3b063e5ff18a808801c9b687bfca4bf173a002ffe58",
+  "/references/thumbnails/kayali-vanilla-candy-rock-sugar-42.webp": "b747656267e0bf28d35287d8c19621979efed0a3971c2d7927f594a5de089cc1",
+  "/references/thumbnails/pana-dora-velvet-iris.webp": "56b888e4aa97135edd271d8e941bfd462f2be2f06e626d0f311e5d3e310b8c77",
+  "/references/thumbnails/dolce-gabbana-velvet-oriental-musk.webp": "f7df2774661c9099b0e116a0348262739598e78fb6fa0010dc28a8a43da480c8",
+  "/references/thumbnails/carolina-herrera-very-good-girl.webp": "c5912996240429d947c28d55876af67a44779e1c922669605d67e6718258a929",
+  "/references/thumbnails/carolina-herrera-very-good-girl-glam.webp": "bfbd739348b08b10a92e6a537f5f0574344ee49b7ebec5033142478fdb1ff95e",
 };
 
 test("approved reference thumbnails retain their pixels, transparency and 3x display bounds", async () => {
@@ -903,4 +924,9 @@ test("Thank U Next, The One and Tobacco reference variants stay separate", () =>
     ["ALE-0470","Tobacco Oud de Tom Ford"],
     ["ALE-0257","Torino22 de Xerjoff"],
   ]) assert.equal(getOlfactoryReferenceImage({ id, olfactoryReference }), null, id);
+});
+
+
+test("Verified Valaya and Kayali editions do not assign hidden products or other editions", () => {
+  for(const [id,olfactoryReference] of [["ALE-0372","Tribecca de Bond Nro 9"],["ALE-0066","Valaya de Marly"],["ALE-0197","Vanilla | 28 de Kayali"],["ALE-0366","Perseus de Marly"],["ALE-0163","Uomo Signature de Salvatore Ferragamo"]]) assert.equal(getOlfactoryReferenceImage({id,olfactoryReference}),null,id);
 });

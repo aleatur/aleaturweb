@@ -230,7 +230,7 @@ Fotos suministradas por Aleatur y mejoradas con fondo transparente. Se mantienen
 | `chanel-chance-eau-tendre.webp` | ALE-0212 | 878 × 1144 | 114 × 149 · 4126 B | `36397d8c9b5bcbd14ade0ec9f7d82f5639e6d644f994a2770f65d810f5df6875` | `88e467a0338c6140c0bd08f46470c820d7995482c877875e018fc5dd08b8e852` | `71ddc397f9d5e156192ae14cc61cee610731271091af831b1f628562a891e52f` |
 | `tom-ford-cherry-smoke.webp` | ALE-0167, ALE-0474 | 640 × 1400 | 96 × 210 · 8036 B | `956ce69eb09d91359f3867439ef59a5829f77b63d891656a130fbb99396e922f` | `a9ece6707f93faf4c9b6f7e0776e168be113981e59a20d8a6c00b4b96f204ff4` | `966554515a7d0b698c1a941099e1572ffa38f41dcc0c12e30711d11535dad210` |
 | `chanel-coco-mademoiselle.webp` | ALE-0050, ALE-0213 | 687 × 1182 | 114 × 196 · 7252 B | `195527a9979db54d8ab9e9425de027513f60128123aa2c88e084113b6cca7d82` | `fc77b9461539a172d606fc12d5de8dc8bf7d5e3f9459dedfd2d92832718de145` | `72d33a4ce04b1ba2b778419eb77c62601746c238d64784962e4ca54779212162` |
-| `mancera-coco-vanille.webp` | ALE-0186, ALE-0222 | 380 × 790 | 101 × 210 · 6710 B | `708c43557181494489d62f4ecbf8a777c3bc46bbdef463bf40dbb4ed0dbf4034` | `06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113` | `f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457` |
+| `mancera-coco-vanille.webp` | ALE-0186, ALE-0222, ALE-0492 | 380 × 790 | 101 × 210 · 6710 B | `708c43557181494489d62f4ecbf8a777c3bc46bbdef463bf40dbb4ed0dbf4034` | `06087b1dd924a82b07d28737f6c0245d38dd68e0e3043c7e6175cdc734fca113` | `f50c199c89954e96bf92b3af74c0984ab21957a0ff59ffd63772d679bd8f2457` |
 
 ## Ocho referencias, de Armani Code Profumo a Explorer
 
@@ -372,3 +372,20 @@ Fotos suministradas por Aleatur y preparadas con fondo transparente. Solo se asi
 | `tom-ford-tobacco-oud.webp` | ALE-0510 | 565 × 1326 | 92 × 210 · 6572 B | `33dfb71d8f6f643cc3a6c8b1cf80e103cbdb6a58670c1e28e2244f8a7f9adb30` | `6501f2d2dd3c40c9051406da4c724fac183a1481915c614334553dd352f0f7e2` | `b4c2bc5c30cb5bfff9449bb2d936b48959abb623bbe87ba5a57d5c384b8e0ecd` |
 | `tom-ford-tobacco-vanille.webp` | ALE-0470 | 697 × 1326 | 112 × 210 · 6866 B | `4440be87fcc4b6fcfd17ffb6877ae71f9395d7c0eefeea0f83baf0fc34b57d52` | `ca49899430d53c3db5068b6f9609bfea3ec91d9afb91f5e30507482a99a89524` | `2db4b626895f7ae94d3de4c99bcfaab191659eed9caeb3601f116a156a8f10af` |
 | `xerjoff-torino21.webp` | ALE-0257 | 564 × 1326 | 92 × 210 · 6590 B | `f4d84787fe182506dfab7d74a100cfe0fead95cc89aee67ca68f474e5dbbcf9f` | `1e5d4fc6f368cdbd2d97e64260dc5e59563b7214f2982d92496f377458778bd9` | `75d0a2fd119afce42b91c4ffd784634d1034141e5cb42137a7a3925d85495f85` |
+
+## Referencias de Town & Country a Very Good Girl Glam
+
+Fotos provistas por Aleatur. Se usa el frasco rosado de Vanilla Candy Rock Sugar | 42 en ambas fichas que citan esa referencia. Se conserva Ultra Male por coincidencia exacta del original y no se modifica la visibilidad.
+
+| Archivo | Fichas | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
+| --- | --- | --- | --- | --- | --- | --- |
+| `clive-christian-town-and-country.webp` | ALE-0149 | 505 × 1326 | 82 × 210 · 7258 B | `a1897a8689a970b17e78412cbbbaf87d93ffb3f339fb6b82980847e5e9ddae43` | `65de234c449edae7b239a0043712773c6bb33356540b08546c79e09dd71fe880` | `557c3e672378f9cc562e7f256a77d4142b77aed7177738415f81891be345fbc8` |
+| `bond-no-9-tribeca.webp` | ALE-0137 | 819 × 1326 | 114 × 182 · 5754 B | `4f8ba72737995d3d79be1f7a83c28e8781c978d5d65d84ddcea72b2e11a384cd` | `433e0b5ea4aca7b66a69dfb9f7a627d5ed2f4345d7c1ef7720a865a2302ab6fe` | `a796a55157ea0f3e845b8a3b88adc81334aa37426baaf1d280c38270452c83fd` |
+| `ferragamo-uomo.webp` | ALE-0163 | 763 × 1326 | 114 × 195 · 6906 B | `b7588ff441a16e6ca5e4ebf8d5ada4656eaf84a721e8ba5bbf92a46ac2906f42` | `8cecd62448d211c3dcd0196295141398ca05e35fddbe1f7a00eb7e7b92071fe1` | `2ea0e95f1fb6b243eeac71fd53e8bf2b650421c1a6b01cb817ee308242504504` |
+| `parfums-de-marly-valaya-exclusif.webp` | ALE-0066 | 635 × 1326 | 103 × 210 · 5574 B | `cc28077a784d47d90dcfbf6428b9ebcea1b490e377a16a52f527d0c81f64ce1b` | `21a2b4429179b88f4acb882024a47f212e48cb3c9c934f1de3c6c374d922a206` | `ea4a683bf6ea711cf6618ea25a2418e801d8554edd76233efe9bfb065e14a0b6` |
+| `parfums-de-marly-valero.webp` | ALE-0366 | 748 × 1326 | 114 × 199 · 6656 B | `15b50258f9ced927ad62af7e2b6f050b5a600a1e255fcf2705ce77e4bd74094c` | `bb08f5faa67d2dcad6acb2ba02b821420b36dfe968833c3c37e02349795ae578` | `ec81010f9ed9c2ca69e9c3b063e5ff18a808801c9b687bfca4bf173a002ffe58` |
+| `kayali-vanilla-candy-rock-sugar-42.webp` | ALE-0197, ALE-0239 | 669 × 1326 | 108 × 210 · 4628 B | `14d3f78bd3bca055cde8cf5402f93b4798bffd88e27c167284fea20a3e49d3b1` | `1ade1eb285df22a9d8b8f6d127cbaf44d1b07adc512f0915ea9eb3670757b08f` | `b747656267e0bf28d35287d8c19621979efed0a3971c2d7927f594a5de089cc1` |
+| `pana-dora-velvet-iris.webp` | ALE-0455 | 495 × 1326 | 81 × 210 · 6964 B | `d54c75b62ae3c22ed9bd2180b1e13ebf17197aaf8043557e9385006ad09b01ac` | `285eef48c91eb1e2663a92cdaae946f5b85d6dcd6cc1fead842c0a9b91db5ca9` | `56b888e4aa97135edd271d8e941bfd462f2be2f06e626d0f311e5d3e310b8c77` |
+| `dolce-gabbana-velvet-oriental-musk.webp` | ALE-0451 | 565 × 1326 | 92 × 210 · 6020 B | `0bdad38977090b1ed4293af0717c0ba18140582ebf216dadf7c2c91af1c1222c` | `5534a69cc133f8fabc1d402c3bc4a587c5ea01b878120140fd45cc220eb7f037` | `f7df2774661c9099b0e116a0348262739598e78fb6fa0010dc28a8a43da480c8` |
+| `carolina-herrera-very-good-girl.webp` | ALE-0159 | 665 × 1326 | 107 × 210 · 6516 B | `a2f5bdd0c15d2884f2eaec3055d87d4a16e153dcdd3d0644e5db516ee1849c35` | `9d3e69edc3e838555315bf0a4a1110f9fc3700bc89daeb92ce3cd8ee890d2e75` | `c5912996240429d947c28d55876af67a44779e1c922669605d67e6718258a929` |
+| `carolina-herrera-very-good-girl-glam.webp` | ALE-0080 | 704 × 1326 | 113 × 210 · 7196 B | `a4154bcfe49b244444a992aaf2755ad1380e87de0bc2c70eaf901af605b98d1d` | `d2f7e69924065c064159baee4c867498aceb237478736bf2e1893c9c1020ebbc` | `bfbd739348b08b10a92e6a537f5f0574344ee49b7ebec5033142478fdb1ff95e` |
