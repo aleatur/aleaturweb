@@ -20,6 +20,18 @@ function getCurrentPath() {
   return path || "/";
 }
 
+function isHomeSection(url) {
+  return /^\/+$/u.test(url.pathname) && (url.hash === "#como-comprar" || url.hash === "#contacto");
+}
+
+function scrollToSection(anchor, { smooth = false, fromAnotherPage = false } = {}) {
+  const animated = smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animated && fromAnotherPage) window.scrollTo({ top: 0, behavior: "instant" });
+  anchor.tabIndex = -1;
+  anchor.focus({ preventScroll: true });
+  anchor.scrollIntoView({ behavior: animated ? "smooth" : "instant", block: "start" });
+}
+
 function Site() {
   const [route, setRoute] = useState(() => location.href);
   const positions = useRef(new Map());
@@ -34,38 +46,56 @@ function Site() {
   useEffect(() => {
     const restore = () => {
       if (inMemoryNavigation.current) rememberSelection(ids, persistent, window);
-      pendingPosition.current ??= positions.current.get(location.pathname + location.search) ?? history.state?.aleaturPosition;
+      pendingPosition.current ??= history.state?.aleaturPosition
+        ?? (isHomeSection(new URL(location.href)) ? { hash: location.hash } : positions.current.get(location.pathname + location.search));
       setRoute(location.href);
     };
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, [ids, persistent]);
   useEffect(() => {
-    if (!inMemoryNavigation.current) return;
     const navigate = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest("a[href]");
       if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href);
       if (url.origin !== location.origin || !/^\/(?:catalogo|seleccion|aleatur-admin|privacidad|producto\/ALE-\d{4})?\/?$/.test(url.pathname)) return;
-      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
-      if (url.href === location.href) { event.preventDefault(); return; }
+      const homeSection = isHomeSection(url);
+      if (!homeSection && !inMemoryNavigation.current) return;
+      if (!homeSection && url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.href === location.href) {
+        if (homeSection) {
+          const anchor = document.getElementById(url.hash.slice(1));
+          if (!anchor) return;
+          requestAnimationFrame(() => scrollToSection(anchor, { smooth: true }));
+        }
+        event.preventDefault();
+        return;
+      }
 
+      const wasOnHome = getCurrentPath() === "/";
       const position = { y: scrollY, productId: link.closest("[id^='producto-']")?.id };
       positions.current.set(location.pathname + location.search, position);
-      const nextPosition = positions.current.get(url.pathname + url.search) ?? { y: 0 };
+      const nextPosition = homeSection
+        ? { hash: url.hash }
+        : positions.current.get(url.pathname + url.search) ?? { y: 0 };
       try {
         history.replaceState({ ...history.state, aleaturPosition: position }, "");
         history.pushState({ [SELECTION_KEY]: persistent ? undefined : ids, aleaturPosition: nextPosition }, "", url);
       } catch {
-        if (ids.length > 0) {
+        if (inMemoryNavigation.current && ids.length > 0) {
           event.preventDefault();
           notifyNavigationBlocked(link);
         }
         return;
       }
       event.preventDefault();
-      pendingPosition.current = { ...nextPosition, hash: url.hash };
+      pendingPosition.current = {
+        ...nextPosition,
+        hash: url.hash,
+        smooth: homeSection,
+        fromAnotherPage: homeSection && !wasOnHome,
+      };
       window.dispatchEvent(new PopStateEvent("popstate"));
     };
     document.addEventListener("click", navigate);
@@ -78,9 +108,7 @@ function Site() {
     const frame = requestAnimationFrame(() => {
       const anchor = position.hash && document.getElementById(decodeURIComponent(position.hash.slice(1)));
       if (anchor) {
-        anchor.tabIndex = -1;
-        anchor.focus({ preventScroll: true });
-        anchor.scrollIntoView();
+        scrollToSection(anchor, position);
         return;
       }
       const target = document.getElementById(position.productId)?.querySelector("a") ?? document.getElementById("contenido");
