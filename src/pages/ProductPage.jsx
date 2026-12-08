@@ -19,6 +19,7 @@ export function ProductPage({ id }) {
   const product = products.find((item) => item.id === id);
   const zoom = useRef(null);
   const imageButton = useRef(null);
+  const startedOutsideZoomImage = useRef(false);
   const [shareStatus, setShareStatus] = useState("");
   const [zoomLoaded, setZoomLoaded] = useState(false);
   if (!product) return <NotFoundPage />;
@@ -37,6 +38,21 @@ export function ProductPage({ id }) {
     ["Referencia olfativa", referenceImage ? null : product.olfactoryReference],
     ["Notas", noteGroups ? null : product.notes],
   ].filter(([, value]) => value);
+  function jumpToDescription(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(jumpTarget);
+    if (!target) return;
+    event.preventDefault();
+    const hash = `#${jumpTarget}`;
+    if (window.location.hash !== hash) {
+      try { window.history.pushState(window.history.state, "", hash); }
+      catch { /* The description stays reachable if history access is restricted. */ }
+    }
+    target.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
+  }
+
   async function share() {
     const url = `${storeOrigin}/producto/${product.id}`;
     try {
@@ -81,7 +97,7 @@ export function ProductPage({ id }) {
         <div className="detail-copy">
           <div className={jumpTarget ? "detail-consultation detail-consultation-with-jump" : "detail-consultation"}>
             <p>Consultá precio y disponibilidad.</p>
-            {jumpTarget && <a className="detail-jump" href={`#${jumpTarget}`}>Ver descripción</a>}
+            {jumpTarget && <a className="detail-jump" href={`#${jumpTarget}`} onClick={jumpToDescription}>Ver descripción</a>}
             <a className="button button-primary" href={createWhatsAppUrl(product)} target="_blank" rel="noreferrer">
               Consultar por WhatsApp<ArrowUpRight size={20} aria-hidden="true" />
             </a>
@@ -136,7 +152,19 @@ export function ProductPage({ id }) {
       <dialog
         className="image-dialog"
         ref={zoom}
-        onClose={() => imageButton.current?.focus()}
+        onPointerDown={(event) => {
+          startedOutsideZoomImage.current = event.isPrimary && event.button === 0 && !event.target.closest?.("img, button");
+        }}
+        onPointerCancel={() => { startedOutsideZoomImage.current = false; }}
+        onClick={(event) => {
+          const dismiss = startedOutsideZoomImage.current && !event.target.closest?.("img, button");
+          startedOutsideZoomImage.current = false;
+          if (dismiss) event.currentTarget.close();
+        }}
+        onClose={() => {
+          startedOutsideZoomImage.current = false;
+          imageButton.current?.focus();
+        }}
         aria-label={`Imagen ampliada de ${product.name}`}
       >
         <button className="text-button" type="button" onClick={() => zoom.current.close()}>Cerrar imagen</button>
