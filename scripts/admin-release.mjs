@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import { applyProductChanges, validateHome } from "../src/data/admin-content.js";
 import { applyEditorialPlan, assertEditorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
 import { prepareReleasePhotos } from "./admin-release-images.mjs";
+import { getVercelImageOmissions } from "./lib/vercel-product-images.mjs";
 
 const execute = promisify(execFile);
 const revisionPattern = /^[a-f0-9]{40}$/;
@@ -94,7 +95,7 @@ async function saveJson(root, file, value) {
 }
 
 async function validateWorkspace(root) {
-  const scripts = ["validate:catalog", "test:catalog", "validate:images", "validate:gallery", "test:images", "build", "test:sites", "test:metadata"];
+  const scripts = ["validate:catalog", "test:catalog", "validate:images", "validate:gallery", "test:images", "build:vercel", "test:sites", "test:metadata"];
   const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL)/i.test(key)));
   for (const script of scripts) {
     try {
@@ -193,20 +194,23 @@ export async function verifyProduction({ root, origin, id, photoIds = [], produc
       assert.ok((await response.text()).includes(`/products/${productId}.webp`), `La ficha ${productId} tiene otra foto social.`);
     } else assert.equal(response.status, 404, `La ficha ${productId} todavía sigue pública.`);
   }
-  let verifiedFiles = 0;
+  const result = { products: new Set(productIds).size, photos: photoIds.length, verifiedFiles: 0 };
+  if (!photoIds.length) return result;
+  const omittedImages = await getVercelImageOmissions(root, undefined, photoIds);
   for (const manifest of ["docs/images/outputs.json", "docs/images/gallery-outputs.json"]) {
     const records = (await readJson(root, manifest)).products.filter((product) => photoIds.includes(product.id));
     for (const record of records) {
       for (const file of record.files) {
+        if (omittedImages.has(file.path)) continue;
         const response = await productionResponse(origin, `/${file.path}`, id);
         assert.equal(response.status, 200, `Falta la foto ${record.id}.`);
         assert.match(response.headers.get("content-type") ?? "", /^image\//, `La foto ${record.id} tiene un formato incorrecto.`);
         assert.equal(hash(Buffer.from(await response.arrayBuffer())), file.sha256, `La foto ${record.id} todavía muestra otra versión.`);
-        verifiedFiles++;
+        result.verifiedFiles++;
       }
     }
   }
-  return { products: new Set(productIds).size, photos: photoIds.length, verifiedFiles };
+  return result;
 }
 
 function safeFailure(error) {

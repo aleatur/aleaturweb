@@ -32,7 +32,7 @@ npm run test:admin
 npm run validate:images
 npm run test:images
 npm run validate:gallery
-npm run build
+npm run build:vercel
 npm run test:sites
 npm run test:metadata
 ```
@@ -71,6 +71,8 @@ La actualización es manual: editar Google Sheets no modifica por sí solo el si
 ## Publicación en Vercel
 
 `vercel.json` fija el preset de Vite y sirve `dist/client` con URLs limpias. El proyecto usa Node.js 22 y no requiere variables de entorno en esta etapa.
+
+`npm run build:vercel` omite en `dist/client` las variantes cuadradas de `products/responsive/` cuando el producto tiene galería. Conserva los pares canónicos de 800 px y los tamaños de la galería. Para generar la entrega completa de Sites, usá `npm run build`.
 
 El repositorio está conectado a Vercel: los pull requests generan previews y los cambios publicados en `main` activan el despliegue de producción.
 

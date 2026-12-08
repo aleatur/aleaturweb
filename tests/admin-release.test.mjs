@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, writeFile, rm, readdir } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { createServer } from "node:http";
 import { generateKeyPairSync, verify } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import sharp from "sharp";
 import { githubAppJwt, dispatchRelease, getMainCommit } from "../server/admin/github.mjs";
 import { reviewedCrop, prepareReleasePhotos } from "../scripts/admin-release-images.mjs";
-import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles } from "../scripts/admin-release.mjs";
+import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles, verifyProduction } from "../scripts/admin-release.mjs";
+import { prepareVercelBuild } from "../scripts/prepare-vercel-build.mjs";
 import { IMAGE_RECIPE, sha256 } from "../scripts/lib/product-images.mjs";
 import { GALLERY_RECIPE } from "../scripts/lib/gallery-images.mjs";
 import { validateProductImages } from "../scripts/validate-product-images.mjs";
@@ -135,6 +137,106 @@ test("restoration checks current bytes and recovers only the selected generated 
     await assert.rejects(restorePublicationFiles(root, { restoreCommit: before, restoreFromCommit: after }), /cambios posteriores/);
     await assert.rejects(restorePublicationFiles(root, { restoreCommit: after, restoreFromCommit: await git("rev-parse", "HEAD") }), /application code/);
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test("Vercel photo publication and undo verify retained images against their actual checksums", async () => {
+  const f = await fixture();
+  const output = path.join(f.root, "dist/client");
+  const load = async (file) => JSON.parse(await readFile(path.join(f.root, file), "utf8"));
+  const save = async (file, value) => writeFile(path.join(f.root, file), JSON.stringify(value) + "\n");
+  const git = async (...args) => (await execute("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", ...args], { cwd: f.root })).stdout.trim();
+  const marker = async (id) => save("public/admin-release.json", {
+    id,
+    catalogSha256: sha256(await readFile(path.join(f.root, "src/data/catalog.generated.json"))),
+    homeSha256: sha256(await readFile(path.join(f.root, "src/data/home.generated.json"))),
+  });
+  const build = async () => {
+    await rm(output, { recursive: true, force: true });
+    await cp(path.join(f.root, "public"), output, { recursive: true });
+    const revision = await load("public/admin-release.json");
+    await writeFile(path.join(output, "index.html"), `<meta name="aleatur-home-revision" content="${revision.homeSha256}" />`);
+    await writeFile(path.join(output, "catalogo.html"), `<meta name="aleatur-catalog-revision" content="${revision.catalogSha256}" />`);
+    await mkdir(path.join(output, "producto"), { recursive: true });
+    for (const item of await load("src/data/catalog.generated.json")) {
+      await writeFile(path.join(output, `producto/${item.id}.html`), `<meta property="og:image" content="/products/${item.id}.webp" />`);
+    }
+    return prepareVercelBuild(f.root);
+  };
+  const requested = [];
+  const server = createServer(async (request, response) => {
+    const route = new URL(request.url, "http://localhost").pathname;
+    requested.push(route);
+    const file = route === "/" ? "/index.html" : route === "/catalogo" || route.startsWith("/producto/") ? `${route}.html` : route;
+    try {
+      const target = path.resolve(output, `.${file}`);
+      assert.ok(target.startsWith(output + path.sep));
+      const bytes = await readFile(target);
+      const type = { ".avif": "image/avif", ".webp": "image/webp", ".json": "application/json" }[path.extname(file)] ?? "text/html";
+      response.writeHead(200, { "Content-Type": type });
+      response.end(bytes);
+    } catch {
+      response.writeHead(404);
+      response.end();
+    }
+  });
+  try {
+    await prepareReleasePhotos({ root: f.root, photos: [f.photo], products: [product], readPhoto: f.readPhoto, releaseId });
+    await save("src/data/catalog.generated.json", []);
+    await save("src/data/home.generated.json", {});
+    await marker("before-photo-publication");
+    const originalHash = sha256(await readFile(path.join(f.root, "public/products/ALE-0999.webp")));
+    await git("init", "--quiet");
+    await git("add", ".");
+    await git("commit", "--quiet", "-m", "fixture: existing hidden photo");
+    const before = await git("rev-parse", "HEAD");
+
+    const replacement = await sharp(f.bytes).tint("#1166cc").png().toBuffer();
+    const readPhoto = async () => ({ bytes: replacement, metadata: { ...f.metadata, size: replacement.length, sha256Checksum: sha256(replacement) } });
+    await prepareReleasePhotos({ root: f.root, photos: [f.photo], products: [product], readPhoto, releaseId });
+    await save("src/data/catalog.generated.json", [product]);
+    await marker(releaseId);
+    await git("add", ".");
+    await git("commit", "--quiet", "-m", "fixture: activate product with a new photo");
+    const after = await git("rev-parse", "HEAD");
+    assert.notEqual(sha256(await readFile(path.join(f.root, "public/products/ALE-0999.webp"))), originalHash);
+    assert.equal((await build()).files, 6);
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    const verify = (id) => verifyProduction({ root: f.root, origin, id, photoIds: [product.id], productIds: [product.id], timeoutMs: 1000, intervalMs: 5 });
+    assert.deepEqual(await verifyProduction({ root: f.root, origin, id: releaseId, productIds: [product.id] }), { products: 1, photos: 0, verifiedFiles: 0 });
+    assert.deepEqual(await verify(releaseId), { products: 1, photos: 1, verifiedFiles: 4 });
+    assert.equal(requested.some((route) => route.startsWith("/products/responsive/")), false);
+
+    const galleryFile = (await load("docs/images/gallery-outputs.json")).products[0].files[0].path;
+    await rm(path.join(output, galleryFile));
+    await assert.rejects(verify(releaseId), /Falta la foto/);
+    await cp(path.join(f.root, "public", galleryFile), path.join(output, galleryFile));
+    const canonical = path.join(output, "products/ALE-0999.webp");
+    await writeFile(canonical, "previous deployment bytes");
+    await assert.rejects(verify(releaseId), /otra versión/);
+
+    await restorePublicationFiles(f.root, { restoreCommit: before, restoreFromCommit: after });
+    assert.deepEqual(await load("src/data/catalog.generated.json"), []);
+    assert.equal(sha256(await readFile(path.join(f.root, "public/products/ALE-0999.webp"))), originalHash);
+    const restoreId = "d43eb792-d35a-4e9e-a57c-f56ff588c48a";
+    await marker(restoreId);
+    assert.equal((await build()).files, 6);
+    requested.length = 0;
+    assert.deepEqual(await verify(restoreId), { products: 1, photos: 1, verifiedFiles: 4 });
+    assert.equal(requested.some((route) => route.startsWith("/products/responsive/")), false);
+
+    // Older products without a gallery still need every square fallback variant.
+    await save("src/data/product-gallery.json", {});
+    await save("docs/images/gallery-outputs.json", { products: [] });
+    assert.equal((await build()).files, 0);
+    assert.deepEqual(await verify(restoreId), { products: 1, photos: 1, verifiedFiles: 8 });
+    const fallback = path.join(output, "products/responsive/ALE-0999-160.avif");
+    await rm(fallback);
+    await assert.rejects(verify(restoreId), /Falta la foto/);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await rm(f.root, { recursive: true, force: true });
+  }
 });
 
 test("GitHub App signs a bounded JWT and dispatches only the private release ID", async () => {

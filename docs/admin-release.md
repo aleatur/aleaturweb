@@ -29,7 +29,7 @@ The workflow explicitly sets `PUBLIC_ORIGIN=https://www.aleaturperfumes.com.ar`.
 5. Validate the complete catalog, canonical images, gallery, tests, public metadata, build and Sites packaging.
 6. Apply field-level master changes with conflict checks. The publication records that Sheets has been synchronized if a later stage fails.
 7. Commit only the generated catalog, home, image manifests, derived assets and release marker, then push through the installation token.
-8. Wait for the production marker and compare changed routes and every selected photo variant against its SHA-256. Archive accepted pending Drive originals after production verification. Report archive errors separately so the history can show the remaining work.
+8. Wait for the production marker, verify changed routes and compare each deployed variant of the selected photos against its SHA-256. For products with a gallery, Vercel serves the canonical pair and the gallery sizes. Products without a gallery also serve their square responsive variants. Archive accepted pending Drive originals after production verification. Report archive errors separately so the history can show the remaining work.
 
 The public `admin-release.json` records the release UUID and hashes of the generated catalog and home files. The private history stores the operator, draft, master changes, statuses and failure details. The store must hold one publication lock until completion or an explicitly recoverable failure. Workflow concurrency is an additional guard for `main`.
 
