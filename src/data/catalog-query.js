@@ -56,7 +56,7 @@ export function queryCatalog(products, filters, pageSize = FIVE_COLUMN_PAGE_SIZE
   const page = Math.min(filters.page, pages);
   const visible = ranked.slice((page - 1) * pageSize, page * pageSize);
   return { total, pages, page, items: visible.map((item) => item.product),
-    referenceMatches: visible.filter((item) => item.score === REFERENCE_MATCH_SCORE).map((item) => item.product.id) };
+    showReferences: Boolean(query) };
 }
 
 export function safeReturnUrl(value) {

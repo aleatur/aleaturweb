@@ -24,7 +24,7 @@ test("search recognizes accents, reversed words, compact names and catalog IDs",
 test("exact product names rank ahead of partial matches", () => {
   assert.equal(queryCatalog([...fixtures].reverse(), { ...defaultFilters, query: "khamrah", order: "relevancia" }).items[0].id, "ALE-0001");
 });
-test("reference searches rank after direct matches and explain only reference matches", () => {
+test("active searches display recorded references regardless of the match field", () => {
   const products = [
     { ...fixtures[0], olfactoryReference: "Erba Pura de Xerjoff" },
     { ...fixtures[1], name: "Erba Pura Edition", olfactoryReference: "Otra referencia" },
@@ -32,10 +32,11 @@ test("reference searches rank after direct matches and explain only reference ma
   ];
   const result = queryCatalog(products, { ...defaultFilters, query: "erba pura", order: "relevancia" });
   assert.deepEqual(result.items.map((product) => product.id), ["ALE-0003", "ALE-0002", "ALE-0001"]);
-  assert.deepEqual(result.referenceMatches, ["ALE-0001"]);
-  assert.deepEqual(queryCatalog(products, { ...defaultFilters, query: "lattafa xerjoff", order: "relevancia" }).referenceMatches, ["ALE-0001"]);
-  assert.deepEqual(queryCatalog(products, { ...defaultFilters, query: "khamrah", order: "relevancia" }).referenceMatches, []);
-  assert.deepEqual(queryCatalog(products, defaultFilters).referenceMatches, []);
+  assert.equal(result.showReferences, true);
+  assert.equal(queryCatalog(products, { ...defaultFilters, query: "lattafa xerjoff", order: "relevancia" }).showReferences, true);
+  assert.equal(queryCatalog(products, { ...defaultFilters, query: "khamrah", order: "relevancia" }).showReferences, true);
+  assert.equal(queryCatalog(products, defaultFilters).showReferences, false);
+  assert.equal(queryCatalog(products, { ...defaultFilters, query: " - " }).showReferences, false);
 });
 test("reference searches tolerate accents and compact text while preserving filters and explicit order", () => {
   const products = [
@@ -51,7 +52,7 @@ test("reference searches tolerate accents and compact text while preserving filt
   assert.deepEqual(queryCatalog(products, { ...filters, order: "nombre" }).items.map((product) => product.id), ["ALE-0003", "ALE-0001"]);
   assert.deepEqual(products, original);
 });
-test("reference result pages retain only their own match indicators", () => {
+test("reference display is enabled on every search results page", () => {
   const products = Array.from({ length: 30 }, (_, i) => ({ ...fixtures[0], id: `ALE-${String(i + 1).padStart(4, "0")}`, name: `Product ${i + 1}`, olfactoryReference: "Erba Pura de Xerjoff" }));
   const filters = { ...defaultFilters, query: "erba pura", order: "relevancia" };
   const first = queryCatalog(products, filters);
@@ -59,8 +60,9 @@ test("reference result pages retain only their own match indicators", () => {
   assert.equal(first.total, 30);
   assert.equal(first.items.length, 25);
   assert.equal(second.items.length, 5);
-  assert.deepEqual(second.referenceMatches, second.items.map((product) => product.id));
-  assert.ok(second.referenceMatches.every((id) => !first.referenceMatches.includes(id)));
+  assert.equal(first.showReferences, true);
+  assert.equal(second.showReferences, true);
+  assert.ok(second.items.every((item) => !first.items.some(({ id }) => id === item.id)));
 });
 test("typo recovery suggests only real products within the selected filters", () => {
   assert.equal(suggestProducts(fixtures, { ...defaultFilters, query: "khmrah lattafa" })[0].id, "ALE-0001");
