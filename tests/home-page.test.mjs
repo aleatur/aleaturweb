@@ -114,3 +114,25 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
     }
   });
 }
+
+test("PORTADA keeps six Sheet slots distinct, eligible and changes each slot when possible", async () => {
+  const { rotationFromColumns, pickHomeRotation } = await import("../src/data/home-rotation.js");
+  const groups = ["Perfume Principal", ...Array.from({ length: 5 }, (_, index) => `Destacado ${index + 1}`)];
+  const products = Array.from({ length: 12 }, (_, i) => ({ id: `ALE-${String(i + 100).padStart(4, "0")}`, publish: true }));
+  const ids = ["ID", ...products.map((p) => p.id), "ALE-9998", "ALE-9999", products[0].id];
+  const publish = ["PUBLICAR", ...products.map(() => "SÍ"), "SÍ", "SÍ", "NO"];
+  const roles = ["PORTADA", ...groups, "Principal", "DEST-1", "DEST-2", "DEST-3", "DEST-4", "DEST-5", "Principal", "DEST-5", "DEST-1"];
+  const pools = rotationFromColumns(ids, publish, roles, [...products, { id: "ALE-9998", publish: false }]);
+  assert.deepEqual(pools, groups.map((_, i) => [products[i].id, products[i + 6].id]));
+  const one = pickHomeRotation(pools, products, [], () => 0);
+  const two = pickHomeRotation(pools, products, [one.hero, ...one.featured].map((p) => p.id), () => 0);
+  assert.deepEqual([one.hero, ...one.featured], products.slice(0, 6));
+  assert.deepEqual([two.hero, ...two.featured], products.slice(6));
+  assert.equal(new Set([two.hero, ...two.featured].map(p => p.id)).size, 6);
+  const singleton = pools.map(([id]) => [id]);
+  assert.deepEqual(pickHomeRotation(singleton, products, [one.hero, ...one.featured].map(p => p.id), () => 0), one);
+  assert.equal(pickHomeRotation(pools, products.filter(p => !pools[3].includes(p.id)), []), null);
+  assert.equal(rotationFromColumns(ids, publish, roles.map(x => /^Destacado 5$|^DEST-5$/.test(x) ? "" : x), products), null);
+  assert.throws(() => rotationFromColumns(ids, publish, ["PRIORIDAD_WEB", ...roles.slice(1)], products));
+  assert.throws(() => rotationFromColumns(ids, publish.map((x, i) => i === publish.length - 1 ? "SÍ" : x), roles, products), /repetido/);
+});

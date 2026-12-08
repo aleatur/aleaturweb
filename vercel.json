@@ -10,7 +10,8 @@
     "matcher": "/((?!products/(?:gallery/|responsive/)?ALE-[0-9]{4}(?:-[0-9]+)?\\.(?:avif|webp)$|assets/[^/]+\\.(?:js|css|svg|woff2?|ttf)$).*)"
   },
   "functions": {
-    "api/admin.js": { "includeFiles": "server/admin/schema.sql" }
+    "api/admin.js": { "includeFiles": "server/admin/schema.sql" },
+    "api/home-rotation.js": { "maxDuration": 10 }
   },
   "rewrites": [
     { "source": "/api/admin/callback", "destination": "/api/admin?action=callback" },

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
-import { HomePage } from "./pages/HomePage.jsx";
+import { RotatingHomePage } from "./pages/RotatingHomePage.jsx";
 import { AdminOverviewPage, PrivacyPage } from "./pages/AdminInfoPages.jsx";
 import { NotFoundPage } from "./pages/NotFoundPage.jsx";
 import { ProductPage } from "./pages/ProductPage.jsx";
@@ -120,7 +120,7 @@ function Site() {
   }, [currentPath, product]);
 
   const page = currentPath === "/"
-    ? <HomePage />
+    ? <RotatingHomePage />
     : currentPath === "/catalogo"
       ? <CatalogPage />
       : currentPath === "/seleccion" ? <SelectionPage />

@@ -234,3 +234,8 @@ h1, h2, h3 { font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* Preserve the main photo geometry while the homepage chooses its six products. */
+.hero-media-placeholder .gallery-picture, .featured-product-placeholder { background: var(--color-image-cutout); }
+.hero-media-placeholder::after { content: ""; display: block; min-height: 48px; border-bottom: 1px solid var(--color-border); }
+.featured-product-placeholder { aspect-ratio: 1; }

@@ -7,9 +7,9 @@ import { categories, products } from "../data/products.js";
 import home from "../data/home.generated.json";
 import { resolveHomeProducts, validateHome } from "../data/admin-content.js";
 
-export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories } = {}) {
+export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories, productSelection, loadingProducts = false } = {}) {
   const content = validateHome(config);
-  const { hero: featuredProduct, featured: homeFeatured } = resolveHomeProducts(catalogProducts);
+  const { hero: featuredProduct, featured: homeFeatured } = productSelection ?? resolveHomeProducts(catalogProducts);
   const visibleCategories = content.categories.order
     .filter((code) => !content.categories.hidden.includes(code))
     .map((code) => catalogCategories.find((category) => category.code === code))
@@ -46,7 +46,9 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
             </a>
           </div>
 
-          <figure className="hero-media">
+          {loadingProducts ? (
+            <div className="hero-media hero-media-placeholder" aria-hidden="true"><div className="gallery-picture" /></div>
+          ) : <figure className="hero-media">
             <a href={`/producto/${featuredProduct.id}`} aria-label={`Ver ${featuredProduct.name} de ${featuredProduct.brand}`}>
               <ProductImage product={featuredProduct} context="hero" priority />
             </a>
@@ -56,7 +58,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
                 <ArrowUpRight size={22} aria-hidden="true" />
               </a>
             </figcaption>
-          </figure>
+          </figure>}
         </div>
       </section>
     ),
@@ -83,9 +85,13 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
             <h2 id="featured-title">{content.featured.title}</h2>
             <a className="text-link" href="/catalogo">{content.featured.linkLabel}<ArrowRight size={18} aria-hidden="true" /></a>
           </header>
-          <div className="product-grid featured-grid">
+          {loadingProducts ? (
+            <div className="product-grid featured-grid" aria-hidden="true">
+              {Array.from({ length: 5 }, (_, index) => <div className="featured-product-placeholder" key={index} />)}
+            </div>
+          ) : <div className="product-grid featured-grid">
             {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
-          </div>
+          </div>}
         </div>
       </section>
     ),

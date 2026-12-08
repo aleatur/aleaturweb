@@ -204,6 +204,14 @@ async function readWorkbook() {
   return { web, master, products: ids.map((id) => productFrom({ web, master }, id)) };
 }
 
+// Only the three columns needed to determine public, eligible homepage IDs.
+export async function readHomeRotationColumns() {
+  const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
+  for (const column of ["A", "D", "J"]) params.append("ranges", `Web!${column}1:${column}`);
+  const data = await googleJson(sheetsBase + resources().spreadsheetId + "/values:batchGet?" + params);
+  return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
+}
+
 export async function readMaster() {
   return (await readWorkbook()).products;
 }

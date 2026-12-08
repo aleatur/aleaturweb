@@ -59,7 +59,7 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
       <header className="admin-section-heading"><div><h1 id="admin-home-title">Portada</h1><p>Elegí las fragancias y el contenido de inicio.</p></div><button type="button" className="button button-outline" onClick={() => setPreview(true)}>Vista previa</button></header>
       {projectionError && <p className="admin-error" role="alert">{projectionError} Completá la ficha antes de revisar la portada.</p>}
       <form onSubmit={submit} className="admin-form">
-        <section className="admin-panel"><h2>Perfumes de portada</h2><p className="admin-hint">El primero ocupa la imagen principal. Los siguientes aparecen en destacados.</p><div className="admin-fields">
+        <section className="admin-panel"><h2>Perfumes de portada</h2><p className="admin-hint">Esta selección fija es el respaldo. La portada pública rota los productos marcados en Web → PORTADA de Sheets. El primero de este respaldo es la imagen principal.</p><div className="admin-fields">
           {selected.map((id, index) => <label key={index}>{index === 0 ? "Perfume principal" : `Destacado ${index}`}<select value={id} onChange={(event) => { setSelected((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setSaved(false); }}><option value="">Sin seleccionar</option>{enabled.map((product) => <option key={product.id} value={product.id} disabled={selected.includes(product.id) && product.id !== id}>{product.id} · {product.name}</option>)}</select></label>)}
         </div></section>
         <section className="admin-panel"><h2>Presentación principal</h2><div className="admin-fields">
