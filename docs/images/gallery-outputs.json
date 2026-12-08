@@ -56903,17 +56903,17 @@
     },
     {
       "id": "ALE-0492",
-      "sourceSha256": "6b9bbd1c1ff1338ecd8a863a3650b30ac5c31aee0a5e4f6298217f2d0217970b",
+      "sourceSha256": "cbb92b0433d07b634ab5caf73af8f0cb62f1c95c3c6f39b4bcff512bf430ab2c",
       "crop": {
         "left": 0,
         "top": 0,
-        "width": 3840,
-        "height": 3840
+        "width": 460,
+        "height": 975
       },
       "alpha": true,
       "backgroundTreatment": {
         "kind": "native",
-        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+        "reason": "Real alpha inspected on Aleatur charcoal; original optical highlights and printed label retained."
       },
       "encoder": {
         "aom": "3.15.1",
@@ -56950,121 +56950,101 @@
         {
           "path": "products/gallery/ALE-0492-144.avif",
           "edge": 144,
-          "width": 144,
+          "width": 68,
           "height": 144,
           "format": "avif",
-          "bytes": 2760,
-          "sha256": "08c25c628c2535d002d63901c9cb8b443e3888e22a35d76e4460e03af70faa63",
+          "bytes": 2441,
+          "sha256": "3ae988b0ffc3e3b36595c282dfe43784108bd187c3a10cc0f392c31fe8851067",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-144.webp",
           "edge": 144,
-          "width": 144,
+          "width": 68,
           "height": 144,
           "format": "webp",
-          "bytes": 3738,
-          "sha256": "3c20824d805b2a3185d7edbd949fe31533bc573128145136123e94d672f4efe5",
+          "bytes": 4024,
+          "sha256": "e32c3980bd2b75f3f5e81047c7446433b94444caad68a08445115f78bb52f034",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-280.avif",
           "edge": 280,
-          "width": 280,
+          "width": 132,
           "height": 280,
           "format": "avif",
-          "bytes": 5553,
-          "sha256": "f21888625fa5fc0a3437a72139d6f568b1a0f186cc2db7edae2d92960d0ccaa5",
+          "bytes": 6092,
+          "sha256": "3f2f32ad83d2bef4bf5e0716c2089effe4e38f93fae564133053cc200822e36a",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-280.webp",
           "edge": 280,
-          "width": 280,
+          "width": 132,
           "height": 280,
           "format": "webp",
-          "bytes": 8698,
-          "sha256": "3085c8a27feddd0b406712673bb3a01f7b5170003afb5381318c4795c87596f4",
+          "bytes": 10866,
+          "sha256": "954227ba052b8dbfad9281b3a9b0a9e279c668efceba66631687bd7a17b106a6",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-420.avif",
           "edge": 420,
-          "width": 420,
+          "width": 198,
           "height": 420,
           "format": "avif",
-          "bytes": 8604,
-          "sha256": "e0e2e7c99cf44f13a9141ce33c6b5057308207d3be64471ccdeb5adb8ef27b7e",
+          "bytes": 11009,
+          "sha256": "3aeb48c35aed9f72be4e128fb1d1cafe7d20b572a6a412ee2708fdedeb14f28e",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-420.webp",
           "edge": 420,
-          "width": 420,
+          "width": 198,
           "height": 420,
           "format": "webp",
-          "bytes": 14634,
-          "sha256": "2de1ece461a9ca1b4f51b268a37dddc780dc67fb8c31c5b9787a9dfe1c4f156c",
+          "bytes": 19544,
+          "sha256": "f8035fa288e2238767c811cc82b03cec869ed338237b235cf8b7c048cb39ffdf",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-704.avif",
           "edge": 704,
-          "width": 704,
+          "width": 332,
           "height": 704,
           "format": "avif",
-          "bytes": 14357,
-          "sha256": "28e15ddbe59957cf23852b77339c443d188ac4f70b26976d50216d98fdf1590f",
+          "bytes": 21468,
+          "sha256": "262a704b3daf7be71f017231dbec346dad1f5525854f713f40415099663e5cb1",
           "alpha": true
         },
         {
           "path": "products/gallery/ALE-0492-704.webp",
           "edge": 704,
-          "width": 704,
+          "width": 332,
           "height": 704,
           "format": "webp",
-          "bytes": 27374,
-          "sha256": "dabef63c45152c356a3cf04fd39b8c07d79f7869784024423a0778dbc10781c8",
+          "bytes": 40286,
+          "sha256": "0eb27782ba2d7c8f6b5a09b5a3a822b644b68c6d42b1e6aa17a9492d0881e952",
           "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0492-1056.avif",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0492-975.avif",
+          "edge": 975,
+          "width": 460,
+          "height": 975,
           "format": "avif",
-          "bytes": 22951,
-          "sha256": "87f9d4f91d3421f69308ad57b57e83463c26a7911d17a29ef8618b340d06122f",
+          "bytes": 29328,
+          "sha256": "64b3deeb7ad07e38c106477bacbdccb250ea1bb7d54af0f8109f4a51db41a979",
           "alpha": true
         },
         {
-          "path": "products/gallery/ALE-0492-1056.webp",
-          "edge": 1056,
-          "width": 1056,
-          "height": 1056,
+          "path": "products/gallery/ALE-0492-975.webp",
+          "edge": 975,
+          "width": 460,
+          "height": 975,
           "format": "webp",
-          "bytes": 45270,
-          "sha256": "4453978705d13bd72585cda58e615817fd11dba06c78a12d0bb5cf7e34815509",
-          "alpha": true
-        },
-        {
-          "path": "products/gallery/ALE-0492-1200.avif",
-          "edge": 1200,
-          "width": 1200,
-          "height": 1200,
-          "format": "avif",
-          "bytes": 24516,
-          "sha256": "19b34b709bd22ae55363150e1c3fb40b00fa21d96db81ed6c4554a1860367e7e",
-          "alpha": true
-        },
-        {
-          "path": "products/gallery/ALE-0492-1200.webp",
-          "edge": 1200,
-          "width": 1200,
-          "height": 1200,
-          "format": "webp",
-          "bytes": 51112,
-          "sha256": "81cf5b7209a084d67c2394c3b5eaf27a36db4efca6134c072e7f4875a56d54ad",
+          "bytes": 56338,
+          "sha256": "885e65eff2176e4c28cb8a787edd8888115e8323c7b08d12ee169aafa37d4a05",
           "alpha": true
         }
       ]

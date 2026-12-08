@@ -20625,41 +20625,41 @@
     {
       "id": "ALE-0492",
       "collection": "acquired",
-      "file": "admin/1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk.png",
-      "sha256": "6b9bbd1c1ff1338ecd8a863a3650b30ac5c31aee0a5e4f6298217f2d0217970b",
-      "width": 3840,
-      "height": 3840,
+      "file": "admin/1zAt9rRScQnbYyUMnPaTZXU1Esuo6T3B3.png",
+      "sha256": "cbb92b0433d07b634ab5caf73af8f0cb62f1c95c3c6f39b4bcff512bf430ab2c",
+      "width": 460,
+      "height": 975,
       "provenance": {
-        "fileId": "1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk",
-        "assetUrl": "https://drive.google.com/file/d/1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk/view?usp=drivesdk",
-        "retrievedAt": "2026-12-07T02:32:37.211Z",
+        "fileId": "1zAt9rRScQnbYyUMnPaTZXU1Esuo6T3B3",
+        "assetUrl": "https://drive.google.com/file/d/1zAt9rRScQnbYyUMnPaTZXU1Esuo6T3B3/view?usp=drivesdk",
+        "retrievedAt": "2026-12-08T15:28:08.005Z",
         "decision": "accepted",
         "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
-        "match": "Original file explicitly identifies ALE-0492; selection and full-product review recorded by publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4.",
-        "previousSha256": "8c2bd90f2116c668f820947fed0a8efd68cec55179c4f109a9002830c5bbeec7",
-        "previousFile": "admin/1abiuH7mZZ8gbFlO60va9x296kCPh2C0d.jpg",
+        "match": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation for ALE-0492.",
+        "previousSha256": "6b9bbd1c1ff1338ecd8a863a3650b30ac5c31aee0a5e4f6298217f2d0217970b",
+        "previousFile": "admin/1RaSzLu-WdZQJvoElxraahpmGgeQOaUEk.png",
         "previousCollection": "acquired",
         "previousBackgroundTreatment": {
-          "kind": "photograph",
-          "reason": "Complete photographic presentation and framing approved in Aleatur Admin before publication."
+          "kind": "native",
+          "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
         }
       },
       "crop": {
         "left": 0,
         "top": 0,
-        "width": 3840,
-        "height": 3840
+        "width": 460,
+        "height": 975
       },
       "alpha": true,
       "reviewed": true,
-      "composition": "horizontal",
+      "composition": "vertical",
       "quality": "ready",
       "backgroundTreatment": {
         "kind": "native",
-        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+        "reason": "Real alpha inspected on Aleatur charcoal; original optical highlights and printed label retained."
       },
-      "reviewEvidence": "Aleatur Admin publication 3a223642-d4dc-4bb7-a73e-1616a7388bd4",
-      "backgroundReview": "2026-12-07T02:32:37.211Z"
+      "reviewEvidence": "Owner-supplied product photo, reviewed against the original; released by approval in the Aleatur catalog conversation.",
+      "backgroundReview": "2026-12-08T15:28:08.005Z"
     },
     {
       "id": "ALE-0493",
