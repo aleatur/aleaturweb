@@ -13,17 +13,27 @@ export function RotatingHomePage() {
     let active = true;
     (async () => {
       let next = null;
+      let previous;
       try {
         const response = await fetch("/api/home-rotation", { credentials: "omit", signal: controller.signal });
         if (response.ok) {
           const { pools } = await response.json();
-          let previous;
           try { previous = JSON.parse(sessionStorage.getItem(previousKey)); } catch { /* Storage is optional. */ }
-          if (active) next = pickHomeRotation(pools, products, Array.isArray(previous) ? previous : []);
+          const previousIds = Array.isArray(previous) ? previous : previous?.ids;
+          if (active) next = pickHomeRotation(pools, products, Array.isArray(previousIds) ? previousIds : []);
         }
         if (active && next) {
+          const previousIndex = previous?.wideOnlyFeaturedIndex;
+          const featuredCount = next.featured.length;
+          const wideOnlyFeaturedIndex = Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < featuredCount
+            ? (previousIndex + 1) % featuredCount
+            : Math.floor(Math.random() * featuredCount);
+          next = { ...next, wideOnlyFeaturedIndex };
           try {
-            sessionStorage.setItem(previousKey, JSON.stringify([next.hero, ...next.featured].map(({ id }) => id)));
+            sessionStorage.setItem(previousKey, JSON.stringify({
+              ids: [next.hero, ...next.featured].map(({ id }) => id),
+              wideOnlyFeaturedIndex,
+            }));
           } catch { /* The visit still gets a random draw. */ }
         }
       } catch { /* Keep the fixed fallback if Sheets is temporarily unavailable. */ }

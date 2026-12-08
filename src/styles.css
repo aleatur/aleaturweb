@@ -146,6 +146,7 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 1312px) {
   .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
   .product-grid .product-image { height: auto; aspect-ratio: 1; }
+  .featured-grid > .featured-wide-only, .featured-grid > .featured-product-placeholder:nth-child(5) { display: none; }
 }
 @media (max-width: 1000px) {
   .header-inner { gap: 24px; }

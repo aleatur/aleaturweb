@@ -4,11 +4,11 @@ import { ProductImage } from "./ProductImage.jsx";
 import { SaveButton } from "./SaveButton.jsx";
 import { rememberCatalog } from "../data/catalog-query.js";
 
-export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "catalog", priority = false, preview, showReference = false }) {
+export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "catalog", priority = false, preview, showReference = false, className }) {
   const href = `/producto/${product.id}?desde=${encodeURIComponent(returnUrl)}`;
   const reference = showReference ? product.olfactoryReference?.trim() : "";
   return (
-    <article className="product-card" id={preview ? undefined : `producto-${product.id}`}>
+    <article className={className ? `product-card ${className}` : "product-card"} id={preview ? undefined : `producto-${product.id}`}>
       {preview ? <div className="product-image">{preview.image}</div> : <a className="product-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`} onClick={() => rememberCatalog(product.id)}>
         <ProductImage product={product} context={imageContext} priority={priority} />
       </a>}

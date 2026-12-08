@@ -10,6 +10,7 @@ import { resolveHomeProducts, validateHome } from "../data/admin-content.js";
 export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories, productSelection, loadingProducts = false } = {}) {
   const content = validateHome(config);
   const { hero: featuredProduct, featured: homeFeatured } = productSelection ?? resolveHomeProducts(catalogProducts);
+  const wideOnlyFeaturedIndex = homeFeatured.length === 5 ? (productSelection?.wideOnlyFeaturedIndex ?? 4) : -1;
   const visibleCategories = content.categories.order
     .filter((code) => !content.categories.hidden.includes(code))
     .map((code) => catalogCategories.find((category) => category.code === code))
@@ -90,7 +91,14 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
               {Array.from({ length: 5 }, (_, index) => <div className="featured-product-placeholder" key={index} />)}
             </div>
           ) : <div className="product-grid featured-grid">
-            {homeFeatured.map((product) => <ProductCard product={product} key={product.id} imageContext="featured" />)}
+            {homeFeatured.map((product, index) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                imageContext="featured"
+                className={index === wideOnlyFeaturedIndex ? "featured-wide-only" : undefined}
+              />
+            ))}
           </div>}
         </div>
       </section>
