@@ -102,7 +102,8 @@ function Site() {
     return () => document.removeEventListener("click", navigate);
   }, [ids, persistent, notifyNavigationBlocked]);
   useEffect(() => {
-    const position = pendingPosition.current;
+    const position = pendingPosition.current
+      ?? (isHomeSection(new URL(location.href)) ? { hash: location.hash } : null);
     pendingPosition.current = null;
     if (!position) return;
     const frame = requestAnimationFrame(() => {
