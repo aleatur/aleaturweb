@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { StoreMeasurement } from "./components/WhatsAppMeasurement.jsx";
+import { useWhatsAppMeasurement } from "./components/WhatsAppMeasurement.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { Header } from "./components/layout/Header.jsx";
 import { CatalogPage } from "./pages/CatalogPage.jsx";
@@ -41,6 +41,7 @@ function Site() {
   const positions = useRef(new Map());
   const pendingPosition = useRef(null);
   const { ids, persistent, notifyNavigationBlocked } = useSelection();
+  const measurement = useWhatsAppMeasurement();
   // Keep this document alive after recovery so Back cannot revive an older fallback list.
   const inMemoryNavigation = useRef(false);
   if (!persistent) inMemoryNavigation.current = true;
@@ -160,7 +161,7 @@ function Site() {
       ? <CatalogPage />
       : currentPath === "/seleccion" ? <SelectionPage />
         : currentPath === "/aleatur-admin" ? <AdminOverviewPage />
-          : currentPath === "/privacidad" ? <PrivacyPage />
+          : currentPath === "/privacidad" ? <PrivacyPage measurement={measurement} />
             : currentPath === "/como-comprar" ? <PurchaseGuidePage />
             : getEditorialPage(currentPath) ? <EditorialPage route={currentPath} />
             : productId ? <ProductPage key={productId} id={productId} /> : <NotFoundPage />;
@@ -171,7 +172,6 @@ function Site() {
       <Header currentPath={currentPath} />
       <main id="contenido" tabIndex={-1}>{page}</main>
       <Footer />
-      <StoreMeasurement />
     </>
   );
 }

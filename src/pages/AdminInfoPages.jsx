@@ -74,7 +74,7 @@ const privacySections = [
     body: <>
       <p>Podés recorrer la web sin registrarte. Si guardás perfumes en «Mi selección», tu navegador conserva sus códigos en el dispositivo. Podés quitarlos de la selección o borrar los datos del sitio desde tu navegador.</p>
       <p>Si elegís consultar por WhatsApp, se abre un mensaje con los productos seleccionados para que puedas revisarlo y enviarlo. Cuando abrís WhatsApp o Instagram desde la web, se aplican las políticas de esos servicios.</p>
-      {whatsappMeasurementEnabled && <p>Si aceptás la medición opcional, usamos Google Analytics para contar los clics a WhatsApp por sección y tipo de procedencia general. Google puede procesar datos técnicos del navegador y usar cookies de medición. No enviamos el enlace a WhatsApp, el contenido del mensaje ni las búsquedas que escribís. Podés rechazar o cambiar tu elección en <a href="#preferencias-medicion">Preferencias de medición</a>, sin afectar cómo funciona el catálogo.</p>}
+      {whatsappMeasurementEnabled && <p>Usamos Google Analytics para contar los clics a WhatsApp por sección y tipo de procedencia general. Google puede procesar datos técnicos del navegador y usar cookies de medición. No enviamos el enlace a WhatsApp, el contenido del mensaje ni las búsquedas que escribís. Podés desactivar la medición desde esta página y seguir usando el catálogo.</p>}
     </>,
   },
   {
@@ -88,7 +88,7 @@ const privacySections = [
   },
 ];
 
-export function PrivacyPage() {
+export function PrivacyPage({ measurement }) {
   return (
     <article className="info-page shell" aria-labelledby="privacy-title">
       <header className="privacy-heading">
@@ -105,7 +105,16 @@ export function PrivacyPage() {
           {privacySections.map(({ id, title, body }) => (
             <section key={id} aria-labelledby={id}>
               <h2 id={id}>{title}</h2>
-              <div className="info-prose">{body}</div>
+              <div className="info-prose">
+                {body}
+                {id === "catalogo-publico" && measurement && (
+                  <p id="preferencias-medicion">
+                    <button className="button button-outline" type="button" onClick={() => measurement.choose(!measurement.allowed)}>
+                      {measurement.allowed ? "Desactivar medición de clics" : "Activar medición de clics"}
+                    </button>
+                  </p>
+                )}
+              </div>
             </section>
           ))}
         </div>

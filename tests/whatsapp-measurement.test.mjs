@@ -1,31 +1,38 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { classifyTraffic, getEventSurface, eventParameters, sendWhatsAppClick } from "../src/data/whatsapp-measurement.js";
+import { allowsMeasurement, classifyTraffic, getEventSurface, eventParameters, preferenceKey, sendWhatsAppClick } from "../src/data/whatsapp-measurement.js";
 
 const origin = "https://www.aleaturperfumes.com.ar";
 const id = "G-TEST12345";
 function fixture() {
   const scripts = [];
   const values = new Map();
+  const preferences = new Map();
   const document = { head: { append(node) { scripts.push(node); } },
     createElement: () => ({}), getElementById: (id) => scripts.find((item) => item.id === id) };
-  const window = { location: { origin }, sessionStorage: {
+  const window = { location: { origin }, localStorage: {
+    getItem: (key) => preferences.get(key) ?? null,
+    setItem: (key, value) => preferences.set(key, value),
+  }, sessionStorage: {
     getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value),
     removeItem: (key) => values.delete(key),
   } };
   return { window, document, scripts };
 }
-test("unconfigured or non-consenting visitors do not initialize Google Analytics", () => {
+test("invalid streams and stored opt-outs do not initialize Google Analytics", () => {
   const { window, document, scripts } = fixture();
   assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", true, ""), false);
-  assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", false, id), false);
+  window.localStorage.setItem(preferenceKey, "no");
+  assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", allowsMeasurement(window), id), false);
   assert.equal(window.dataLayer, undefined);
   assert.deepEqual(scripts, []);
 });
-test("valid consent schedules one event per click, without automatic page views", () => {
+test("a first visit schedules one event per click, without automatic page views", () => {
   const { window, document, scripts } = fixture();
-  sendWhatsAppClick(window, document, "ficha", "buscador", true, id);
-  sendWhatsAppClick(window, document, "seleccion", "navegacion_interna", true, id);
+  assert.equal(window.localStorage.getItem(preferenceKey), null);
+  assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", allowsMeasurement(window), id), true);
+  window.localStorage.setItem(preferenceKey, "yes");
+  assert.equal(sendWhatsAppClick(window, document, "seleccion", "navegacion_interna", allowsMeasurement(window), id), true);
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].referrerPolicy, "no-referrer");
   const list = window.dataLayer.map((entry) => Array.from(entry));
@@ -38,7 +45,11 @@ test("valid consent schedules one event per click, without automatic page views"
     ["whatsapp_click", "ficha", "buscador"], ["whatsapp_click", "seleccion", "buscador"],
   ]);
   assert.equal(list.find(([kind]) => kind === "config")[2].send_page_view, false);
-  assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", false, id), false);
+  assert.deepEqual(list.find(([kind]) => kind === "consent"), ["consent", "default", {
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  }]);
+  window.localStorage.setItem(preferenceKey, "no");
+  assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", allowsMeasurement(window), id), false);
   assert.equal(window.dataLayer.length, list.length);
 });
 test("analytics receives only stable values and never the WhatsApp URL", () => {

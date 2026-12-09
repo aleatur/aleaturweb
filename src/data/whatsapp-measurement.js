@@ -9,11 +9,10 @@ const socialHosts = new Set(["instagram.com", "facebook.com", "tiktok.com"]);
 const originKey = "aleatur.whatsapp-traffic.v1";
 const trafficValues = new Set(["buscador", "social", "referido", "directo_o_desconocido", "navegacion_interna", "campana"]);
 
-export function getPreference(window) {
+export function allowsMeasurement(window) {
   try {
-    const value = window.localStorage.getItem(preferenceKey);
-    return value === "yes" || value === "no" ? value : null;
-  } catch { return null; }
+    return window.localStorage.getItem(preferenceKey) !== "no";
+  } catch { return false; }
 }
 
 export function classifyTraffic(referrer, origin, hasAdMarker = false) {
@@ -64,8 +63,8 @@ export function eventParameters(origin, surface, traffic) {
   };
 }
 
-export function sendWhatsAppClick(window, document, surface, traffic, consent = false, streamId = measurementId) {
-  if (!consent || !/^G-[A-Z0-9]{5,16}$/.test(streamId) || !validSurface.has(surface)) return false;
+export function sendWhatsAppClick(window, document, surface, traffic, allowed, streamId = measurementId) {
+  if (!allowed || !/^G-[A-Z0-9]{5,16}$/.test(streamId) || !validSurface.has(surface)) return false;
   const disableKey = `ga-disable-${streamId}`;
   window[disableKey] = false;
   const first = !document.getElementById("aleatur-ga4");
@@ -80,7 +79,6 @@ export function sendWhatsAppClick(window, document, surface, traffic, consent = 
       ignore_referrer: true, allow_google_signals: false, allow_ad_personalization_signals: false,
     });
     tag("consent", "default", {
-      analytics_storage: "granted",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
