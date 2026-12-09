@@ -1,4 +1,4 @@
-import { ArrowRight, ShoppingBag, X } from "@phosphor-icons/react";
+import { ArrowRight, Heart, X } from "@phosphor-icons/react";
 import { useSelection } from "../components/SelectionProvider.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { products } from "../data/products.js";
@@ -19,7 +19,7 @@ export function SelectionPage() {
 
       {ids.length === 0 ? (
         <div className="selection-empty">
-          <ShoppingBag size={36} weight="light" aria-hidden="true" />
+          <Heart size={36} weight="light" aria-hidden="true" />
           <h2>¿Qué te gustaría probar?</h2>
           <p>Elegí tus favoritos y consultanos cuando quieras.</p>
           <a className="button button-primary" href="/catalogo">Explorar catálogo<ArrowRight size={18} aria-hidden="true" /></a>

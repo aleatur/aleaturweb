@@ -189,7 +189,20 @@ test("WhatsApp product inquiries use only the product name and never the interna
   assert.doesNotMatch(link.searchParams.get("text"), /ALE-\d{4}/);
   assert.match(new URL(createWhatsAppUrl()).searchParams.get("text"), /productos de Aleatur/);
 });
-test("WhatsApp batches include each chosen name without codes and bound message URLs", () => {
+test("WhatsApp selection includes the brand once and preserves the published product name", () => {
+  const products = [
+    { brand: "Xerjoff", name: "ERBA PURA" },
+    { brand: "Bharara", name: "Bharara King" },
+    { brand: "Victoria’s Secret", name: "Pear Glacé — VICTORIAS SECRET" },
+    { brand: "Maison Alhambra", name: "Ámbar Maison-Alhámbrá" },
+    { brand: "Rave", name: "Gravel" },
+  ];
+  const [link] = createSelectionWhatsAppLinks(products);
+  assert.deepEqual(new URL(link.url).searchParams.get("text").split("\n").slice(1), [
+    "• Xerjoff — ERBA PURA", "• Bharara King", "• Pear Glacé — VICTORIAS SECRET", "• Ámbar Maison-Alhámbrá", "• Rave — Gravel",
+  ]);
+});
+test("WhatsApp batches include each chosen product without codes and bound message URLs", () => {
   assert.deepEqual(createSelectionWhatsAppLinks([]), []);
   const products = Array.from({ length: 80 }, (_, i) => ({ ...fixtures[0], id: `ALE-${String(i + 1).padStart(4, "0")}`, name: `Perfume de prueba ${i + 1}` }));
   const links = createSelectionWhatsAppLinks(products);
@@ -198,11 +211,11 @@ test("WhatsApp batches include each chosen name without codes and bound message 
   assert.equal(links.reduce((sum, link) => sum + link.count, 0), products.length);
   const messages = links.map((link) => new URL(link.url).searchParams.get("text")).join("\n");
   const lines = messages.split("\n").filter((line) => line.startsWith("• "));
-  assert.deepEqual(lines, products.map((product) => "• " + product.name));
+  assert.deepEqual(lines, products.map((product) => `• ${product.brand} — ${product.name}`));
   assert.doesNotMatch(messages, /ALE-\d{4}/);
   const [longName] = createSelectionWhatsAppLinks([{ ...fixtures[0], name: "🌿".repeat(3000) }]);
   assert.ok(longName.url.length <= 1800);
-  assert.match(new URL(longName.url).searchParams.get("text"), /\n• 🌿+…$/u);
+  assert.match(new URL(longName.url).searchParams.get("text"), /\n• Lattafa — 🌿+…$/u);
   assert.doesNotMatch(new URL(longName.url).searchParams.get("text"), /ALE-\d{4}/);
 });
 

@@ -1,4 +1,4 @@
-import { List, ShoppingBag, X } from "@phosphor-icons/react";
+import { Heart, List, X } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useSelection } from "../SelectionProvider.jsx";
 import { Brand } from "../Brand.jsx";
@@ -47,7 +47,7 @@ export function Header({ currentPath }) {
         </nav>
 
         <a className="header-selection" href="/seleccion" aria-label={`Mi selección, ${ids.length} ${ids.length === 1 ? "producto" : "productos"}`} aria-current={currentPath === "/seleccion" ? "page" : undefined} onClick={closeMenu}>
-          <ShoppingBag size={21} aria-hidden="true" />
+          <Heart size={20} weight={ids.length ? "fill" : "regular"} aria-hidden="true" />
           <span className="selection-label">Mi selección</span>
           <span className="selection-count">{ids.length}</span>
         </a>
