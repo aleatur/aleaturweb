@@ -49,8 +49,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
       const { HomePage } = await server.ssrLoadModule("/src/pages/HomePage.jsx");
       const html = renderToStaticMarkup(createElement(HomePage, { config: DEFAULT_HOME }));
 
-      assert.match(html, /id="contacto"/);
-      assert.match(html, /https:\/\/wa\.me\//);
+      assert.doesNotMatch(html, /id="(?:contacto|purchase-title)"/);
       if (published) {
         assert.match(html, /id="hero-title"/);
         assert.match(html, /<p class="hero-intro">Catálogo con 1 perfume<\/p>/);
@@ -97,15 +96,16 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
           const preview = renderToStaticMarkup(createElement(HomePage, {
             config: {
               ...DEFAULT_HOME,
-              hero: { ...DEFAULT_HOME.hero, title: "Una portada editada" },
-              sections: ["contact", "hero", "categories", "featured", "purchase"],
+              hero: { ...DEFAULT_HOME.hero, title: "Una portada editada", buttonHref: "#contacto" },
+              sections: ["contact", "categories", "hero", "featured", "purchase"],
               hiddenSections: ["featured"],
               categories: { ...DEFAULT_HOME.categories, hidden: ["INFANTIL"] },
             },
           }));
           assert.match(preview, /Una portada editada/);
-          assert.ok(preview.indexOf('id="contacto"') < preview.indexOf('id="hero-title"'));
-          assert.doesNotMatch(preview, /id="featured-title"|categoria=INFANTIL/);
+          assert.ok(preview.indexOf('id="category-title"') < preview.indexOf('id="hero-title"'));
+          assert.match(preview, /href="\/como-comprar#contacto"/);
+          assert.doesNotMatch(preview, /id="(?:featured-title|contacto|purchase-title)"|categoria=INFANTIL/);
           for (const [count, expected] of [
             [266, "Catálogo con más de 260 perfumes"],
             [270, "Catálogo con más de 260 perfumes"],
@@ -123,7 +123,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
         }
       } else {
         assert.match(html, /Estamos preparando el catálogo/);
-        assert.match(html, /href="#contacto"/);
+        assert.match(html, /href="\/como-comprar#contacto"/);
         assert.doesNotMatch(html, /class="product-card"|\/products\/ALE-/);
       }
     } finally {

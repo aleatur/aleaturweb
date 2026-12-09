@@ -6,8 +6,7 @@ import { Brand } from "../Brand.jsx";
 const navigation = [
   { href: "/", label: "Inicio", path: "/" },
   { href: "/catalogo", label: "Catálogo", path: "/catalogo" },
-  { href: "/#como-comprar", label: "Cómo comprar" },
-  { href: "/#contacto", label: "Contacto" },
+  { href: "/como-comprar", label: "Cómo comprar", path: "/como-comprar" },
 ];
 
 export function Header({ currentPath }) {

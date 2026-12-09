@@ -159,6 +159,11 @@ test("the purchase guide is readable without JS, linked, and in the public sitem
   assert.ok((await read("sitemap.xml")).includes(`<loc>${officialOrigin}/como-comprar</loc>`));
   assert.match(await read("index.html"), /<noscript>.*href="\/como-comprar".*<\/noscript>/s);
   const body = html.split("</head>")[1];
+  assert.match(body, /<h1 id="purchase-title">Cómo comprar<\/h1>/);
+  assert.match(body, /<section[^>]+id="contacto"[^>]*>.*¿Te ayudamos a elegir\?.*Escribinos por WhatsApp/s);
+  assert.match(body, /href="#envios-y-pagos"/);
+  assert.match(body, /id="envios-y-pagos"/);
+  assert.match(body, /Explorá el catálogo.*Consultanos.*Coordiná tu pedido/s);
   for (const line of ["Enviamos por correo a todo el país", "CABA, La Plata o el conurbano sur", "No ofrecemos retiro en persona", "El pago se realiza al confirmar el pedido", "Revisamos cada caso"]) {
     assert.ok(body.includes(line), line);
   }

@@ -28,6 +28,8 @@ Keep `/` as a concise editorial landing page and `/catalogo` as the complete dis
 
 Start the home hero with the title aligned to the top of the photograph in the two-column layout. Use a text-only “Explorar catálogo” button and a borderless “Mi selección” header link with a visible keyboard focus indicator. Derive “Catálogo con más de X perfumes” from the published `PERFUMES` count using the largest positive multiple of ten strictly below the count. Show the exact count from one to ten and omit the subtitle at zero.
 
+Use one “Cómo comprar” link in the main navigation. Keep the buying steps, shipping and payment information, and the “¿Te ayudamos a elegir?” WhatsApp action together on `/como-comprar`.
+
 Use “Body splash” for the `BODY_MISTS` category in the storefront, editorial copy, search metadata and admin labels. Preserve the category code and the product data from Sheets.
 
 Prioritize current stock for the principal perfume and “Para descubrir”. Read CÓDIGO and ESTADO from the active Buenos Aires bimonthly tab in Movimientos, using the server-only GOOGLE_MOVEMENTS_SPREADSHEET_ID. Carry forward rows that remain in STOCK when opening the next period. Match by ALE ID and draw once per visit from distinct IDs that are published in Web and the live catalog. With stock, draw the principal from stock and fill remaining spaces with stock before the editorial PORTADA pools and the PRIORIDAD_WEB fallback. With zero stock or an unavailable stock sheet, use the regular PORTADA rotation or fixed fallback.

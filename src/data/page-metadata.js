@@ -15,7 +15,7 @@ const pages = {
   },
   "/como-comprar": {
     title: "Cómo comprar en Aleatur | Envíos a toda la Argentina",
-    description: "Conocé cómo confirmar tu pedido en Aleatur por WhatsApp, las opciones de envío a toda la Argentina y cuándo se paga.",
+    description: "Elegí tu fragancia con ayuda por WhatsApp y conocé cómo hacer un pedido en Aleatur, los envíos a toda la Argentina y las formas de pago.",
   },
   "/catalogo": {
     title: "Catálogo de perfumes y body splash | Aleatur",

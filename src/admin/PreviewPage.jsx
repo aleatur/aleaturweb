@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { HomePage } from "../pages/HomePage.jsx";
+import { PurchaseGuidePage } from "../pages/PurchaseGuidePage.jsx";
 import { adminRequest } from "./api.js";
 
 export default function PreviewPage() {
@@ -27,6 +28,11 @@ export default function PreviewPage() {
   }, []);
   if (error) return <main className="shell section" role="alert">{error}</main>;
   if (!authorized || !content) return <main className="shell section" role="status">Preparando vista previa…</main>;
-  if (content.error) return <main className="shell section" role="alert">{content.error} Completá el borrador antes de revisar la portada.</main>;
-  return <main onClick={(event) => { if (event.target.closest("a")) event.preventDefault(); }}><HomePage config={content.config} catalogProducts={content.products} catalogCategories={content.categories} /></main>;
+  const guide = new URLSearchParams(location.search).get("pagina") === "como-comprar";
+  if (!guide && content.error) return <main className="shell section" role="alert">{content.error} Completá el borrador antes de revisar la portada.</main>;
+  return (
+    <main onClick={(event) => { if (event.target.closest("a:not([href^='#'])")) event.preventDefault(); }}>
+      {guide ? <PurchaseGuidePage config={content.config} /> : <HomePage config={content.config} catalogProducts={content.products} catalogCategories={content.categories} />}
+    </main>
+  );
 }

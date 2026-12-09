@@ -1,11 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
-import { ContactSection } from "../components/ContactSection.jsx";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
-import { PurchaseSection } from "../components/PurchaseSection.jsx";
 import { categories, products } from "../data/products.js";
 import home from "../data/home.generated.json";
-import { resolveHomeProducts, validateHome } from "../data/admin-content.js";
+import { LANDING_SECTIONS, resolveHomeProducts, validateHome } from "../data/admin-content.js";
 
 export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories, productSelection, loadingProducts = false } = {}) {
   const content = validateHome(config);
@@ -21,21 +19,19 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
     .filter((code) => !content.categories.hidden.includes(code))
     .map((code) => catalogCategories.find((category) => category.code === code))
     .filter(Boolean);
+  const heroHref = content.hero.buttonHref === "#como-comprar" ? "/como-comprar"
+    : content.hero.buttonHref === "#contacto" ? "/como-comprar#contacto" : content.hero.buttonHref;
 
   if (!featuredProduct) {
     return (
-      <>
-        <section className="not-found section" id="inicio" aria-labelledby="empty-catalog-title">
-          <div className="shell">
-            <p className="eyebrow">Aleatur</p>
-            <h1 id="empty-catalog-title">Estamos preparando el catálogo.</h1>
-            <p>Mientras tanto, escribinos y te ayudamos a encontrar lo que buscás.</p>
-            <a className="button button-primary" href="#contacto">Contactanos</a>
-          </div>
-        </section>
-        {!content.hiddenSections.includes("purchase") && <PurchaseSection content={content.purchase} />}
-        {!content.hiddenSections.includes("contact") && <ContactSection content={content.contact} />}
-      </>
+      <section className="not-found section" id="inicio" aria-labelledby="empty-catalog-title">
+        <div className="shell">
+          <p className="eyebrow">Aleatur</p>
+          <h1 id="empty-catalog-title">Estamos preparando el catálogo.</h1>
+          <p>Mientras tanto, escribinos y te ayudamos a encontrar lo que buscás.</p>
+          <a className="button button-primary" href="/como-comprar#contacto">Contactanos</a>
+        </div>
+      </section>
     );
   }
 
@@ -46,7 +42,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
           <div className="hero-copy">
             <h1 id="hero-title">{content.hero.title}</h1>
             {perfumeCount > 0 && <p className="hero-intro">{perfumeSummary}</p>}
-            <a className="button button-primary hero-button" href={content.hero.buttonHref}>
+            <a className="button button-primary hero-button" href={heroHref}>
               {content.hero.buttonLabel}
             </a>
           </div>
@@ -107,10 +103,8 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
         </div>
       </section>
     ),
-    purchase: <PurchaseSection content={content.purchase} key="purchase" />,
-    contact: <ContactSection content={content.contact} key="contact" />,
   };
   return (
-    <>{content.sections.filter((section) => !content.hiddenSections.includes(section)).map((section) => sections[section])}</>
+    <>{content.sections.filter((section) => LANDING_SECTIONS.includes(section) && !content.hiddenSections.includes(section)).map((section) => sections[section])}</>
   );
 }

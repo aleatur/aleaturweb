@@ -1,7 +1,8 @@
 import { optionalFields, validateOptionalFields } from "./catalog-fields.js";
 
 export const CATEGORY_CODES = ["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"];
-export const HOME_SECTIONS = ["hero", "categories", "featured", "purchase", "contact"];
+export const LANDING_SECTIONS = ["hero", "categories", "featured"];
+export const HOME_SECTIONS = [...LANDING_SECTIONS, "purchase", "contact"];
 
 export const DEFAULT_HOME = {
   hero: {
@@ -48,7 +49,7 @@ export function validateHome(value) {
   const purchase = { ...DEFAULT_HOME.purchase, ...value.purchase };
   const contact = { ...DEFAULT_HOME.contact, ...value.contact };
   text(hero.buttonHref, "el destino del botón", 240);
-  if (!/^(?:\/(?:catalogo|seleccion)(?:\?[^\s\\#]*)?|\/producto\/ALE-\d{4}|#(?:contacto|como-comprar|inicio))$/.test(hero.buttonHref)) {
+  if (!/^(?:\/(?:catalogo|seleccion)(?:\?[^\s\\#]*)?|\/producto\/ALE-\d{4}|\/como-comprar(?:#(?:contacto|envios-y-pagos))?|#(?:contacto|como-comprar|inicio))$/.test(hero.buttonHref)) {
     throw new Error("Elegí un destino válido dentro de Aleatur para el botón.");
   }
   if (!Array.isArray(purchase.steps) || purchase.steps.length !== 3) throw new Error("La guía de compra necesita tres pasos.");
