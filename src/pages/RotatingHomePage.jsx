@@ -9,7 +9,7 @@ export function RotatingHomePage() {
   const [selection, setSelection] = useState(undefined);
   useEffect(() => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1700);
+    const timer = setTimeout(() => controller.abort(), 7000);
     let active = true;
     (async () => {
       let next = null;
