@@ -53,6 +53,9 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
       assert.match(html, /https:\/\/wa\.me\//);
       if (published) {
         assert.match(html, /id="hero-title"/);
+        assert.match(html, /<p class="hero-intro">Catálogo con 1 perfume<\/p>/);
+        assert.match(html, /<a class="button button-primary hero-button" href="\/catalogo">Explorar catálogo<\/a>/);
+        assert.doesNotMatch(html, /Perfumería y cuidado personal|Guardá tus favoritos y consultanos/);
         assert.match(html, /<small>Aleatur<\/small><span class="product-display-name">Perfume 1<\/span>/);
         const { featuredProducts } = await server.ssrLoadModule("/src/data/products.js");
         const cardIds = [...html.matchAll(/class="product-card" id="producto-(ALE-\d{4})"/g)].map((match) => match[1]);
@@ -103,6 +106,20 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
           assert.match(preview, /Una portada editada/);
           assert.ok(preview.indexOf('id="contacto"') < preview.indexOf('id="hero-title"'));
           assert.doesNotMatch(preview, /id="featured-title"|categoria=INFANTIL/);
+          for (const [count, expected] of [
+            [266, "Catálogo con más de 260 perfumes"],
+            [270, "Catálogo con más de 260 perfumes"],
+            [271, "Catálogo con más de 270 perfumes"],
+          ]) {
+            const withCount = renderToStaticMarkup(createElement(HomePage, {
+              catalogCategories: [{ code: "PERFUMES", label: "Perfumes", count }],
+            }));
+            assert.ok(withCount.includes(`<p class="hero-intro">${expected}</p>`));
+          }
+          const withoutPerfumes = renderToStaticMarkup(createElement(HomePage, {
+            catalogCategories: [{ code: "INFANTIL", label: "Infantil", count: 1 }],
+          }));
+          assert.doesNotMatch(withoutPerfumes, /class="hero-intro"/);
         }
       } else {
         assert.match(html, /Estamos preparando el catálogo/);

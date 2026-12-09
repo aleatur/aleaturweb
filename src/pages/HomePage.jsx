@@ -11,6 +11,12 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
   const content = validateHome(config);
   const { hero: featuredProduct, featured: homeFeatured } = productSelection ?? resolveHomeProducts(catalogProducts);
   const wideOnlyFeaturedIndex = homeFeatured.length === 5 ? (productSelection?.wideOnlyFeaturedIndex ?? 4) : -1;
+  const perfumeCount = catalogCategories.find((category) => category.code === "PERFUMES")?.count ?? 0;
+  // The advertised threshold must be strictly below the actual count.
+  const roundedPerfumeCount = Math.floor((perfumeCount - 1) / 10) * 10;
+  const perfumeSummary = roundedPerfumeCount > 0
+    ? `Catálogo con más de ${roundedPerfumeCount.toLocaleString("es-AR")} perfumes`
+    : `Catálogo con ${perfumeCount} ${perfumeCount === 1 ? "perfume" : "perfumes"}`;
   const visibleCategories = content.categories.order
     .filter((code) => !content.categories.hidden.includes(code))
     .map((code) => catalogCategories.find((category) => category.code === code))
@@ -38,12 +44,10 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
       <section className="hero" id="inicio" aria-labelledby="hero-title" key="hero">
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">{content.hero.eyebrow}</p>
             <h1 id="hero-title">{content.hero.title}</h1>
-            <p className="hero-intro">{content.hero.description}</p>
+            {perfumeCount > 0 && <p className="hero-intro">{perfumeSummary}</p>}
             <a className="button button-primary hero-button" href={content.hero.buttonHref}>
               {content.hero.buttonLabel}
-              <ArrowRight size={22} aria-hidden="true" />
             </a>
           </div>
 

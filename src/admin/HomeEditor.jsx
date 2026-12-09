@@ -63,9 +63,8 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
           {selected.map((id, index) => <label key={index}>{index === 0 ? "Perfume principal" : `Destacado ${index}`}<select value={id} onChange={(event) => { setSelected((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setSaved(false); }}><option value="">Sin seleccionar</option>{enabled.map((product) => <option key={product.id} value={product.id} disabled={selected.includes(product.id) && product.id !== id}>{product.id} · {product.name}</option>)}</select></label>)}
         </div></section>
         <section className="admin-panel"><h2>Presentación principal</h2><div className="admin-fields">
-          <label className="admin-field-wide">Texto superior<input maxLength={120} value={value.hero.eyebrow} onChange={(event) => set("hero", "eyebrow", event.target.value)} /></label>
           <label className="admin-field-wide">Título<input maxLength={180} value={value.hero.title} onChange={(event) => set("hero", "title", event.target.value)} required /></label>
-          <label className="admin-field-wide">Bajada<textarea maxLength={600} rows={3} value={value.hero.description} onChange={(event) => set("hero", "description", event.target.value)} /></label>
+          <p className="admin-field-wide admin-hint">La bajada se calcula con la cantidad de perfumes publicados.</p>
           <label>Texto del botón<input maxLength={80} value={value.hero.buttonLabel} onChange={(event) => set("hero", "buttonLabel", event.target.value)} /></label>
           <label>Destino del botón<input value={value.hero.buttonHref} maxLength={400} onChange={(event) => set("hero", "buttonHref", event.target.value)} placeholder="/catalogo" /></label>
         </div></section>
