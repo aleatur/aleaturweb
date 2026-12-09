@@ -34,6 +34,8 @@ Use a minimal, restrained dark identity with neutral surfaces and subtle warm ac
 
 Update catalog results as shoppers type after a short pause. Keep the magnifying glass decorative and provide a clear action when the field has text. Preserve active category and brand filters and keep the current search shareable through its URL.
 
+Keep the optional WhatsApp measurement prompt flush with the bottom of the viewport as shoppers scroll. Show both choices in the prompt and keep the preferences control at the foot of the page after a choice.
+
 Store complete brand names in `Catálogo` → `MARCA` with an initial capital on each main word, such as Xerjoff, Maison Alhambra and Victoria’s Secret. Publish the spelling from Sheets by catalog ID and use it consistently across the storefront. Keep older brand-filter URLs working across case and apostrophe changes.
 
 Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.

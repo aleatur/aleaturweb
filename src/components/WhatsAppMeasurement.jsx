@@ -44,10 +44,11 @@ export function WhatsAppMeasurement() {
     setShow(false);
   }
 
+  const showPrompt = preference === null || show;
   return (
-    <section className="wa-measurement" id="preferencias-medicion" aria-label="Medición opcional">
+    <section className={showPrompt ? "wa-measurement wa-measurement--prompt" : "wa-measurement"} id="preferencias-medicion" aria-label="Medición opcional">
       <div className="shell">
-        {preference === null || show ? (
+        {showPrompt ? (
           <>
             <p>Con tu permiso, usamos Google Analytics para contar clics a WhatsApp. No le enviamos el texto de tu consulta. <a href="/privacidad#catalogo-publico">Más sobre privacidad</a>.</p>
             <div className="wa-measurement-actions">
