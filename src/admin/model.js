@@ -1,6 +1,6 @@
 export const categoryOptions = [
   ["PERFUMES", "Perfumes"],
-  ["BODY_MISTS", "Body mists"],
+  ["BODY_MISTS", "Body splash"],
   ["INFANTIL", "Infantil"],
   ["CUIDADO_CAPILAR", "Cuidado capilar"],
   ["GIFT SET", "Sets de regalo"],

@@ -1,5 +1,6 @@
 import { InstagramLogo } from "@phosphor-icons/react";
 import { Brand } from "../Brand.jsx";
+import { editorialPages, editorialRoutes } from "../../data/editorial-pages.js";
 import { whatsappUrl } from "../../site.js";
 import vntLogo from "../../assets/vnt/logo-signature-white.svg";
 
@@ -33,8 +34,7 @@ export function Footer() {
           <img src={vntLogo} alt="" width="2150" height="589" loading="lazy" decoding="async" />
         </a>
         <nav className="footer-info" aria-label="Información de Aleatur">
-          <a href="/perfumes-arabes">Perfumes árabes</a>
-          <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a>
+          {editorialRoutes.map((route) => <a key={route} href={route}>{editorialPages[route].heading}</a>)}
           <a href="/como-comprar">Cómo comprar</a>
           <a href="/privacidad">Política de privacidad</a>
         </nav>

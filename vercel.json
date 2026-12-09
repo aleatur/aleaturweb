@@ -14,6 +14,7 @@
     "api/home-rotation.js": { "maxDuration": 10 }
   },
   "redirects": [
+    { "source": "/brumas-victorias-secret", "destination": "/body-splash-victorias-secret", "permanent": true },
     { "source": "/guia/hawas-kobra-vs-hawas-malibu", "destination": "/perfumes-arabes", "permanent": true }
   ],
   "rewrites": [

@@ -65,7 +65,7 @@ test("Google information pages expose their complete content and canonical URLs 
   }
 });
 test("public routes have distinct titles and private selection is not indexed", async () => {
-  assert.match(await read("catalogo.html"), /<title>Catálogo de perfumes y brumas \| Aleatur<\/title>/);
+  assert.match(await read("catalogo.html"), /<title>Catálogo de perfumes y body splash \| Aleatur<\/title>/);
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
   assert.match(await read("admin.html"), /name="robots" content="noindex/);
   assert.match(await read("admin.html"), /rel="canonical" href="https:\/\/admin\.aleaturperfumes\.com\.ar\/admin"/);
@@ -94,7 +94,7 @@ test("uppercase is a display style and the source casing is preserved", async ()
   assert.match(styles, /\.product-display-name\s*\{\s*text-transform:\s*uppercase\s*;?\s*\}/);
 });
 
-test("pilot perfumes and a bruma expose factual content without executing JavaScript", async () => {
+test("pilot perfumes and a body splash expose factual content without executing JavaScript", async () => {
   for (const [id, note] of [["ALE-0408", "Bergamota"], ["ALE-0252", "Jengibre"], ["ALE-0267", "Cereza negra"]]) {
     const html = await read(`producto/${id}.html`);
     const body = html.split("</head>")[1];
@@ -124,13 +124,32 @@ test("editorial URLs have readable content and only link to products matched in 
 
 test("the retired Hawas comparison is not published or linked and its old URL redirects", async () => {
   const route = "/guia/hawas-kobra-vs-hawas-malibu";
-  for (const file of ["sitemap.xml", "perfumes-arabes.html", "brumas-victorias-secret.html"]) {
+  for (const file of ["sitemap.xml", ...editorialRoutes.map((path) => `${path.slice(1)}.html`)]) {
     assert.ok(!(await read(file)).includes(route));
   }
   await assert.rejects(access(new URL(`../dist/client${route}.html`, import.meta.url)), { code: "ENOENT" });
   const { redirects } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
   assert.deepEqual(redirects.find(({ source }) => source === route), {
     source: route, destination: "/perfumes-arabes", permanent: true,
+  });
+});
+
+test("the Body splash collection is linked under its new name and the old URL redirects", async () => {
+  const route = "/body-splash-victorias-secret";
+  const oldRoute = "/brumas-victorias-secret";
+  const title = "Body splash Victoria’s Secret";
+  const link = `<a href="${route}">${title}</a>`;
+  assert.ok((await read("index.html")).includes(link));
+  assert.ok((await read("perfumes-arabes.html")).includes(link));
+  assert.ok((await read(`${route.slice(1)}.html`)).includes(`<h1>${title}</h1>`));
+  assert.doesNotMatch(await read("sitemap.xml"), /brumas-victorias-secret/);
+  const oldPage = await read(`${oldRoute.slice(1)}.html`);
+  assert.ok(oldPage.includes(`<meta http-equiv="refresh" content="0;url=${route}"`));
+  assert.ok(oldPage.includes(`<link rel="canonical" href="${officialOrigin}${route}"`));
+  assert.ok(oldPage.includes(link));
+  const { redirects } = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  assert.deepEqual(redirects.find(({ source }) => source === oldRoute), {
+    source: oldRoute, destination: route, permanent: true,
   });
 });
 

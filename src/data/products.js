@@ -2,7 +2,7 @@ import catalog from "./catalog.generated.json" with { type: "json" };
 
 const categoryDefinitions = [
   { code: "PERFUMES", label: "Perfumes", description: "Fragancias árabes y propuestas para todos los estilos." },
-  { code: "BODY_MISTS", label: "Body mists", description: "Brumas corporales livianas para usar todos los días." },
+  { code: "BODY_MISTS", label: "Body splash", description: "Body splash livianos para usar todos los días." },
   { code: "INFANTIL", label: "Infantil", description: "Una selección divertida pensada para los más chicos." },
   { code: "CUIDADO_CAPILAR", label: "Cuidado capilar", description: "Productos para completar la rutina del cabello." },
   { code: "GIFT SET", label: "Sets de regalo", description: "Conjuntos para regalar." },

@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
-import { editorialRoutes } from "../src/data/editorial-pages.js";
+import { bodySplashRoute, editorialPages, editorialRoutes } from "../src/data/editorial-pages.js";
 import { storeOrigin } from "../src/site.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
@@ -16,6 +16,7 @@ const contentHash = async (file) => createHash("sha256").update(await readFile(n
 const catalogHash = await contentHash("../src/data/catalog.generated.json");
 const homeHash = await contentHash("../src/data/home.generated.json");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const editorialLinks = editorialRoutes.map((route) => `<a href="${route}">${escape(editorialPages[route].heading)}</a>`).join(" · ");
 
 async function page(file, { route, title, description, origin: pageOrigin, image, noindex = false }, content) {
   const canonical = `${pageOrigin}${route}`;
@@ -36,7 +37,7 @@ async function page(file, { route, title, description, origin: pageOrigin, image
   ].join("\n    ");
   const fallback = route === "/admin"
     ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
-    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? '<p><a href="/como-comprar">Cómo comprar</a> · <a href="/privacidad">Política de privacidad</a></p><p><a href="/perfumes-arabes">Perfumes árabes</a> · <a href="/brumas-victorias-secret">Brumas Victoria’s Secret</a></p>' : ""}`;
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? `<p><a href="/como-comprar">Cómo comprar</a> · <a href="/privacidad">Política de privacidad</a></p><p>${editorialLinks}</p>` : ""}`;
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)
@@ -80,6 +81,18 @@ try {
 } finally {
   await publicPages.close();
 }
+// Vercel redirects the old URL at the server. Keep it usable on static hosts too.
+await writeFile(path.join(output, "brumas-victorias-secret.html"), `<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>${escape(editorialPages[bodySplashRoute].title)}</title>
+    <link rel="canonical" href="${storeOrigin}${bodySplashRoute}" />
+    <meta http-equiv="refresh" content="0;url=${bodySplashRoute}" />
+  </head>
+  <body><a href="${bodySplashRoute}">${escape(editorialPages[bodySplashRoute].heading)}</a></body>
+</html>
+`, "utf8");
 const urls = ["/", "/catalogo", "/como-comprar", ...editorialRoutes, ...products.map((product) => `/producto/${product.id}`)];
 const sitemap = (locations) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.map((location) => `<url><loc>${location}</loc></url>`).join("")}</urlset>\n`;
 await writeFile(path.join(output, "sitemap.xml"), sitemap(urls.map((route) => `${storeOrigin}${route}`)));

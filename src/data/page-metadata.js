@@ -18,8 +18,8 @@ const pages = {
     description: "Conocé cómo confirmar tu pedido en Aleatur por WhatsApp, las opciones de envío a toda la Argentina y cuándo se paga.",
   },
   "/catalogo": {
-    title: "Catálogo de perfumes y brumas | Aleatur",
-    description: "Explorá perfumes, brumas corporales y cuidado personal. Buscá por nombre, marca o referencia olfativa y consultanos por WhatsApp.",
+    title: "Catálogo de perfumes y body splash | Aleatur",
+    description: "Explorá perfumes, body splash y cuidado personal. Buscá por nombre, marca o referencia olfativa y consultanos por WhatsApp.",
   },
   "/aleatur-admin": {
     title: "Aleatur Admin | Gestión del catálogo y las fotos",

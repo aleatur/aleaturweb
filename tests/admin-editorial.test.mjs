@@ -88,7 +88,7 @@ test("release worker refuses an editorial payload containing a draft, photos or 
   }
 });
 
-test("Sheet publishes concentrations and keeps brumas and Yara copy in the intended fields", () => {
+test("Sheet publishes concentrations and keeps body splash and Yara copy in the intended fields", () => {
   const mist = { ...product, id: "ALE-0267", image: "ALE-0267", category: "BODY_MISTS" };
   const yara = { ...product, id: "ALE-0200", image: "ALE-0200", category: "PERFUMES" };
   const capillary = { ...product, id: "ALE-0107", image: "ALE-0107", category: "CUIDADO_CAPILAR" };
