@@ -4,8 +4,43 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import sharp from "sharp";
 import { getOlfactoryReferenceImage } from "../src/data/olfactory-reference-images.js";
+import { getPerfumerPortrait } from "../src/data/perfumer-portraits.js";
 
 const approvedReference = "YSL Men de Yves Saint Laurent";
+
+test("portraits require the approved ID and reference and distinguish collaboration and co-authorship", async () => {
+  const fixtures = [
+    ["ALE-0094", "Perfumista Dalia Izem", "Perfumista", "dalia-izem"],
+    ["ALE-0562", "La Nariz detrás de esta fragrancia es Dalia Izem", "Perfumista", "dalia-izem"],
+    ["ALE-0555", "Creación original de la marca en colaboración con Ebraheem Alsamadi.", "Colaboración creativa", "ebraheem-alsamadi"],
+    ["ALE-0565", "Fue creada por Jordi Fernández y Gaël Montero", "Perfumistas", "jordi-fernandez-gael-montero"],
+  ];
+  for (const [id, olfactoryReference, label, file] of fixtures) {
+    const product = { id, olfactoryReference };
+    const portrait = getPerfumerPortrait(product);
+    assert.equal(portrait?.label, label);
+    assert.equal(portrait.thumbnail, `/references/portraits/${file}.webp`);
+    assert.equal(getPerfumerPortrait({ ...product, olfactoryReference: "Otra referencia" }), null);
+    assert.equal(getPerfumerPortrait({ ...product, id: "ALE-9999" }), null);
+    assert.equal(getOlfactoryReferenceImage(product), null);
+    const image = await readFile(new URL(`../public${portrait.thumbnail}`, import.meta.url));
+    const { width, height, hasAlpha } = await sharp(image).metadata();
+    assert.deepEqual([width, height, hasAlpha], portrait.wide ? [300, 169, true] : [144, 198, false]);
+  }
+});
+
+test("the Chocolate Greedy thumbnail is served only for Choco Overdose with that exact reference", async () => {
+  const product = { id: "ALE-0563", olfactoryReference: "Chocolate Greedy de Montale" };
+  const image = getOlfactoryReferenceImage(product);
+  assert.equal(image?.name, "Chocolate Greedy");
+  assert.equal(image.brand, "Montale");
+  assert.equal(getOlfactoryReferenceImage({ ...product, id: "ALE-0562" }), null);
+  assert.equal(getOlfactoryReferenceImage({ ...product, olfactoryReference: "Chocolate Greedy" }), null);
+  const thumbnail = await readFile(new URL(`../public${image.thumbnail}`, import.meta.url));
+  const { width, height } = await sharp(thumbnail).metadata();
+  assert.deepEqual([width, height], [91, 210]);
+  assert.equal(createHash("sha256").update(thumbnail).digest("hex"), "c1f259d6bd55f6f2561f5c6877499193a4b2f5461fac9ed239d06d6220751ce5");
+});
 
 test("the verified reference image stays limited to the explicitly reviewed perfumes and reference", () => {
   const allowed = ["ALE-0002", "ALE-0074", "ALE-0150", "ALE-0232"];

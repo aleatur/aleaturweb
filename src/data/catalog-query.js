@@ -1,3 +1,5 @@
+import { getPerfumerPortrait } from "./perfumer-portraits.js";
+
 export const FIVE_COLUMN_PAGE_SIZE = 25;
 export const COMPACT_PAGE_SIZE = 24;
 export const defaultFilters = { query: "", category: "", brand: "", order: "marca", page: 1 };
@@ -41,7 +43,8 @@ function score(product, query) {
     return name === query || id === query ? 100 : name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
   }
   if (!product.olfactoryReference) return 0;
-  const referenceText = `${text} ${normalize(product.olfactoryReference)}`;
+  const credit = getPerfumerPortrait(product)?.name ?? "";
+  const referenceText = `${text} ${normalize(`${product.olfactoryReference} ${credit}`)}`;
   const compactReference = referenceText.replaceAll(" ", "");
   return tokens.every((token) => referenceText.includes(token) || compactReference.includes(token)) ? REFERENCE_MATCH_SCORE : 0;
 }

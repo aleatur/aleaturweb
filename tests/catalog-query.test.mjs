@@ -65,6 +65,17 @@ test("reference display is enabled on every search results page", () => {
   assert.equal(second.showReferences, true);
   assert.ok(second.items.every((item) => !first.items.some(({ id }) => id === item.id)));
 });
+test("search finds the full credited name while the matching source reference is published", () => {
+  const product = {
+    id: "ALE-0559",
+    brand: "Lattafa",
+    name: "Whipped Pleasure",
+    olfactoryReference: "La Nariz detrás de esta fragrancia es Nisrine Bouazzaoui",
+  };
+  const filters = { ...defaultFilters, query: "nisrine grillie" };
+  assert.deepEqual(queryCatalog([product], filters).items, [product]);
+  assert.deepEqual(queryCatalog([{ ...product, olfactoryReference: "Otra referencia" }], filters).items, []);
+});
 test("typo recovery suggests only real products within the selected filters", () => {
   assert.equal(suggestProducts(fixtures, { ...defaultFilters, query: "khmrah lattafa" })[0].id, "ALE-0001");
   assert.deepEqual(suggestProducts(fixtures, { ...defaultFilters, query: "khmrah", category: "BODY_MISTS" }), []);

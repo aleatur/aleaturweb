@@ -397,3 +397,23 @@ Fotos provistas por Aleatur. Se usa el frasco rosado de Vanilla Candy Rock Sugar
 | Archivo | Ficha | Fuente revisada | Miniatura | SHA-256 original | SHA-256 fuente | SHA-256 miniatura |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mancera-roses-vanille.webp` | ALE-0492 | 560 × 1326 | 91 × 210 · 6268 B | `77e62d439f493027a0cf2bd1c01130c66e8b112da7378ed6e726a657b2e8de92` | `8812d758dc6e3180ab64f124364a6a73d5f45f014278065b24577582d234cb4e` | `8b62c8895e83df62e3f03d554e41660816b6acc823adb842fe8859af56cf2dd1` |
+
+## Retratos y Chocolate Greedy, 10 de diciembre de 2026
+
+Los PNG originales fueron suministrados por Aleatur en la carpeta `PNG`. Los nueve retratos se sirven como WebP de carga diferida en `/references/portraits/`. Se conserva el fondo fotográfico de los retratos individuales y el alfa de la fotografía conjunta. Dalia Izem comparte un solo recurso entre sus dos fichas. Los recortes se indican como `x, y, ancho, alto`, en píxeles del original. Los WebP se generaron con Sharp 0.35.6, calidad 90 y calidad alfa 100. Se revisaron los encuadres sobre carbón, gris y blanco.
+
+| PNG | Fichas | Recorte | Derivado | SHA-256 del PNG | SHA-256 del WebP |
+| --- | --- | --- | --- | --- | --- |
+| `Alex Lee Perfumista.png` | ALE-0553 | 105, 140, 720, 990 | `alex-lee.webp` · 144 × 198 | `b7eff05f0b9317fd2fec52fd7cc2cff8df9977fe14a07d75ddd8497f7d8b2e1c` | `8c072ef9e486fa13afeeb18fb4edaa3e1f698eb3fbc6433b5ceb988c07a4f6bb` |
+| `Arturetto Landi Perfumista.png` | ALE-0557 | 350, 0, 600, 825 | `arturetto-landi.webp` · 144 × 198 | `46023017c4a257343afa42b6894facc0051af0b8535c5fa3819dd177cbbb4c20` | `69166c4ca117b2ff8e3d672b4c6ed3f8cfdd9ea9b32648dc2fd135ac17ecc9a4` |
+| `Dalia Izem Perfumista.png` | ALE-0094, ALE-0562 | 18, 45, 704, 968 | `dalia-izem.webp` · 144 × 198 | `a9b06369d0be899edb4c0398cdc293e235710296506769458446043a9d7f101c` | `24a6c8ae9e54f52596a93f67ae0f331275e28f78b2b8a760a9d8bdc8e4e089fb` |
+| `Ebraheem Alsamadi Perfumista.png` | ALE-0555 | 68, 250, 792, 1089 | `ebraheem-alsamadi.webp` · 144 × 198 | `8141dc6990498e07d5edec860251464cd8bf1ab84346e18ddb7078639a79f3da` | `c52b722de4459886788a283ca3492e05d09f314f4c48e9c511689d6b17d1462d` |
+| `Jordi y Gael perfumistas.png` | ALE-0565 | completo | `jordi-fernandez-gael-montero.webp` · 300 × 169 | `8c114d39a50f593ab0b66c8cb5422c9734370c0d29ea86a6457c87b1b9009159` | `ba433837f369a6518366e386f8077d8b705720bc5042f3f0caff31034f3c5e2e` |
+| `Nanako Oggi Perfumista.png` | ALE-0560 | 180, 58, 680, 935 | `nanako-ogi.webp` · 144 × 198 | `e49ed5fdb7dc98c3fc506250e6f764934fc6cd29986fe4d711519a366c8fc351` | `7361447dda7182db057083d6b95bee896d343eb8738f71cb86d9d3f4ea6fd9c0` |
+| `Nisrine Bouazzaoui GrilliE.PNG` | ALE-0559 | 150, 11, 728, 1001 | `nisrine-bouazzaoui-grillie.webp` · 144 × 198 | `7ee7c063fbdc6b6ce59f0f885ea2aa8eaed5e05777709b394e3ba80f32c03732` | `57e219d9034c8a26bb2fa0dbc7f5a1615074335b48b259894be897172ffcdf7f` |
+| `Paul Guerlain perfumista.png` | ALE-0564 | 105, 145, 728, 1001 | `paul-guerlain.webp` · 144 × 198 | `4977f4b35483541171c90cc9d48500b49640fe2ea3628468c43a7de4b6903507` | `1e78a63d82e8cd5e83ac1ae9257c2ffecb77faf927c55dd5310fae3b9ed061bf` |
+| `Quentin Bisch PERFUMISTA.PNG` | ALE-0554 | 100, 195, 720, 990 | `quentin-bisch.webp` · 144 × 198 | `b3cff75f2338363c1805daf697d3ca0220c3421e762d4ed73001db040e109cab` | `e56c3902e6c1934dc5feef62e050badc7a71e15ecd7e743826439c18e07deefa` |
+
+Los retratos se vinculan al ID publicado y al valor exacto de `Catálogo` → `REFERENCIA`. Para CDN Bling el crédito es «Colaboración creativa», según el [comunicado de Armaf](https://armaf.com.my/product/club-de-nuit-bling/). La ficha de Whipped Pleasure muestra el nombre completo Nisrine Bouazzaoui Grillié, tal como lo acredita [Zavelier Parfums](https://zavelier.com/pages/perfumer-nisrine-bouazzaoui-grillie).
+
+`Chocolate Greedy de Montale.PNG` corresponde únicamente a `ALE-0563`, «Chocolate Greedy de Montale». Se conservó el fondo negro fotográfico para preservar el contorno, la etiqueta y el dije. El recorte `190, 21, 485, 1115` produjo `/references/montale-chocolate-greedy.webp` (485 × 1115 px, calidad 95) y `/references/thumbnails/montale-chocolate-greedy.webp` (91 × 210 px, 3392 B). SHA-256 del PNG `4f7adcbdcca7d1f2ffdd374153171e248f3ae11a2bc8fa7b65734f0903cbf0c9`, de la fuente revisada `a97dc5219f31a2514a573a6e72956c7fa6f2592177662f1ade1799c37b7d3d19` y de la miniatura `c1f259d6bd55f6f2561f5c6877499193a4b2f5461fac9ed239d06d6220751ce5`.

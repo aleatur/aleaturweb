@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phospho
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
 import { getOlfactoryReferenceImage } from "../data/olfactory-reference-images.js";
+import { getPerfumerPortrait } from "../data/perfumer-portraits.js";
 import { confirmedMistNoteGroups, parseNoteGroups } from "../data/olfactory-notes.js";
 import { safeReturnUrl } from "../data/catalog-query.js";
 import { ProductImage } from "../components/ProductImage.jsx";
@@ -28,13 +29,15 @@ export function ProductPage({ id, staticPage = false }) {
   const noteGroups = product.category === "BODY_MISTS" ? confirmedMistNoteGroups(product.notes) : parseNoteGroups(product.notes);
   const notes = noteGroups?.length ? noteGroups : null;
   const jumpTarget = notes ? "olfactory-notes-title" : product.description ? "product-description-title" : null;
-  const referenceImage = getOlfactoryReferenceImage(product);
+  const portrait = getPerfumerPortrait(product);
+  const referenceImage = portrait ? null : getOlfactoryReferenceImage(product);
+  const illustratedReference = portrait ?? referenceImage;
   const attributes = [
     ["Concentración", product.concentration],
     ["Volumen", product.volume],
     ["Público", product.audience],
     ["Familia olfativa", product.olfactoryFamily],
-    ["Referencia olfativa", referenceImage ? null : product.olfactoryReference],
+    ["Referencia olfativa", illustratedReference ? null : product.olfactoryReference],
     ["Notas", noteGroups ? null : product.notes],
   ].filter(([, value]) => value);
   function jumpToDescription(event) {
@@ -110,7 +113,7 @@ export function ProductPage({ id, staticPage = false }) {
           </div>}
           <p className="detail-share-status" role="status">{shareStatus}</p>
 
-          {(product.description || attributes.length > 0 || referenceImage || notes) && (
+          {(product.description || attributes.length > 0 || illustratedReference || notes) && (
             <div className="detail-information">
               {product.description && (
                 <section className="detail-description" aria-labelledby="product-description-title">
@@ -123,16 +126,18 @@ export function ProductPage({ id, staticPage = false }) {
                   {attributes.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                 </dl>
               )}
-              {referenceImage && (
-                <section className="detail-reference" aria-labelledby="product-reference-title">
+              {illustratedReference && (
+                <section className={portrait?.wide ? "detail-reference detail-reference-wide" : "detail-reference"} aria-labelledby="product-reference-title">
                   <div className="detail-reference-image">
-                    <img src={referenceImage.thumbnail} alt="" width="38" height="70" loading="lazy" decoding="async" />
+                    <img src={illustratedReference.thumbnail} alt="" width={portrait?.thumbnailWidth ?? 38} height={portrait ? 66 : 70} loading="lazy" decoding="async" />
                   </div>
                   <div>
-                    <h2 id="product-reference-title">REFERENCIA OLFATIVA</h2>
-                    <p className="detail-reference-name">{referenceImage.name}</p>
-                    <p className="detail-reference-brand">{referenceImage.brand}</p>
-                    <p className="detail-reference-caption">Frasco de referencia</p>
+                    <h2 id="product-reference-title">{portrait?.label ?? "REFERENCIA OLFATIVA"}</h2>
+                    <p className="detail-reference-name">{illustratedReference.name}</p>
+                    {referenceImage && <>
+                      <p className="detail-reference-brand">{referenceImage.brand}</p>
+                      <p className="detail-reference-caption">Frasco de referencia</p>
+                    </>}
                   </div>
                 </section>
               )}

@@ -1661,6 +1661,15 @@ const approvedReferences = [
     height: 1326,
     ids: ["ALE-0492"],
   },
+  {
+    reference: "Chocolate Greedy de Montale",
+    name: "Chocolate Greedy",
+    brand: "Montale",
+    image: "/references/montale-chocolate-greedy.webp",
+    width: 485,
+    height: 1115,
+    ids: ["ALE-0563"],
+  },
 ];
 const imageByProductId = new Map([...yslMenProducts].map((id) => [id, yslMen]));
 
