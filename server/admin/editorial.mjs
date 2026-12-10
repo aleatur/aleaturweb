@@ -1,14 +1,15 @@
 import { createHash } from "node:crypto";
 import { validateAdminProduct } from "../../src/data/admin-content.js";
+import { withoutCatalogPresentation } from "../../src/data/catalog-fields.js";
 import { problem } from "./drafts.mjs";
 
 export const editorialHeaders = Object.freeze({
   volume: "ML", audience: "PÚBLICO", olfactoryFamily: "FAMILIA", olfactoryReference: "REFERENCIA", notes: "NOTAS",
-  concentration: "CONCENTRACION", presentation: "PRESENTACION",
+  concentration: "CONCENTRACION",
 });
 const perfumeKeys = ["volume", "audience", "olfactoryFamily", "olfactoryReference", "notes", "concentration"];
 const mistKeys = ["volume", "audience", "olfactoryReference", "notes"];
-const yaraKeys = ["volume", "audience", "concentration", "presentation", "description"];
+const yaraKeys = ["volume", "audience", "concentration", "description"];
 const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys])];
 
 function detailKeys(product, row) {
@@ -91,20 +92,32 @@ export function selectEditorialPlan(catalog, rows, items) {
   return plan;
 }
 
-export function assertEditorialPlan(changes) {
+export function assertEditorialPlan(changes, { allowRetired = false } = {}) {
   if (!Array.isArray(changes) || !changes.length || new Set(changes.map((row) => row?.id)).size !== changes.length ||
       changes.some((row) => !/^ALE-\d{4}$/.test(row?.id) || !Array.isArray(row.fields) || !row.fields.length ||
         new Set(row.fields.map((field) => field?.key)).size !== row.fields.length ||
-        row.fields.some((field) => !keys.includes(field?.key) || typeof field.before !== "string" ||
+        row.fields.some((field) => (!keys.includes(field?.key) && !(allowRetired && field?.key === "presentation")) || typeof field.before !== "string" ||
           typeof field.after !== "string" || field.before === field.after))) {
     throw problem(409, "La revisión de fichas no es válida.");
   }
 }
 
+// Keep stored jobs readable, but revalidate and apply only fields that still exist.
+function currentEditorialChanges(changes) {
+  assertEditorialPlan(changes, { allowRetired: true });
+  return changes.map((row) => ({ ...row, fields: row.fields.filter(({ key }) => key !== "presentation") }))
+    .filter(({ fields }) => fields.length);
+}
+
+export function revalidateFrozenEditorialPlan(catalog, rows, changes) {
+  const current = currentEditorialChanges(changes);
+  if (!current.length) return;
+  selectEditorialPlan(catalog, rows, current.map((change) => ({ id: change.id, token: editorialToken([change]) })));
+}
+
 export function applyEditorialPlan(catalog, changes) {
-  assertEditorialPlan(changes);
-  const byId = new Map(changes.map((row) => [row.id, row.fields]));
-  const products = catalog.map((product) => {
+  const byId = new Map(currentEditorialChanges(changes).map((row) => [row.id, row.fields]));
+  const products = catalog.map(withoutCatalogPresentation).map((product) => {
     const fields = byId.get(product.id);
     if (!fields) return product;
     if (product.publish !== true) throw problem(409, `Ya no está publicada la ficha ${product.id}.`);

@@ -24,6 +24,7 @@ if (uniqueIds.size !== catalog.length) {
 for (const product of catalog) {
   if (!/^ALE-\d{4}$/.test(product.id)) throw new Error(`Invalid ID: ${product.id}`);
   if (typeof product.publish !== "boolean") throw new Error(`Invalid publication flag for ${product.id}`);
+  if (Object.hasOwn(product, "presentation")) throw new Error(`Retired presentation field: ${product.id}`);
   validateOptionalFields(product);
   if (!product.brand || !product.name) throw new Error(`Missing product data for ${product.id}`);
   if (product.image !== product.id) throw new Error(`Catalog image key mismatch for ${product.id}: ${product.image}`);

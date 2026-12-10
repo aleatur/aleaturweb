@@ -165,16 +165,21 @@ test("restoration checks current bytes and recovers only the selected generated 
   const git = async (...args) => (await execute("git", ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", ...args], { cwd: root })).stdout.trim();
   const original = "public/products/ALE-0999.webp";
   const introduced = "public/products/gallery/ALE-0999-280.avif";
+  const snapshot = "src/data/catalog.generated.json";
+  const previousProduct = { id: "ALE-0200", name: "Yara My Collection", volume: "100 ml" };
   try {
     await mkdir(path.join(root, "public/products/gallery"), { recursive: true });
     await git("init", "--quiet");
+    await mkdir(path.join(root, "src/data"), { recursive: true });
+    await writeFile(path.join(root, snapshot), JSON.stringify([{ ...previousProduct, presentation: "4 × 25 ml" }]));
     await writeFile(path.join(root, original), "before photo");
-    await git("add", "--", original);
+    await git("add", "--", original, snapshot);
     await git("commit", "--quiet", "-m", "fixture: before publication");
     const before = await git("rev-parse", "HEAD");
     await writeFile(path.join(root, original), "after photo");
     await writeFile(path.join(root, introduced), "new variant");
-    await git("add", "--", original, introduced);
+    await writeFile(path.join(root, snapshot), JSON.stringify([previousProduct, { id: "ALE-0999" }]));
+    await git("add", "--", original, introduced, snapshot);
     await git("commit", "--quiet", "-m", "fixture: publish photo");
     const after = await git("rev-parse", "HEAD");
     await writeFile(path.join(root, "unchanged-code.js"), "export const version = 1;\n");
@@ -182,6 +187,7 @@ test("restoration checks current bytes and recovers only the selected generated 
     await git("commit", "--quiet", "-m", "fixture: later code update");
     await restorePublicationFiles(root, { restoreCommit: before, restoreFromCommit: after });
     assert.equal(await readFile(path.join(root, original), "utf8"), "before photo");
+    assert.deepEqual(JSON.parse(await readFile(path.join(root, snapshot), "utf8")), [previousProduct]);
     await assert.rejects(readFile(path.join(root, introduced)), { code: "ENOENT" });
     assert.equal(await readFile(path.join(root, "unchanged-code.js"), "utf8"), "export const version = 1;\n");
     await git("add", "--", original, introduced);

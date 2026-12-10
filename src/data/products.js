@@ -1,4 +1,5 @@
 import catalog from "./catalog.generated.json" with { type: "json" };
+import { withoutCatalogPresentation } from "./catalog-fields.js";
 
 const categoryDefinitions = [
   { code: "PERFUMES", label: "Perfumes", description: "Fragancias árabes y propuestas para todos los estilos." },
@@ -19,6 +20,7 @@ const sortByBrandAndName = (left, right) => (
 
 export const products = catalog
   .filter((product) => product.publish)
+  .map(withoutCatalogPresentation)
   .map((product) => {
     // The master keeps the names used by Movimientos; the storefront already shows the brand separately.
     const name = /^tubbees$/i.test(product.brand)

@@ -2,7 +2,7 @@
 
 ## Routes and state
 
-The home page leads with one product and a category index. The next five editorial priorities can appear below the index. The opening product appears only once, and the highlights section is omitted if there are no additional priorities. Purchase guidance and contact close the page. The complete inventory lives at `/catalogo`.
+The home page leads with one product and a category index. Up to five other products can appear below the index. The opening product appears only once, and the highlights section is omitted when there are no other eligible products. Purchase guidance and contact close the page. The complete inventory lives at `/catalogo`.
 
 The visual system uses restrained dark neutrals, sans-serif headings, natural line breaks and subtle warm accents. The serif is reserved for the brand wordmark. Selection uses compact product rows, an unboxed empty state and one primary consultation action. Routine storage/account/reservation explanations belong in technical documentation; storage failures still receive contextual feedback. Image source improvements are covered in [the image plan](image-optimization-plan.md).
 
@@ -16,21 +16,23 @@ Product routes use `/producto/ALE-####`. On mobile, the brand and full name prec
 
 The `Catálogo` sheet is the single editable master. Storefront grouping uses `CATEGORIA_TIENDA`; the optional `NOMBRE_WEB` preserves a public name override. The homepage fills from stock, editorial `PORTADA`, then the eligible published snapshot; it does not use manual priority. Product imagery preserves each existing AVIF/WebP pair by ID.
 
-The CSV starts with the existing seven required columns, in order:
+The 16-column master export is accepted directly; fields are located by header. Publication and homepage roles are adjacent in columns L/M:
 
-`ID,MARCA,PRODUCTO,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA,NOMBRE_WEB`
+`ID,MARCA,PRODUCTO,CATEGORIA_WEB,ML,PÚBLICO,FAMILIA,REFERENCIA,NOTAS,CODIGO_MARCA,CONCENTRACION,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA,NOMBRE_WEB`
 
-These optional columns may follow in any order:
+The following editorial columns are optional. The corresponding master headers `ML`, `PÚBLICO`, `FAMILIA` and `REFERENCIA` also work:
 
 | Column | Snapshot field | Maximum characters |
 | --- | --- | --- |
-| PRESENTACION | presentation | 120 |
 | CONCENTRACION | concentration | 120 |
 | DESCRIPCION | description | 1200 |
 | FAMILIA_OLFATIVA | olfactoryFamily | 160 |
 | NOTAS | notes | 600 |
+| VOLUMEN | volume | 80 |
+| PUBLICO | audience | 80 |
+| REFERENCIA_OLFATIVA | olfactoryReference | 240 |
 
-Blank optional values are omitted. The old export remains accepted for rollback and ignores its retired ranking field. Unknown/duplicate headers, malformed row lengths, invalid values and missing images fail before replacing the snapshot. Fill editorial fields only from verified source material. No editorial values, stock levels or prices were inferred during this implementation.
+Blank optional values are omitted. The old export remains accepted for rollback and ignores its retired ranking and packaging fields. Enter a single volume in `ML`, including for gift sets; there is no separate packaging field. Unknown/duplicate headers, malformed row lengths, invalid values and missing images fail before replacing the snapshot. Fill editorial fields only from verified source material. No editorial values, stock levels or prices were inferred during this implementation.
 
 Run `npm run sync:catalog -- <export.csv>`, review the snapshot diff, then run the checks below. Sheet changes are not automatically deployed.
 

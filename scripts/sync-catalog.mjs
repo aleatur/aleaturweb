@@ -11,7 +11,9 @@ const outputPath = process.argv[3]
   : path.join(root, "src", "data", "catalog.generated.json");
 const assetsPath = path.join(root, "public", "products");
 const expectedHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN"];
-const acceptedHeaders = new Set([...expectedHeaders, ...Object.keys(optionalFields), "PRIORIDAD_WEB", "PORTADA", "NOMBRE_WEB", "CATEGORIA_WEB", "CATEGORIA_TIENDA"]);
+const masterAliases = { VOLUMEN: ["ML"], PUBLICO: ["PÚBLICO"], FAMILIA_OLFATIVA: ["FAMILIA"], REFERENCIA_OLFATIVA: ["REFERENCIA"] };
+const ignoredHeaders = ["PRIORIDAD_WEB", "PRESENTACION", "CODIGO_MARCA", "PORTADA"];
+const acceptedHeaders = new Set([...expectedHeaders, ...Object.keys(optionalFields), ...Object.values(masterAliases).flat(), ...ignoredHeaders, "NOMBRE_WEB", "CATEGORIA_WEB", "CATEGORIA_TIENDA"]);
 const allowedCategories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"]);
 
 if (!sourcePath || !existsSync(sourcePath)) {
@@ -83,8 +85,9 @@ const catalog = rows.map((row, index) => {
 
   const product = { id, brand, name, publish: publishKey === "SI", image, category };
   for (const [header, { key }] of Object.entries(optionalFields)) {
-    const value = row[columns[header]]?.trim();
-    if (value) product[key] = value;
+    const sourceHeader = [header, ...(masterAliases[header] ?? [])].find((candidate) => Object.hasOwn(columns, candidate));
+    const value = row[columns[sourceHeader]]?.trim();
+    if (value) product[key] = sourceHeader === "ML" && /^\d+(?:[.,]\d+)?$/.test(value) ? value + " ml" : value;
   }
   validateOptionalFields(product);
   return product;

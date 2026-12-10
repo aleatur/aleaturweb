@@ -20187,6 +20187,378 @@
       },
       "cleanBackground": false,
       "allow1200": true
+    },
+    {
+      "id": "ALE-0553",
+      "collection": "acquired",
+      "file": "ALE-0553 - CDN Private Key To My Soul de Armaf.png",
+      "sha256": "577f44d3f969e22cd20d0b80b9ae6aaec4a7b330b6da0e0af3d65d28f238569f",
+      "width": 941,
+      "height": 1672,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0553 - CDN Private Key To My Soul de Armaf.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0553 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 56,
+        "top": 33,
+        "width": 826,
+        "height": 1589
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0554",
+      "collection": "acquired",
+      "file": "ALE-0554 - CDN Private Key To My Success de Armaf.png",
+      "sha256": "5d93002b1989fc957f731e81b3350fec142c83b085dadf62c4a534db48cb0042",
+      "width": 941,
+      "height": 1672,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0554 - CDN Private Key To My Success de Armaf.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0554 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 48,
+        "top": 48,
+        "width": 844,
+        "height": 1576
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0555",
+      "collection": "acquired",
+      "file": "ALE-0555 - Armaf_Bling.png",
+      "sha256": "952ffa40db8fa12d74163432cba69e790831175aedba5da07f7d478c735225fb",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0555 - Armaf_Bling.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0555 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 75,
+        "top": 174,
+        "width": 2010,
+        "height": 3465
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0556",
+      "collection": "acquired",
+      "file": "ALE-0556-canonical-cutout.png",
+      "sha256": "3d72a4ee2bb7d60e540d0e91bd6742feeb814af5a790f620c8c5cceee250a84f",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0556 - CDN Intenso Fuego.jpg",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0556 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "d9ab24deb4c5bcc27ab003546303835cc970b5572c2d8ac23283454c645acdce",
+        "maskSha256": "530172b68fda99bb214e06b5aceefb3ab26d90a49d3f09704f4883e9ce05e4af",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 112,
+        "top": 29,
+        "width": 639,
+        "height": 1091
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0557",
+      "collection": "acquired",
+      "file": "ALE-0557-canonical-cutout.png",
+      "sha256": "d4c502c005888596e5b7e21b8fe7621887bf678d7f85a11e32830b4f76eee1de",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0557 - CDN Intense Overdose.jpg",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0557 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "2376e34cb4ce1478f2489fb78d17b7c1282376fbfd85bfc50d56ca0df09ab7ca",
+        "maskSha256": "4338be11e24703e728a010c77922ab01b7db607418fc69b855f26c95c68d9c70",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 106,
+        "top": 30,
+        "width": 650,
+        "height": 1090
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0558",
+      "collection": "acquired",
+      "file": "ALE-0558-canonical-cutout.png",
+      "sha256": "84e629760a70db10e5cf2218ea84a2078d6eb63234d5da5844c1eb99aa3bbb7a",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0558 - Cookie Crave Lattafa Perfumes.webp",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0558 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "49b238b978640da39153f075768593c3357d2248426c9aa5c81351a201a9cf5d",
+        "maskSha256": "2c9fcb15a26be3774d08b5b87a7d26013bfaf7495f2f33992878f304a557fafc",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 96,
+        "top": 29,
+        "width": 670,
+        "height": 1092
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0559",
+      "collection": "acquired",
+      "file": "ALE-0559-canonical-cutout.png",
+      "sha256": "490c1c272d1a2a4108b56f26ca9941c5af446ec85fd274efd0e2a474834f954d",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0559 - Whipped Pleasure.webp",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0559 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "1de08ae3d6a6f62d7700c1d97dde62b9b36037f762ae1c043c3b18a6fe2d4d1f",
+        "maskSha256": "300c07f73fc1b678b437a72038f3655d3bd3d942b4aebcc349d9fa15803a1c84",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 107,
+        "top": 28,
+        "width": 651,
+        "height": 1094
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0560",
+      "collection": "acquired",
+      "file": "ALE-0560-canonical-cutout.png",
+      "sha256": "35712e6a3819844c70cbe629fe2c462c289db8c6eea90c3431d26639219c50b5",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0560 - Mallow Maddnes.webp",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0560 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "d93c8bf082f3ea34bf6331411ace09509dc4448fff8ce6239ef76e8238770b98",
+        "maskSha256": "2ae2389a3717281312fa9f42ea09dd5a8877e82e58664d3808e38c3e6faf2b8a",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 68,
+        "top": 29,
+        "width": 727,
+        "height": 1092
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0561",
+      "collection": "acquired",
+      "file": "ALE-0561 - Vanilla Freak - fondo transparente.png",
+      "sha256": "000dba2e70874895a709f766dfab2c2aefd34cfb815f7ff8ddaf1500edacbf58",
+      "width": 2161,
+      "height": 3840,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0561 - Vanilla Freak - fondo transparente.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0561 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 63,
+        "top": 163,
+        "width": 2038,
+        "height": 3512
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0562",
+      "collection": "acquired",
+      "file": "ALE-0562-canonical-cutout.png",
+      "sha256": "50279e313f62e3ea240c1d213d4d8f2fcc9675bf4f2ad53969a26e4ac176f6ed",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0562 - Berry on Top.webp",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0562 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "213b12918ae01db96fdef36bcb90b3c611ccf00859653a42df4f598ff50adcfb",
+        "maskSha256": "6439d57c7b6f7df5b3508d25d629e1fa7c1a26a3d2094747ffe6c6d4f3184538",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 110,
+        "top": 28,
+        "width": 642,
+        "height": 1094
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0563",
+      "collection": "acquired",
+      "file": "ALE-0563-canonical-cutout.png",
+      "sha256": "1df7f2e57179f119c22b2daebe61b0bf8eae9fb5f1cd8ebd94306015fdf87d14",
+      "width": 863,
+      "height": 1152,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0563 - Choco Overdose.webp",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0563 in the supplied filename and bottle branding/front label verified against the approved selection.",
+        "originalSha256": "6fdcec4bb8f42a768ccffc8830936c4729ea88960423fda3d88cc1496cb89e83",
+        "maskSha256": "f863ec254051db4205ade8434a3a82afc061dc4987d3ce3b276eb5ecc28af735",
+        "processing": "Apply the checked-in gallery grayscale mask as alpha on the original oriented RGB pixels; save full-frame PNG."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 85,
+        "top": 29,
+        "width": 692,
+        "height": 1093
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0564",
+      "collection": "acquired",
+      "file": "ALE-0564 - Asad Polar.png",
+      "sha256": "368aa2a67e3d117e0d2f4cb954c09f096f6f69bc7294ea02ab9409c74ebb9c71",
+      "width": 940,
+      "height": 1672,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0564 - Asad Polar.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0564 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 105,
+        "top": 39,
+        "width": 731,
+        "height": 1612
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0565",
+      "collection": "acquired",
+      "file": "ALE-0565 - Khamrah Mira.png",
+      "sha256": "1edd9cd808e2f03775ea2f2750b0dbe97e59926cd745b1a86138ff9b100865e0",
+      "width": 941,
+      "height": 1672,
+      "provenance": {
+        "sourceArchive": "Aleatur - 13 fotos confirmadas.zip",
+        "sourceFilename": "ALE-0565 - Khamrah Mira.png",
+        "retrievedAt": "2026-12-10T21:39:53.024Z",
+        "decision": "accepted",
+        "usagePermission": "The product owner supplied and approved this image for the Aleatur storefront.",
+        "match": "Product code ALE-0565 in the supplied filename and bottle branding/front label verified against the approved selection."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 65,
+        "top": 70,
+        "width": 813,
+        "height": 1555
+      },
+      "cleanBackground": false,
+      "allow1200": true
     }
   ],
   "collections": {

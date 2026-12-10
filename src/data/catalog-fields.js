@@ -1,5 +1,4 @@
 export const optionalFields = {
-  PRESENTACION: { key: "presentation", limit: 120 },
   CONCENTRACION: { key: "concentration", limit: 120 },
   DESCRIPCION: { key: "description", limit: 1200 },
   FAMILIA_OLFATIVA: { key: "olfactoryFamily", limit: 160 },
@@ -15,4 +14,11 @@ export function validateOptionalFields(product) {
       throw new Error(`Invalid ${key} for ${product.id}: expected text up to ${limit} characters`);
     }
   }
+}
+
+// Legacy snapshots can be replayed without leaking the retired catalog field.
+export function withoutCatalogPresentation(product) {
+  if (!Object.hasOwn(product, "presentation")) return product;
+  const { presentation: _retired, ...current } = product;
+  return current;
 }

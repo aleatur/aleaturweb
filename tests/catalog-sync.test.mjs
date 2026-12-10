@@ -10,7 +10,7 @@ import { categories, normalizeForSearch, products } from "../src/data/products.j
 import { optionalFields } from "../src/data/catalog-fields.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const publicCatalog = catalog.map(({ priority: _legacy, ...row }) => row);
+const publicCatalog = catalog.map(({ priority: _legacy, presentation: _retired, ...row }) => row);
 const sample = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", image: "ALE-0001", category: "PERFUMES" };
 
 function csvCell(value) {
@@ -77,7 +77,7 @@ test("optional editorial fields import without accepting malformed rows or overw
     const [product] = JSON.parse(previous);
     assert.equal(Object.hasOwn(product, "priority"), false);
     assert.equal(product.description, row[7]);
-    assert.equal(product.presentation, "100 ml");
+    assert.equal(Object.hasOwn(product, "presentation"), false);
     for (const invalid of [row.slice(0, -1), [...row, "extra"], [...row.slice(0, 7), "x".repeat(1201), "100 ml"]]) {
       await writeFile(source, [headers, invalid].map((values) => values.map(csvCell).join(",")).join("\n"));
       assert.equal(run().status, 1);
@@ -143,5 +143,24 @@ test("CSV sync keeps hidden records without photos out of the public snapshot", 
     await writeFile(source, [headers, hidden].map((row) => row.map(csvCell).join(",")).join("\n"));
     assert.equal(run().status, 1);
     assert.deepEqual(await readFile(output), previous);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test("imports the 16-column Catálogo sheet by header with one volume and no packaging field", async () => {
+  const directory = await mkdtemp(path.join(tmpdir(), "aleatur-unified-export-"));
+  const source = path.join(directory, "catalog.csv");
+  const output = path.join(directory, "output.json");
+  try {
+    const headers = ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB", "ML", "PÚBLICO", "FAMILIA", "REFERENCIA", "NOTAS", "CODIGO_MARCA",
+      "CONCENTRACION", "PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA", "NOMBRE_WEB"];
+    const values = [sample.id, sample.brand, "Nombre interno", "Perfume", "100", "Unisex", "Amaderada", "Referencia", "Notas", "PRIVADO",
+      "Eau de Parfum", "SÍ", "PRINCIPAL", sample.image, sample.category, sample.name];
+    await writeFile(source, [headers, values].map((row) => row.map(csvCell).join(",")).join("\n"));
+    const run = spawnSync(process.execPath, ["scripts/sync-catalog.mjs", source, output], { cwd: root, encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(JSON.parse(await readFile(output, "utf8")), [{
+      ...sample, publish: true, volume: "100 ml", audience: "Unisex", olfactoryFamily: "Amaderada", olfactoryReference: "Referencia",
+      notes: "Notas", concentration: "Eau de Parfum",
+    }]);
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

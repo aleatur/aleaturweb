@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { applyEditorialPlan, editorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
+import { applyEditorialPlan, editorialPlan, editorialToken, revalidateFrozenEditorialPlan, selectEditorialPlan } from "../server/admin/editorial.mjs";
 import { confirmedMistNoteGroups } from "../src/data/olfactory-notes.js";
 import { validateReleaseJob } from "../scripts/admin-release.mjs";
 
@@ -105,7 +105,8 @@ test("Sheet publishes concentrations and keeps body splash and Yara copy in the 
   assert.equal(next[1].olfactoryReference, "Referencia");
   assert.equal(next[1].notes, rows[1].notes);
   assert.equal(next[1].concentration, undefined);
-  assert.equal(next[2].presentation, "4 × 25 ml");
+  assert.equal(next[2].volume, "100 ml");
+  assert.equal(next[2].presentation, undefined);
   assert.equal(next[2].concentration, "Eau de Parfum");
   assert.equal(next[2].description, "Set de viaje\n\nIdeal para regalar.\n\nIncluye:\n\n• Rosa\n\n• Candy");
   assert.equal(next[2].olfactoryReference, undefined);
@@ -117,4 +118,23 @@ test("body mist notes omit unknown groups without inventing a pyramid", () => {
   assert.deepEqual(confirmedMistNoteGroups("SALIDA: Cereza CORAZON: Rosa FONDO: No confirmado"), [["Salida", "Cereza"], ["Corazón", "Rosa"]]);
   assert.deepEqual(confirmedMistNoteGroups("SALIDA: No desglosadas CORAZON: No desglosadas FONDO: No desglosadas"), []);
   assert.equal(confirmedMistNoteGroups("Cereza y rosa"), null);
+});
+
+
+test("frozen jobs ignore retired presentation without bypassing review for current editorial fields", () => {
+  const id = "ALE-0200";
+  const legacy = { ...product, id, image: id, volume: undefined, presentation: "4 × 25 ml" };
+  const rows = [{ id, masterCategory: "Gift Set", volume: "100" }];
+  const [plan] = editorialPlan([legacy], rows).changes;
+  const frozen = [{ ...plan, fields: [...plan.fields, { key: "presentation", before: "4 × 25 ml", after: "250 ml" }] }];
+  const release = { id: "12345678-1111-4000-8000-123456789012", baseCommit: "a".repeat(40), products: [], photos: [], home: null, editorial: frozen };
+  assert.equal(validateReleaseJob(release, release.id), release);
+  assert.doesNotThrow(() => revalidateFrozenEditorialPlan([legacy], rows, frozen));
+  assert.throws(() => revalidateFrozenEditorialPlan([legacy], [{ ...rows[0], volume: "200" }], frozen), { status: 409 });
+  const [next] = applyEditorialPlan([legacy], frozen);
+  assert.equal(next.volume, "100 ml");
+  assert.equal(Object.hasOwn(next, "presentation"), false);
+  const obsoleteOnly = [{ id, fields: frozen[0].fields.filter(({ key }) => key === "presentation") }];
+  assert.doesNotThrow(() => revalidateFrozenEditorialPlan([legacy], rows, obsoleteOnly));
+  assert.equal(Object.hasOwn(applyEditorialPlan([legacy], obsoleteOnly)[0], "presentation"), false);
 });

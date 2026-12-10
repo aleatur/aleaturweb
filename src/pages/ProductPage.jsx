@@ -30,7 +30,6 @@ export function ProductPage({ id, staticPage = false }) {
   const jumpTarget = notes ? "olfactory-notes-title" : product.description ? "product-description-title" : null;
   const referenceImage = getOlfactoryReferenceImage(product);
   const attributes = [
-    ["Presentación", product.presentation],
     ["Concentración", product.concentration],
     ["Volumen", product.volume],
     ["Público", product.audience],

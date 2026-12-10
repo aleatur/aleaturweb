@@ -7,7 +7,8 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { applyProductChanges, validateHome } from "../src/data/admin-content.js";
-import { applyEditorialPlan, assertEditorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
+import { applyEditorialPlan, assertEditorialPlan, revalidateFrozenEditorialPlan } from "../server/admin/editorial.mjs";
+import { withoutCatalogPresentation } from "../src/data/catalog-fields.js";
 import { prepareReleasePhotos } from "./admin-release-images.mjs";
 import { getVercelImageOmissions } from "./lib/vercel-product-images.mjs";
 
@@ -49,7 +50,7 @@ export function validateReleaseJob(job, expectedId) {
   }
   if (job.restoreCommit) assert.ok(job.restoreFromCommit, "Restore needs the publication being reversed");
   if (job.editorial != null) {
-    assertEditorialPlan(job.editorial);
+    assertEditorialPlan(job.editorial, { allowRetired: true });
     assert.ok(!job.visibility && !job.restoreCommit && !job.home && !job.photos.length && !job.products.length,
       "Unexpected content in editorial publication");
   }
@@ -198,7 +199,15 @@ export async function restorePublicationFiles(root, job) {
     assert.ok(destination.startsWith(path.resolve(root) + path.sep), "Restore path escaped the checkout");
     if (await blobAt(root, job.restoreCommit, file)) {
       await mkdir(path.dirname(destination), { recursive: true });
-      await writeFile(destination, await git(root, ["show", `${job.restoreCommit}:${file}`], { binary: true }));
+      const stored = await git(root, ["show", `${job.restoreCommit}:${file}`], { binary: true });
+      if (file === "src/data/catalog.generated.json") {
+        const products = JSON.parse(stored);
+        if (products.some((product) => Object.hasOwn(product, "presentation"))) {
+          await saveJson(root, file, products.map(withoutCatalogPresentation));
+          continue;
+        }
+      }
+      await writeFile(destination, stored);
     } else {
       await rm(destination, { force: true });
     }
@@ -305,7 +314,6 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       await assertUnchangedInputs(root, job, head);
       const baseline = await readJson(root, "src/data/catalog.generated.json");
       const beforeHome = await readJson(root, "src/data/home.generated.json");
-      const reviewedItems = job.editorial?.map((change) => ({ id: change.id, token: editorialToken([change]) }));
       // Read access and scope are checked before encoding or changing the master sheet.
       if (!job.editorial) await readMaster();
       await assertCurrentMain(root, head, "antes de preparar los cambios");
@@ -313,7 +321,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
         const restored = await restorePublicationFiles(root, job);
         photoIds = [...new Set(restored.filter((file) => file.startsWith("public/products/")).map((file) => /ALE-\d{4}/.exec(file)?.[0]).filter(Boolean))];
       } else if (job.editorial) {
-        selectEditorialPlan(baseline, await readEditorial(), reviewedItems);
+        revalidateFrozenEditorialPlan(baseline, await readEditorial(), job.editorial);
         await saveJson(root, "src/data/catalog.generated.json", applyEditorialPlan(baseline, job.editorial));
       } else {
         const products = applyProductChanges(baseline, job.products);
@@ -334,7 +342,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
       await assertCurrentMain(root, head, "antes de sincronizar");
       if (job.editorial) {
-        selectEditorialPlan(baseline, await readEditorial(), reviewedItems);
+        revalidateFrozenEditorialPlan(baseline, await readEditorial(), job.editorial);
       } else {
         await writeMasterChanges(job.products, { visibilityOnly: Array.isArray(job.visibility), beforeWrite: () => notify({ status: "syncing" }) });
       }

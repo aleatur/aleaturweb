@@ -78,8 +78,8 @@ export function validateHome(value) {
 }
 
 const PUBLIC_PRODUCT_FIELDS = ["id", "brand", "name", "publish", "image", "category", ...Object.values(optionalFields).map((field) => field.key)];
-// Historical snapshots and queued changes can still carry the old field. Do not publish it.
-const PRIVATE_PRODUCT_FIELDS = ["masterName", "masterCategory", "priority"];
+// Historical snapshots and queued changes may carry retired fields. Never publish them.
+const PRIVATE_PRODUCT_FIELDS = ["masterName", "masterCategory", "priority", "presentation"];
 
 export function validateAdminProduct(product, { published = false } = {}) {
   if (!product || typeof product !== "object" || Array.isArray(product)) throw new Error("Revisá la ficha del producto.");

@@ -13,7 +13,7 @@ import { applyProductChanges } from "../data/admin-content.js";
 import { storeOrigin } from "../site.js";
 import "./admin.css";
 
-const fields = { name: "Nombre en la web", masterName: "Nombre maestro", brand: "Marca", category: "Categoría", publish: "Publicación", presentation: "Presentación", concentration: "Concentración", description: "Descripción", olfactoryFamily: "Familia olfativa", notes: "Notas" };
+const fields = { name: "Nombre en la web", masterName: "Nombre maestro", brand: "Marca", category: "Categoría", publish: "Publicación", concentration: "Concentración", description: "Descripción", olfactoryFamily: "Familia olfativa", notes: "Notas" };
 const valueLabel = (value) => typeof value === "boolean" ? value ? "Publicar" : "Ocultar" : value == null || value === "" ? "Sin completar" : String(value);
 const dateLabel = (value) => value && !Number.isNaN(new Date(value).valueOf()) ? new Date(value).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" }) : "";
 

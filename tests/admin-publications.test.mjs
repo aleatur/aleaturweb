@@ -26,6 +26,13 @@ test("drafts keep unrelated master edits and reject conflicts in the edited fiel
   assert.equal(applyProductChanges([], [{ ...change, reconcilePublish: true }])[0].id, row.id);
 });
 
+test("an old draft can be edited and replayed without keeping presentation", () => {
+  const before = { ...row, presentation: "4 × 25 ml" };
+  const after = { ...before, name: "Nuevo nombre", presentation: "Otro envase" };
+  const prepared = prepareDraft({ ...input, products: [{ id: row.id, before, after }] }, [row], DEFAULT_HOME);
+  assert.deepEqual(prepared.products, [{ id: row.id, before: row, after: { ...row, name: "Nuevo nombre" } }]);
+});
+
 test("Postgres serializes draft writers, freezes releases, recovers retries and restores the last change", { skip: !process.env.ADMIN_TEST_DATABASE_URL }, async () => {
   const url = new URL(process.env.ADMIN_TEST_DATABASE_URL);
   assert.ok(["localhost", "127.0.0.1", "[::1]"].includes(url.hostname));

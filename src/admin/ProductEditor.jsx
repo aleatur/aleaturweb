@@ -9,7 +9,6 @@ export function ProductEditor({ product, isNew, live, busy, onSave, onClose }) {
   const set = (key, next) => setValue((current) => ({ ...current, [key]: next }));
   const close = () => { if (busy) return; if (!sameValue(product, value) && !window.confirm("Hay cambios sin guardar en esta ficha. ¿Cerrar y descartarlos?")) return; onClose(); };
   const optionalFields = [
-    ["presentation", "Presentación", 120],
     ["concentration", "Concentración", 120],
     ["olfactoryFamily", "Familia olfativa", 160],
   ];

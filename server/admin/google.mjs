@@ -172,7 +172,7 @@ function productFrom(workbook, id) {
     publish: rawPublish === "SI",
     image: literal(source, w, "IMAGEN"),
   };
-  const aliases = { presentation: ["PRESENTACION"], concentration: ["CONCENTRACION"], description: ["DESCRIPCION"], olfactoryFamily: ["FAMILIA_OLFATIVA", "FAMILIA"], notes: ["NOTAS"] };
+  const aliases = { concentration: ["CONCENTRACION"], description: ["DESCRIPCION"], olfactoryFamily: ["FAMILIA_OLFATIVA", "FAMILIA"], notes: ["NOTAS"] };
   for (const [key, headers] of Object.entries(aliases)) {
     const webHeader = !unified && headers.find((header) => web.headers.includes(header));
     const masterHeader = headers.find((header) => master.headers.includes(header));
