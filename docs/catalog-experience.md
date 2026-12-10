@@ -14,11 +14,11 @@ Product routes use `/producto/ALE-####`. On mobile, the brand and full name prec
 
 ## Editorial source
 
-Google Sheets remains the master source. `CATEGORIA_WEB` is the only grouping field. `PRIORIDAD_WEB` controls homepage highlights, never catalog relevance. Product imagery preserves each existing AVIF/WebP pair by ID.
+The `Catálogo` sheet is the single editable master. Storefront grouping uses `CATEGORIA_TIENDA`; the optional `NOMBRE_WEB` preserves a public name override. The homepage fills from stock, editorial `PORTADA`, then the eligible published snapshot; it does not use manual priority. Product imagery preserves each existing AVIF/WebP pair by ID.
 
 The CSV starts with the existing seven required columns, in order:
 
-`ID,MARCA,PRODUCTO,PUBLICAR,PRIORIDAD_WEB,IMAGEN,CATEGORIA_WEB`
+`ID,MARCA,PRODUCTO,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA,NOMBRE_WEB`
 
 These optional columns may follow in any order:
 
@@ -30,7 +30,7 @@ These optional columns may follow in any order:
 | FAMILIA_OLFATIVA | olfactoryFamily | 160 |
 | NOTAS | notes | 600 |
 
-Blank optional values are omitted. The original seven-column CSV remains valid. Unknown/duplicate headers, malformed row lengths, invalid values and missing images fail before replacing the snapshot. Fill editorial fields only from verified source material. No editorial values, stock levels or prices were inferred during this implementation.
+Blank optional values are omitted. The old export remains accepted for rollback and ignores its retired ranking field. Unknown/duplicate headers, malformed row lengths, invalid values and missing images fail before replacing the snapshot. Fill editorial fields only from verified source material. No editorial values, stock levels or prices were inferred during this implementation.
 
 Run `npm run sync:catalog -- <export.csv>`, review the snapshot diff, then run the checks below. Sheet changes are not automatically deployed.
 

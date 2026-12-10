@@ -9,16 +9,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
 import gallery from "../src/data/product-gallery.json" with { type: "json" };
-import { DEFAULT_HOME } from "../src/data/admin-content.js";
-import { pickHomeRotation, pickStockHomeRotation, publishedHomeIds, rotationFromColumns, stockFromColumns } from "../src/data/home-rotation.js";
+import { DEFAULT_HOME, resolveHomeProducts } from "../src/data/admin-content.js";
+import { pickHomeRotation, pickStockHomeRotation, publishedHomeIds, rotationFromColumns, selectLiveHomeProducts, stockFromColumns } from "../src/data/home-rotation.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = Object.keys(gallery).slice(0, 2).map((id, i) => ({
   id, name: `Perfume ${i + 1}`, brand: "Aleatur", image: id, publish: true,
-  category: i ? "INFANTIL" : "PERFUMES", priority: i + 1,
+  category: i ? "INFANTIL" : "PERFUMES",
 }));
 
-for (const scenario of ["highlights", "no highlights", "unpublished"]) {
+for (const scenario of ["published", "unpublished"]) {
   const published = scenario !== "unpublished";
   test(`home page renders the ${scenario} catalog`, async () => {
     const cacheDir = await mkdtemp(path.join(tmpdir(), "aleatur-home-test-"));
@@ -37,7 +37,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
             load(id) {
               if (id.endsWith("/src/data/catalog.generated.json")) {
                 return JSON.stringify(catalog.map((product) => ({
-                  ...product, publish: published, priority: scenario === "no highlights" ? null : product.priority,
+                  ...product, publish: published,
                 })));
               }
             },
@@ -56,13 +56,12 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
         assert.match(html, /<a class="button button-primary hero-button" href="\/catalogo">Explorar catálogo<\/a>/);
         assert.doesNotMatch(html, /Perfumería y cuidado personal|Guardá tus favoritos y consultanos/);
         assert.match(html, /<small>Aleatur<\/small><span class="product-display-name">Perfume 1<\/span>/);
-        const { featuredProducts } = await server.ssrLoadModule("/src/data/products.js");
         const cardIds = [...html.matchAll(/class="product-card" id="producto-(ALE-\d{4})"/g)].map((match) => match[1]);
-        assert.deepEqual(cardIds, featuredProducts.slice(1, 6).map((product) => product.id));
+        assert.deepEqual(cardIds, [catalog[1].id]);
         if (cardIds.length) {
           assert.match(html, /<h3 class="product-display-name"><a[^>]+>Perfume 2<\/a><\/h3>/);
           assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="featured-title"'));
-          assert.ok(!cardIds.includes(featuredProducts[0].id));
+          assert.ok(!cardIds.includes(catalog[0].id));
         } else {
           assert.doesNotMatch(html, /id="featured-title"/);
         }
@@ -92,7 +91,7 @@ for (const scenario of ["highlights", "no highlights", "unpublished"]) {
         assert.doesNotMatch(privatePhoto, /srcSet=/);
         const unsafePhoto = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, previewSrc: "https://example.com/private.png" } }));
         assert.doesNotMatch(unsafePhoto, /example\.com/);
-        if (scenario === "highlights") {
+        {
           const preview = renderToStaticMarkup(createElement(HomePage, {
             config: {
               ...DEFAULT_HOME,
@@ -204,7 +203,7 @@ test("The principal and compact cards maximize stock within one distinct, shuffl
   const products = Array.from({ length: 14 }, (_, index) => ({
     id: `ALE-${String(100 + index).padStart(4, "0")}`,
     publish: true,
-    priority: index < 6 ? index + 1 : null,
+    image: `ALE-${String(100 + index).padStart(4, "0")}`,
   }));
   const stock = products.slice(6).map(({ id }) => id);
   const editorial = products.slice(0, 6).map(({ id }) => [id]);
@@ -235,5 +234,46 @@ test("The principal and compact cards maximize stock within one distinct, shuffl
   const fallback = pickStockHomeRotation([stock[0], stock[0], "ALE-9999"], null, products, [], () => 0);
   assert.equal(fallback.hero.id, stock[0]);
   assert.equal(fallback.featured.length, 5);
-  assert.ok(fallback.featured.every(({ priority }) => priority !== null));
+  assert.deepEqual(fallback.featured.map(({ id }) => id).sort(), products.slice(0, 5).map(({ id }) => id));
+});
+
+test("the fixed fallback ignores old priority and skips hidden products, missing photos and duplicates", () => {
+  const products = Array.from({ length: 10 }, (_, index) => {
+    const id = `ALE-${String(100 + index).padStart(4, "0")}`;
+    return {
+      id, image: index === 1 ? "" : id, publish: index !== 2,
+      category: index === 0 ? "BODY_MISTS" : "PERFUMES",
+      priority: 10 - index,
+    };
+  });
+  const selected = resolveHomeProducts([products[0], ...products.slice().reverse()]);
+  assert.equal(selected.hero.id, products[3].id);
+  assert.deepEqual(selected.featured.map(({ id }) => id), [0, 4, 5, 6, 7].map((i) => products[i].id));
+  assert.deepEqual(resolveHomeProducts(products), selected);
+  assert.deepEqual(resolveHomeProducts(products.slice(0, 3)), { hero: products[0], featured: [] });
+  assert.deepEqual(resolveHomeProducts(products.slice(1, 3)), { hero: undefined, featured: [] });
+});
+
+test("a partial PORTADA is filled by distinct fallback products after excluding editorial principals", () => {
+  const products = Array.from({ length: 9 }, (_, index) => {
+    const id = `ALE-${String(100 + index).padStart(4, "0")}`;
+    return { id, image: id, publish: true, category: "PERFUMES" };
+  });
+  const [first, second, third, , , , , stock, highlight] = products;
+  const pools = [[first.id, second.id, third.id], [highlight.id]];
+  const selection = pickStockHomeRotation([stock.id], pools, products, [], () => 0);
+  assert.equal(selection.hero.id, stock.id);
+  assert.deepEqual(selection.featured.map(({ id }) => id).sort(), [...products.slice(3, 7), highlight].map(({ id }) => id));
+});
+
+test("live fallback obeys immediate visibility even with no editorial or stock pools", () => {
+  const products = catalog.map((product) => ({ ...product }));
+  const [removed, remaining] = products;
+  assert.equal(resolveHomeProducts(products).hero.id, removed.id);
+  const liveOnly = selectLiveHomeProducts({ pools: null, stockIds: [], eligibleIds: [remaining.id] }, products);
+  assert.equal(liveOnly.hero.id, remaining.id);
+  assert.deepEqual(liveOnly.featured, []);
+  const empty = selectLiveHomeProducts({ eligibleIds: [] }, products);
+  assert.deepEqual(empty, { hero: undefined, featured: [], wideOnlyFeaturedIndex: 4 });
+  assert.equal(selectLiveHomeProducts({}, products), null);
 });

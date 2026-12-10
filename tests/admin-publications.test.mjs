@@ -10,7 +10,7 @@ import { visibilityRequest } from "../server/admin/visibility.mjs";
 import { editorialPlan } from "../server/admin/editorial.mjs";
 import { getSql } from "../server/admin/store.mjs";
 
-const row = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", category: "PERFUMES", image: "ALE-0001", publish: true, priority: null };
+const row = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", category: "PERFUMES", image: "ALE-0001", publish: true };
 const change = { id: row.id, before: row, after: { ...row, name: "Otro nombre" } };
 const input = { ...blankDraft(), version: 0, products: [change] };
 

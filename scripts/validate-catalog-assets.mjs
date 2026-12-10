@@ -17,8 +17,6 @@ if (!existsSync(catalogPath) || !existsSync(assetsPath)) {
 const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
 const ids = catalog.map((product) => product.id);
 const uniqueIds = new Set(ids);
-const priorities = catalog.filter((product) => Number.isFinite(product.priority)).map((product) => product.priority);
-
 if (uniqueIds.size !== catalog.length) {
   throw new Error(`Catalog IDs must be present and unique: ${catalog.length}/${uniqueIds.size}`);
 }
@@ -30,12 +28,7 @@ for (const product of catalog) {
   if (!product.brand || !product.name) throw new Error(`Missing product data for ${product.id}`);
   if (product.image !== product.id) throw new Error(`Catalog image key mismatch for ${product.id}: ${product.image}`);
   if (!allowedCategories.has(product.category)) throw new Error(`Invalid category for ${product.id}: ${product.category}`);
-  if (product.priority !== null && (!Number.isInteger(product.priority) || product.priority < 1)) {
-    throw new Error(`Invalid web priority for ${product.id}: ${product.priority}`);
-  }
 }
-
-if (new Set(priorities).size !== priorities.length) throw new Error("Featured product priorities must be unique");
 
 const imageIds = JSON.parse(readFileSync(path.join(root, "docs/images/sources.json"), "utf8")).products.map((product) => product.id);
 if (new Set(imageIds).size !== imageIds.length || ids.some((id) => !imageIds.includes(id))) throw new Error("Published catalog must have a unique reviewed source for every product");
@@ -49,4 +42,4 @@ if (missing.length || unexpected.length || actual.length !== expected.size) {
 }
 
 validateHome(JSON.parse(readFileSync(path.join(root, "src/data/home.generated.json"), "utf8")));
-console.log(`Validated ${catalog.length} products, ${priorities.length} featured products and ${actual.length} product image files.`);
+console.log(`Validated ${catalog.length} products, ${actual.length} product image files.`);

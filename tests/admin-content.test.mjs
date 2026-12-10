@@ -4,7 +4,7 @@ import { applyProductChanges, DEFAULT_HOME, resolveHomeProducts, validateAdminPr
 import home from "../src/data/home.generated.json" with { type: "json" };
 import { validateInventoryCoverage } from "../scripts/lib/catalog-inventory.mjs";
 
-const product = { id: "ALE-0001", brand: "Afnan", name: "9 AM", publish: true, priority: 10, image: "ALE-0001", category: "PERFUMES" };
+const product = { id: "ALE-0001", brand: "Afnan", name: "9 AM", publish: true, image: "ALE-0001", category: "PERFUMES" };
 
 test("home defaults preserve the published copy and reject unsafe destinations and duplicate sections", () => {
   assert.deepEqual(validateHome(DEFAULT_HOME), DEFAULT_HOME);
@@ -45,7 +45,7 @@ test("new private drafts stay out of the public projection and hidden heroes unw
   const selected = resolveHomeProducts(result);
   assert.equal(selected.hero.id, second.id);
   assert.deepEqual(selected.featured.map((item) => item.id), [third.id]);
-  assert.throws(() => applyProductChanges([product], [{ id: second.id, before: null, after: { ...second, priority: 10 } }]), /prioridad distinta/);
+  assert.ok(result.every((item) => !Object.hasOwn(item, "priority")));
 });
 
 test("retained image inventories cover public IDs and reject incomplete or unknown assets", () => {

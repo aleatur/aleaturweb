@@ -84,7 +84,7 @@ function baseRevision() {
 
 function reverseChanges(changes) {
   return changes.map(({ id, before, after, reconcilePublish }) => ({
-    id, before: after, after: before || { ...after, publish: false, priority: null },
+    id, before: after, after: before || { ...after, publish: false },
     ...(reconcilePublish ? { reconcilePublish: true } : {}),
   }));
 }

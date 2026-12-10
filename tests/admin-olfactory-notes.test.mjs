@@ -21,7 +21,8 @@ test("Atlas Canyon's new details survive an unrelated release and omit unpublish
   const other = catalog.find(({ id }) => id !== product.id);
   const next = applyProductChanges(catalog, [{ id: other.id, before: other, after: { ...other, publish: false } }]);
   const atlas = next.find(({ id }) => id === product.id);
-  assert.deepEqual(atlas, product);
+  const { priority: retiredPriority, ...expected } = product;
+  assert.deepEqual(atlas, expected);
   assert.equal(atlas.volume, "55 ml");
   assert.equal(atlas.audience, "Unisex");
   assert.equal(parseNoteGroups(atlas.notes).length, 3);

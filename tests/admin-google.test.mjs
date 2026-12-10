@@ -301,17 +301,26 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
   const ranges = [];
   let state = "STOCK";
   let fail = false;
+  let malformedEditorial = false;
   const columnsResponse = (...columns) => Response.json({ valueRanges: columns.map((column) => ({ values: [column] })) });
   installGoogleMock(t, (url, options) => {
     assert.equal(options.method, undefined);
-    assert.equal(url.searchParams.get("majorDimension"), "COLUMNS");
+    const requestedRanges = url.searchParams.getAll("ranges");
     if (url.pathname.includes(workbook)) {
+      assert.equal(url.searchParams.get("majorDimension"), "COLUMNS");
       ranges.push(url.searchParams.getAll("ranges"));
       if (fail) return new Response(null, { status: 403 });
       return columnsResponse(["CÓDIGO", "ALE-0552", "ALE-9999"], ["ESTADO", state, "STOCK"]);
     }
+    if (requestedRanges.length && requestedRanges.every((range) => /!\D*1:\D*1$/.test(range))) {
+      return columnsResponse(...requestedRanges.map((range) => range.includes("Catálogo")
+        ? ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB"]
+        : ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "", "", "CATEGORIA_WEB", "PORTADA"]));
+    }
+    assert.equal(url.searchParams.get("majorDimension"), "COLUMNS");
+    assert.deepEqual(requestedRanges.map((range) => range.replaceAll("'", "")), ["Web!A1:A", "Web!D1:D", "Web!J1:J"]);
     return columnsResponse(["ID", ...ids, "ALE-0552"], ["PUBLICAR", ...ids.map(() => "SÍ"), "SÍ"], [
-      "PORTADA", "Principal", "DEST-1", "DEST-2", "DEST-3", "DEST-4", "DEST-5",
+      malformedEditorial ? "OTRA COLUMNA" : "PORTADA", "Principal", "DEST-1", "DEST-2", "DEST-3", "DEST-4", "DEST-5",
     ]);
   });
 
@@ -331,16 +340,18 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
     return { body: await homeRotation({ method: "GET" }, response), headers };
   };
   const stocked = await requestRotation();
-  assert.deepEqual(stocked.body, { pools: ids.map((id) => [id]), stockIds: ["ALE-0552"] });
+  assert.deepEqual(stocked.body, { pools: ids.map((id) => [id]), stockIds: ["ALE-0552"], eligibleIds: [...ids, "ALE-0552"] });
   assert.match(stocked.headers["Vercel-CDN-Cache-Control"], /s-maxage=120/);
   state = "VENDIDO";
   assert.deepEqual((await requestRotation()).body.stockIds, []);
   assert.equal(warnings.mock.callCount(), 0);
   fail = true;
   const degraded = await requestRotation();
-  assert.deepEqual(degraded.body, { pools: stocked.body.pools, stockIds: [] });
+  assert.deepEqual(degraded.body, { pools: stocked.body.pools, stockIds: [], eligibleIds: stocked.body.eligibleIds });
   assert.match(degraded.headers["Vercel-CDN-Cache-Control"], /s-maxage=15$/);
   assert.deepEqual(warnings.mock.calls[0].arguments, ["Homepage stock read failed", "GOOGLE_HTTP_403"]);
+  malformedEditorial = true;
+  assert.deepEqual((await requestRotation()).body, { pools: null, stockIds: [], eligibleIds: stocked.body.eligibleIds });
   const stockReads = ranges.length;
   process.env.VERCEL_ENV = "preview";
   assert.equal(await readHomeStockColumns(), null);

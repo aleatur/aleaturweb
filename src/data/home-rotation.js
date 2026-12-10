@@ -105,12 +105,10 @@ function fillFeatured(hero, featured, pools, live, previousIds, random) {
     seen.add(product.id);
   }
   if (featured.length < slotCount - 1) {
-    const fallback = resolveHomeProducts([...live.values()]);
     const principals = new Set(grouped ? pools[0] : []);
-    for (const product of [...fallback.featured, fallback.hero].filter(Boolean)) {
-      if (seen.has(product.id) || principals.has(product.id)) continue;
+    const fallback = resolveHomeProducts([...live.values()].filter(({ id }) => !seen.has(id) && !principals.has(id)));
+    for (const product of [fallback.hero, ...fallback.featured].filter(Boolean)) {
       featured.push(product);
-      seen.add(product.id);
       if (featured.length === slotCount - 1) break;
     }
   }
@@ -128,4 +126,15 @@ export function pickStockHomeRotation(stockIds, pools, products, previousIds, ra
   const wideOnly = featured[slotCount - 2];
   shuffle(featured, random);
   return { hero, featured, wideOnlyFeaturedIndex: featured.indexOf(wideOnly) };
+}
+
+// A successful Sheet response can exclude a product still present in the deployed catalog.
+// Without a successful response, HomePage itself uses the published deployment snapshot.
+export function selectLiveHomeProducts({ pools, stockIds, eligibleIds }, products, previousIds, random = Math.random) {
+  if (!Array.isArray(eligibleIds)) return null;
+  const allowed = new Set(eligibleIds);
+  const eligible = products.filter(({ id }) => allowed.has(id));
+  const rotated = pickStockHomeRotation(stockIds, pools, eligible, previousIds, random)
+    ?? pickHomeRotation(pools, eligible, previousIds, random);
+  return rotated ?? { ...resolveHomeProducts(eligible), wideOnlyFeaturedIndex: 4 };
 }

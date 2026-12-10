@@ -42,7 +42,7 @@ npm run test:metadata
 - `src/pages/`: portada, catálogo, fichas, selección y página inexistente.
 - `src/components/`: componentes compartidos de producto, contacto y layout.
 - `src/styles.css` y `src/discovery.css`: identidad visual y superficies de exploración.
-- `src/data/catalog.generated.json`: instantánea desplegable de la pestaña `Web` de la hoja maestra.
+- `src/data/catalog.generated.json`: instantánea desplegable con los campos públicos del maestro.
 - `src/data/products.js`: productos publicados, categorías, destacados y rutas de imágenes.
 - `public/products/`: pares AVIF/WebP identificados por el ID de catálogo.
 - `worker/`, `scripts/` y `tests/`: soporte del starter para hosting estático.
@@ -57,7 +57,7 @@ Consultá la [guía del panel](docs/admin.md) para conectar las cuentas, asignar
 
 La hoja maestra de Google Sheets y las carpetas `Aleatur - Fotos de fragancias`, `Biblioteca imagenes crudas` y `Material original` están en `Mi unidad/Catálogo y web`. Las fotos pendientes están en `Fotos pendientes de integrar`, dentro de esa misma carpeta. Para actualizar la instantánea desplegable desde la hoja maestra:
 
-1. Exportar la pestaña `Web` como CSV.
+1. Preferir el admin para publicar. Para uso técnico, preparar un CSV solo con las columnas públicas permitidas de `Catálogo` (`ID`, `MARCA`, `PRODUCTO`, `PUBLICAR`, `PORTADA` opcional, `IMAGEN`, `CATEGORIA_TIENDA` y `NOMBRE_WEB` opcional), sin exportar datos operativos.
 2. Ejecutar `npm run sync:catalog -- <archivo.csv>`.
 3. Revisar el diff generado.
 4. Ejecutar las verificaciones indicadas arriba.

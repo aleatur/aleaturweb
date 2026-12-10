@@ -33,10 +33,6 @@ export const products = catalog
   })
   .sort(sortByBrandAndName);
 
-export const featuredProducts = products
-  .filter((product) => Number.isFinite(product.priority))
-  .sort((left, right) => left.priority - right.priority);
-
 export const categories = categoryDefinitions.map((category) => ({
   ...category,
   count: products.filter((product) => product.category === category.code).length,

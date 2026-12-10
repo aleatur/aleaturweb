@@ -38,24 +38,6 @@ export function updateProduct(draft, products, product, { reconcilePublish = fal
   return { ...draft, products: changes };
 }
 
-export function updateHomeSelection(draft, products, selectedIds, publicProducts = effectiveProducts(products, draft).filter((product) => product.publish)) {
-  const selected = selectedIds.filter(Boolean);
-  if (new Set(selected).size !== selected.length) throw new Error("Elegí cada perfume una sola vez en la portada.");
-  const effective = effectiveProducts(products, draft);
-  const index = new Map(publicProducts.map((product) => [product.id, product]));
-  for (const id of selected) {
-    if (!index.has(id)) throw new Error("La portada necesita productos disponibles en la publicación.");
-  }
-  let next = draft;
-  for (const product of effective) {
-    const rank = selected.indexOf(product.id);
-    if (rank >= 0 || product.priority != null) {
-      next = updateProduct(next, products, { ...product, priority: rank >= 0 ? (rank + 1) * 10 : null });
-    }
-  }
-  return next;
-}
-
 export function nextProductId(products) {
   return `ALE-${String(Math.max(0, ...products.map((product) => Number(product.id.slice(4)) || 0)) + 1).padStart(4, "0")}`;
 }

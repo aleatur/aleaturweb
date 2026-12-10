@@ -167,7 +167,7 @@ export async function prepareAcquiredImages({ collectionDir, outputDir, selected
           galleryOutputs.push({ id: source.id, sourceSha256: source.sha256, crop, alpha: false, files: galleryFiles });
           gallery[source.id] = { width: crop.width, height: crop.height, alpha: false, sizes: sizes.map(({ edge, width, height }) => [edge, width, height]) };
           const p = source.product;
-          catalog.push({ id: p.ID, brand: p.MARCA, name: p.PRODUCTO, publish: p.PUBLICAR === "SÍ", priority: p.PRIORIDAD_WEB === "" ? null : p.PRIORIDAD_WEB, image: p.ID, category: p.CATEGORIA_WEB });
+          catalog.push({ id: p.ID, brand: p.MARCA, name: p.PRODUCTO, publish: p.PUBLICAR === "SÍ", image: p.ID, category: p.CATEGORIA_WEB });
           console.log(`Prepared ${source.id} (${catalog.length}/${accepted.length})`);
         }
       }));

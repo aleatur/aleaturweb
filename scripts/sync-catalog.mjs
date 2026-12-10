@@ -10,11 +10,12 @@ const outputPath = process.argv[3]
   ? path.resolve(process.argv[3])
   : path.join(root, "src", "data", "catalog.generated.json");
 const assetsPath = path.join(root, "public", "products");
-const expectedHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB"];
+const expectedHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN"];
+const acceptedHeaders = new Set([...expectedHeaders, ...Object.keys(optionalFields), "PRIORIDAD_WEB", "PORTADA", "NOMBRE_WEB", "CATEGORIA_WEB", "CATEGORIA_TIENDA"]);
 const allowedCategories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"]);
 
 if (!sourcePath || !existsSync(sourcePath)) {
-  throw new Error("Usage: npm run sync:catalog -- <exported-web-tab.csv> [output.json]");
+  throw new Error("Usage: npm run sync:catalog -- <exported-catalog-columns.csv> [output.json]");
 }
 
 function parseCsv(input) {
@@ -55,33 +56,35 @@ function parseCsv(input) {
 
 const rows = parseCsv(readFileSync(sourcePath, "utf8").replace(/^\uFEFF/, ""));
 const headers = rows.shift()?.map((value) => value.trim()) ?? [];
-if (headers.slice(0, expectedHeaders.length).join("|") !== expectedHeaders.join("|")
-  || headers.slice(expectedHeaders.length).some((header) => !Object.hasOwn(optionalFields, header))
+if (expectedHeaders.some((header) => !headers.includes(header))
+  || (!headers.includes("CATEGORIA_TIENDA") && !headers.includes("CATEGORIA_WEB"))
+  || headers.some((header) => !acceptedHeaders.has(header))
   || new Set(headers).size !== headers.length) throw new Error(`Unexpected CSV headers: ${headers.join(", ")}`);
+const columns = Object.fromEntries(headers.map((header, index) => [header, index]));
 if (rows.length === 0) throw new Error("Catalog CSV must contain at least one product; the existing snapshot was not changed");
 
 const catalog = rows.map((row, index) => {
   if (row.length !== headers.length) throw new Error(`Unexpected column count on CSV row ${index + 2}`);
-  const [id, brand, name, publishValue, priorityValue, image, category] = row.map((value) => value.trim());
+  const [id, brand, masterName, publishValue, image] = expectedHeaders.map((header) => row[columns[header]].trim());
+  const name = row[columns.NOMBRE_WEB]?.trim() || masterName;
+  const category = row[columns.CATEGORIA_TIENDA ?? columns.CATEGORIA_WEB].trim();
   const publishKey = publishValue.normalize("NFD").replace(/\p{Diacritic}/gu, "").toUpperCase();
-  const priority = priorityValue === "" ? null : Number(priorityValue);
 
   if (!/^ALE-\d{4}$/.test(id)) throw new Error(`Invalid ID on CSV row ${index + 2}: ${id}`);
   if (!brand || !name) throw new Error(`Missing brand or product on CSV row ${index + 2}`);
   if (!new Set(["SI", "NO"]).has(publishKey)) throw new Error(`Invalid PUBLICAR value for ${id}: ${publishValue}`);
-  if (priority !== null && (!Number.isInteger(priority) || priority < 1)) throw new Error(`Invalid priority for ${id}: ${priorityValue}`);
   if (image !== id && (publishKey === "SI" || image !== "")) throw new Error(`Image key must match ID for ${id}: ${image}`);
-  if (!allowedCategories.has(category)) throw new Error(`Invalid category for ${id}: ${category}`);
+  if (!allowedCategories.has(category) && (publishKey === "SI" || category !== "")) throw new Error(`Invalid category for ${id}: ${category}`);
 
   for (const extension of publishKey === "SI" ? ["avif", "webp"] : []) {
     const asset = path.join(assetsPath, `${image}.${extension}`);
     if (!existsSync(asset)) throw new Error(`Missing product image: ${asset}`);
   }
 
-  const product = { id, brand, name, publish: publishKey === "SI", priority, image, category };
-  for (let column = expectedHeaders.length; column < headers.length; column += 1) {
-    const value = row[column].trim();
-    if (value) product[optionalFields[headers[column]].key] = value;
+  const product = { id, brand, name, publish: publishKey === "SI", image, category };
+  for (const [header, { key }] of Object.entries(optionalFields)) {
+    const value = row[columns[header]]?.trim();
+    if (value) product[key] = value;
   }
   validateOptionalFields(product);
   return product;
@@ -89,9 +92,7 @@ const catalog = rows.map((row, index) => {
 
 const ids = catalog.map((product) => product.id);
 const published = catalog.filter((product) => product.publish);
-const priorities = published.filter((product) => product.priority !== null).map((product) => product.priority);
 if (new Set(ids).size !== ids.length) throw new Error("Catalog IDs must be unique");
-if (new Set(priorities).size !== priorities.length) throw new Error("Featured priorities must be unique");
 
 writeFileSync(outputPath, `${JSON.stringify(published, null, 2)}\n`, "utf8");
 console.log(`Generated ${path.relative(root, outputPath)} from ${published.length} published products in ${catalog.length} CSV rows.`);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { HomePage } from "./HomePage.jsx";
-import { pickHomeRotation, pickStockHomeRotation } from "../data/home-rotation.js";
+import { selectLiveHomeProducts } from "../data/home-rotation.js";
 import { products } from "../data/products.js";
 
 const previousKey = "aleatur.home.previous-products";
@@ -17,20 +17,20 @@ export function RotatingHomePage() {
       try {
         const response = await fetch("/api/home-rotation", { credentials: "omit", signal: controller.signal });
         if (response.ok) {
-          const { pools, stockIds } = await response.json();
+          const rotation = await response.json();
           try { previous = JSON.parse(sessionStorage.getItem(previousKey)); } catch { /* Storage is optional. */ }
           const savedIds = Array.isArray(previous) ? previous : previous?.ids;
           const previousIds = Array.isArray(savedIds) ? savedIds : [];
-          if (active) next = pickStockHomeRotation(stockIds, pools, products, previousIds)
-            ?? pickHomeRotation(pools, products, previousIds);
+          if (active) next = selectLiveHomeProducts(rotation, products, previousIds);
         }
-        if (active && next) {
+        if (active && next?.hero) {
           const previousIndex = previous?.wideOnlyFeaturedIndex;
           const featuredCount = next.featured.length;
           const wideOnlyFeaturedIndex = next.wideOnlyFeaturedIndex ?? (
-            Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < featuredCount
-              ? (previousIndex + 1) % featuredCount
-              : Math.floor(Math.random() * featuredCount)
+            featuredCount < 5 ? -1
+              : Number.isInteger(previousIndex) && previousIndex >= 0 && previousIndex < featuredCount
+                ? (previousIndex + 1) % featuredCount
+                : Math.floor(Math.random() * featuredCount)
           );
           next = { ...next, wideOnlyFeaturedIndex };
           try {

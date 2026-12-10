@@ -6,7 +6,7 @@ export function problem(status, message) {
 }
 
 export const blankDraft = () => ({ products: [], photos: [], home: null });
-const fields = ["id", "brand", "name", "masterName", "masterCategory", "category", "publish", "priority", "image",
+const fields = ["id", "brand", "name", "masterName", "masterCategory", "category", "publish", "image",
   "presentation", "concentration", "description", "olfactoryFamily", "notes"];
 const validId = (value) => typeof value === "string" && /^ALE-\d{4}$/.test(value);
 const cleanProduct = (p) => Object.fromEntries(fields.filter((k) => Object.hasOwn(p, k))

@@ -30,7 +30,10 @@ const maximumPhotoBytes = 20 * 1024 * 1024;
 const categories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"]);
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 const optionalKeys = Object.values(optionalFields).map((field) => field.key);
-const editableKeys = ["brand", "name", "masterName", "masterCategory", "category", "publish", "priority", "image", ...optionalKeys];
+const editableKeys = ["brand", "name", "masterName", "masterCategory", "category", "publish", "image", ...optionalKeys];
+const unifiedHeaders = ["PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA", "NOMBRE_WEB"];
+const masterHeaders = ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB"];
+const legacyHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN", "CATEGORIA_WEB"];
 const metadataFields = "id,name,mimeType,size,sha256Checksum,md5Checksum,parents,webViewLink,appProperties,trashed";
 let tokenCache;
 
@@ -154,26 +157,24 @@ function literal(sheet, row, header) {
 }
 
 function productFrom(workbook, id) {
-  const { web, master } = workbook;
-  const w = web.byId.get(id), m = master.byId.get(id);
-  const rawPublish = literal(web, w, "PUBLICAR").normalize("NFD").replace(/\p{Diacritic}/gu, "").toUpperCase();
+  const { web, master, unified } = workbook;
+  const source = unified ? master : web;
+  const w = source.byId.get(id), m = master.byId.get(id);
+  const rawPublish = literal(source, w, "PUBLICAR").normalize("NFD").replace(/\p{Diacritic}/gu, "").toUpperCase();
   if (w !== undefined && !["SI", "NO"].includes(rawPublish)) conflict(`El valor PUBLICAR de ${id} es inválido.`);
-  const priority = valueFor(web, w, "PRIORIDAD_WEB");
-  if (priority !== "" && (!Number.isInteger(Number(priority)) || Number(priority) < 1)) conflict(`La prioridad de ${id} es inválida.`);
   const result = {
     id,
-    brand: literal(web, w, "MARCA") || literal(master, m, "MARCA"),
-    name: literal(web, w, "PRODUCTO") || literal(master, m, "PRODUCTO"),
+    brand: literal(source, w, "MARCA") || literal(master, m, "MARCA"),
+    name: literal(source, w, unified ? "NOMBRE_WEB" : "PRODUCTO") || literal(master, m, "PRODUCTO"),
     masterName: literal(master, m, "PRODUCTO"),
     masterCategory: literal(master, m, "CATEGORIA_WEB"),
-    category: literal(web, w, "CATEGORIA_WEB"),
+    category: literal(source, w, unified ? "CATEGORIA_TIENDA" : "CATEGORIA_WEB"),
     publish: rawPublish === "SI",
-    priority: priority === "" ? null : Number(priority),
-    image: literal(web, w, "IMAGEN"),
+    image: literal(source, w, "IMAGEN"),
   };
   const aliases = { presentation: ["PRESENTACION"], concentration: ["CONCENTRACION"], description: ["DESCRIPCION"], olfactoryFamily: ["FAMILIA_OLFATIVA", "FAMILIA"], notes: ["NOTAS"] };
   for (const [key, headers] of Object.entries(aliases)) {
-    const webHeader = headers.find((header) => web.headers.includes(header));
+    const webHeader = !unified && headers.find((header) => web.headers.includes(header));
     const masterHeader = headers.find((header) => master.headers.includes(header));
     result[key] = webHeader && w !== undefined ? literal(web, w, webHeader) : masterHeader ? literal(master, m, masterHeader) : "";
   }
@@ -183,32 +184,49 @@ function productFrom(workbook, id) {
 async function readWorkbook() {
   const base = sheetsBase + resources().spreadsheetId;
   const metadata = await googleJson(base + "?fields=sheets(properties)");
-  const targets = ["Web", "Catálogo"].map((title) => {
-    const sheet = metadata.sheets?.find((item) => item.properties.title === title);
-    if (!sheet?.properties.gridProperties || sheet.properties.gridProperties.rowCount > 20_000 || sheet.properties.gridProperties.columnCount > 100) {
-      conflict("No se pudo verificar la estructura del maestro.");
-    }
-    return sheet.properties;
-  });
+  const targets = (metadata.sheets ?? []).map(({ properties }) => properties).filter(({ title }) => title === "Catálogo" || title === "Web");
+  if (!targets.some(({ title }) => title === "Catálogo") || targets.some(({ gridProperties: grid }) => !grid || grid.rowCount > 20_000 || grid.columnCount > 100)) {
+    conflict("No se pudo verificar la estructura del maestro.");
+  }
   const params = new URLSearchParams({ includeGridData: "true", fields: "sheets(properties,data(startRow,startColumn,rowData(values(userEnteredValue,effectiveValue,formattedValue,dataValidation))))" });
   for (const sheet of targets) params.append("ranges", `'${sheet.title}'!A1:${columnName(sheet.gridProperties.columnCount - 1)}${sheet.gridProperties.rowCount}`);
   const data = await googleJson(base + "?" + params);
   const sheets = (data.sheets ?? []).map(makeSheet);
   const web = sheets.find((item) => item.properties.title === "Web"), master = sheets.find((item) => item.properties.title === "Catálogo");
-  if (!web || !master) conflict("Falta una pestaña del maestro.");
-  for (const header of ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "PRIORIDAD_WEB", "IMAGEN", "CATEGORIA_WEB"]) {
-    if (!web.headers.includes(header)) conflict(`Falta la columna ${header} de Web.`);
+  if (!master) conflict("Falta la pestaña Catálogo.");
+  const unified = unifiedHeaders.some((header) => master.headers.includes(header));
+  for (const header of [...masterHeaders, ...(unified ? unifiedHeaders : [])]) {
+    if (!master.headers.includes(header)) conflict(`Falta la columna ${header} de Catálogo.`);
   }
-  for (const header of ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB"]) if (!master.headers.includes(header)) conflict(`Falta la columna ${header} de Catálogo.`);
-  const ids = [...new Set([...master.byId.keys(), ...web.byId.keys()])].sort();
-  return { web, master, products: ids.map((id) => productFrom({ web, master }, id)) };
+  if (!unified) {
+    if (!web) conflict("El maestro todavía no se migró y falta la pestaña Web.");
+    for (const header of legacyHeaders) if (!web.headers.includes(header)) conflict(`Falta la columna ${header} de Web.`);
+  }
+  const layout = { web, master, unified };
+  const ids = [...new Set([...master.byId.keys(), ...(unified ? [] : web.byId.keys())])].sort();
+  return { ...layout, products: ids.map((id) => productFrom(layout, id)) };
 }
 
 // Only the three columns needed to determine public, eligible homepage IDs.
 export async function readHomeRotationColumns() {
+  const base = sheetsBase + resources().spreadsheetId + "/values:batchGet?";
+  async function headers(title) {
+    const params = new URLSearchParams({ ranges: `'${title}'!1:1`, majorDimension: "ROWS", valueRenderOption: "FORMATTED_VALUE" });
+    return (await googleJson(base + params)).valueRanges?.[0]?.values?.[0]?.map((value) => String(value).trim()) ?? [];
+  }
+  const catalogHeaders = await headers("Catálogo");
+  const unified = unifiedHeaders.some((header) => catalogHeaders.includes(header));
+  if (unified && !unifiedHeaders.every((header) => catalogHeaders.includes(header))) conflict("La migración de Catálogo está incompleta.");
+  const title = unified ? "Catálogo" : "Web";
+  const source = unified ? catalogHeaders : await headers(title);
   const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
-  for (const column of ["A", "D", "J"]) params.append("ranges", `Web!${column}1:${column}`);
-  const data = await googleJson(sheetsBase + resources().spreadsheetId + "/values:batchGet?" + params);
+  for (const header of ["ID", "PUBLICAR", "PORTADA"]) {
+    const index = source.indexOf(header);
+    if (index < 0 || index !== source.lastIndexOf(header)) conflict(`Revisá el encabezado ${header} en ${title}.`);
+    const column = columnName(index);
+    params.append("ranges", `'${title}'!${column}1:${column}`);
+  }
+  const data = await googleJson(base + params);
   return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
 }
 
@@ -256,7 +274,6 @@ export async function readEditorial() {
 
 function normalized(key, value) {
   if (key === "publish") return value === undefined ? false : value;
-  if (key === "priority") return value === undefined || value === "" ? null : value;
   return value === undefined || value === null ? "" : value;
 }
 
@@ -270,7 +287,6 @@ function validateProduct(product) {
   if (product.category && !categories.has(product.category)) invalid("La categoría web es inválida.");
   if (product.publish && !product.category) invalid("Elegí la categoría antes de publicar.");
   if (product.image && product.image !== product.id) invalid("La imagen debe usar el código del producto.");
-  if (product.priority !== null && (!Number.isInteger(product.priority) || product.priority < 1 || product.priority > 1_000_000)) invalid("La prioridad debe ser un entero positivo.");
   for (const { key, limit } of Object.values(optionalFields)) if (product[key]?.length > limit) invalid(`El campo ${key} supera ${limit} caracteres.`);
 }
 
@@ -332,11 +348,12 @@ function ensureRow(requests, sheet, id) {
 }
 
 function targetFor(workbook, key) {
-  const { web, master } = workbook;
-  const direct = { brand: [master, "MARCA"], name: [web, "PRODUCTO"], masterName: [master, "PRODUCTO"], masterCategory: [master, "CATEGORIA_WEB"], category: [web, "CATEGORIA_WEB"], publish: [web, "PUBLICAR"], priority: [web, "PRIORIDAD_WEB"], image: [web, "IMAGEN"] };
+  const { web, master, unified } = workbook;
+  const source = unified ? master : web;
+  const direct = { brand: [master, "MARCA"], name: [source, unified ? "NOMBRE_WEB" : "PRODUCTO"], masterName: [master, "PRODUCTO"], masterCategory: [master, "CATEGORIA_WEB"], category: [source, unified ? "CATEGORIA_TIENDA" : "CATEGORIA_WEB"], publish: [source, "PUBLICAR"], image: [source, "IMAGEN"] };
   if (direct[key]) return direct[key];
   const header = Object.entries(optionalFields).find(([, value]) => value.key === key)?.[0];
-  if (web.headers.includes(header)) return [web, header];
+  if (!unified && web.headers.includes(header)) return [web, header];
   if (key === "olfactoryFamily" && master.headers.includes("FAMILIA")) return [master, "FAMILIA"];
   return [master, header];
 }
@@ -355,7 +372,7 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
     if (change.before !== null && (!change.before || typeof change.before !== "object")) invalid("Falta la versión anterior del producto.");
     if (!live && change.before !== null) conflict(`El producto ${change.id} ya no existe en el maestro.`);
     const keys = editableKeys.filter((key) => Object.hasOwn(change.after, key) && (change.before === null || normalized(key, change.before[key]) !== normalized(key, change.after[key])));
-    if (visibilityOnly && (!live || (keys.length && !workbook.web.byId.has(change.id)) || keys.some((key) => key !== "publish") ||
+    if (visibilityOnly && (!live || (keys.length && !(workbook.unified ? workbook.master : workbook.web).byId.has(change.id)) || keys.some((key) => key !== "publish") ||
         (live.publish !== change.before?.publish && live.publish !== change.after.publish))) {
       conflict(`Cambió la visibilidad de ${change.id} en Sheets. Revisá la selección.`);
     }
@@ -366,38 +383,45 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
       if (live && (change.before === null || normalized(key, live[key]) !== normalized(key, change.before[key]))) conflict(`Alguien cambió ${change.id} mientras lo editabas.`, { id: change.id, field: key, current: live[key], proposed: next });
       updates.push(key);
     }
-    const product = { id: change.id, brand: "", name: "", masterName: "", masterCategory: "", category: "", publish: false, priority: null, image: "", ...Object.fromEntries(optionalKeys.map((key) => [key, ""])), ...live };
+    const product = { id: change.id, brand: "", name: "", masterName: "", masterCategory: "", category: "", publish: false, image: "", ...Object.fromEntries(optionalKeys.map((key) => [key, ""])), ...live };
     for (const key of updates) product[key] = normalized(key, change.after[key]);
     validateProduct(product);
     if (!live && !product.masterName) product.masterName = product.name;
     if (updates.length || !live) planned.push({ product, keys: updates, newProduct: !live });
     current.set(change.id, product);
   }
-  const priorities = [...current.values()].filter((product) => product.priority !== null).map((product) => product.priority);
-  if (new Set(priorities).size !== priorities.length) conflict("Dos productos tienen la misma prioridad de portada.");
   const requests = [];
   let changedCells = 0;
   for (const plan of planned) {
     const { product } = plan;
-    const newMaster = !workbook.master.byId.has(product.id), newWeb = !workbook.web.byId.has(product.id);
+    const newMaster = !workbook.master.byId.has(product.id), newWeb = !workbook.unified && !workbook.web.byId.has(product.id);
     if (newMaster) {
       const row = ensureRow(requests, workbook.master, product.id);
       for (const [header, value] of [["MARCA", product.brand], ["PRODUCTO", product.masterName || product.name], ["CATEGORIA_WEB", product.masterCategory]]) addCell(requests, workbook.master, row, ensureColumn(requests, workbook.master, header), value);
+      if (workbook.unified) {
+        for (const [header, value] of [["NOMBRE_WEB", product.name === product.masterName ? "" : product.name], ["PUBLICAR", product.publish ? "SÍ" : "NO"], ["IMAGEN", product.image], ["CATEGORIA_TIENDA", product.category]]) addCell(requests, workbook.master, row, ensureColumn(requests, workbook.master, header), value);
+        const imageColumn = workbook.master.headers.indexOf("IMAGEN"), imageLetter = columnName(imageColumn);
+        requests.push({ setDataValidation: { range: grid(workbook.master, row, imageColumn), rule: { condition: { type: "CUSTOM_FORMULA", values: [{ userEnteredValue: `=OR(${imageLetter}${row + 1}="";${imageLetter}${row + 1}=$A${row + 1})` }] }, strict: true } } });
+      }
     }
     if (newWeb) {
       const row = ensureRow(requests, workbook.web, product.id);
       const column = workbook.web.headers.indexOf("MARCA");
       addCell(requests, workbook.web, row, column, `=IF($A${row + 1}="";"";VLOOKUP($A${row + 1};'Catálogo'!$A:$C;2;FALSE))`, true);
-      for (const [header, value] of [["PRODUCTO", product.name], ["PUBLICAR", product.publish ? "SÍ" : "NO"], ["PRIORIDAD_WEB", product.priority], ["IMAGEN", product.image], ["CATEGORIA_WEB", product.category]]) addCell(requests, workbook.web, row, ensureColumn(requests, workbook.web, header), value);
+      for (const [header, value] of [["PRODUCTO", product.name], ["PUBLICAR", product.publish ? "SÍ" : "NO"], ["IMAGEN", product.image], ["CATEGORIA_WEB", product.category]]) addCell(requests, workbook.web, row, ensureColumn(requests, workbook.web, header), value);
       const imageColumn = workbook.web.headers.indexOf("IMAGEN"), imageLetter = columnName(imageColumn);
       requests.push({ setDataValidation: { range: grid(workbook.web, row, imageColumn), rule: { condition: { type: "CUSTOM_FORMULA", values: [{ userEnteredValue: `=OR(${imageLetter}${row + 1}="";${imageLetter}${row + 1}=$A${row + 1})` }] }, strict: true, inputMessage: "Usar el ID principal cuando exista la imagen correspondiente." } } });
     }
     for (const key of plan.keys) {
       const [sheet, header] = targetFor(workbook, key);
-      if ((newWeb && sheet === workbook.web && !optionalKeys.includes(key)) || (newMaster && sheet === workbook.master && ["brand", "masterName", "masterCategory"].includes(key))) continue;
+      if ((newWeb && sheet === workbook.web && !optionalKeys.includes(key)) ||
+          (newMaster && sheet === workbook.master && (["brand", "masterName", "masterCategory"].includes(key) ||
+            (workbook.unified && ["name", "publish", "image", "category"].includes(key))))) continue;
       const row = sheet.byId.get(product.id), column = ensureColumn(requests, sheet, header);
       if (row === undefined) conflict(`Falta la fila de ${product.id}.`);
-      addCell(requests, sheet, row, column, key === "publish" ? product.publish ? "SÍ" : "NO" : product[key]);
+      const value = key === "publish" ? product.publish ? "SÍ" : "NO"
+        : key === "name" && workbook.unified && product.name === product.masterName ? "" : product[key];
+      addCell(requests, sheet, row, column, value);
     }
   }
   changedCells = requests.filter((request) => request.updateCells).length;

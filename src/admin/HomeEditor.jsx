@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_HOME, LANDING_SECTIONS, validateHome } from "../data/admin-content.js";
-import { categoryOptions } from "./model.js";
-import { photoUrl } from "./model.js";
+import { categoryOptions, photoUrl } from "./model.js";
 import { Modal } from "./Modal.jsx";
 
 const sectionLabels = { hero: "Presentación principal", categories: "Categorías", featured: "Destacados" };
@@ -18,19 +17,14 @@ function moveItem(items, index, direction) {
 
 export function HomeEditor({ config, products, projectionError, photos = [], busy, onSave, onDirty }) {
   const [value, setValue] = useState(() => structuredClone(config ?? DEFAULT_HOME));
-  const [selected, setSelected] = useState(() => {
-    const featured = products.filter((product) => product.publish && Number.isFinite(product.priority)).sort((left, right) => left.priority - right.priority).slice(0, 6).map((product) => product.id);
-    return Array.from({ length: 6 }, (_, index) => featured[index] ?? "");
-  });
-  const originalSelection = useRef([...selected]);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [preview, setPreview] = useState(false);
   const [guidePreview, setGuidePreview] = useState(false);
   const [mobile, setMobile] = useState(false);
   const frame = useRef(null);
-  const initial = useRef(JSON.stringify({ value, selected }));
-  useEffect(() => { onDirty?.(JSON.stringify({ value, selected }) !== initial.current); }, [value, selected, onDirty]);
+  const initial = useRef(JSON.stringify(value));
+  useEffect(() => { onDirty?.(JSON.stringify(value) !== initial.current); }, [value, onDirty]);
   const set = (section, key, next) => { setValue((current) => ({ ...current, [section]: { ...current[section], [key]: next } })); setSaved(false); };
   const landingSections = value.sections.filter((section) => LANDING_SECTIONS.includes(section));
   const moveLandingSection = (position, direction) => {
@@ -39,10 +33,9 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
     setValue((current) => ({ ...current, sections: moveItem(current.sections, from, to - from) }));
     setSaved(false);
   };
-  const enabled = products.filter((product) => product.publish);
-  const previewProducts = enabled.map((product) => {
+  const previewProducts = products.filter((product) => product.publish).map((product) => {
     const photo = photos.find((item) => item.id === product.id);
-    return { ...product, priority: selected.includes(product.id) ? (selected.indexOf(product.id) + 1) * 10 : null, avif: `/products/${product.id}.avif`, webp: `/products/${product.id}.webp`, ...(photo ? { previewSrc: photoUrl(photo.fileId) } : {}) };
+    return { ...product, avif: `/products/${product.id}.avif`, webp: `/products/${product.id}.webp`, ...(photo ? { previewSrc: photoUrl(photo.fileId) } : {}) };
   }).sort((left, right) => left.brand.localeCompare(right.brand, "es", { sensitivity: "base" }) || left.name.localeCompare(right.name, "es", { sensitivity: "base" }));
   const previewCategories = categoryOptions.map(([code, label]) => ({ code, label, count: previewProducts.filter((product) => product.category === code).length })).filter((category) => category.count > 0);
   const sendPreview = () => frame.current?.contentWindow?.postMessage({ type: "aleatur-admin-preview", content: { config: value, products: previewProducts, categories: previewCategories, error: projectionError } }, location.origin);
@@ -51,25 +44,21 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
     const ready = (event) => { if (event.source === frame.current?.contentWindow && event.origin === location.origin && event.data?.type === "aleatur-admin-preview-ready") sendPreview(); };
     window.addEventListener("message", ready);
     return () => window.removeEventListener("message", ready);
-  }, [preview, value, selected, products, photos]);
+  }, [preview, value, products, photos]);
   const submit = async (event) => {
     event.preventDefault(); setError(""); setSaved(false);
     try {
       validateHome(value);
-      const ids = selected.filter(Boolean);
-      if (new Set(ids).size !== ids.length) throw new Error("Un perfume puede aparecer una sola vez en la portada.");
-      await onSave(value, ids, JSON.stringify(selected) !== JSON.stringify(originalSelection.current));
+      await onSave(value);
       setSaved(true);
     } catch (failure) { setError(failure.message); }
   };
   return (
     <section className="admin-section" aria-labelledby="admin-home-title">
-      <header className="admin-section-heading"><div><h1 id="admin-home-title">Portada</h1><p>Elegí las fragancias y el contenido de inicio.</p></div><button type="button" className="button button-outline" onClick={() => setPreview(true)}>Vista previa</button></header>
+      <header className="admin-section-heading"><div><h1 id="admin-home-title">Portada</h1><p>Editá el contenido de inicio.</p></div><button type="button" className="button button-outline" onClick={() => setPreview(true)}>Vista previa</button></header>
       {projectionError && <p className="admin-error" role="alert">{projectionError} Completá la ficha antes de revisar la portada.</p>}
       <form onSubmit={submit} className="admin-form">
-        <section className="admin-panel"><h2>Perfumes de portada</h2><p className="admin-hint">Esta selección fija es el respaldo. La portada pública rota los productos marcados en Web → PORTADA de Sheets. El primero de este respaldo es la imagen principal.</p><div className="admin-fields">
-          {selected.map((id, index) => <label key={index}>{index === 0 ? "Perfume principal" : `Destacado ${index}`}<select value={id} onChange={(event) => { setSelected((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item)); setSaved(false); }}><option value="">Sin seleccionar</option>{enabled.map((product) => <option key={product.id} value={product.id} disabled={selected.includes(product.id) && product.id !== id}>{product.id} · {product.name}</option>)}</select></label>)}
-        </div></section>
+        <section className="admin-panel"><h2>Perfumes de portada</h2><p className="admin-hint">La tienda prioriza el stock de Movimientos y completa la selección con los perfumes publicados que estén marcados en Catálogo → PORTADA del maestro. La selección rota al ingresar a la portada. La vista previa usa una selección de ejemplo.</p></section>
         <section className="admin-panel"><h2>Presentación principal</h2><div className="admin-fields">
           <label className="admin-field-wide">Título<input maxLength={180} value={value.hero.title} onChange={(event) => set("hero", "title", event.target.value)} required /></label>
           <p className="admin-field-wide admin-hint">La bajada se calcula con la cantidad de perfumes publicados.</p>

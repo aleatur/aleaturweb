@@ -77,8 +77,9 @@ export function validateHome(value) {
   };
 }
 
-const PUBLIC_PRODUCT_FIELDS = ["id", "brand", "name", "publish", "priority", "image", "category", ...Object.values(optionalFields).map((field) => field.key)];
-const PRIVATE_PRODUCT_FIELDS = ["masterName", "masterCategory"];
+const PUBLIC_PRODUCT_FIELDS = ["id", "brand", "name", "publish", "image", "category", ...Object.values(optionalFields).map((field) => field.key)];
+// Historical snapshots and queued changes can still carry the old field. Do not publish it.
+const PRIVATE_PRODUCT_FIELDS = ["masterName", "masterCategory", "priority"];
 
 export function validateAdminProduct(product, { published = false } = {}) {
   if (!product || typeof product !== "object" || Array.isArray(product)) throw new Error("Revisá la ficha del producto.");
@@ -90,7 +91,6 @@ export function validateAdminProduct(product, { published = false } = {}) {
   if (product.masterCategory !== undefined) text(product.masterCategory, "la categoría maestra", 160, false);
   if (typeof product.publish !== "boolean") throw new Error("Revisá el estado de publicación.");
   if (!CATEGORY_CODES.includes(product.category) && (published || product.category !== "")) throw new Error("Elegí una categoría válida.");
-  if (product.priority !== null && (!Number.isInteger(product.priority) || product.priority < 1)) throw new Error("La prioridad debe ser un entero positivo o quedar vacía.");
   if (product.image !== "" && product.image !== product.id) throw new Error("La referencia de foto debe coincidir con el código.");
   if (published && product.image !== product.id) throw new Error(`Falta la foto de ${product.id}.`);
   validateOptionalFields(product);
@@ -125,16 +125,17 @@ export function applyProductChanges(integrated, changes = []) {
     if (!next.publish) products.delete(change.id);
     else products.set(change.id, publicProduct(next));
   }
-  const result = [...products.values()].sort((left, right) => left.id.localeCompare(right.id));
-  const priorities = result.filter((product) => product.priority !== null).map((product) => product.priority);
-  if (new Set(priorities).size !== priorities.length) throw new Error("Cada destacado necesita una prioridad distinta.");
-  if (priorities.length > 6) throw new Error("La portada permite un producto principal y hasta cinco destacados.");
-  return result;
+  return [...products.values()].sort((left, right) => left.id.localeCompare(right.id));
 }
 
 export function resolveHomeProducts(catalogProducts) {
-  const available = catalogProducts.filter((product) => product.publish !== false);
-  const highlighted = available.filter((product) => Number.isFinite(product.priority)).sort((left, right) => left.priority - right.priority);
-  const hero = highlighted[0] ?? available[0];
-  return { hero, featured: highlighted.filter((product) => product.id !== hero?.id).slice(0, 5) };
+  const byId = new Map();
+  for (const product of catalogProducts) {
+    if (product.publish === true && /^ALE-\d{4}$/.test(product.id) && product.image === product.id) {
+      byId.set(product.id, product);
+    }
+  }
+  const available = [...byId.values()].sort((left, right) => left.id.localeCompare(right.id));
+  const hero = available.find(({ category }) => category === "PERFUMES") ?? available[0];
+  return { hero, featured: available.filter(({ id }) => id !== hero?.id).slice(0, 5) };
 }
