@@ -12,8 +12,8 @@ const outputPath = process.argv[3]
 const assetsPath = path.join(root, "public", "products");
 const expectedHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN"];
 const masterAliases = { VOLUMEN: ["ML"], PUBLICO: ["PÚBLICO"], FAMILIA_OLFATIVA: ["FAMILIA"], REFERENCIA_OLFATIVA: ["REFERENCIA"] };
-const ignoredHeaders = ["PRIORIDAD_WEB", "PRESENTACION", "CODIGO_MARCA", "PORTADA"];
-const acceptedHeaders = new Set([...expectedHeaders, ...Object.keys(optionalFields), ...Object.values(masterAliases).flat(), ...ignoredHeaders, "NOMBRE_WEB", "CATEGORIA_WEB", "CATEGORIA_TIENDA"]);
+const ignoredHeaders = ["PRIORIDAD_WEB", "PRESENTACION", "CODIGO_MARCA", "PORTADA", "NOMBRE_WEB"]; // Older exports may still contain the ignored name override.
+const acceptedHeaders = new Set([...expectedHeaders, ...Object.keys(optionalFields), ...Object.values(masterAliases).flat(), ...ignoredHeaders, "CATEGORIA_WEB", "CATEGORIA_TIENDA"]);
 const allowedCategories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"]);
 
 if (!sourcePath || !existsSync(sourcePath)) {
@@ -67,8 +67,7 @@ if (rows.length === 0) throw new Error("Catalog CSV must contain at least one pr
 
 const catalog = rows.map((row, index) => {
   if (row.length !== headers.length) throw new Error(`Unexpected column count on CSV row ${index + 2}`);
-  const [id, brand, masterName, publishValue, image] = expectedHeaders.map((header) => row[columns[header]].trim());
-  const name = row[columns.NOMBRE_WEB]?.trim() || masterName;
+  const [id, brand, name, publishValue, image] = expectedHeaders.map((header) => row[columns[header]].trim());
   const category = row[columns.CATEGORIA_TIENDA ?? columns.CATEGORIA_WEB].trim();
   const publishKey = publishValue.normalize("NFD").replace(/\p{Diacritic}/gu, "").toUpperCase();
 

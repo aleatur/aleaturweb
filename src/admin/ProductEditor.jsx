@@ -30,8 +30,7 @@ export function ProductEditor({ product, isNew, live, busy, onSave, onClose }) {
           <div className="admin-fields">
             <label>Código<input autoFocus={isNew} value={value.id} readOnly={!isNew} onChange={(event) => set("id", event.target.value.toUpperCase())} required pattern="ALE-[0-9]{4}" maxLength={8} /></label>
             <label>Marca<input value={value.brand} onChange={(event) => set("brand", event.target.value)} required maxLength={120} /></label>
-            <label className="admin-field-wide">Nombre en la web<input autoFocus={!isNew} value={value.name} onChange={(event) => set("name", event.target.value)} required maxLength={180} /></label>
-            <label className="admin-field-wide">Nombre en el catálogo maestro<input value={value.masterName ?? value.name} onChange={(event) => set("masterName", event.target.value)} required maxLength={180} /></label>
+            <label className="admin-field-wide">Nombre del producto<input autoFocus={!isNew} value={value.name} onChange={(event) => set("name", event.target.value)} required maxLength={180} /></label>
             <label>Categoría<select value={value.category} onChange={(event) => set("category", event.target.value)}>{categoryOptions.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
             {optionalFields.map(([key, label, limit]) => <label key={key}>{label}<input value={value[key] ?? ""} maxLength={limit} onChange={(event) => set(key, event.target.value)} /></label>)}
             <label className="admin-field-wide">Descripción<textarea rows={4} maxLength={1200} value={value.description ?? ""} onChange={(event) => set("description", event.target.value)} /></label>

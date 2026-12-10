@@ -14,11 +14,11 @@ Product routes use `/producto/ALE-####`. On mobile, the brand and full name prec
 
 ## Editorial source
 
-The `Catálogo` sheet is the single editable master. Storefront grouping uses `CATEGORIA_TIENDA`; the optional `NOMBRE_WEB` preserves a public name override. The homepage fills from stock, editorial `PORTADA`, then the eligible published snapshot; it does not use manual priority. Product imagery preserves each existing AVIF/WebP pair by ID.
+The `Catálogo` sheet is the single editable master. Storefront grouping uses `CATEGORIA_TIENDA`; `PRODUCTO` supplies the single product name. The homepage fills from stock, editorial `PORTADA`, then the eligible published snapshot; it does not use manual priority. Product imagery preserves each existing AVIF/WebP pair by ID.
 
-The 16-column master export is accepted directly; fields are located by header. Publication and homepage roles are adjacent in columns L/M:
+The 15-column master export is accepted directly; fields are located by header. Publication and homepage roles are adjacent in columns L/M:
 
-`ID,MARCA,PRODUCTO,CATEGORIA_WEB,ML,PÚBLICO,FAMILIA,REFERENCIA,NOTAS,CODIGO_MARCA,CONCENTRACION,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA,NOMBRE_WEB`
+`ID,MARCA,PRODUCTO,CATEGORIA_WEB,ML,PÚBLICO,FAMILIA,REFERENCIA,NOTAS,CODIGO_MARCA,CONCENTRACION,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA`
 
 The following editorial columns are optional. The corresponding master headers `ML`, `PÚBLICO`, `FAMILIA` and `REFERENCIA` also work:
 

@@ -47,7 +47,7 @@ test("unified Catálogo reads, changes and adds a single row; PORTADA stays next
     return Response.json({ sheets: [{ properties: props, ...(ranges.length ? { data: [{ rowData: raw.map((values) => ({ values })) }] } : {}) }] });
   };
   const [before] = await readMaster();
-  assert.equal(before.name, "Nombre de tienda");
+  assert.equal(before.name, "Nombre maestro");
   assert.equal(before.masterName, "Nombre maestro");
   assert.equal(before.category, "PERFUMES");
   assert.equal(Object.hasOwn(before, "presentation"), false);
@@ -60,12 +60,20 @@ test("unified Catálogo reads, changes and adds a single row; PORTADA stays next
   assert.equal(raw[1][12].userEnteredValue.stringValue, "PRINCIPAL");
   const replay = await writeMasterChanges([hidden], { visibilityOnly: true });
   assert.equal(replay.changedCells, 0);
-  const [{ name }] = (await writeMasterChanges([{ id: before.id, before: { ...before, publish: false },
-    after: { ...before, publish: false, name: before.masterName, priority: 15, presentation: "Ignored" } }])).products;
-  assert.equal(name, before.masterName);
-  assert.equal(raw[1][15].userEnteredValue, undefined);
+  assert.equal(raw[1][15].userEnteredValue.stringValue, "Nombre de tienda");
+  headers.pop();
+  raw[0].pop();
+  raw[1].pop();
+  props.gridProperties.columnCount--;
+  assert.deepEqual(await readHomeRotationColumns(), [["ID", "ALE-0001"], ["PUBLICAR", "NO"], ["PORTADA", "PRINCIPAL"]]);
+  const [{ name, masterName }] = (await writeMasterChanges([{ id: before.id, before: { ...before, publish: false },
+    after: { ...before, publish: false, name: "Nombre actualizado", priority: 15, presentation: "Ignored" } }])).products;
+  assert.equal(name, "Nombre actualizado");
+  assert.equal(masterName, name);
+  assert.equal(raw[1][2].userEnteredValue.stringValue, name);
+  assert.equal(raw[1][15], undefined);
   assert.equal(writes.some(({ updateCells }) => updateCells?.rows[0].values[0].userEnteredValue?.stringValue === "Ignored"), false);
-  assert.equal(headers.length, 16);
+  assert.equal(headers.length, 15);
   const fresh = { id: "ALE-0002", brand: "Nueva", name: "Nuevo perfume", masterName: "Nuevo perfume", masterCategory: "Perfume",
     publish: false, image: "", category: "PERFUMES", concentration: "Extrait de Parfum" };
   const result = await writeMasterChanges([{ id: fresh.id, before: null, after: fresh }]);

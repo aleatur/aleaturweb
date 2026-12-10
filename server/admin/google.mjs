@@ -31,7 +31,7 @@ const categories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPIL
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 const optionalKeys = Object.values(optionalFields).map((field) => field.key);
 const editableKeys = ["brand", "name", "masterName", "masterCategory", "category", "publish", "image", ...optionalKeys];
-const unifiedHeaders = ["PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA", "NOMBRE_WEB"];
+const unifiedHeaders = ["PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA"];
 const masterHeaders = ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB"];
 const legacyHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN", "CATEGORIA_WEB"];
 const metadataFields = "id,name,mimeType,size,sha256Checksum,md5Checksum,parents,webViewLink,appProperties,trashed";
@@ -165,7 +165,7 @@ function productFrom(workbook, id) {
   const result = {
     id,
     brand: literal(source, w, "MARCA") || literal(master, m, "MARCA"),
-    name: literal(source, w, unified ? "NOMBRE_WEB" : "PRODUCTO") || literal(master, m, "PRODUCTO"),
+    name: literal(source, w, "PRODUCTO") || literal(master, m, "PRODUCTO"),
     masterName: literal(master, m, "PRODUCTO"),
     masterCategory: literal(master, m, "CATEGORIA_WEB"),
     category: literal(source, w, unified ? "CATEGORIA_TIENDA" : "CATEGORIA_WEB"),
@@ -350,7 +350,7 @@ function ensureRow(requests, sheet, id) {
 function targetFor(workbook, key) {
   const { web, master, unified } = workbook;
   const source = unified ? master : web;
-  const direct = { brand: [master, "MARCA"], name: [source, unified ? "NOMBRE_WEB" : "PRODUCTO"], masterName: [master, "PRODUCTO"], masterCategory: [master, "CATEGORIA_WEB"], category: [source, unified ? "CATEGORIA_TIENDA" : "CATEGORIA_WEB"], publish: [source, "PUBLICAR"], image: [source, "IMAGEN"] };
+  const direct = { brand: [master, "MARCA"], name: [source, "PRODUCTO"], masterName: [master, "PRODUCTO"], masterCategory: [master, "CATEGORIA_WEB"], category: [source, unified ? "CATEGORIA_TIENDA" : "CATEGORIA_WEB"], publish: [source, "PUBLICAR"], image: [source, "IMAGEN"] };
   if (direct[key]) return direct[key];
   const header = Object.entries(optionalFields).find(([, value]) => value.key === key)?.[0];
   if (!unified && web.headers.includes(header)) return [web, header];
@@ -371,7 +371,13 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
     const live = current.get(change.id);
     if (change.before !== null && (!change.before || typeof change.before !== "object")) invalid("Falta la versión anterior del producto.");
     if (!live && change.before !== null) conflict(`El producto ${change.id} ya no existe en el maestro.`);
-    const keys = editableKeys.filter((key) => Object.hasOwn(change.after, key) && (change.before === null || normalized(key, change.before[key]) !== normalized(key, change.after[key])));
+    let keys = editableKeys.filter((key) => Object.hasOwn(change.after, key) && (change.before === null || normalized(key, change.before[key]) !== normalized(key, change.after[key])));
+    if (workbook.unified && keys.includes("masterName")) {
+      if (normalized("name", change.after.name) !== normalized("masterName", change.after.masterName) && (change.before !== null || change.after.masterName)) {
+        conflict(`El borrador de ${change.id} tiene dos nombres. Volvé a cargar la ficha y editá PRODUCTO.`);
+      }
+      keys = keys.filter((key) => key !== "masterName");
+    }
     if (visibilityOnly && (!live || (keys.length && !(workbook.unified ? workbook.master : workbook.web).byId.has(change.id)) || keys.some((key) => key !== "publish") ||
         (live.publish !== change.before?.publish && live.publish !== change.after.publish))) {
       conflict(`Cambió la visibilidad de ${change.id} en Sheets. Revisá la selección.`);
@@ -385,8 +391,8 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
     }
     const product = { id: change.id, brand: "", name: "", masterName: "", masterCategory: "", category: "", publish: false, image: "", ...Object.fromEntries(optionalKeys.map((key) => [key, ""])), ...live };
     for (const key of updates) product[key] = normalized(key, change.after[key]);
+    if (workbook.unified || (!live && !product.masterName)) product.masterName = product.name;
     validateProduct(product);
-    if (!live && !product.masterName) product.masterName = product.name;
     if (updates.length || !live) planned.push({ product, keys: updates, newProduct: !live });
     current.set(change.id, product);
   }
@@ -399,7 +405,7 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
       const row = ensureRow(requests, workbook.master, product.id);
       for (const [header, value] of [["MARCA", product.brand], ["PRODUCTO", product.masterName || product.name], ["CATEGORIA_WEB", product.masterCategory]]) addCell(requests, workbook.master, row, ensureColumn(requests, workbook.master, header), value);
       if (workbook.unified) {
-        for (const [header, value] of [["NOMBRE_WEB", product.name === product.masterName ? "" : product.name], ["PUBLICAR", product.publish ? "SÍ" : "NO"], ["IMAGEN", product.image], ["CATEGORIA_TIENDA", product.category]]) addCell(requests, workbook.master, row, ensureColumn(requests, workbook.master, header), value);
+        for (const [header, value] of [["PUBLICAR", product.publish ? "SÍ" : "NO"], ["IMAGEN", product.image], ["CATEGORIA_TIENDA", product.category]]) addCell(requests, workbook.master, row, ensureColumn(requests, workbook.master, header), value);
         const imageColumn = workbook.master.headers.indexOf("IMAGEN"), imageLetter = columnName(imageColumn);
         requests.push({ setDataValidation: { range: grid(workbook.master, row, imageColumn), rule: { condition: { type: "CUSTOM_FORMULA", values: [{ userEnteredValue: `=OR(${imageLetter}${row + 1}="";${imageLetter}${row + 1}=$A${row + 1})` }] }, strict: true } } });
       }
@@ -419,8 +425,7 @@ export async function writeMasterChanges(changes, { beforeWrite, visibilityOnly 
             (workbook.unified && ["name", "publish", "image", "category"].includes(key))))) continue;
       const row = sheet.byId.get(product.id), column = ensureColumn(requests, sheet, header);
       if (row === undefined) conflict(`Falta la fila de ${product.id}.`);
-      const value = key === "publish" ? product.publish ? "SÍ" : "NO"
-        : key === "name" && workbook.unified && product.name === product.masterName ? "" : product[key];
+      const value = key === "publish" ? (product.publish ? "SÍ" : "NO") : product[key];
       addCell(requests, sheet, row, column, value);
     }
   }

@@ -40,7 +40,7 @@ Set `GOOGLE_MOVEMENTS_SPREADSHEET_ID` in Vercel Production to the Movimientos wo
 
 ## Import and editing behavior
 
-`readMaster()` joins `Web` and `Catálogo` by immutable product ID and includes products that have no Web row. `name` is the visible Web product name. `masterName` and `masterCategory` retain the original master values. Optional attributes use an existing Web column when present and otherwise use the equivalent master column.
+`readMaster()` uses the unified `Catálogo` tab, keyed by immutable product ID. `PRODUCTO` supplies the only editable name; `name` and the compatibility field `masterName` both reflect it. The old two-tab format is supported only as a fallback for unmigrated workbooks.
 
 `writeMasterChanges()` accepts `{id, before, after}` entries. It reads live values, compares each edited field, and sends one atomic Sheets batch. Fields already equal to the proposed value make retries idempotent. A conflicting field returns HTTP 409. Writes preserve formulas, format and validation outside the edited cells. The caller must serialize panel writes with its database publication lock. Google Sheets has no conditional cell update, so the panel must reread conflicts before attempting a new publication.
 

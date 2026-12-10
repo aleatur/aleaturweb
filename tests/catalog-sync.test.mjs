@@ -36,12 +36,12 @@ test("CSV sync reproduces the committed catalog snapshot", async () => {
   const rows = catalog.map((product) => [
     product.id,
     product.brand,
-    `En Movimientos: ${product.name}`,
+    product.name,
     product.publish ? "SÍ" : "NO",
     "DESTACADO",
     product.image,
     "GIFT SET",
-    product.name,
+    "Nombre web anterior: no usar",
     product.category,
     ...optionalHeaders.map((header) => product[optionalFields[header].key]),
   ]);
@@ -146,15 +146,15 @@ test("CSV sync keeps hidden records without photos out of the public snapshot", 
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
 
-test("imports the 16-column Catálogo sheet by header with one volume and no packaging field", async () => {
+test("imports the 15-column Catálogo sheet by header with one volume and no packaging field", async () => {
   const directory = await mkdtemp(path.join(tmpdir(), "aleatur-unified-export-"));
   const source = path.join(directory, "catalog.csv");
   const output = path.join(directory, "output.json");
   try {
     const headers = ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB", "ML", "PÚBLICO", "FAMILIA", "REFERENCIA", "NOTAS", "CODIGO_MARCA",
-      "CONCENTRACION", "PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA", "NOMBRE_WEB"];
-    const values = [sample.id, sample.brand, "Nombre interno", "Perfume", "100", "Unisex", "Amaderada", "Referencia", "Notas", "PRIVADO",
-      "Eau de Parfum", "SÍ", "PRINCIPAL", sample.image, sample.category, sample.name];
+      "CONCENTRACION", "PUBLICAR", "PORTADA", "IMAGEN", "CATEGORIA_TIENDA"];
+    const values = [sample.id, sample.brand, sample.name, "Perfume", "100", "Unisex", "Amaderada", "Referencia", "Notas", "PRIVADO",
+      "Eau de Parfum", "SÍ", "PRINCIPAL", sample.image, sample.category];
     await writeFile(source, [headers, values].map((row) => row.map(csvCell).join(",")).join("\n"));
     const run = spawnSync(process.execPath, ["scripts/sync-catalog.mjs", source, output], { cwd: root, encoding: "utf8" });
     assert.equal(run.status, 0, run.stderr);

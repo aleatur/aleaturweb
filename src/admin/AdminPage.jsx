@@ -13,7 +13,7 @@ import { applyProductChanges } from "../data/admin-content.js";
 import { storeOrigin } from "../site.js";
 import "./admin.css";
 
-const fields = { name: "Nombre en la web", masterName: "Nombre maestro", brand: "Marca", category: "Categoría", publish: "Publicación", concentration: "Concentración", description: "Descripción", olfactoryFamily: "Familia olfativa", notes: "Notas" };
+const fields = { name: "Nombre del producto", masterName: "Nombre anterior", brand: "Marca", category: "Categoría", publish: "Publicación", concentration: "Concentración", description: "Descripción", olfactoryFamily: "Familia olfativa", notes: "Notas" };
 const valueLabel = (value) => typeof value === "boolean" ? value ? "Publicar" : "Ocultar" : value == null || value === "" ? "Sin completar" : String(value);
 const dateLabel = (value) => value && !Number.isNaN(new Date(value).valueOf()) ? new Date(value).toLocaleString("es-AR", { dateStyle: "medium", timeStyle: "short" }) : "";
 
@@ -200,7 +200,7 @@ function AdminWorkspace() {
   };
   const newProduct = () => {
     setIsNew(true);
-    setEditing({ id: nextProductId(products), brand: "", name: "", masterName: "", category: "PERFUMES", publish: false, image: "" });
+    setEditing({ id: nextProductId(products), brand: "", name: "", category: "PERFUMES", publish: false, image: "" });
   };
   return <div className="admin-app"><a className="skip-link" href="#admin-content">Saltar al contenido</a><header className="admin-header"><div className="admin-identity"><a className="admin-brand" href="/admin">Aleatur</a><span>Administración</span></div><div className="admin-account"><span>{session.user.name || "Cuenta de Vercel"}</span><a className="text-link" href={storeOrigin} target="_blank" rel="noreferrer">Ver tienda ↗</a><button className="text-button" onClick={logout} disabled={busy}>Salir</button></div></header>
     <div className="admin-layout"><nav className="admin-nav" aria-label="Administración">{[["catalog", "Catálogo"], ["home", "Portada"], ["photos", "Fotos"], ["releases", "Publicaciones"], ...(session.user.role === "admin" ? [["access", "Accesos"]] : [])].map(([key, label]) => <button type="button" aria-current={tab === key ? "page" : undefined} key={key} onClick={() => selectTab(key)}>{label}{key === "releases" && pendingCount > 0 && <span className="admin-nav-count">{pendingCount}</span>}</button>)}<p className="admin-nav-role">{session.user.role === "admin" ? "Administrador" : "Editor"}</p></nav>

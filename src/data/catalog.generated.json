@@ -227,7 +227,7 @@
   {
     "id": "ALE-0026",
     "brand": "Al Haramain",
-    "name": "Aventure Ciel Masc",
+    "name": "L’AVENTURE CIEL MASC",
     "publish": true,
     "priority": null,
     "image": "ALE-0026",
@@ -242,7 +242,7 @@
   {
     "id": "ALE-0027",
     "brand": "Al Haramain",
-    "name": "Aventure Fem",
+    "name": "L’AVENTURE FEM",
     "publish": true,
     "priority": null,
     "image": "ALE-0027",
@@ -257,7 +257,7 @@
   {
     "id": "ALE-0028",
     "brand": "Al Haramain",
-    "name": "Aventure Intense Mas",
+    "name": "L’AVENTURE INTENSE MAS",
     "publish": true,
     "priority": null,
     "image": "ALE-0028",
@@ -272,7 +272,7 @@
   {
     "id": "ALE-0029",
     "brand": "Al Haramain",
-    "name": "Aventure Rose",
+    "name": "L’AVENTURE ROSE",
     "publish": true,
     "priority": null,
     "image": "ALE-0029",
@@ -497,7 +497,7 @@
   {
     "id": "ALE-0045",
     "brand": "Armaf",
-    "name": "Club de Nuit Oud Parfum",
+    "name": "CLUB DE NUIT OUD",
     "publish": true,
     "priority": null,
     "image": "ALE-0045",
@@ -737,7 +737,7 @@
   {
     "id": "ALE-0065",
     "brand": "Armaf",
-    "name": "Odyssey Chocolate",
+    "name": "ODYSSEY CHOCOLATE DUBAI",
     "publish": true,
     "priority": null,
     "image": "ALE-0065",
@@ -2281,7 +2281,7 @@
   {
     "id": "ALE-0176",
     "brand": "Lattafa",
-    "name": "Mayar Cherry",
+    "name": "MAYAR CHERRY INTENSE",
     "publish": true,
     "priority": null,
     "image": "ALE-0176",
@@ -2311,7 +2311,7 @@
   {
     "id": "ALE-0178",
     "brand": "Lattafa",
-    "name": "Mayar Rose",
+    "name": "MAYAR",
     "publish": true,
     "priority": null,
     "image": "ALE-0178",
@@ -2386,7 +2386,7 @@
   {
     "id": "ALE-0185",
     "brand": "Lattafa",
-    "name": "Qaed Al Fursan Brown Untamed",
+    "name": "QAED AL FURSAN UNTAMED",
     "publish": true,
     "priority": null,
     "image": "ALE-0185",
@@ -2416,7 +2416,7 @@
   {
     "id": "ALE-0187",
     "brand": "Lattafa",
-    "name": "Qimmah Men",
+    "name": "QIMMAH FOR MEN",
     "publish": true,
     "priority": null,
     "image": "ALE-0187",
@@ -2431,7 +2431,7 @@
   {
     "id": "ALE-0188",
     "brand": "Lattafa",
-    "name": "Qimmah Women",
+    "name": "QIMMAH FOR WOMEN",
     "publish": true,
     "priority": null,
     "image": "ALE-0188",
@@ -2984,7 +2984,7 @@
   {
     "id": "ALE-0228",
     "brand": "Maison Alhambra",
-    "name": "So Candid Fem",
+    "name": "SO CANDID",
     "publish": true,
     "priority": null,
     "image": "ALE-0228",
