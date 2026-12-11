@@ -59,6 +59,7 @@ jobs:
           PUBLIC_ORIGIN: https://www.aleaturperfumes.com.ar
           ALEATUR_JOB_SECRET: ${{ secrets.ALEATUR_JOB_SECRET }}
           ALEATUR_GITHUB_PUSH_TOKEN: ${{ steps.app.outputs.token }}
+          ALEATUR_PHOTO_LIBRARY_CUTOVER: "1"
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}

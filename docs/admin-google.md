@@ -34,6 +34,12 @@ The names and parent paths can change while the IDs remain stable. Configure exp
 
 Every Vercel preview requires all three overrides and rejects each corresponding production ID. Provision a test spreadsheet and two separate test folders before enabling Google in a preview. Preview deployments must also have publishing disabled in the Admin API.
 
+## Aleatur-owned photo copies
+
+The published-originals folder remains the upload/archive target. The Admin selector preserves unrelated files from that folder and merges the verified copies in Aleatur's private Drive. The legacy photo IDs saved in drafts resolve server-side to exactly the verified copies. Never move the copies into the historical shared folder or broaden their visibility. The production Google OAuth account discovers the owner-only migration document and validates its reviewed checksum. Vercel previews do not access it; the production publication worker uses the same configuration.
+
+Migrated source entries use `aleaturDriveSha256` or `cutoutAleaturDriveSha256` to find the private originals through Aleatur's migration registry. The source bytes, reviewed crops, masks, and generated assets are unchanged. Keep private Drive IDs out of public manifests.
+
 ## Homepage stock
 
 Set `GOOGLE_MOVEMENTS_SPREADSHEET_ID` in Vercel Production to the Movimientos workbook ID. The existing Google connection needs read access to that workbook. The homepage reads `CÓDIGO` and `ESTADO` from columns B and I of the current Buenos Aires bimonthly tab, with headers on row 2. Carry rows that remain in `STOCK` into the next period's tab, for example `Ene-Feb 2027`. Test the homepage with fixture data locally. Vercel previews use editorial rotation without reading production Movimientos.
