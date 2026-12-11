@@ -2615,9 +2615,9 @@
     "publish": true,
     "priority": null,
     "image": "ALE-0200",
-    "category": "PERFUMES",
+    "category": "GIFT SET",
     "concentration": "Eau de Parfum",
-    "description": "Es un set de cuatro perfumes en tamaño viaje (Eau de Parfum), con 100 ml en total. Reúne las fragancias más populares de la línea Yara.\n\nEs una opción práctica para probar las distintas versiones antes de elegir una en formato grande, llevar en la cartera o regalar.\n\n¿Qué incluye el set?\n\n• Yara (Rosa / Original): Dulce, cremoso y atalcado.\n\n• Yara Moi (Blanco): Cálido y envolvente\n\n• Yara Tous (Amarillo): Tropical y floral.\n\n• Yara Candy (Fucsia): Goloso, frutal y chispeante.",
+    "description": "Es un set de 4 perfumes en tamaño viaje de 25 ml c/u (EdP) que reúne las fragancias más populares de la línea Yara\n\nEs una opción práctica para probar las distintas versiones antes de comprar un frasco de 100 ml, llevar en la cartera o regalar.\n\n¿Qué incluye el set?\n\n• Yara (Rosa / Original): Dulce, cremoso y atalcado.\n\n• Yara Moi (Blanco): Cálido y envolvente\n\n• Yara Tous (Amarillo): Tropical y floral.\n\n• Yara Candy (Fucsia): Goloso, frutal y chispeante.",
     "audience": "Mujer",
     "volume": "100 ml"
   },
@@ -4347,7 +4347,8 @@
     "notes": "SALIDA: Naranja siciliana, Bergamota de Calabria, Limón siciliano CORAZON: Frutas FONDO: Almizcle blanco, Vainilla de Madagascar, Ámbar",
     "audience": "Hombre",
     "olfactoryReference": "Erba Pura",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "olfactoryFamily": "Oriental"
   },
   {
     "id": "ALE-0553",
