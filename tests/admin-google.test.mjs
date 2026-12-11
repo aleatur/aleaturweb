@@ -96,7 +96,7 @@ test("Google master joins visible values and complete private records without co
 test("Editorial reads the original Catálogo fields by ID without writing or passing private columns", async (t) => {
   const { book, requests } = installGoogleMock(t);
   const rows = await readEditorial();
-  assert.deepEqual(rows[0], { id: "ALE-0001", masterCategory: "Perfume", volume: "100", audience: "Mujer", olfactoryFamily: "Floral", olfactoryReference: "Reference", notes: "Rose", concentration: "EDP" });
+  assert.deepEqual(rows[0], { id: "ALE-0001", masterCategory: "Perfume", storeCategory: "", volume: "100", audience: "Mujer", olfactoryFamily: "Floral", olfactoryReference: "Reference", notes: "Rose", concentration: "EDP" });
   assert.equal(rows[1].notes, "");
   book.sheets[1].data[0].rowData[0].values[4] = valueCell("Otro encabezado");
   await assert.rejects(readEditorial(), (error) => error.status === 409 && error.message.includes("ML"));
