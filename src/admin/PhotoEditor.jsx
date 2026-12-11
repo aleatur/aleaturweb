@@ -32,19 +32,22 @@ function CropPreview({ image, crop, background }) {
   return <div className="admin-photo-surface" style={{ background }}><PhotoCanvas image={image} crop={crop} label="Vista previa del encuadre" /></div>;
 }
 
-function CatalogPhotoComparison({ product, published, proposed, loading }) {
+function CatalogPhotoPreview({ product, published, proposed, loading, showingProposal, onToggle, canCompare }) {
   if (!product) return null;
+  const title = showingProposal ? "Vista previa" : "Foto publicada";
+  const cardProduct = showingProposal ? product : published ?? product;
+  const cardImage = showingProposal
+    ? proposed || <span className="admin-photo-card-empty" data-alpha>{loading ? "Abriendo original…" : "Elegí una foto y un encuadre válido."}</span>
+    : published
+      ? <ProductImage product={{ ...published, webp: `/products/${published.id}.webp` }} />
+      : <span className="admin-photo-card-empty" data-alpha>Este producto aún no está en línea.</span>;
   return <section className="admin-catalog-photo-preview" aria-labelledby="admin-photo-card-title">
-    <h2 id="admin-photo-card-title">Así se verá en el catálogo</h2>
-    <p className="admin-hint">Compará la tarjeta actual con el encuadre y el fondo que elegiste.</p>
+    <div className="admin-photo-preview-heading">
+      <h2 id="admin-photo-card-title">{title}</h2>
+      {canCompare && <button type="button" className="text-button" onClick={onToggle}>{showingProposal ? "Ver foto publicada" : "Volver a la vista previa"}</button>}
+    </div>
     <div className="admin-photo-comparison catalog-grid product-grid">
-      <figure><figcaption>Tarjeta en línea</figcaption><ProductCard product={published ?? product} preview={{
-        image: published ? <ProductImage product={{ ...published, webp: `/products/${published.id}.webp` }} />
-          : <span className="admin-photo-card-empty" data-alpha>Este producto aún no está en línea.</span>,
-      }} /></figure>
-      <figure><figcaption>Tarjeta propuesta</figcaption><ProductCard product={product} preview={{
-        image: proposed ?? <span className="admin-photo-card-empty" data-alpha>{loading ? "Abriendo original…" : "Elegí una foto y un encuadre válido."}</span>,
-      }} /></figure>
+      <ProductCard product={cardProduct} preview={{ image: cardImage }} />
     </div>
   </section>;
 }
@@ -63,6 +66,7 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
   const [message, setMessage] = useState("");
   const [productId, setProductId] = useState(products[0]?.id ?? "");
   const [fileId, setFileId] = useState("");
+  const [showPublished, setShowPublished] = useState(false);
   const [loadedPhoto, setLoadedPhoto] = useState(null);
   const image = loadedPhoto?.fileId === fileId ? loadedPhoto.image : null;
   const [crop, setCrop] = useState(null);
@@ -122,6 +126,7 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
       if (!newId) throw new Error("Drive recibió el archivo, pero falta su identificador. Recargá la biblioteca para seleccionarlo.");
       await load();
       setFileId(newId);
+      setShowPublished(false);
       setMessage("Original cargado. Revisá el encuadre antes de guardarlo.");
     } catch (failure) { setError(failure.message); } finally { setUploading(false); event.target.value = ""; }
   };
@@ -142,17 +147,19 @@ export function PhotoEditor({ products, photos, liveProducts, csrf, busy, onSave
       <header className="admin-section-heading"><div><h1 id="admin-photos-title">Fotos</h1><p>Revisá el original y su encuadre antes de publicar.</p></div><button className="button button-outline" onClick={load} disabled={loading || uploading}>{loading ? "Cargando…" : "Actualizar biblioteca"}</button></header>
       <div className="admin-photo-layout">
         <div className="admin-photo-library">
-          <label>Producto<select value={productId} onChange={(event) => { setProductId(event.target.value); setMessage(""); resetReview(); setReason(""); }}>{products.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.brand} · {item.name}</option>)}</select></label>
+          <label>Producto<select value={productId} onChange={(event) => { setProductId(event.target.value); setFileId(""); setShowPublished(false); setSourceLoading(false); setMessage(""); setError(""); resetReview(); setReason(""); }}>{products.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.brand} · {item.name}</option>)}</select></label>
           <button type="button" className="button" onClick={() => uploadInput.current.click()} disabled={uploading || busy || !productId}>{uploading ? "Cargando original…" : "Subir una foto"}</button>
           <input ref={uploadInput} className="sr-only" type="file" accept="image/png,image/jpeg,image/webp" onChange={upload} tabIndex={-1} />
           <label>Buscar en Drive<input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Código o nombre del archivo" /></label>
           <div className="admin-file-list" aria-label="Originales de Drive" aria-busy={loading}>
-            {available.map((file) => <button type="button" className={file.id === fileId ? "admin-file active" : "admin-file"} key={file.id} onClick={() => { setFileId(file.id); setMessage(""); if (fileId !== file.id) resetReview(); }} aria-pressed={file.id === fileId}><span>{file.name}</span>{file.folderName && <small>{file.folderName}</small>}</button>)}
+            {available.map((file) => <button type="button" className={file.id === fileId ? "admin-file active" : "admin-file"} key={file.id} onClick={() => { setFileId(file.id); setShowPublished(false); setMessage(""); if (fileId !== file.id) resetReview(); }} aria-pressed={file.id === fileId}><span>{file.name}</span>{file.folderName && <small>{file.folderName}</small>}</button>)}
             {!loading && !available.length && <p className="admin-empty">No hay archivos para esa búsqueda.</p>}
           </div>
         </div>
         <div className="admin-photo-workspace">
-          <CatalogPhotoComparison product={product} published={published} loading={sourceLoading} proposed={cropValid && (
+          <CatalogPhotoPreview product={product} published={published} loading={sourceLoading}
+            showingProposal={Boolean(fileId) && !showPublished} canCompare={Boolean(fileId && published)}
+            onToggle={() => setShowPublished((current) => !current)} proposed={cropValid && (
             <div className="gallery-picture gallery-catalog admin-proposed-gallery" data-alpha={kind === "native" && supportsNativeBackground(alpha) || undefined}
               style={{ backgroundColor: kind === "photograph" ? "#fff" : "transparent" }}>
               <PhotoCanvas image={image} crop={crop} flatten={kind === "photograph"} label={`Foto propuesta de ${product?.name} en la tarjeta del catálogo`} />

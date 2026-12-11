@@ -89,9 +89,6 @@
 .admin-file.active { color: var(--color-gold); background: var(--color-surface); box-shadow: inset 2px 0 var(--color-gold); }
 .admin-file:hover { background: var(--color-surface); }
 .admin-photo-workspace { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.admin-photo-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.admin-photo-comparison figure { min-width: 0; }
-.admin-photo-comparison figcaption { font-size: .8rem; margin-bottom: 8px; color: var(--color-text-muted); }
 .admin-photo-surface { min-width: 0; background: var(--color-image-cutout); display: flex; align-items: center; justify-content: center; min-height: 220px; padding: 20px; }
 .admin-photo-surface .admin-photo-surface { padding: 0; min-height: auto; width: 100%; }
 .admin-photo-surface img, .admin-photo-surface canvas { width: auto; height: auto; max-height: 300px; max-width: 100%; object-fit: contain; }
@@ -116,10 +113,6 @@
 .admin-release-history { display: flex; flex-direction: column; gap: 16px; }
 .admin-release { display: flex; flex-direction: column; gap: 12px; }
 .admin-release header { margin-bottom: 0; }
-.admin-access-list { border-top: 1px solid var(--color-border); }
-.admin-access-row { display: flex; align-items: center; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--color-border); font-size: .8rem; }
-.admin-access-row > div { margin-right: auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-.admin-access-row small { overflow-wrap: anywhere; color: var(--color-text-muted); }
 .admin-access-reference { display: block; margin-top: 10px; overflow-wrap: anywhere; }
 .admin-login { display: flex; align-items: center; flex-direction: column; justify-content: center; padding: 32px; }
 .admin-login > .admin-brand { margin-bottom: 52px; font-size: 3rem; }
@@ -182,7 +175,6 @@
   .admin-photo-layout { display: flex; flex-direction: column; }
   .admin-file-list { max-height: 230px; }
   .admin-photo-surface { min-height: 200px; padding: 14px; }
-  .admin-photo-comparison { gap: 10px; }
   .admin-photo-surface img, .admin-photo-surface canvas { max-height: 220px; }
   .admin-crop-fields { grid-template-columns: 1fr 1fr; }
   .admin-photo-surfaces { gap: 8px; }
@@ -193,8 +185,6 @@
   .admin-preview-dialog .admin-inline-actions { gap: 0; }
   .admin-change header, .admin-release header { align-items: flex-start; flex-wrap: wrap; }
   .admin-change dl > div { grid-template-columns: 1fr; gap: 4px; }
-  .admin-access-row { gap: 10px; }
-  .admin-access-row > span { font-size: .7rem; }
   .admin-login { padding: 24px; }
 }
 .admin-privacy { margin-top: 32px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); }
@@ -207,7 +197,8 @@
 .admin-visibility-items { max-height: 13rem; overflow: auto; padding-inline-start: 1.4rem; }
 
 .admin-catalog-photo-preview { display: grid; gap: 8px; }
-.admin-catalog-photo-preview .admin-photo-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; }
+.admin-photo-preview-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+.admin-catalog-photo-preview .admin-photo-comparison { grid-template-columns: minmax(0, 1fr); max-width: 305px; }
 .admin-catalog-photo-preview h2, .admin-catalog-photo-preview p { margin: 0; }
 .admin-photo-comparison .product-image { display: flex; align-items: center; justify-content: center; }
 .admin-photo-comparison .product-title-preview { min-height: 44px; display: flex; align-items: center; }

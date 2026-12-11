@@ -1,6 +1,6 @@
 # Administración de Aleatur
 
-El panel está en [admin.aleaturperfumes.com.ar](https://admin.aleaturperfumes.com.ar). Cada persona ingresa con su propia cuenta de Vercel. La cuenta propietaria habilita editores y administradores desde **Accesos**. Usá el identificador de la cuenta que devuelve el proveedor. Las sesiones vencen a las ocho horas y un cambio de permiso revoca las sesiones de esa persona.
+El panel está en [admin.aleaturperfumes.com.ar](https://admin.aleaturperfumes.com.ar). Cada persona ingresa con su propia cuenta de Vercel. Los roles y permisos existentes se conservan; no se administran desde la navegación del panel. Las sesiones vencen a las ocho horas y un cambio de permiso revoca las sesiones de esa persona.
 
 ## Trabajar con el catálogo
 
