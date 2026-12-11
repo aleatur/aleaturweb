@@ -44,7 +44,7 @@ export async function prepareReleasePhotos({ root, photos, products, readPhoto, 
     assert.equal(photo.id.length, 8, "Invalid product ID length");
     assert.ok(products.some((product) => product.id === photo.id && product.publish !== false), `Activá ${photo.id} para publicar su nueva foto. Podés conservarla en el borrador mientras tanto.`);
     const { bytes, metadata } = await readPhoto(photo.fileId);
-    assert.equal(metadata.id, photo.fileId, "Photo ID changed");
+    assert.equal(metadata.requestedFileId ?? metadata.id, photo.fileId, "Photo ID changed");
     assert.ok(bytes.length > 0 && bytes.length <= 20 * 1024 * 1024, "Photo must be at most 20 MiB");
     if (metadata.size) assert.equal(bytes.length, Number(metadata.size), "Photo size changed during download");
     const identity = metadata.appProperties?.aleaturId ?? /^ALE[ -]*(\d{4})\b/i.exec(metadata.name)?.[1]?.replace(/^(\d{4})$/, "ALE-$1");
@@ -68,12 +68,14 @@ export async function prepareReleasePhotos({ root, photos, products, readPhoto, 
       ? "Native source transparency and complete product framing approved in Aleatur Admin before publication."
       : "Complete photographic presentation and framing approved in Aleatur Admin before publication." };
     const extension = information.format === "jpeg" ? "jpg" : information.format === "heif" ? "avif" : information.format;
-    const file = `admin/${metadata.id}.${extension}`;
+    const file = `admin/${metadata.migratedSource ? digest : metadata.id}.${extension}`;
     const oldCanonical = canonicalSources.products.find((source) => source.id === photo.id);
     const oldGallery = gallerySources.products.find((source) => source.id === photo.id);
     const provenance = {
-      fileId: metadata.id,
-      assetUrl: metadata.webViewLink ?? `https://drive.google.com/file/d/${metadata.id}/view`,
+      ...(metadata.migratedSource ? { aleaturDriveSha256: digest } : {
+        fileId: metadata.id,
+        assetUrl: metadata.webViewLink ?? `https://drive.google.com/file/d/${metadata.id}/view`,
+      }),
       retrievedAt: now,
       decision: "accepted",
       usagePermission: "Supplied and approved by an authorized Aleatur administrator for its catalog website.",

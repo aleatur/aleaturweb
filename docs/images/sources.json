@@ -1164,13 +1164,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/amber120/originals/ALE-0025.jpg",
           "sha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
-          "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
-          "url": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk"
+          "aleaturDriveSha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684"
         },
-        "fileId": "1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR",
-        "driveUrl": "https://drive.google.com/file/d/1hSntudVV0vC7aIZ6aOw6fZYMzIkyGyiR/view?usp=drivesdk",
-        "cutoutFileId": "1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc",
-        "cutoutUrl": "https://drive.google.com/file/d/1SLGTv1rrx3mwLapCSUHepTjCpAmid0tc/view?usp=drivesdk"
+        "aleaturDriveSha256": "54ac49f1077b223abafba2fc7c3f7ba2766960b1eee4de1318f7e30b8713d684",
+        "cutoutAleaturDriveSha256": "fecbb6b347480653466ab8409c3b4c025ef1689ee703e490282cab0d82ae5f88"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 recortes catalogo restante/batches/amber120/review.json"
     },
@@ -9926,13 +9923,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/imperium/originals/ALE-0219.jpg",
           "sha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c",
-          "fileId": "1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ",
-          "url": "https://drive.google.com/file/d/1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ/view?usp=drivesdk"
+          "aleaturDriveSha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c"
         },
-        "fileId": "1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ",
-        "driveUrl": "https://drive.google.com/file/d/1QCH6CjKVnonIXQndYjD5yMbWxuRZDrmQ/view?usp=drivesdk",
-        "cutoutFileId": "1HgIac_tQtqoVLL9hGP-_hCxWUhvt8mBV",
-        "cutoutUrl": "https://drive.google.com/file/d/1HgIac_tQtqoVLL9hGP-_hCxWUhvt8mBV/view?usp=drivesdk"
+        "aleaturDriveSha256": "22f6bda9acf30b03684fcb1f443fcf7c41467e380dd8ee57f7758ec4aa3b1d1c",
+        "cutoutAleaturDriveSha256": "9fde916a7708240ca884f35306ef29c81044ff728e38c76569d8e1deeb66407f"
       },
       "cleanBackground": true,
       "allow1200": true,
@@ -13094,18 +13088,16 @@
         "originalDocument": {
           "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0293.jpg",
           "sha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
-          "fileId": "1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1",
-          "url": "https://drive.google.com/file/d/1krbUmAn6ASRr3ZIpEGD4VkKI6YtnR4m1/view"
+          "aleaturDriveSha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd"
         },
-        "fileId": "1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl",
-        "driveUrl": "https://drive.google.com/file/d/1GD0ar1qHh73GsoS4H_0TBOBy_cS9FTPl/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "2341bb8c879348afa80e8934c8caa183f36fa3b4a7317657a28d73521f801bdd",
           "maskSha256": "df61d90677ae435947d4cd68467555ad9fd2628c10d6f064c1b9305150a74642",
           "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
           "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
-        }
+        },
+        "aleaturDriveSha256": "073baf7106dca042bec3ab7333f95fdc435aafa8bbb4a9a45441d7dd0ea44ecd"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
@@ -13361,18 +13353,16 @@
         "originalDocument": {
           "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
           "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
-          "fileId": "1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv",
-          "url": "https://drive.google.com/file/d/1pj1QeKL-AVRBPRmSzCzp4dIpjvR7heBv/view"
+          "aleaturDriveSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a"
         },
-        "fileId": "1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip",
-        "driveUrl": "https://drive.google.com/file/d/1rZFTdr11_TbeWb0db6JqdR2KXPDdVwip/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
           "maskSha256": "2a009b57487b41061cf1e4c7310db8d8982cb2d5c53d0622ee066ec1a298283e",
           "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
           "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
-        }
+        },
+        "aleaturDriveSha256": "31b47ad90d3112a5afeb881e6f287ad671d6bc9473ed37370df8270ac6f07c4a"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
@@ -14187,18 +14177,16 @@
         "originalDocument": {
           "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0326.jpg",
           "sha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
-          "fileId": "1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil",
-          "url": "https://drive.google.com/file/d/1XFw49N4_YzRozLW-vJjM3L-Z6E1izSil/view"
+          "aleaturDriveSha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1"
         },
-        "fileId": "1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO",
-        "driveUrl": "https://drive.google.com/file/d/1l704dJ87h0eO7uyGzL2qMpmpyfmhhDoO/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "c280d2ac0b2a48a4b96c8be0c035b36c7c867a766d3d157e2f69b77f994bb1a1",
           "maskSha256": "bfa0ab0b08e100a9de240ce902f4a25aca43861fdf5d38cbc83a603a56dcf236",
           "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
           "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
-        }
+        },
+        "aleaturDriveSha256": "0d7fdff6f38ffb92d32bfb35ecc3428a9d4112604e6857afc17381f16e62011f"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },
@@ -14851,17 +14839,15 @@
         "originalDocument": {
           "file": "2026-12-06 french avenue fabricante/originals/ALE-0374.jpg",
           "sha256": "781377acf98c6d6da7de7f1035d03c5437308a4506ec508222fb8bbe96110890",
-          "fileId": "1J-cny2AE41nK-_2GaVLstHhOox5dkJ4_",
-          "url": "https://drive.google.com/file/d/1J-cny2AE41nK-_2GaVLstHhOox5dkJ4_/view"
+          "aleaturDriveSha256": "781377acf98c6d6da7de7f1035d03c5437308a4506ec508222fb8bbe96110890"
         },
-        "fileId": "1_Pk-V1kAoLLEEXf3WnEy9uoe84DPMyBS",
-        "driveUrl": "https://drive.google.com/file/d/1_Pk-V1kAoLLEEXf3WnEy9uoe84DPMyBS/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "781377acf98c6d6da7de7f1035d03c5437308a4506ec508222fb8bbe96110890",
           "maskSha256": "09264426fb96eb2af07b9113a6e4ac257cbca0c5a3b645fcbe7cf444ca3c816e",
           "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
-        }
+        },
+        "aleaturDriveSha256": "6d4dd108f34781fbbff12d64f0d50251f6f23b19979263fba8e3b49a5970b4cc"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
     },
@@ -15136,17 +15122,15 @@
         "originalDocument": {
           "file": "2026-12-06 french avenue fabricante/originals/ALE-0382.jpg",
           "sha256": "5b817af643b27e17f588e3ff845325d194832b10b7bbaa6b03d1e54e60def5ac",
-          "fileId": "1N_z6mt5UzS2Fwbfkjc6KuZsHiZyz_48V",
-          "url": "https://drive.google.com/file/d/1N_z6mt5UzS2Fwbfkjc6KuZsHiZyz_48V/view"
+          "aleaturDriveSha256": "5b817af643b27e17f588e3ff845325d194832b10b7bbaa6b03d1e54e60def5ac"
         },
-        "fileId": "1G61Oayofc0dAxD7sCcpgVe5z2nI5pVY0",
-        "driveUrl": "https://drive.google.com/file/d/1G61Oayofc0dAxD7sCcpgVe5z2nI5pVY0/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "5b817af643b27e17f588e3ff845325d194832b10b7bbaa6b03d1e54e60def5ac",
           "maskSha256": "07d9e1831e0e4b42f78b465c10c6767395aa548ed8130942708d9f848ed8dfc5",
           "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
-        }
+        },
+        "aleaturDriveSha256": "50770802f864170014bb5fd81cc12059219eca97a28017362191251d63257d91"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
     },
@@ -15295,17 +15279,15 @@
         "originalDocument": {
           "file": "2026-12-06 french avenue fabricante/originals/ALE-0386.jpg",
           "sha256": "478691d8fa1d7849633d1c89d697c54be616a5219cd0941a36efa978922e245f",
-          "fileId": "12-LMoTsHGLlT-AUZL8EiseCrpy5BmqnT",
-          "url": "https://drive.google.com/file/d/12-LMoTsHGLlT-AUZL8EiseCrpy5BmqnT/view"
+          "aleaturDriveSha256": "478691d8fa1d7849633d1c89d697c54be616a5219cd0941a36efa978922e245f"
         },
-        "fileId": "1UcIUp8LY8pseBUCWcGG7q45EXsarKFlh",
-        "driveUrl": "https://drive.google.com/file/d/1UcIUp8LY8pseBUCWcGG7q45EXsarKFlh/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "478691d8fa1d7849633d1c89d697c54be616a5219cd0941a36efa978922e245f",
           "maskSha256": "b2a349e51ab9fe9591222662b8482c8f84c6623407e2c759307a80e1b16e0997",
           "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
-        }
+        },
+        "aleaturDriveSha256": "105716727d93e51ef03344d921a82f43363e00fd6c74d100d53703f0207c2cb6"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
     },
@@ -15357,17 +15339,15 @@
         "originalDocument": {
           "file": "2026-12-06 french avenue fabricante/originals/ALE-0387.jpg",
           "sha256": "10b5641136944365273776ec97b321f7eadfe85eaa7b390703e339728558b82f",
-          "fileId": "1zPThS0HHIiCcYl2dfAsrheslXd66flQg",
-          "url": "https://drive.google.com/file/d/1zPThS0HHIiCcYl2dfAsrheslXd66flQg/view"
+          "aleaturDriveSha256": "10b5641136944365273776ec97b321f7eadfe85eaa7b390703e339728558b82f"
         },
-        "fileId": "1HcyAsauv4AMOxPCq0KS0OFYJ2tYkzJbf",
-        "driveUrl": "https://drive.google.com/file/d/1HcyAsauv4AMOxPCq0KS0OFYJ2tYkzJbf/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "10b5641136944365273776ec97b321f7eadfe85eaa7b390703e339728558b82f",
           "maskSha256": "22ae9d0d0b120dc7651232ae14fa33e5b6dc4478de15010490a600cd8f2b6f05",
           "tool": "Source-bound exterior white flood fill (RGB minimum 246), preserved enclosed foreground, seven-row median contour, 1.3 px exterior fringe removal and subpixel alpha; Sharp 0.35.5"
-        }
+        },
+        "aleaturDriveSha256": "8518723494e18b4d5dff70b44f9b4e0b0703454f692f26bb6394e287a41a17bd"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 french avenue fabricante/review.json"
     },
@@ -15549,13 +15529,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0392.png",
           "sha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67",
-          "fileId": "1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9",
-          "url": "https://drive.google.com/file/d/1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9/view?usp=drivesdk"
+          "aleaturDriveSha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67"
         },
-        "fileId": "1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9",
-        "driveUrl": "https://drive.google.com/file/d/1GXTe-4Emm4qGxkA2ZBB2rihfLmFkITV9/view?usp=drivesdk",
-        "cutoutFileId": "1qMOk065y4nUoJ2ayLwr3oNSWflKnYpH0",
-        "cutoutUrl": "https://drive.google.com/file/d/1qMOk065y4nUoJ2ayLwr3oNSWflKnYpH0/view?usp=drivesdk"
+        "aleaturDriveSha256": "0db2a5cc485f380ce5fcb23c275fad2346b23eb2c4cd45ca423b23d562473f67",
+        "cutoutAleaturDriveSha256": "0c6903b41e1f23b25214a818c9933befc886e43b69526b08e2a9349fd4e0124f"
       },
       "cleanBackground": true,
       "allow1200": false,
@@ -15614,13 +15591,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0393.jpg",
           "sha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642",
-          "fileId": "1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA",
-          "url": "https://drive.google.com/file/d/1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA/view?usp=drivesdk"
+          "aleaturDriveSha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642"
         },
-        "fileId": "1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA",
-        "driveUrl": "https://drive.google.com/file/d/1uiEZVM0tCxYFUVkKbwQh6N3YHRUy4PBA/view?usp=drivesdk",
-        "cutoutFileId": "1owjzUoG9Izz4UZTnl_sAcIzOV_cBtwQN",
-        "cutoutUrl": "https://drive.google.com/file/d/1owjzUoG9Izz4UZTnl_sAcIzOV_cBtwQN/view?usp=drivesdk"
+        "aleaturDriveSha256": "6f656d18858209cd6f4abaec1037d9b38d86de9ff7569c39c70a9231bca04642",
+        "cutoutAleaturDriveSha256": "324d141b521ccb4b70184d906507fd4607f51354873cd78d72c05bed5d6d89a3"
       },
       "cleanBackground": true,
       "allow1200": false,
@@ -15679,13 +15653,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0394.jpg",
           "sha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1",
-          "fileId": "113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9",
-          "url": "https://drive.google.com/file/d/113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9/view?usp=drivesdk"
+          "aleaturDriveSha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1"
         },
-        "fileId": "113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9",
-        "driveUrl": "https://drive.google.com/file/d/113_jC8zOGAj4QEqo9X8-fP8BXTyVBtD9/view?usp=drivesdk",
-        "cutoutFileId": "1nwmQscf0Q7O4oW6uL1bGU-mWgrdpNgD6",
-        "cutoutUrl": "https://drive.google.com/file/d/1nwmQscf0Q7O4oW6uL1bGU-mWgrdpNgD6/view?usp=drivesdk"
+        "aleaturDriveSha256": "31c36f3a33ba539fd37373f7717dbda974327f11a6f79d2545c31a1ef03aa7c1",
+        "cutoutAleaturDriveSha256": "606461cb2b26afc3358d44e65173bd42ab3a5839c00dbe7ad7a9822ddf0a6f28"
       },
       "cleanBackground": true,
       "allow1200": false,
@@ -15744,13 +15715,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0395.png",
           "sha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e",
-          "fileId": "1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x",
-          "url": "https://drive.google.com/file/d/1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x/view?usp=drivesdk"
+          "aleaturDriveSha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e"
         },
-        "fileId": "1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x",
-        "driveUrl": "https://drive.google.com/file/d/1fDKQFWzMNqyeD9yUUnRGLKlGVVY2xw9x/view?usp=drivesdk",
-        "cutoutFileId": "1uou9MEJEieKJYrYTWdmXiV7jTU48l1_r",
-        "cutoutUrl": "https://drive.google.com/file/d/1uou9MEJEieKJYrYTWdmXiV7jTU48l1_r/view?usp=drivesdk"
+        "aleaturDriveSha256": "7b9c2f12da396fe3f66e16e5991144841c6f6c11b7e3a60f1bf2de0e58f9803e",
+        "cutoutAleaturDriveSha256": "0b0e40576cbe4600356fab881fff2db0db21b972d18f33d7c76974558721949e"
       },
       "cleanBackground": true,
       "allow1200": false,
@@ -15809,13 +15777,10 @@
         "originalDocument": {
           "file": "2026-12-06 recortes catalogo restante/batches/tubbees/originals/ALE-0396.png",
           "sha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26",
-          "fileId": "16rzmArjWan_DniKGBymrA2h0T7VBLEa7",
-          "url": "https://drive.google.com/file/d/16rzmArjWan_DniKGBymrA2h0T7VBLEa7/view?usp=drivesdk"
+          "aleaturDriveSha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26"
         },
-        "fileId": "16rzmArjWan_DniKGBymrA2h0T7VBLEa7",
-        "driveUrl": "https://drive.google.com/file/d/16rzmArjWan_DniKGBymrA2h0T7VBLEa7/view?usp=drivesdk",
-        "cutoutFileId": "1PdFdmpzJ41P65NHAwGLjSgw6RLORAAOQ",
-        "cutoutUrl": "https://drive.google.com/file/d/1PdFdmpzJ41P65NHAwGLjSgw6RLORAAOQ/view?usp=drivesdk"
+        "aleaturDriveSha256": "7854bab0a3eee9257117af77eba47676e11d2af0d7b945c6fd10acc87d8d6d26",
+        "cutoutAleaturDriveSha256": "7fdcd7de4d4bd5e27083f1911953cb3cbf70324dc4e8e74b29e3f713877f5e96"
       },
       "cleanBackground": true,
       "allow1200": false,
@@ -17746,18 +17711,16 @@
         "originalDocument": {
           "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0455.jpg",
           "sha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
-          "fileId": "1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD",
-          "url": "https://drive.google.com/file/d/1YaZ6RGRYZxKHhG1WOYPYkoeV5RgqHNQD/view"
+          "aleaturDriveSha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2"
         },
-        "fileId": "1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry",
-        "driveUrl": "https://drive.google.com/file/d/1PfF9toYPUQh5hNyCHCd4zEVKxroWS2ry/view",
         "derivation": {
           "kind": "source-bound-mask",
           "originalSha256": "0129915a3d1da4a35af2e12454eeb013dfea4664434be2671c364f2308e52eb2",
           "maskSha256": "cec7a6ab004711aa39d8dae38caa33657f6629f3a936d7e96d34b57a0c9fd649",
           "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
           "modelSha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a"
-        }
+        },
+        "aleaturDriveSha256": "e759a5dfd061cbb0aba1256886ec054c425f35603e07fcc5b5001a73264a50e9"
       },
       "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json"
     },

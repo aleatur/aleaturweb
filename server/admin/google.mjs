@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { optionalFields } from "../../src/data/catalog-fields.js";
 import { editorialHeaders } from "./editorial.mjs";
+import { parsePhotoMigration } from "./photo-migration.mjs";
 
 const defaultResources = Object.freeze({
   spreadsheetId: "1BqvenwK6pcb6ya6ErmVGtsfZ34_VF9lNc36yblxHcgw",
@@ -36,6 +37,9 @@ const masterHeaders = ["ID", "MARCA", "PRODUCTO", "CATEGORIA_WEB"];
 const legacyHeaders = ["ID", "MARCA", "PRODUCTO", "PUBLICAR", "IMAGEN", "CATEGORIA_WEB"];
 const metadataFields = "id,name,mimeType,size,sha256Checksum,md5Checksum,parents,webViewLink,appProperties,trashed";
 let tokenCache;
+let photoMigrationCache;
+const photoMigrationTitle = "Aleatur - Configuracion privada de fotos 2026-12";
+const photoMigrationDigest = "0fd01b702a62e8ca912cd27a7895152ba5ae37427aa0bd4322f565c94e466f2b";
 
 export class GoogleIntegrationError extends Error {
   constructor(message, status = 502, code = "GOOGLE_ERROR", details) {
@@ -453,43 +457,94 @@ function fileId(value) {
   return value;
 }
 
-function checkedPhoto(metadata) {
-  if (metadata?.trashed || !metadata?.parents?.some((parent) => [resources().photosFolderId, resources().pendingFolderId].includes(parent))) {
+async function loadPhotoMigration() {
+  if (process.env.VERCEL_ENV === "preview" ||
+      (process.env.VERCEL_ENV !== "production" && process.env.ALEATUR_PHOTO_LIBRARY_CUTOVER !== "1")) return null;
+  const { photosFolderId, pendingFolderId } = resources();
+  const credentialKey = process.env.GOOGLE_REFRESH_TOKEN;
+  if (photoMigrationCache?.credentialKey === credentialKey && photoMigrationCache.expires > Date.now()) return photoMigrationCache.promise;
+  const promise = (async () => {
+    const query = new URLSearchParams({
+      q: "name = '" + photoMigrationTitle + "' and 'me' in owners and trashed = false and mimeType = 'application/vnd.google-apps.document'",
+      fields: "nextPageToken,files(id,ownedByMe)",
+      pageSize: "10",
+    });
+    const { files = [], nextPageToken } = await googleJson(driveBase + "files?" + query);
+    if (nextPageToken || files.length !== 1 || !files[0].ownedByMe) {
+      throw new GoogleIntegrationError("No se encontró una configuración privada de fotos de Aleatur única y propia.", 503, "PHOTO_MIGRATION_CONFIG");
+    }
+    const response = await googleRequest(driveBase + "files/" + fileId(files[0].id) + "/export?mimeType=text%2Fplain");
+    try {
+      return parsePhotoMigration(await response.text(), photoMigrationDigest, [photosFolderId, pendingFolderId]);
+    } catch (error) {
+      throw new GoogleIntegrationError("La configuración privada de fotos de Aleatur no coincide con la migración verificada.", 503, "PHOTO_MIGRATION_CONFIG");
+    }
+  })();
+  photoMigrationCache = { credentialKey, expires: Date.now() + 60_000, promise };
+  try { return await promise; } catch (error) {
+    if (photoMigrationCache?.promise === promise) photoMigrationCache = undefined;
+    throw error;
+  }
+}
+
+function checkedPhoto(metadata, expected) {
+  const { photosFolderId, pendingFolderId } = resources();
+  const allowed = expected ? [expected.parent] : [photosFolderId, pendingFolderId];
+  if (metadata?.trashed || !metadata?.parents?.some((parent) => allowed.includes(parent))) {
     throw new GoogleIntegrationError("La foto debe estar en una carpeta autorizada de Aleatur.", 403, "PHOTO_OUTSIDE_LIBRARY");
   }
+  if (expected && (metadata.id !== expected.id || metadata.sha256Checksum !== expected.sha256)) conflict("La copia de Aleatur no coincide con la foto verificada.");
   if (!imageTypes.has(metadata.mimeType)) invalid("Elegí una imagen JPEG, PNG, WebP o AVIF.");
   if (!Number.isSafeInteger(Number(metadata.size)) || Number(metadata.size) < 1 || Number(metadata.size) > maximumPhotoBytes) invalid("La imagen debe pesar hasta 20 MB.");
   return metadata;
 }
 
 export async function getPhotoMetadata(id) {
-  return checkedPhoto(await googleJson(driveBase + "files/" + fileId(id) + "?" + new URLSearchParams({ fields: metadataFields })));
+  const requested = fileId(id);
+  const migration = await loadPhotoMigration();
+  const replacement = migration?.byOld.get(requested) ?? migration?.byNew.get(requested);
+  const metadata = checkedPhoto(await googleJson(driveBase + "files/" + (replacement?.id ?? requested) + "?" + new URLSearchParams({ fields: metadataFields })), replacement);
+  return replacement ? { ...metadata, requestedFileId: requested, migratedSource: true } : metadata;
 }
 
 export async function listPhotos() {
-  const photos = [];
-  for (const [folderId, folder] of [[resources().photosFolderId, "photos"], [resources().pendingFolderId, "pending"]]) {
+  const migration = await loadPhotoMigration();
+  const { photosFolderId, pendingFolderId } = resources();
+  const folders = [[photosFolderId, "photos"], [pendingFolderId, "pending"]];
+  if (migration) folders.push([migration.photosFolder, "photos"]);
+  const groups = await Promise.all(folders.map(async ([folderId, folder]) => {
+    const photos = [];
     let pageToken;
+    let itemsSeen = 0;
+    const tokens = new Set();
     do {
       const params = new URLSearchParams({ q: `'${folderId}' in parents and trashed = false`, fields: `nextPageToken,files(${metadataFields})`, pageSize: "100", orderBy: "name" });
       if (pageToken) params.set("pageToken", pageToken);
       const result = await googleJson(driveBase + "files?" + params);
       for (const photo of result.files ?? []) {
-        if (!imageTypes.has(photo.mimeType)) continue;
+        itemsSeen++;
+        if (!imageTypes.has(photo.mimeType) || migration?.byOld.has(photo.id)) continue;
+        if (folderId === migration?.photosFolder) {
+          const expected = migration.byNew.get(photo.id);
+          if (!expected || expected.parent !== folderId) continue;
+          checkedPhoto(photo, expected);
+        }
         const code = photo.appProperties?.aleaturId ?? /^ALE[- ](\d{4})\b/i.exec(photo.name)?.[1];
         const productId = /^\d{4}$/.test(code ?? "") ? `ALE-${code}` : /^ALE-\d{4}$/.test(code ?? "") ? code : null;
         photos.push({ id: photo.id, name: photo.name, productId, mimeType: photo.mimeType, bytes: Number(photo.size), sha256: photo.sha256Checksum ?? null, url: photo.webViewLink ?? `https://drive.google.com/file/d/${photo.id}/view`, folder });
       }
       pageToken = result.nextPageToken;
-      if (photos.length > 10_000) throw new GoogleIntegrationError("La biblioteca requiere una consulta más acotada.", 503);
+      if (itemsSeen > 10_000 || (pageToken && tokens.has(pageToken))) throw new GoogleIntegrationError("La biblioteca requiere una consulta más acotada.", 503);
+      if (pageToken) tokens.add(pageToken);
     } while (pageToken);
-  }
-  return photos;
+    return photos;
+  }));
+  return groups.flat();
 }
 
 export async function readPhoto(id) {
   const metadata = await getPhotoMetadata(id);
-  const response = await googleRequest(driveBase + "files/" + fileId(id) + "?alt=media");
+  const response = await googleRequest(driveBase + "files/" + fileId(metadata.id) + "?alt=media");
   const length = Number(response.headers.get("content-length"));
   if (length > maximumPhotoBytes) invalid("La imagen supera 20 MB.");
   const parts = [];
@@ -528,7 +583,7 @@ export async function startUpload({ id, name, mimeType, bytes }) {
 
 export async function archivePhoto(id) {
   const photo = await getPhotoMetadata(id);
-  if (photo.parents.includes(resources().photosFolderId) && !photo.parents.includes(resources().pendingFolderId)) return photo;
+  if (photo.migratedSource || (photo.parents.includes(resources().photosFolderId) && !photo.parents.includes(resources().pendingFolderId))) return photo;
   const query = new URLSearchParams({ addParents: resources().photosFolderId, removeParents: resources().pendingFolderId, fields: metadataFields });
   const updated = checkedPhoto(await googleJson(driveBase + "files/" + fileId(id) + "?" + query, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: "{}" }));
   if (!updated.parents.includes(resources().photosFolderId) || updated.parents.includes(resources().pendingFolderId)) conflict("Google no confirmó el archivo de la foto.");
