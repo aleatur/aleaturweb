@@ -9,14 +9,18 @@ export const editorialHeaders = Object.freeze({
 });
 const perfumeKeys = ["volume", "audience", "olfactoryFamily", "olfactoryReference", "notes", "concentration"];
 const mistKeys = ["volume", "audience", "olfactoryReference", "notes"];
+const yaraSetId = "ALE-0200";
+const giftSetCategory = "GIFT SET";
 const yaraKeys = ["volume", "audience", "concentration", "description"];
-const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys])];
+const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys, "category"])];
 
 function detailKeys(product, row) {
   const category = row?.masterCategory?.trim().toLowerCase();
   if (category === "perfume") return perfumeKeys;
   if (category === "fragrance mist" && product.category === "BODY_MISTS") return mistKeys;
-  if (category === "gift set" && product.id === "ALE-0200") return yaraKeys;
+  if (category === "gift set" && product.id === yaraSetId) {
+    return row.storeCategory?.trim() === giftSetCategory ? ["category", ...yaraKeys] : yaraKeys;
+  }
   return [];
 }
 
@@ -60,7 +64,8 @@ export function editorialPlan(catalog, rows) {
     if (product.publish !== true) continue;
     const fields = detailKeys(product, row).flatMap((key) => {
       const before = product[key] ?? "";
-      const after = key === "description" ? yaraDescription(row) : sheetValue(product.id, key, row[key]);
+      const after = key === "description" ? yaraDescription(row)
+        : key === "category" ? giftSetCategory : sheetValue(product.id, key, row[key]);
       return before === after ? [] : [{ key, before, after }];
     });
     if (!fields.length) continue;
@@ -97,7 +102,8 @@ export function assertEditorialPlan(changes, { allowRetired = false } = {}) {
       changes.some((row) => !/^ALE-\d{4}$/.test(row?.id) || !Array.isArray(row.fields) || !row.fields.length ||
         new Set(row.fields.map((field) => field?.key)).size !== row.fields.length ||
         row.fields.some((field) => (!keys.includes(field?.key) && !(allowRetired && field?.key === "presentation")) || typeof field.before !== "string" ||
-          typeof field.after !== "string" || field.before === field.after))) {
+          typeof field.after !== "string" || field.before === field.after ||
+          (field.key === "category" && (row.id !== yaraSetId || field.after !== giftSetCategory))))) {
     throw problem(409, "La revisión de fichas no es válida.");
   }
 }

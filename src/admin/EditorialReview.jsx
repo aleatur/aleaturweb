@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { adminRequest } from "./api.js";
 import { Modal } from "./Modal.jsx";
 
-const labels = { volume: "Volumen", audience: "Público", olfactoryFamily: "Familia olfativa", olfactoryReference: "Referencia olfativa", notes: "Notas olfativas", concentration: "Concentración", description: "Descripción" };
+const labels = { category: "Categoría de la tienda", volume: "Volumen", audience: "Público", olfactoryFamily: "Familia olfativa", olfactoryReference: "Referencia olfativa", notes: "Notas olfativas", concentration: "Concentración", description: "Descripción" };
 const pageSize = 20;
 const value = (text) => text || "No se muestra";
 

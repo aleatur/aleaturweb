@@ -272,6 +272,7 @@ export async function readEditorial() {
   return Array.from(master.byId, ([id, row]) => ({
     id,
     masterCategory: literal(master, row, "CATEGORIA_WEB"),
+    storeCategory: literal(master, row, "CATEGORIA_TIENDA"),
     ...Object.fromEntries(Object.entries(editorialHeaders).map(([key, header]) => [key, literal(master, row, header)])),
   }));
 }

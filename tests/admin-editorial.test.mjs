@@ -95,7 +95,7 @@ test("Sheet publishes concentrations and keeps body splash and Yara copy in the 
   const rows = [
     { ...sheet, concentration: "Eau de Toilette" },
     { ...sheet, id: mist.id, masterCategory: "Fragrance Mist", volume: "250", concentration: "Body Mist", notes: "Salida: Cereza Corazón: Rosa Fondo: No confirmado" },
-    { ...sheet, id: yara.id, masterCategory: "Gift Set", olfactoryFamily: "Set de viaje", olfactoryReference: "Ideal para regalar.", notes: "Incluye: • Rosa • Candy", presentation: "4 × 25 ml", concentration: "Eau de Parfum" },
+    { ...sheet, id: yara.id, masterCategory: "Gift Set", storeCategory: "GIFT SET", olfactoryFamily: "Set de viaje", olfactoryReference: "Ideal para regalar.", notes: "Incluye: • Rosa • Candy", presentation: "4 × 25 ml", concentration: "Eau de Parfum" },
     { ...sheet, id: capillary.id, masterCategory: "Mascarilla capilar", concentration: "N/A" },
   ];
   const catalog = [product, mist, yara, capillary];
@@ -105,6 +105,7 @@ test("Sheet publishes concentrations and keeps body splash and Yara copy in the 
   assert.equal(next[1].olfactoryReference, "Referencia");
   assert.equal(next[1].notes, rows[1].notes);
   assert.equal(next[1].concentration, undefined);
+  assert.equal(next[2].category, "GIFT SET");
   assert.equal(next[2].volume, "100 ml");
   assert.equal(next[2].presentation, undefined);
   assert.equal(next[2].concentration, "Eau de Parfum");
@@ -137,4 +138,14 @@ test("frozen jobs ignore retired presentation without bypassing review for curre
   const obsoleteOnly = [{ id, fields: frozen[0].fields.filter(({ key }) => key === "presentation") }];
   assert.doesNotThrow(() => revalidateFrozenEditorialPlan([legacy], rows, obsoleteOnly));
   assert.equal(Object.hasOwn(applyEditorialPlan([legacy], obsoleteOnly)[0], "presentation"), false);
+});
+
+test("narrow category review tracks Yara by ID and the current store category", () => {
+  const yara = { ...product, id: "ALE-0200", image: "ALE-0200", category: "PERFUMES" };
+  const row = { id: yara.id, masterCategory: "Gift Set", storeCategory: "GIFT SET" };
+  const plan = editorialPlan([yara], [row]);
+  const selected = [{ id: yara.id, token: editorialToken(plan.changes) }];
+  assert.deepEqual(plan.changes[0].fields[0], { key: "category", before: "PERFUMES", after: "GIFT SET" });
+  assert.throws(() => selectEditorialPlan([yara], [{ ...row, storeCategory: "PERFUMES" }], selected), { status: 409 });
+  assert.throws(() => applyEditorialPlan([product], [{ id, fields: [{ key: "category", before: product.category, after: "GIFT SET" }] }]), { status: 409 });
 });
