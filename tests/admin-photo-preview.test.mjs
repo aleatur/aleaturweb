@@ -13,7 +13,7 @@ test("opacity depends on actual pixels, not a file extension or white product co
   assert.equal(examinePhotoAlpha(pixels([255, 255, 255, 255, 0, 255, 255, 255, 255]), 3, 3), "limited");
 });
 
-test("the current crop is sampled with its proportions and error states intact", () => {
+test("crop sampling preserves proportions and handles an unavailable canvas", () => {
   const cropped = { left: 100, top: 200, width: 1000, height: 2000 };
   assert.deepEqual(fullPhotoCrop(subject), { left: 0, top: 0, width: 3840, height: 3840 });
   assert.deepEqual(photoFrameSize(cropped, 256), { width: 128, height: 256 });
