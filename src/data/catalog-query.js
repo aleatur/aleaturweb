@@ -1,4 +1,5 @@
 import { getPerfumerPortrait } from "./perfumer-portraits.js";
+import { productDisplayName, productSearchNames } from "./product-names.js";
 
 export const FIVE_COLUMN_PAGE_SIZE = 25;
 export const COMPACT_PAGE_SIZE = 24;
@@ -32,31 +33,38 @@ export function catalogUrl(filters) {
   return `/catalogo${params.size ? `?${params}` : ""}`;
 }
 
-function score(product, query) {
-  if (!query) return 1;
-  const name = normalize(product.name);
-  const id = normalize(product.id);
-  const text = normalize(`${product.brand} ${product.name} ${product.id}`);
+function containsTokens(text, tokens) {
   const compact = text.replaceAll(" ", "");
-  const tokens = query.split(/\s+/);
-  if (tokens.every((token) => text.includes(token) || compact.includes(token))) {
+  return tokens.every((token) => text.includes(token) || compact.includes(token));
+}
+
+function score(product, query, tokens) {
+  if (!query) return 1;
+  const id = normalize(product.id);
+  const names = productSearchNames(product).map((name) => normalize(name));
+  const brand = normalize(product.brand);
+  const texts = names.map((name) => `${brand} ${name} ${id}`.trim());
+  const nameScores = names.map((name, index) => {
+    if (!containsTokens(texts[index], tokens)) return 0;
     return name === query || id === query ? 100 : name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
-  }
+  });
+  const bestNameScore = Math.max(...nameScores);
+  if (bestNameScore) return bestNameScore;
   if (!product.olfactoryReference) return 0;
   const credit = getPerfumerPortrait(product)?.name ?? "";
-  const referenceText = `${text} ${normalize(`${product.olfactoryReference} ${credit}`)}`;
-  const compactReference = referenceText.replaceAll(" ", "");
-  return tokens.every((token) => referenceText.includes(token) || compactReference.includes(token)) ? REFERENCE_MATCH_SCORE : 0;
+  const reference = normalize(`${product.olfactoryReference} ${credit}`);
+  return texts.some((text) => containsTokens(`${text} ${reference}`, tokens)) ? REFERENCE_MATCH_SCORE : 0;
 }
 
 export function queryCatalog(products, filters, pageSize = FIVE_COLUMN_PAGE_SIZE) {
   const query = normalize(filters.query);
+  const tokens = query.split(" ");
   const compare = (a, b) => a.localeCompare(b, "es", { sensitivity: "base", numeric: true });
   const ranked = products.filter((item) => (!filters.category || item.category === filters.category) && (!filters.brand || item.brand === filters.brand))
-    .map((product) => ({ product, score: score(product, query) })).filter((item) => item.score > 0);
+    .map((product) => ({ product, name: productDisplayName(product), score: score(product, query, tokens) })).filter((item) => item.score > 0);
   ranked.sort((a, b) => (filters.order === "relevancia" ? b.score - a.score : 0)
-    || (filters.order === "nombre" ? compare(a.product.name, b.product.name) : compare(a.product.brand, b.product.brand))
-    || compare(a.product.name, b.product.name) || compare(a.product.id, b.product.id));
+    || (filters.order === "nombre" ? 0 : compare(a.product.brand, b.product.brand))
+    || compare(a.name, b.name) || compare(a.product.id, b.product.id));
   const total = ranked.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(filters.page, pages);
@@ -88,10 +96,10 @@ export function suggestProducts(products, filters) {
   const tokens = normalize(filters.query).split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
   return products.filter((product) => (!filters.category || product.category === filters.category) && (!filters.brand || product.brand === filters.brand))
-    .filter((product) => {
-      const words = normalize(`${product.brand} ${product.name}`).split(/\s+/);
+    .filter((product) => productSearchNames(product).some((name) => {
+      const words = normalize(`${product.brand} ${name}`).split(" ");
       return tokens.every((token) => words.some((word) => word === token || (token.length >= 4 && Math.abs(word.length - token.length) <= 1 && distance(word, token) <= 1)));
-    }).slice(0, 3);
+    })).slice(0, 3);
 }
 
 export function rememberCatalog(productId) {

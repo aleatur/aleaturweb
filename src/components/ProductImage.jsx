@@ -1,5 +1,6 @@
 import imageWidths from "../data/product-image-widths.json";
 import gallery from "../data/product-gallery.json";
+import { productDisplayName } from "../data/product-names.js";
 
 // Lazy images use their rendered width. Fallbacks follow the CSS grids; the
 // mobile transition allows room for a classic scrollbar to avoid undersizing.
@@ -12,13 +13,14 @@ const imageSizes = {
 };
 
 export function ProductImage({ product, priority = false, context = "catalog" }) {
+  const alt = `${productDisplayName(product)} de ${product.brand}`;
   if (typeof product.previewSrc === "string" && /^\/api\/admin\?action=photo&fileId=[A-Za-z0-9_-]{10,128}$/.test(product.previewSrc)) {
     const width = Number.isInteger(product.previewWidth) && product.previewWidth > 0 ? product.previewWidth : 800;
     const height = Number.isInteger(product.previewHeight) && product.previewHeight > 0 ? product.previewHeight : 800;
     const alpha = product.previewAlpha !== false;
     return (
       <picture className={`gallery-picture gallery-${context}`} data-alpha={alpha || undefined} style={{ backgroundColor: alpha ? "transparent" : "#ffffff", "--source-width": `${width}px`, "--source-height": `${height}px`, "--detail-height": `${Math.min(500, height)}px` }}>
-        <img src={product.previewSrc} alt={`${product.name} de ${product.brand}`} width={width} height={height} loading={priority ? "eager" : "lazy"} decoding="async" />
+        <img src={product.previewSrc} alt={alt} width={width} height={height} loading={priority ? "eager" : "lazy"} decoding="async" />
       </picture>
     );
   }
@@ -45,7 +47,7 @@ export function ProductImage({ product, priority = false, context = "catalog" })
     const srcSet = (format) => image.sizes.map(([edge, width]) => `/products/gallery/${product.image}-${edge}.${format} ${width}w`).join(", ");
     return <picture className={`gallery-picture gallery-${context}`} data-alpha={image.alpha || undefined} style={{ backgroundColor: image.alpha ? "transparent" : image.background ?? "#ffffff", "--source-width": `${maximumWidth}px`, "--source-height": `${maximumHeight}px`, "--detail-height": `${Math.min(500, maximumHeight)}px` }}>
       <source srcSet={srcSet("avif")} sizes={sizes} type="image/avif" />
-      <img src={product.webp} srcSet={srcSet("webp")} sizes={sizes} alt={`${product.name} de ${product.brand}`} width={image.width} height={image.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
+      <img src={product.webp} srcSet={srcSet("webp")} sizes={sizes} alt={alt} width={image.width} height={image.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
     </picture>;
   }
   const widths = imageWidths[product.image] ?? [800];
@@ -60,7 +62,7 @@ export function ProductImage({ product, priority = false, context = "catalog" })
         src={product.webp}
         srcSet={srcSet("webp")}
         sizes={sizes}
-        alt={`${product.name} de ${product.brand}`}
+        alt={alt}
         width="800"
         height="800"
         loading={priority ? "eager" : "lazy"}

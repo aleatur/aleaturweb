@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import { ProductCard } from "../components/ProductCard.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { categories, products } from "../data/products.js";
+import { productDisplayName } from "../data/product-names.js";
 import home from "../data/home.generated.json";
 import { LANDING_SECTIONS, resolveHomeProducts, validateHome } from "../data/admin-content.js";
 
@@ -35,6 +36,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
     );
   }
 
+  const heroProductName = productDisplayName(featuredProduct);
   const sections = {
     hero: (
       <section className="hero" id="inicio" aria-labelledby="hero-title" key="hero">
@@ -50,12 +52,12 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
           {loadingProducts ? (
             <div className="hero-media hero-media-placeholder" aria-hidden="true"><div className="gallery-picture" /></div>
           ) : <figure className="hero-media">
-            <a href={`/producto/${featuredProduct.id}`} aria-label={`Ver ${featuredProduct.name} de ${featuredProduct.brand}`}>
+            <a href={`/producto/${featuredProduct.id}`} aria-label={`Ver ${heroProductName} de ${featuredProduct.brand}`}>
               <ProductImage product={featuredProduct} context="hero" priority />
             </a>
             <figcaption>
               <a href={`/producto/${featuredProduct.id}`}>
-                <span><small>{featuredProduct.brand}</small><span className="product-display-name">{featuredProduct.name}</span></span>
+                <span><small>{featuredProduct.brand}</small><span className="product-display-name">{heroProductName}</span></span>
                 <ArrowUpRight size={22} aria-hidden="true" />
               </a>
             </figcaption>

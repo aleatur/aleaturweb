@@ -1,4 +1,5 @@
 import { products } from "../data/products.js";
+import { productDisplayName } from "../data/product-names.js";
 import { getEditorialPage } from "../data/editorial-pages.js";
 import { whatsappUrl } from "../site.js";
 
@@ -19,7 +20,7 @@ export function EditorialPage({ route }) {
             {listed.map((product) => (
               <li key={product.id}>
                 <a className="editorial-product" href={`/producto/${product.id}`}>
-                  {product.name} <span>{product.brand}</span>
+                  <span className="product-display-name">{productDisplayName(product)}</span> <span>{product.brand}</span>
                 </a>
               </li>
             ))}

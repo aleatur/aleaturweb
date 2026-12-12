@@ -6,7 +6,7 @@
 .editorial-list { list-style: none; padding: 0; display: grid; column-gap: 2rem; }
 .editorial-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .editorial-list > li { padding: .75rem 0; border-bottom: 1px solid var(--color-border); }
-.editorial-product span { display: block; font-size: .86em; text-decoration: none; }
+.editorial-product span:last-child { display: block; font-size: .86em; text-decoration: none; }
 .editorial-page > .button { margin-top: .5rem; }
 
 .purchase-guide :is(h1, h2, h3) { overflow-wrap: anywhere; }

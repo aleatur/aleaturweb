@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight, ArrowsOutSimple, ShareNetwork } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { products, categories } from "../data/products.js";
+import { productDisplayName } from "../data/product-names.js";
 import { getOlfactoryReferenceImage } from "../data/olfactory-reference-images.js";
 import { getPerfumerPortrait } from "../data/perfumer-portraits.js";
 import { confirmedMistNoteGroups, parseNoteGroups } from "../data/olfactory-notes.js";
@@ -24,6 +25,7 @@ export function ProductPage({ id, staticPage = false }) {
   const [shareStatus, setShareStatus] = useState("");
   const [zoomLoaded, setZoomLoaded] = useState(false);
   if (!product) return <NotFoundPage />;
+  const name = productDisplayName(product);
   const returnUrl = safeReturnUrl(new URLSearchParams(staticPage ? "" : location.search).get("desde"));
   const category = categories.find((item) => item.code === product.category);
   const noteGroups = product.category === "BODY_MISTS" ? confirmedMistNoteGroups(product.notes) : parseNoteGroups(product.notes);
@@ -59,7 +61,7 @@ export function ProductPage({ id, staticPage = false }) {
     const url = `${storeOrigin}/producto/${product.id}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: `${product.name} · ${product.brand}`, url });
+        await navigator.share({ title: `${name} · ${product.brand}`, url });
       } else {
         await navigator.clipboard.writeText(url);
         setShareStatus("Enlace copiado.");
@@ -81,7 +83,7 @@ export function ProductPage({ id, staticPage = false }) {
             <a className="detail-category" href={`/catalogo?categoria=${product.category}`}>{category?.label}</a>
           </div>
           <p className="detail-brand">{product.brand}</p>
-          <h1 id="product-title" className="product-display-name">{product.name}</h1>
+          <h1 id="product-title" className="product-display-name">{name}</h1>
         </header>
 
         {staticPage ? (
@@ -91,7 +93,7 @@ export function ProductPage({ id, staticPage = false }) {
           className="detail-image"
           type="button"
           onClick={() => { setZoomLoaded(true); zoom.current.showModal(); }}
-          aria-label={`Ampliar imagen de ${product.name}`}
+          aria-label={`Ampliar imagen de ${name}`}
         >
           <ProductImage product={product} context="detail" priority />
           <span><ArrowsOutSimple size={16} aria-hidden="true" />Ampliar imagen</span>
@@ -170,7 +172,7 @@ export function ProductPage({ id, staticPage = false }) {
           startedOutsideZoomImage.current = false;
           imageButton.current?.focus();
         }}
-        aria-label={`Imagen ampliada de ${product.name}`}
+        aria-label={`Imagen ampliada de ${name}`}
       >
         <button className="text-button" type="button" onClick={() => zoom.current.close()}>Cerrar imagen</button>
         {zoomLoaded && <ProductImage product={product} context="zoom" priority />}

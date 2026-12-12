@@ -46,6 +46,8 @@ Use the heart for saving products and opening “Mi selección”. Confirm a sav
 
 Update catalog results as shoppers type after a short pause. Keep the magnifying glass decorative and provide a clear action when the field has text. Preserve active category and brand filters and keep the current search shareable through its URL.
 
+Expand a leading BAO to Badee Al Oud for Lattafa and a leading CDN to Club de Nuit for Armaf in public product names. Match both the abbreviated and full family names in catalog search. Keep the stored product names and WhatsApp consultation text intact.
+
 Measure clicks on WhatsApp consultation links with Google Analytics on the public storefront. Keep the measurement control in the privacy policy and honor stored opt-outs.
 
 Store complete brand names in `Catálogo` → `MARCA` with an initial capital on each main word, such as Xerjoff, Maison Alhambra and Victoria’s Secret. Publish the spelling from Sheets by catalog ID and use it consistently across the storefront. Keep older brand-filter URLs working across case and apostrophe changes.

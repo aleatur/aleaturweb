@@ -1,4 +1,5 @@
 import { editorialPages } from "./editorial-pages.js";
+import { productDisplayName } from "./product-names.js";
 import { adminOrigin, storeOrigin } from "../site.js";
 
 const pages = {
@@ -45,7 +46,7 @@ export function pageMetadata(route, product) {
   if (product) return {
     origin: storeOrigin,
     route: `/producto/${product.id}`,
-    title: `${product.name} · ${product.brand} | Aleatur`,
+    title: `${productDisplayName(product)} · ${product.brand} | Aleatur`,
     description: productSummary(product),
     image: product.webp,
   };
@@ -55,7 +56,7 @@ export function pageMetadata(route, product) {
 
 export function productSummary(product) {
   const details = [product.concentration, product.volume, product.olfactoryFamily].filter(Boolean).join(" · ");
-  const name = `${product.name} de ${product.brand}`;
+  const name = `${productDisplayName(product)} de ${product.brand}`;
   const primary = `Conocé ${name}${details ? ` (${details})` : ""}.`;
   const reference = product.olfactoryReference ? ` Referencia olfativa: ${product.olfactoryReference}.` : "";
   const combined = `${primary}${reference} Consultá disponibilidad por WhatsApp en Aleatur.`.replace(/\bALE-\d{4}\b/gi, "").replace(/\s+/g, " ").trim();

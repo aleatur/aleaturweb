@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { ProductCard } from "../components/ProductCard.jsx";
 import { categories, products } from "../data/products.js";
 import { catalogUrl, defaultFilters, FIVE_COLUMN_PAGE_SIZE, COMPACT_PAGE_SIZE, queryCatalog, readFilters, suggestProducts } from "../data/catalog-query.js";
+import { productDisplayName } from "../data/product-names.js";
 
 // Matches the two- and four-column product grids in styles.css.
 const compactGridQuery = "(max-width: 1312px)";
@@ -171,7 +172,10 @@ export function CatalogPage() {
             <button type="button" disabled={result.page === result.pages} onClick={() => update({ page: result.page + 1 }, { focusResults: true })}>Siguiente</button>
           </nav>
         </> : <div className="empty-state"><h2>Probemos otra búsqueda.</h2><p>Revisá el nombre o quitá un filtro. También podés buscar por marca, código o referencia olfativa.</p>
-          {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => <button type="button" key={product.id} onClick={() => update({ query: product.name, order: "relevancia" })}><span><span className="product-display-name">{product.name}</span> · {product.brand}</span></button>)}</div></div>}
+          {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => {
+            const name = productDisplayName(product);
+            return <button type="button" key={product.id} onClick={() => update({ query: name, order: "relevancia" })}><span><span className="product-display-name">{name}</span> · {product.brand}</span></button>;
+          })}</div></div>}
           <div className="empty-actions">{filters.brand && <button className="button button-outline" type="button" onClick={() => update({ brand: "" })}>Quitar marca</button>}<button className="button button-primary" type="button" onClick={() => update(defaultFilters)}>Ver todo el catálogo</button></div></div>}
       </div>
     </section>

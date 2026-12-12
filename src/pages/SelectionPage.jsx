@@ -2,6 +2,7 @@ import { ArrowRight, Heart, X } from "@phosphor-icons/react";
 import { useSelection } from "../components/SelectionProvider.jsx";
 import { ProductImage } from "../components/ProductImage.jsx";
 import { products } from "../data/products.js";
+import { productDisplayName } from "../data/product-names.js";
 import { createSelectionWhatsAppLinks } from "../site.js";
 
 export function SelectionPage() {
@@ -30,11 +31,12 @@ export function SelectionPage() {
             <ul className="selection-list" aria-label="Productos elegidos">
               {selected.map((product) => {
                 const href = `/producto/${product.id}?desde=%2Fseleccion`;
+                const name = productDisplayName(product);
                 return (
                   <li className="selection-item" id={`producto-${product.id}`} data-selection-item key={product.id}>
-                    <a className="selection-image" href={href} aria-label={`Ver ${product.name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
-                    <div className="selection-item-copy"><p>{product.brand}</p><h2 className="product-display-name"><a href={href}>{product.name}</a></h2></div>
-                    <button className="selection-remove" type="button" data-selection-remove aria-label={`Quitar ${product.name} de mi selección`} onClick={(event) => toggle(product.id, product.name, event.currentTarget)}><X size={20} aria-hidden="true" /></button>
+                    <a className="selection-image" href={href} aria-label={`Ver ${name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
+                    <div className="selection-item-copy"><p>{product.brand}</p><h2 className="product-display-name"><a href={href}>{name}</a></h2></div>
+                    <button className="selection-remove" type="button" data-selection-remove aria-label={`Quitar ${name} de mi selección`} onClick={(event) => toggle(product.id, name, event.currentTarget)}><X size={20} aria-hidden="true" /></button>
                   </li>
                 );
               })}

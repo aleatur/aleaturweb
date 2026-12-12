@@ -4,6 +4,7 @@ import { catalogUrl, defaultFilters, COMPACT_PAGE_SIZE, queryCatalog, readFilter
 import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
 import { createSelectionWhatsAppLinks, createWhatsAppUrl } from "../src/site.js";
 import { products as publishedProducts } from "../src/data/products.js";
+import { productDisplayName } from "../src/data/product-names.js";
 
 const fixtures = [
   { id: "ALE-0001", brand: "Lattafa", name: "Khamrah", category: "PERFUMES" },
@@ -24,6 +25,38 @@ test("search recognizes accents, reversed words, compact names and catalog IDs",
 });
 test("exact product names rank ahead of partial matches", () => {
   assert.equal(queryCatalog([...fixtures].reverse(), { ...defaultFilters, query: "khamrah", order: "relevancia" }).items[0].id, "ALE-0001");
+});
+
+test("published fragrance families are searchable by their full name or abbreviation", () => {
+  const examples = [
+    ["bao sublime", "badee al oud sublime", "ALE-0140"],
+    ["cdn untold", "club de nuit untold", "ALE-0048"],
+    ["cdn intenso fuego", "club de nuit intenso fuego", "ALE-0556"],
+  ];
+  for (const [abbreviated, full, id] of examples) {
+    for (const query of [abbreviated, full]) {
+      const filters = { ...defaultFilters, query, order: "relevancia" };
+      assert.equal(queryCatalog(publishedProducts, filters).items[0]?.id, id);
+      assert.deepEqual(readFilters(catalogUrl(filters).split("?")[1], publishedProducts), filters);
+    }
+  }
+  assert.equal(suggestProducts(publishedProducts, { ...defaultFilters, query: "armaf cdn untol" })[0]?.id, "ALE-0048");
+  assert.equal(queryCatalog(publishedProducts, { ...defaultFilters, query: "cdn untold", brand: "Lattafa" }).total, 0);
+});
+
+test("public name expansion is limited to a leading abbreviation and its own brand", () => {
+  const bao = { ...fixtures[0], name: "bao Sublime" };
+  const cdn = { ...fixtures[1], name: "CDN Intenso Fuego", brand: "Armaf" };
+  const otherBAO = { ...fixtures[2], name: "BAO Sublime" };
+  const otherCDN = { ...fixtures[3], name: "CDN Intenso Fuego" };
+  assert.equal(productDisplayName(bao), "Badee Al Oud Sublime");
+  assert.equal(productDisplayName(cdn), "Club de Nuit Intenso Fuego");
+  assert.equal(productDisplayName(otherBAO), otherBAO.name);
+  assert.equal(productDisplayName(otherCDN), otherCDN.name);
+  assert.equal(productDisplayName({ ...cdn, name: "Edition CDN" }), "Edition CDN");
+  assert.equal(queryCatalog([otherBAO, otherCDN], { ...defaultFilters, query: "badee al oud sublime" }).total, 0);
+  assert.equal(queryCatalog([otherBAO, otherCDN], { ...defaultFilters, query: "club de nuit intenso fuego" }).total, 0);
+  assert.equal(new URL(createWhatsAppUrl(cdn)).searchParams.get("text"), "Hola, quería consultar por CDN Intenso Fuego.");
 });
 test("active searches display recorded references regardless of the match field", () => {
   const products = [
