@@ -56,7 +56,9 @@ Consultá la [guía del panel](docs/admin.md) para conectar las cuentas, asignar
 
 ## Actualización del catálogo
 
-La hoja maestra de Google Sheets, `Imágenes optimizadas para web` y `Fotos pendientes de integrar` se encuentran en `Catálogo y web`. En la cuenta de Aleatur, la carpeta privada `Imágenes del catálogo` reúne accesos directos a los originales de producto y a las imágenes optimizadas. Los originales se conservan en su ubicación privada y los accesos directos no cambian sus permisos. Para actualizar la instantánea desplegable desde la hoja maestra:
+La hoja maestra de Google Sheets, `Imágenes optimizadas para web` y `Fotos pendientes de integrar` se encuentran en `Catálogo y web`. En la cuenta de Aleatur, `Imágenes del catálogo` es la carpeta privada que reúne `Originales de producto`, `Biblioteca de fotos del panel` y `Configuración del panel`. También contiene un acceso directo a `Imágenes optimizadas para web`, que no cambia sus permisos. Para reorganizar las fuentes, mové las carpetas completas sin cambiar los IDs, y conservá el nombre y el contenido del documento de configuración que usa el selector.
+
+Para actualizar la instantánea desplegable desde la hoja maestra:
 
 1. Preferir el admin para publicar. Para uso técnico, preparar un CSV solo con las columnas públicas permitidas de `Catálogo` (`ID`, `MARCA`, `PRODUCTO`, `PUBLICAR`, `PORTADA` opcional, `IMAGEN`, `CATEGORIA_TIENDA` y `NOMBRE_WEB` opcional), sin exportar datos operativos.
 2. Ejecutar `npm run sync:catalog -- <archivo.csv>`.
