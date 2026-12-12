@@ -1,3 +1,5 @@
+import { catalogColor } from "./catalog-fields.js";
+
 const familyNames = new Map([
   ["lattafa", {
     shortPrefix: /^bao\s+(?=\S)/i,
@@ -17,9 +19,20 @@ function productFamily(brand) {
   return familyNames.get(brand.trim().toLowerCase());
 }
 
-export function productDisplayName({ brand, name }) {
+function colorKey(value) {
+  return value.trim().normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}
+
+export function withoutColorSuffix(name, color) {
+  const suffix = name.match(/\s+\(([^()]+)\)\s*$/u);
+  return suffix && catalogColor(color) && colorKey(suffix[1]) === colorKey(color)
+    ? name.slice(0, suffix.index) : name;
+}
+
+export function productDisplayName({ brand, name, color }) {
+  const cleanName = withoutColorSuffix(name, color);
   const family = productFamily(brand);
-  return family ? name.replace(family.shortPrefix, `${family.fullName} `) : name;
+  return family ? cleanName.replace(family.shortPrefix, `${family.fullName} `) : cleanName;
 }
 
 export function productSearchNames(product) {

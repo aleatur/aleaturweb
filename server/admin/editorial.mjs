@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { validateAdminProduct } from "../../src/data/admin-content.js";
-import { withoutCatalogPresentation } from "../../src/data/catalog-fields.js";
+import { catalogColor, withoutCatalogPresentation } from "../../src/data/catalog-fields.js";
 import { problem } from "./drafts.mjs";
 
 export const editorialHeaders = Object.freeze({
@@ -12,7 +12,7 @@ const mistKeys = ["volume", "audience", "olfactoryReference", "notes"];
 const yaraSetId = "ALE-0200";
 const giftSetCategory = "GIFT SET";
 const yaraKeys = ["volume", "audience", "concentration", "description"];
-const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys, "category"])];
+const keys = [...new Set([...perfumeKeys, ...mistKeys, ...yaraKeys, "category", "color"])];
 
 function detailKeys(product, row) {
   const category = row?.masterCategory?.trim().toLowerCase();
@@ -62,10 +62,12 @@ export function editorialPlan(catalog, rows) {
   for (const product of catalog) {
     const row = source.get(product.id);
     if (product.publish !== true) continue;
-    const fields = detailKeys(product, row).flatMap((key) => {
+    const sourceKeys = detailKeys(product, row);
+    const reviewedKeys = row && Object.hasOwn(row, "color") ? [...sourceKeys, "color"] : sourceKeys;
+    const fields = reviewedKeys.flatMap((key) => {
       const before = product[key] ?? "";
       const after = key === "description" ? yaraDescription(row)
-        : key === "category" ? giftSetCategory : sheetValue(product.id, key, row[key]);
+        : key === "category" ? giftSetCategory : key === "color" ? catalogColor(row.color) : sheetValue(product.id, key, row[key]);
       return before === after ? [] : [{ key, before, after }];
     });
     if (!fields.length) continue;

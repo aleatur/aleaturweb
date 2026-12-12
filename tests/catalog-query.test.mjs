@@ -282,3 +282,21 @@ test("Tubbees names do not repeat the brand and their links, search and audience
     ...defaultFilters, query: "Tubbees Cherry Luxe", order: "relevancia",
   }).items[0]?.id, "ALE-0394");
 });
+
+test("catalog searches by master color without displaying it in the product name", () => {
+  const filters = (query) => ({ ...defaultFilters, query, order: "relevancia" });
+  for (const [query, id, title] of [
+    ["Al Haramain rosa", "ALE-0027", "L’AVENTURE FEM"],
+    ["aventurE fem rÓsa", "ALE-0027", "L’AVENTURE FEM"],
+    ["asad negro", "ALE-0131", "Asad"],
+  ]) {
+    const result = queryCatalog(publishedProducts, filters(query)).items.find((item) => item.id === id);
+    assert.ok(result, query);
+    assert.equal(productDisplayName(result), title);
+  }
+  assert.equal(queryCatalog([{ ...fixtures[0], color: "  DUPE " }], filters("khamrah dupe")).total, 0);
+  assert.equal(queryCatalog(publishedProducts, filters("L’Aventure Rose")).items.some(({ id }) => id === "ALE-0029"), false);
+  assert.equal(publishedProducts.some(({ id }) => id === "ALE-0301"), false);
+  assert.equal(productDisplayName({ ...fixtures[0], name: "Khamrah (Negro)", color: "NEGRO" }), "Khamrah");
+  assert.equal(productDisplayName({ ...fixtures[0], name: "Khamrah (Reloj)", color: "NEGRO" }), "Khamrah (Reloj)");
+});

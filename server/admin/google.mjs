@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { optionalFields } from "../../src/data/catalog-fields.js";
+import { catalogColor, optionalFields } from "../../src/data/catalog-fields.js";
 import { editorialHeaders } from "./editorial.mjs";
 import { parsePhotoMigration } from "./photo-migration.mjs";
 
@@ -182,6 +182,7 @@ function productFrom(workbook, id) {
     const masterHeader = headers.find((header) => master.headers.includes(header));
     result[key] = webHeader && w !== undefined ? literal(web, w, webHeader) : masterHeader ? literal(master, m, masterHeader) : "";
   }
+  if (master.headers.includes("COLOR")) result.color = catalogColor(literal(master, m, "COLOR"));
   return result;
 }
 
@@ -274,11 +275,13 @@ export async function readEditorial() {
     masterCategory: literal(master, row, "CATEGORIA_WEB"),
     storeCategory: literal(master, row, "CATEGORIA_TIENDA"),
     ...Object.fromEntries(Object.entries(editorialHeaders).map(([key, header]) => [key, literal(master, row, header)])),
+    ...(master.headers.includes("COLOR") ? { color: catalogColor(literal(master, row, "COLOR")) } : {}),
   }));
 }
 
 function normalized(key, value) {
   if (key === "publish") return value === undefined ? false : value;
+  if (key === "color") return catalogColor(value);
   return value === undefined || value === null ? "" : value;
 }
 

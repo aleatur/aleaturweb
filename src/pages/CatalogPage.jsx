@@ -144,7 +144,7 @@ export function CatalogPage() {
             if (!composing.current) update({ query: draftQuery }, { liveSearch: true });
           }}>
             <MagnifyingGlass className="discovery-search-icon" size={19} aria-hidden="true" />
-            <label className="sr-only" htmlFor="catalog-search">Buscar por producto, marca, código o referencia olfativa</label>
+            <label className="sr-only" htmlFor="catalog-search">Buscar por producto, marca, color, código o referencia olfativa</label>
             <input ref={searchInput} id="catalog-search" type="search" enterKeyHint="search" maxLength={120} value={draftQuery} placeholder="Buscar productos"
               onChange={(event) => changeQuery(event.target.value)}
               onCompositionStart={() => { composing.current = true; window.clearTimeout(searchTimer.current); }}
@@ -171,7 +171,7 @@ export function CatalogPage() {
             <label> Página <select aria-label="Ir a la página" value={result.page} onChange={(event) => update({ page: Number(event.target.value) }, { focusResults: true })}>{Array.from({ length: result.pages }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select> de {result.pages}</label>
             <button type="button" disabled={result.page === result.pages} onClick={() => update({ page: result.page + 1 }, { focusResults: true })}>Siguiente</button>
           </nav>
-        </> : <div className="empty-state"><h2>Probemos otra búsqueda.</h2><p>Revisá el nombre o quitá un filtro. También podés buscar por marca, código o referencia olfativa.</p>
+        </> : <div className="empty-state"><h2>Probemos otra búsqueda.</h2><p>Revisá el nombre o quitá un filtro. También podés buscar por marca, color, código o referencia olfativa.</p>
           {suggestions.length > 0 && <div><p>¿Buscabas alguno de estos?</p><div className="filter-chips">{suggestions.map((product) => {
             const name = productDisplayName(product);
             return <button type="button" key={product.id} onClick={() => update({ query: name, order: "relevancia" })}><span><span className="product-display-name">{name}</span> · {product.brand}</span></button>;

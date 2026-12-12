@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { optionalFields, validateOptionalFields } from "../src/data/catalog-fields.js";
+import { catalogColor, optionalFields, validateOptionalFields } from "../src/data/catalog-fields.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourcePath = process.argv[2] ? path.resolve(process.argv[2]) : null;
@@ -85,7 +85,8 @@ const catalog = rows.map((row, index) => {
   const product = { id, brand, name, publish: publishKey === "SI", image, category };
   for (const [header, { key }] of Object.entries(optionalFields)) {
     const sourceHeader = [header, ...(masterAliases[header] ?? [])].find((candidate) => Object.hasOwn(columns, candidate));
-    const value = row[columns[sourceHeader]]?.trim();
+    const raw = row[columns[sourceHeader]]?.trim();
+    const value = key === "color" ? catalogColor(raw) : raw;
     if (value) product[key] = sourceHeader === "ML" && /^\d+(?:[.,]\d+)?$/.test(value) ? value + " ml" : value;
   }
   validateOptionalFields(product);

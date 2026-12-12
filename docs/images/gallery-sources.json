@@ -1141,54 +1141,6 @@
       "backgroundReview": "2026-12-06"
     },
     {
-      "id": "ALE-0029",
-      "collection": "acquired",
-      "file": "2026-12-05 fotos proveedor/2026-12-06 pendientes/ALE 0029 - Al Haramain Laventure Rose.png",
-      "sha256": "ee2c779681707ffbd8d147c2b05b34200008875931ecf3177dea62f6a36c793a",
-      "width": 1091,
-      "height": 1134,
-      "crop": {
-        "left": 0,
-        "top": 0,
-        "width": 1091,
-        "height": 1134
-      },
-      "alpha": true,
-      "provenance": {
-        "pageUrl": "https://drive.google.com/drive/folders/1RWMMOsbjVNjuP5veZvMJa5drkXJtgDDH",
-        "assetUrl": "https://drive.google.com/file/d/1nzg1CrUdP61715ycSOyFPrKbm5FW6VqM/view?usp=drivesdk",
-        "fileId": "1nzg1CrUdP61715ycSOyFPrKbm5FW6VqM",
-        "retrievedAt": "2026-12-06",
-        "decision": "accepted",
-        "usagePermission": "Supplied by Aleatur for publication on its catalog website.",
-        "match": "Supplier filename explicitly identifies catalog ID ALE-0029. Bottle label and complete presentation were visually matched to the existing catalog record.",
-        "previousSha256": "6fcfdc59111811fbc269b04a3920da2a4a427d27b69ecb6b9325248541f3ed9c",
-        "previousFile": "ALE-0029__Al-Haramain__Aventure-Rose.jpg",
-        "previousCollection": "archive",
-        "previousSourceRecord": "2026-12-06 pendientes/previous-sources.json",
-        "previousBackgroundTreatment": {
-          "kind": "mask",
-          "reason": "The exterior mask separates the product from its studio background within the approved crop.",
-          "mask": {
-            "file": "ALE-0029.png",
-            "sha256": "190d3ac1d114b056251ae1abccebeebb9f573a1a1336c63abedd9981c7e90708",
-            "sourceSha256": "6fcfdc59111811fbc269b04a3920da2a4a427d27b69ecb6b9325248541f3ed9c",
-            "tool": "IS-Net general-use (ONNX Runtime 1.27.0)"
-          }
-        }
-      },
-      "composition": "compact",
-      "quality": "ready",
-      "action": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction.",
-      "reviewed": true,
-      "reviewEvidence": "2026-12-06 pendientes/visual-review.json",
-      "backgroundTreatment": {
-        "kind": "native",
-        "reason": "Supplier-provided native alpha preserves the complete bottle, cap, printed label and liquid. Reviewed on charcoal, neutral gray and white without reconstruction."
-      },
-      "backgroundReview": "2026-12-06"
-    },
-    {
       "id": "ALE-0030",
       "collection": "archive",
       "file": "ALE-0030__Al-Wataniah__Ameerathi.jpg",
@@ -11929,54 +11881,6 @@
           "sourceSha256": "e4bcb0e82c987a3324389282969286bb9015214510a59400c14aecc1e144fc74",
           "tool": "IS-Net general-use, ONNX Runtime 1.27.0; reviewed source-bound alpha mask",
           "documentaryFile": "04 Media/01 Productos/2026-12-06 recortes Afnan y Al Haramain/masks/ALE-0300.png"
-        }
-      }
-    },
-    {
-      "id": "ALE-0301",
-      "collection": "acquired",
-      "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
-      "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
-      "width": 1080,
-      "height": 1080,
-      "crop": {
-        "left": 196,
-        "top": 135,
-        "width": 689,
-        "height": 816
-      },
-      "alpha": true,
-      "provenance": {
-        "pageUrl": "https://us.alharamainperfumes.com/en/al-haramain-l-aventure-spray-100ml.html",
-        "assetUrl": "https://us.alharamainperfumes.com/media/catalog/product/a/h/ahp1604_haramain_laventure-02.jpg",
-        "retrievedAt": "2026-12-06",
-        "decision": "accepted",
-        "match": "Current master Catálogo A51:L51 requires AVENTURE MASC 100 ml Eau de Parfum with Elemi/Lemon/Bergamot, Jasmine/Lily of the Valley/Woody, Patchouli/Amber/Musk. Official US product AHP1604 matches every listed note, size and concentration. Official UK store explicitly names the same AHP1604 as L'Aventure Eau de Parfum Spray for Men 100ml, resolving the historical MASC ambiguity.",
-        "usagePermission": "No explicit image reuse license or permission was stated on source page. Manufacturer photography provenance recorded.",
-        "corroboratingUrls": [
-          "https://alharamain-perfumes.myshopify.com/collections/laventure-collection/products/l-aventure-spray-100ml",
-          "https://alharamainperfumes.co.uk/products/l-aventure-spray-100ml"
-        ],
-        "originalDocument": {
-          "file": "2026-12-06 fuentes variantes confirmadas/originals/ALE-0301.jpg",
-          "sha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
-          "aleaturDriveSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a"
-        },
-        "aleaturDriveSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
-        "cutoutAleaturDriveSha256": "31b47ad90d3112a5afeb881e6f287ad671d6bc9473ed37370df8270ac6f07c4a"
-      },
-      "reviewed": true,
-      "quality": "ready",
-      "reviewEvidence": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/review.json",
-      "backgroundTreatment": {
-        "kind": "mask",
-        "reason": "Preserved silver bottle, black cap, pale engraving and dark glass center. Removed only exterior white studio background.",
-        "mask": {
-          "file": "ALE-0301.png",
-          "sha256": "2a009b57487b41061cf1e4c7310db8d8982cb2d5c53d0622ee066ec1a298283e",
-          "sourceSha256": "ad23f22c1bfa6598436c78ecb3e74119f0f46a504008af5fc93ea222619fb73a",
-          "tool": "IS-Net general-use (ONNX Runtime 1.27.0) with reviewed source-bound mask refinements",
-          "documentaryFile": "04 Media/01 Productos/2026-12-06 fuentes variantes confirmadas/masks/ALE-0301.png"
         }
       }
     },

@@ -1,3 +1,4 @@
+import { catalogColor } from "./catalog-fields.js";
 import { getPerfumerPortrait } from "./perfumer-portraits.js";
 import { productDisplayName, productSearchNames } from "./product-names.js";
 
@@ -50,10 +51,13 @@ function score(product, query, tokens) {
   });
   const bestNameScore = Math.max(...nameScores);
   if (bestNameScore) return bestNameScore;
+  const color = normalize(catalogColor(product.color));
+  const searchableTexts = color ? texts.map((text) => `${text} ${color}`) : texts;
+  if (color && searchableTexts.some((text) => containsTokens(text, tokens))) return 0.75;
   if (!product.olfactoryReference) return 0;
   const credit = getPerfumerPortrait(product)?.name ?? "";
   const reference = normalize(`${product.olfactoryReference} ${credit}`);
-  return texts.some((text) => containsTokens(`${text} ${reference}`, tokens)) ? REFERENCE_MATCH_SCORE : 0;
+  return searchableTexts.some((text) => containsTokens(`${text} ${reference}`, tokens)) ? REFERENCE_MATCH_SCORE : 0;
 }
 
 export function queryCatalog(products, filters, pageSize = FIVE_COLUMN_PAGE_SIZE) {
@@ -97,7 +101,7 @@ export function suggestProducts(products, filters) {
   if (!tokens.length) return [];
   return products.filter((product) => (!filters.category || product.category === filters.category) && (!filters.brand || product.brand === filters.brand))
     .filter((product) => productSearchNames(product).some((name) => {
-      const words = normalize(`${product.brand} ${name}`).split(" ");
+      const words = normalize(`${product.brand} ${name} ${catalogColor(product.color)}`).split(" ");
       return tokens.every((token) => words.some((word) => word === token || (token.length >= 4 && Math.abs(word.length - token.length) <= 1 && distance(word, token) <= 1)));
     })).slice(0, 3);
 }

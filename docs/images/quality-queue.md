@@ -64,7 +64,6 @@ There are 206 sources whose reviewed crop has a longest side below 704 px, inclu
 | ALE-0026 | Al Haramain Aventure Ciel Masc | 352 x 408 | catalog |
 | ALE-0027 | Al Haramain Aventure Fem | 351 x 360 | catalog |
 | ALE-0028 | Al Haramain Aventure Intense Mas | 351 x 454 | catalog |
-| ALE-0029 | Al Haramain Aventure Rose | 356 x 453 | catalog |
 | ALE-0030 | Al Wataniah Ameerathi | 186 x 476 | catalog |
 | ALE-0031 | Al Wataniah Attar Al Wesal | 239 x 476 | catalog |
 | ALE-0032 | Al Wataniah Oud Mystery Intense | 242 x 476 | catalog |

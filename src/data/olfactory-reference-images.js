@@ -336,7 +336,7 @@ const approvedReferences = [
     image: "/references/roses-musk.webp",
     width: 284,
     height: 701,
-    ids: ["ALE-0027","ALE-0029"],
+    ids: ["ALE-0027"],
   },
   {
     reference: "Santal Greenery de Dries Van Noten",

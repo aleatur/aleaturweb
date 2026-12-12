@@ -2,7 +2,7 @@
   {
     "id": "ALE-0001",
     "brand": "Afnan",
-    "name": "9 AM (Blanco)",
+    "name": "9 AM",
     "publish": true,
     "priority": 10,
     "image": "ALE-0001",
@@ -12,7 +12,8 @@
     "notes": "SALIDA: Mandarina, cidra, cardamomo, pimienta rosa CORAZON: Lavanda, azahar, rosa, manzana verde FONDO: Cedro, musgo, pachulí, almizcle",
     "audience": "Mujer",
     "olfactoryReference": "Acqua Vitae Forte de Maison Francis Kurkdjian",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "BLANCO"
   },
   {
     "id": "ALE-0002",
@@ -27,7 +28,8 @@
     "notes": "SALIDA: Limón, pimienta rosa, menta, grosella negra CORAZON: Manzana, incienso, cedro FONDO: Pachulí, jazmín, jengibre, sándalo",
     "audience": "Unisex",
     "olfactoryReference": "YSL Men de Yves Saint Laurent",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "CELESTE"
   },
   {
     "id": "ALE-0003",
@@ -42,7 +44,8 @@
     "notes": "SALIDA: Mandarina, bergamota, pomelo CORAZON: Grosella negra, frambuesa FONDO: Almizcle, naranja, ámbar",
     "audience": "Mujer",
     "olfactoryReference": "My Way de Giorgio Armani",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   },
   {
     "id": "ALE-0004",
@@ -57,7 +60,8 @@
     "notes": "SALIDA: Bergamota, lavandín, canela, manzana CORAZON: Muguete, azahar FONDO: Pachulí, ámbar, vainilla, haba tonka",
     "audience": "Hombre",
     "olfactoryReference": "Ultra Male de Jean Paul Galtier",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "NEGRO"
   },
   {
     "id": "ALE-0005",
@@ -77,7 +81,7 @@
   {
     "id": "ALE-0006",
     "brand": "Afnan",
-    "name": "9 PM Pour Femme (Violeta)",
+    "name": "9 PM Pour Femme",
     "publish": true,
     "priority": null,
     "image": "ALE-0006",
@@ -87,7 +91,8 @@
     "notes": "SALIDA: Frambuesa, manzana, violeta, naranja CORAZON: Rosa, peonía, Iris, jazmín FONDO: Cedro, ciprés, pino, ámbar",
     "audience": "Mujer",
     "olfactoryReference": "Flamenco de Ramon Monegal",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "VIOLETA"
   },
   {
     "id": "ALE-0007",
@@ -222,7 +227,8 @@
     "notes": "SALIDA: Bergamota, notas verdes CORAZON: Melón, ananá, Gourmand FONDO: Maderas, vainilla, almizcle",
     "audience": "Unisex",
     "olfactoryReference": "Erba Pura de Xerjoff",
-    "volume": "120 ml"
+    "volume": "120 ml",
+    "color": "DORADO"
   },
   {
     "id": "ALE-0026",
@@ -237,7 +243,8 @@
     "notes": "SALIDA: Cítricos, bergamota, limón verde CORAZON: Hojas de violeta, té de jazmín, lavanda FONDO: Sándalo, ámbar gris, almizcle",
     "audience": "Unisex",
     "olfactoryReference": "Milesime Imperiale de Creed",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "CELESTE"
   },
   {
     "id": "ALE-0027",
@@ -252,7 +259,8 @@
     "notes": "SALIDA: Bergamota, grosella negra, bayas rosadas, ananá CORAZON: Rosa, fresia, cedro FONDO: Sándalo, pachulí, ámbar, almizcle",
     "audience": "Mujer",
     "olfactoryReference": "Roses Musk de Montale",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   },
   {
     "id": "ALE-0028",
@@ -267,22 +275,8 @@
     "notes": "SALIDA: Elemí, limón, bergamota CORAZON: Jazmín, muguete, acorde amaderado FONDO: Pachulí, ámbar, almizcle",
     "audience": "Hombre",
     "olfactoryReference": "Aventus de Creed",
-    "volume": "100 ml"
-  },
-  {
-    "id": "ALE-0029",
-    "brand": "Al Haramain",
-    "name": "L’AVENTURE ROSE",
-    "publish": true,
-    "priority": null,
-    "image": "ALE-0029",
-    "category": "PERFUMES",
-    "concentration": "Eau de Parfum",
-    "olfactoryFamily": "Oriental Floral",
-    "notes": "SALIDA: Rosa, cítricos, frutos rojos CORAZON: Rosa, jazmín FONDO: Ámbar, almizcle",
-    "audience": "Mujer",
-    "olfactoryReference": "Roses Musk de Montale",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "GRIS"
   },
   {
     "id": "ALE-0030",
@@ -417,7 +411,8 @@
     "notes": "SALIDA: Lichi, bergamota, nuez moscada CORAZON: Rosa turca, peonía, almizcle, vainilla FONDO: Cashmeran, cedro, incienso, Vetiver",
     "audience": "Mujer",
     "olfactoryReference": "Delina de Marly",
-    "volume": "105 ml"
+    "volume": "105 ml",
+    "color": "BLANCO"
   },
   {
     "id": "ALE-0039",
@@ -432,7 +427,8 @@
     "notes": "SALIDA: Manzana, bergamota, grosella negra, ananá, limón CORAZON: Rosa, abedul, jazmín FONDO: Almizcle, ámbar gris, pachulí, vainilla",
     "audience": "Hombre",
     "olfactoryReference": "Aventus de Creed",
-    "volume": "105 ml"
+    "volume": "105 ml",
+    "color": "NEGRO"
   },
   {
     "id": "ALE-0041",
@@ -477,7 +473,8 @@
     "notes": "SALIDA: Lichi, bergamota, pimienta rosa CORAZON: Raíz de iris FONDO: Praliné, sándalo, Ambroxan",
     "audience": "Mujer",
     "olfactoryReference": "Queen of Silk de Creed",
-    "volume": "105 ml"
+    "volume": "105 ml",
+    "color": "VIOLETA"
   },
   {
     "id": "ALE-0044",
@@ -492,7 +489,8 @@
     "notes": "SALIDA: Bergamota, frutos rojos, acordes marinos CORAZON: Violeta, sándalo, madera blanca FONDO: Vetiver, almizcle, Ambroxan",
     "audience": "Mujer",
     "olfactoryReference": "Milesime Imperiale de Creed",
-    "volume": "105 ml"
+    "volume": "105 ml",
+    "color": "DORADO"
   },
   {
     "id": "ALE-0045",
@@ -522,7 +520,8 @@
     "notes": "SALIDA: Bergamota, limón, lima, jengibre, grosella negra, hojas de violeta CORAZON: Jazmín, Iris, rosa FONDO: Sándalo, cedro, almizcle, Ambroxan",
     "audience": "Unisex",
     "olfactoryReference": "Silver Mountain Water de Creed",
-    "volume": "105 ml"
+    "volume": "105 ml",
+    "color": "PLATEADO"
   },
   {
     "id": "ALE-0048",
@@ -1636,7 +1635,7 @@
   {
     "id": "ALE-0131",
     "brand": "Lattafa",
-    "name": "Asad (Negro)",
+    "name": "Asad",
     "publish": true,
     "priority": null,
     "image": "ALE-0131",
@@ -1646,7 +1645,8 @@
     "notes": "SALIDA: Pimienta negra, tabaco, ananá CORAZON: Pachulí, café, Iris FONDO: Vainilla, ámbar, madera seca, benjuí, ládano",
     "audience": "Hombre",
     "olfactoryReference": "Sauvage de Dior",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "NEGRO"
   },
   {
     "id": "ALE-0132",
@@ -1661,7 +1661,8 @@
     "notes": "SALIDA: Pimienta rosa, lavanda, ciruela mirabel CORAZON: Cacao, Davana, nuez moscada FONDO: Vetiver, vainilla bourbon, ámbar",
     "audience": "Hombre",
     "olfactoryReference": "The Most Wanted de Azzaro",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "MARRON"
   },
   {
     "id": "ALE-0133",
@@ -1691,7 +1692,8 @@
     "notes": "SALIDA: Lavanda, pimienta negra CORAZON: Agua de coco, Iris, sal FONDO: Vainilla, incienso",
     "audience": "Hombre",
     "olfactoryReference": "Virgin Island Water de Creed",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "AZUL"
   },
   {
     "id": "ALE-0135",
@@ -1721,7 +1723,8 @@
     "notes": "SALIDA: Pimienta rosa, bergamota CORAZON: Rosa turca, rosa búlgara, jazmín FONDO: Oud, ámbar, vainilla",
     "audience": "Unisex",
     "olfactoryReference": "Atomic Rose de Initio",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "VIOLETA"
   },
   {
     "id": "ALE-0137",
@@ -1736,7 +1739,8 @@
     "notes": "SALIDA: Ananá, crème brûlée CORAZON: Canela, cúrcuma, pimienta negra, benjuí FONDO: Vainilla, sándalo, Cashmeran, musgo",
     "audience": "Unisex",
     "olfactoryReference": "Tribecca de Bond Nro 9",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "BLANCO"
   },
   {
     "id": "ALE-0138",
@@ -1751,7 +1755,8 @@
     "notes": "SALIDA: Leche de rosa CORAZON: Merengue, almendra FONDO: Vainilla, almizcle, sándalo",
     "audience": "Mujer",
     "olfactoryReference": "Good Girl Blush de Carolina Herrera",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   },
   {
     "id": "ALE-0139",
@@ -1766,7 +1771,8 @@
     "notes": "SALIDA: Azafrán, nuez moscada, lavanda CORAZON: Oud, pachulí FONDO: Oud, pachulí, almizcle",
     "audience": "Unisex",
     "olfactoryReference": "Oud For Greatness de Initio",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "NEGRO"
   },
   {
     "id": "ALE-0140",
@@ -1781,7 +1787,8 @@
     "notes": "SALIDA: Manzana, lichi, rosa CORAZON: Ciruela, jazmín FONDO: Vainilla, musgo, pachulí",
     "audience": "Unisex",
     "olfactoryReference": "Eden Juicy Apple | 01 de Kayali",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROJO"
   },
   {
     "id": "ALE-0141",
@@ -2141,7 +2148,8 @@
     "notes": "SALIDA: Bergamota, enebro, Yuzu, jengibre CORAZON: Iris, pepino, salvia, acorde de sal marina FONDO: Akigalawood™, haba tonka, vainilla, almizcle, Ambrofix",
     "audience": "Unisex",
     "olfactoryReference": "Blue Moon Ginger Dash de Kilian",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "CELESTE"
   },
   {
     "id": "ALE-0166",
@@ -2231,7 +2239,8 @@
     "notes": "SALIDA: Pimienta negra, pimienta rosa, azafrán CORAZON: Aceite de cade, ládano, bálsamo de gurjun, ruibarbo FONDO: Cuero, cedro, madera de guayaco, pachulí, almizcle, musgo",
     "audience": "Unisex",
     "olfactoryReference": "Terroni de Orto Parisi",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "NEGRO"
   },
   {
     "id": "ALE-0172",
@@ -2246,7 +2255,8 @@
     "notes": "SALIDA: Frutos rojos, durazno, bergamota CORAZON: Jazmín, peonía, lirio rojo FONDO: Sándalo, flor de vainilla, almizcle",
     "audience": "Unisex",
     "olfactoryReference": "More Than Words de Xerjoff",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "DORADO"
   },
   {
     "id": "ALE-0173",
@@ -2261,7 +2271,8 @@
     "notes": "SALIDA: Lima, menta, pomelo, lavanda, ananá CORAZON: Pimienta negra, baya de enebro, romero, geranio, incienso olíbano FONDO: Ambroxan, Vetiver, musgo de roble, haba tonka, Cashmeran",
     "audience": "Hombre",
     "olfactoryReference": "Sedley de Parfums de Marly",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "PLATEADO"
   },
   {
     "id": "ALE-0174",
@@ -2291,7 +2302,8 @@
     "notes": "SALIDA: Frutilla, bergamota CORAZON: Mermelada de cereza, Cacao FONDO: Vainilla, pachulí, ámbar",
     "audience": "Mujer",
     "olfactoryReference": "Black Opium Over Red de Yves Saint Laurent",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "VERDE"
   },
   {
     "id": "ALE-0177",
@@ -2306,7 +2318,8 @@
     "notes": "SALIDA: Higo, mandarina verde, melón, agua de coco CORAZON: Loto, nenúfar, jazmín FONDO: Ambroxan, almizcle, sándalo, vainilla",
     "audience": "Mujer",
     "olfactoryReference": "Acqua di Giò Parfum de Armani",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "BORDO"
   },
   {
     "id": "ALE-0178",
@@ -2321,7 +2334,8 @@
     "notes": "SALIDA: Frambuesa, lichi, hoja de violeta CORAZON: Peonía, rosa blanca, jazmín FONDO: Almizcle, vainilla",
     "audience": "Mujer",
     "olfactoryReference": "Angel Nova de Mugler",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   },
   {
     "id": "ALE-0179",
@@ -2576,7 +2590,8 @@
     "notes": "SALIDA: Grosella negra, mandarina verde CORAZON: Caramelo efervescente de frutilla, Gardenia FONDO: Vainilla, almizcle, ámbar, sándalo",
     "audience": "Mujer",
     "olfactoryReference": "Vanilla Candy de Kayali",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "FUCSIA"
   },
   {
     "id": "ALE-0198",
@@ -2606,7 +2621,8 @@
     "notes": "SALIDA: Pera, pimienta rosa, grosella negra CORAZON: Nardo, jazmín, almendra FONDO: Vainilla, Cashmeran, pachulí",
     "audience": "Mujer",
     "olfactoryReference": "Perfect Intense de Marc Jacobs",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "BLANCO"
   },
   {
     "id": "ALE-0200",
@@ -2634,7 +2650,8 @@
     "notes": "SALIDA: Orquídea, heliotropo, mandarina CORAZON: Acorde gourmand, frutas tropicales FONDO: Vainilla, almizcle, sándalo",
     "audience": "Mujer",
     "olfactoryReference": "Poison Girl de Dior",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   },
   {
     "id": "ALE-0202",
@@ -2649,7 +2666,8 @@
     "notes": "SALIDA: Mango, coco, maracuyá CORAZON: Jazmín, azahar, heliotropo FONDO: Vainilla, almizcle, Cashmeran",
     "audience": "Mujer",
     "olfactoryReference": "Fame de Paco Rabanne",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "AMARILLO"
   },
   {
     "id": "ALE-0203",
@@ -4346,7 +4364,7 @@
     "concentration": "Eau de Parfum",
     "notes": "SALIDA: Naranja siciliana, Bergamota de Calabria, Limón siciliano CORAZON: Frutas FONDO: Almizcle blanco, Vainilla de Madagascar, Ámbar",
     "audience": "Hombre",
-    "olfactoryReference": "Erba Pura",
+    "olfactoryReference": "Perfume de autor",
     "volume": "100 ml",
     "olfactoryFamily": "Oriental"
   },
@@ -4516,7 +4534,8 @@
     "notes": "SALIDA: Hojas de violeta, Abrótano, Nuez moscada, Grosella negra y Mandarina; CORAZÓN: Piña, Cashmeran y Lavanda; FONDO: Abeto balsámico, Cedro y Ámbar.",
     "audience": "Hombre",
     "olfactoryReference": "La Nariz detrás de esta fragrancia es Paul Guerlain.",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "BLANCO"
   },
   {
     "id": "ALE-0565",
@@ -4530,6 +4549,7 @@
     "notes": "SALIDA: Grosella roja, Mandarina y Canela; CORAZÓN: Castaña, Flor de azahar, Jazmín sambac y Rosyfolia; FONDO: Vainilla de Madagascar, Cacao, Almizcle, Haba tonka y Benjuí.",
     "audience": "Mujer",
     "olfactoryReference": "Fue creada por Jordi Fernández y Gaël Montero",
-    "volume": "100 ml"
+    "volume": "100 ml",
+    "color": "ROSA"
   }
 ]

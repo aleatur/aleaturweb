@@ -44,7 +44,7 @@ Use a minimal, restrained dark identity with neutral surfaces and subtle warm ac
 
 Use the heart for saving products and opening “Mi selección”. Confirm a save with a compact, nonmodal notice in the lower-right corner and a “Ver mi selección” link. Use brief motion and respect reduced-motion preferences. In WhatsApp messages from “Mi selección”, add the published brand before the product name only when the complete brand is absent from the name, ignoring case, accents and punctuation when comparing.
 
-Update catalog results as shoppers type after a short pause. Keep the magnifying glass decorative and provide a clear action when the field has text. Preserve active category and brand filters and keep the current search shareable through its URL.
+Update catalog results as shoppers type after a short pause. Keep the magnifying glass decorative and provide a clear action when the field has text. Preserve active category and brand filters and keep the current search shareable through its URL. Use Catálogo → COLOR as an optional search term (including brand + color and product + color), never append it to public titles, and exclude the temporary DUPE marker.
 
 Expand a leading BAO to Badee Al Oud for Lattafa and a leading CDN to Club de Nuit for Armaf in public product names. Match both the abbreviated and full family names in catalog search. Keep the stored product names and WhatsApp consultation text intact.
 

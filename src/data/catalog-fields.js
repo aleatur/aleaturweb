@@ -1,4 +1,5 @@
 export const optionalFields = {
+  COLOR: { key: "color", limit: 80 },
   CONCENTRACION: { key: "concentration", limit: 120 },
   DESCRIPCION: { key: "description", limit: 1200 },
   FAMILIA_OLFATIVA: { key: "olfactoryFamily", limit: 160 },
@@ -7,6 +8,12 @@ export const optionalFields = {
   REFERENCIA_OLFATIVA: { key: "olfactoryReference", limit: 240 },
   VOLUMEN: { key: "volume", limit: 80 },
 };
+
+// DUPE was a temporary marker in Sheets, not a searchable color.
+export function catalogColor(value) {
+  const color = typeof value === "string" ? value.trim() : "";
+  return /^dupe$/i.test(color) ? "" : color;
+}
 
 export function validateOptionalFields(product) {
   for (const { key, limit } of Object.values(optionalFields)) {

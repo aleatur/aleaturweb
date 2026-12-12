@@ -1,4 +1,4 @@
-import { optionalFields, validateOptionalFields } from "./catalog-fields.js";
+import { catalogColor, optionalFields, validateOptionalFields } from "./catalog-fields.js";
 
 export const CATEGORY_CODES = ["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"];
 export const LANDING_SECTIONS = ["hero", "categories", "featured"];
@@ -99,9 +99,10 @@ export function validateAdminProduct(product, { published = false } = {}) {
 
 function publicProduct(product) {
   validateAdminProduct(product, { published: true });
+  const current = { ...product, color: catalogColor(product.color) };
   return Object.fromEntries(PUBLIC_PRODUCT_FIELDS
-    .filter((key) => product[key] !== undefined && product[key] !== "")
-    .map((key) => [key, product[key]]));
+    .filter((key) => current[key] !== undefined && current[key] !== "")
+    .map((key) => [key, current[key]]));
 }
 
 export function applyProductChanges(integrated, changes = []) {
