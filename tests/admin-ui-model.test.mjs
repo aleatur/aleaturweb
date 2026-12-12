@@ -1,8 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { effectiveProducts, emptyDraft, filterProducts, releaseRunning, updateProduct } from "../src/admin/model.js";
+import { canRetryRelease, effectiveProducts, emptyDraft, filterProducts, releaseNeedsRecovery, releaseRunning, updateProduct } from "../src/admin/model.js";
 
 const perfume = (id, values = {}) => ({ id, brand: "Aleatur", name: id, category: "PERFUMES", publish: true, image: id, ...values });
+
+test("retry is limited to the current draft and keeps durable failures separate from running jobs", () => {
+  const failure = { version: 6, status: "failed", phase: "validating" };
+  assert.equal(canRetryRelease(failure, 5), false);
+  assert.equal(canRetryRelease(failure, 6), true);
+  assert.equal(releaseNeedsRecovery(failure), false);
+  for (const phase of ["syncing", "deploying", "verifying"]) {
+    const release = { ...failure, phase };
+    assert.equal(releaseNeedsRecovery(release), true);
+    assert.equal(releaseRunning(release), false);
+    const running = { ...release, status: phase, updatedAt: new Date(0).toISOString() };
+    assert.equal(releaseNeedsRecovery(running), false);
+    assert.equal(canRetryRelease(running, 6, 599999), false);
+    assert.equal(canRetryRelease(running, 6, 600000), true);
+  }
+  assert.equal(canRetryRelease({ ...failure, status: "complete" }, 6), false);
+});
 
 test("editing a draft preserves its original field values and explicit reconciliation", () => {
   const products = [perfume("ALE-0001", { publish: false })];

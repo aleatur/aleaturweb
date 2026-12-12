@@ -1,12 +1,12 @@
 import { Modal } from "./Modal.jsx";
-import { releaseRunning, sheetsReleaseStatus } from "./model.js";
+import { canRetryRelease, releaseRunning, sheetsReleaseStatus } from "./model.js";
 
-export function VisibilityReview({ plan, release, refreshed, busy, blocked, onClose, onSend, onRetry, onHistory, error, onRefresh }) {
+export function VisibilityReview({ plan, version, release, refreshed, busy, blocked, onClose, onSend, onRetry, onHistory, error, onRefresh }) {
   const complete = release?.status === "complete";
   const index = plan.index + Number(complete);
   const current = plan.batches[index];
   const running = release && releaseRunning(release);
-  const retry = release?.status === "failed" || (running && Date.now() - new Date(release.updatedAt ?? release.createdAt).getTime() > 10 * 60 * 1000);
+  const retry = canRetryRelease(release, version);
   const actionable = !release || complete;
   const done = complete && !current;
   const webStatus = { deploying: "Desplegando", verifying: "Verificando", complete: "En línea", failed: "No confirmada" };
@@ -29,7 +29,7 @@ export function VisibilityReview({ plan, release, refreshed, busy, blocked, onCl
     </>}
     <div className="admin-form-actions">
       {current && actionable && <button className="button" disabled={busy || blocked || !refreshed} onClick={() => onSend(index)}>Confirmar tanda {index + 1}</button>}
-      {retry && <button className="button" disabled={busy} onClick={() => onRetry(release.id)}>Reintentar misma tanda</button>}
+      {retry && <button className="button" disabled={busy} onClick={() => onRetry(release.id)}>{release.commit ? "Reintentar verificación" : "Reintentar misma tanda"}</button>}
       {release && <button className="button button-outline" onClick={onHistory}>Ver historial</button>}
       <button className="button button-outline" onClick={onClose}>{done || running ? "Cerrar" : "Volver al catálogo"}</button>
     </div>

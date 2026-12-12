@@ -11,6 +11,8 @@ import { applyEditorialPlan, assertEditorialPlan, revalidateFrozenEditorialPlan 
 import { withoutCatalogPresentation } from "../src/data/catalog-fields.js";
 import { prepareReleasePhotos } from "./admin-release-images.mjs";
 import { getVercelImageOmissions } from "./lib/vercel-product-images.mjs";
+import { deploymentMarker, snapshotRevision } from "./lib/deployment-revision.mjs";
+import { validationEnvironment } from "./lib/validation-environment.mjs";
 
 const execute = promisify(execFile);
 const revisionPattern = /^[a-f0-9]{40}$/;
@@ -101,8 +103,8 @@ export function publicationValidationArgs(script, photoIds) {
 }
 
 async function validateWorkspace(root, photoIds) {
-  const scripts = ["validate:catalog", "test:catalog", "validate:images", "validate:gallery", "test:images", "build:vercel", "test:sites", "test:metadata"];
-  const environment = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL)/i.test(key)));
+  const scripts = ["validate:catalog", "test:catalog", "test:admin", "test:deployment", "validate:images", "validate:gallery", "test:images", "build:vercel", "test:sites", "test:metadata"];
+  const environment = validationEnvironment();
   for (const script of scripts) {
     const started = Date.now();
     try {
@@ -184,6 +186,20 @@ async function assertUnchangedInputs(root, job, head) {
   }
 }
 
+export async function assertRecoverablePublication(root, id, commit, head) {
+  assert.match(commit, revisionPattern);
+  assert.match(head, revisionPattern);
+  const message = await git(root, ["show", "-s", "--format=%B", commit]);
+  assert.ok(message.split("\n").includes(`Aleatur-Release: ${id}`), "La revisión no pertenece a esta publicación.");
+  if (head === commit) return;
+  try {
+    await git(root, ["merge-base", "--is-ancestor", commit, head]);
+    await git(root, ["diff", "--quiet", commit, head, "--", ...generatedFiles, "public/products", "docs/images/gallery-masks"]);
+  } catch {
+    throw new Error("El catálogo, la portada, las fotos o el historial cambiaron después de esta publicación. Revisá el historial antes de recuperarla.");
+  }
+}
+
 export async function restorePublicationFiles(root, job) {
   const diff = await git(root, ["diff", "--name-only", "--no-renames", job.restoreCommit, job.restoreFromCommit]);
   const files = diff.split("\n").filter(Boolean);
@@ -215,43 +231,100 @@ export async function restorePublicationFiles(root, job) {
   return files;
 }
 
-async function productionResponse(origin, file, releaseId) {
+async function productionResponse(origin, file, releaseId, method = "GET") {
   const url = new URL(file, origin);
   url.searchParams.set("release", releaseId);
-  return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+  return fetch(url, { method, cache: "no-store", signal: AbortSignal.timeout(20000) });
 }
 
-export async function verifyProduction({ root, origin, id, photoIds = [], productIds = [], timeoutMs = 12 * 60 * 1000, intervalMs = 10000 }) {
-  const marker = await readJson(root, "public/admin-release.json");
-  const until = Date.now() + timeoutMs;
-  let markerMatched = false;
-  while (Date.now() < until) {
-    try {
-      const response = await productionResponse(origin, "/admin-release.json", id);
-      if (response.ok && (await response.json()).id === id) { markerMatched = true; break; }
-    } catch { /* The previous deployment can remain active while Vercel builds. */ }
-    await pause(intervalMs);
-  }
-  assert.ok(markerMatched, "Vercel todavía no sirve esta versión. Podés reintentar la verificación desde el panel.");
-  const actualMarker = await (await productionResponse(origin, "/admin-release.json", id)).json();
-  assert.equal(actualMarker.catalogSha256, marker.catalogSha256, "The production catalog revision differs");
-  assert.equal(actualMarker.homeSha256, marker.homeSha256, "The production home revision differs");
+async function readProductionMarker(origin, id) {
+  const response = await productionResponse(origin, "/admin-release.json", id);
+  assert.equal(response.status, 200, "La tienda todavía no informa su versión.");
+  return response.json();
+}
+
+async function verifyStorefront(origin, id, marker, actualMarker) {
+  assert.equal(actualMarker.id, marker.id, "La tienda informa otra publicación.");
+  assert.equal(actualMarker.catalogSha256, marker.catalogSha256, "La tienda informa otra revisión del catálogo.");
+  assert.equal(actualMarker.homeSha256, marker.homeSha256, "La tienda informa otra revisión de la portada.");
   for (const [route, name, digest] of [["/", "home", marker.homeSha256], ["/catalogo", "catalog", marker.catalogSha256]]) {
     const response = await productionResponse(origin, route, id);
     assert.equal(response.status, 200, `La página ${route} todavía no está disponible.`);
     assert.ok((await response.text()).includes(`<meta name="aleatur-${name}-revision" content="${digest}"`),
       `La página ${route} todavía muestra otra revisión.`);
   }
+}
+
+export async function assertProductionBaseline(origin, id, baseline) {
+  try {
+    const key = `before-${id}`;
+    const marker = await readProductionMarker(origin, key);
+    await verifyStorefront(origin, key, baseline, marker);
+  } catch {
+    throw new Error("No se pudo confirmar que la portada y el catálogo en producción coincidan con main. Revisá el despliegue antes de reintentar.");
+  }
+}
+
+// This public status is advisory. Only the actual storefront can confirm success.
+export async function deploymentFailed(commit) {
+  if (!revisionPattern.test(commit)) return false;
+  try {
+    const response = await fetch(`https://api.github.com/repos/aleatur/aleaturweb/commits/${commit}/status`, {
+      headers: { Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return false;
+    const status = await response.json();
+    if (status.sha !== commit) return false;
+    return status.statuses.some((entry) => entry.context === "Vercel" && ["error", "failure"].includes(entry.state));
+  } catch { return false; }
+}
+
+export async function verifyProduction({ root, origin, id, commit, photoIds = [], productIds = [], visibilityIds = [], timeoutMs = 12 * 60 * 1000, intervalMs = 10000 }) {
+  const marker = await deploymentMarker(root);
+  assert.equal(marker.id, id, "El contenido preparado ya no coincide con esta publicación.");
+  const until = Date.now() + timeoutMs;
+  let nextStatusCheck = Date.now() + 30000;
+  let actualMarker;
+  while (Date.now() < until) {
+    try {
+      const candidate = await readProductionMarker(origin, id);
+      if (candidate.id === id) { actualMarker = candidate; break; }
+    } catch { /* The previous deployment can remain active while Vercel builds. */ }
+    if (commit && Date.now() >= nextStatusCheck) {
+      if (await deploymentFailed(commit)) {
+        throw new Error("Vercel informó que falló el despliegue. Revisá el error y volvé a desplegar la versión en Vercel antes de reintentar la verificación.");
+      }
+      nextStatusCheck = Date.now() + 60000;
+    }
+    await pause(Math.min(intervalMs, Math.max(0, until - Date.now())));
+  }
+  assert.ok(actualMarker, "La tienda todavía no sirve esta versión. Revisá el despliegue en Vercel y reintentá la verificación desde el panel.");
+  await verifyStorefront(origin, id, marker, actualMarker);
   const catalog = await readJson(root, "src/data/catalog.generated.json");
-  const current = new Map(catalog.map((product) => [product.id, product]));
-  for (const productId of new Set(productIds)) {
+  const current = new Set(catalog.filter((product) => product.publish).map((product) => product.id));
+  const affected = [...new Set([...productIds, ...visibilityIds])];
+  const visibility = new Set(visibilityIds);
+  async function verifyProduct(productId) {
+    assert.match(productId, /^ALE-\d{4}$/, "Código de producto inválido.");
     const response = await productionResponse(origin, `/producto/${productId}`, id);
     if (current.has(productId)) {
       assert.equal(response.status, 200, `La ficha ${productId} no está disponible.`);
       assert.ok((await response.text()).includes(`/products/${productId}.webp`), `La ficha ${productId} tiene otra foto social.`);
     } else assert.equal(response.status, 404, `La ficha ${productId} todavía sigue pública.`);
+    if (visibility.has(productId)) {
+      for (const format of ["avif", "webp"]) {
+        const asset = await productionResponse(origin, `/products/${productId}.${format}`, id, "HEAD");
+        if (current.has(productId)) {
+          assert.equal(asset.status, 200, `Falta la foto ${format} de ${productId}.`);
+          assert.equal(asset.headers.get("content-type")?.split(";")[0], `image/${format}`, `Formato incorrecto para ${productId}.`);
+        } else assert.equal(asset.status, 404, `La foto ${format} de ${productId} todavía sigue pública.`);
+      }
+    }
   }
-  const result = { products: new Set(productIds).size, photos: photoIds.length, verifiedFiles: 0 };
+  for (let offset = 0; offset < affected.length; offset += 4) {
+    await Promise.all(affected.slice(offset, offset + 4).map(verifyProduct));
+  }
+  const result = { products: affected.length, photos: photoIds.length, verifiedFiles: 0 };
   if (!photoIds.length) return result;
   const omittedImages = await getVercelImageOmissions(root, undefined, photoIds);
   for (const manifest of ["docs/images/outputs.json", "docs/images/gallery-outputs.json"]) {
@@ -307,11 +380,11 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
     const found = await git(root, ["log", "-1", "--format=%H", "--fixed-strings", `--grep=${trailer}`, "origin/main"]);
     if (job.previousCommit || found) {
       pushedCommit = job.previousCommit ?? found;
-      assert.equal(pushedCommit, head, "La versión pública avanzó después de esta publicación. Revisá el historial.");
-      assert.ok((await git(root, ["show", "-s", "--format=%B", pushedCommit])).split("\n").includes(trailer), "La revisión no pertenece a esta publicación.");
+      await assertRecoverablePublication(root, id, pushedCommit, head);
     } else {
       await notify({ status: "processing" });
       await assertUnchangedInputs(root, job, head);
+      const previousMarker = await deploymentMarker(root);
       const baseline = await readJson(root, "src/data/catalog.generated.json");
       const beforeHome = await readJson(root, "src/data/home.generated.json");
       // Read access and scope are checked before encoding or changing the master sheet.
@@ -329,9 +402,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
         await saveJson(root, "src/data/catalog.generated.json", products);
         await saveJson(root, "src/data/home.generated.json", validateHome(job.home ?? beforeHome));
       }
-      const catalogBytes = await readFile(path.join(root, "src/data/catalog.generated.json"));
-      const homeBytes = await readFile(path.join(root, "src/data/home.generated.json"));
-      await saveJson(root, "public/admin-release.json", { id, catalogSha256: hash(catalogBytes), homeSha256: hash(homeBytes) });
+      await saveJson(root, "public/admin-release.json", { id, ...await snapshotRevision(root) });
       await assertCurrentMain(root, head, "antes de validar");
       const photoScope = job.restoreCommit ? undefined : photoIds;
       if (photoScope !== undefined) assertPhotoValidationScope(await changedReleaseFiles(root), photoScope);
@@ -340,6 +411,7 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
       const files = await changedReleaseFiles(root);
       if (photoScope !== undefined) assertPhotoValidationScope(files, photoScope);
       assert.ok(files.length && files.every(allowedReleasePath), "La publicación incluye archivos fuera del catálogo.");
+      await assertProductionBaseline(origins.public, id, previousMarker);
       await assertCurrentMain(root, head, "antes de sincronizar");
       if (job.editorial) {
         revalidateFrozenEditorialPlan(baseline, await readEditorial(), job.editorial);
@@ -361,7 +433,12 @@ export async function runRelease({ root, id, adminOrigin = process.env.ADMIN_ORI
     }
     await notify({ status: "deploying", commit: pushedCommit, synced: true });
     await notify({ status: "verifying", commit: pushedCommit, synced: true });
-    const result = await verifyProduction({ root, origin: origins.public, id, photoIds, productIds: (job.editorial ?? job.products).map((change) => change.id) });
+    const visibilityIds = job.products.filter((change) => change.reconcilePublish || change.before?.publish !== change.after.publish)
+      .map((change) => change.id);
+    const result = await verifyProduction({
+      root, origin: origins.public, id, commit: job.previousCommit || found ? head : pushedCommit,
+      photoIds, visibilityIds, productIds: (job.editorial ?? job.products).map((change) => change.id),
+    });
     const archiveErrors = [];
     for (const photo of job.photos) {
       try { await archivePhoto(photo.fileId); } catch { archiveErrors.push(photo.id); }

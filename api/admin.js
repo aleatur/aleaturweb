@@ -1,6 +1,8 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import home from "../src/data/home.generated.json" with { type: "json" };
+import gallery from "../src/data/product-gallery.json" with { type: "json" };
+import imageWidths from "../src/data/product-image-widths.json" with { type: "json" };
 import { handleAuth, requireActor, assertAdminHost, assertMutation } from "../server/admin/auth.mjs";
 import { listAccess, setAccess } from "../server/admin/store.mjs";
 import { visibilityRequest } from "../server/admin/visibility.mjs";
@@ -8,11 +10,12 @@ import { prepareDraft, problem } from "../server/admin/drafts.mjs";
 import { state, saveDraft, queueRelease, dispatchFailure, jobPayload, jobUpdate } from "../server/admin/publications.mjs";
 import { readMaster, readEditorial, listPhotos, readPhoto, startUpload, getPhotoMetadata } from "../server/admin/google.mjs";
 import { dispatchRelease } from "../server/admin/github.mjs";
+import { readApprovedPreviewImage } from "../server/admin/preview.mjs";
 import { editorialPlan, editorialToken, selectEditorialPlan } from "../server/admin/editorial.mjs";
 import { applyProductChanges } from "../src/data/admin-content.js";
 
 const maxBodyBytes = 2 * 1024 * 1024;
-const readActions = new Set(["bootstrap", "photos", "photo", "access", "history", "editorial-preview"]);
+const readActions = new Set(["bootstrap", "photos", "photo", "preview-photo", "access", "history", "editorial-preview"]);
 const editActions = new Set(["draft", "upload", "publish", "publish-visibility", "publish-editorial", "retry", "restore", "access"]);
 const uuidPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const json = (res, body, status = 200) => {
@@ -118,7 +121,8 @@ export default async function admin(req, res) {
     if (req.method === "GET" && readActions.has(action)) {
       if (action === "bootstrap") {
         const [products, current] = await Promise.all([readMaster(), state()]);
-        return json(res, { products, liveProducts: catalog.filter((p) => p.publish), home, ...current });
+        const deployedCommit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.ADMIN_BASE_COMMIT;
+        return json(res, { products, liveProducts: catalog.filter((p) => p.publish), home, deployedCommit, ...current });
       }
       if (action === "editorial-preview") {
         requireAdmin(actor);
@@ -128,6 +132,14 @@ export default async function admin(req, res) {
       if (action === "history") return json(res, { releases: (await state()).releases });
       if (action === "access") { requireAdmin(actor); return json(res, { users: await listAccess() }); }
       if (action === "photos") return json(res, { files: await listPhotos() });
+      if (action === "preview-photo") {
+        const { draft } = await state();
+        const bytes = await readApprovedPreviewImage({ id: url.searchParams.get("id"), draft, liveProducts: catalog, gallery, imageWidths,
+          revision: process.env.VERCEL_GIT_COMMIT_SHA || process.env.ADMIN_BASE_COMMIT });
+        res.setHeader("Content-Type", "image/webp");
+        res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+        return res.end(bytes);
+      }
       const fileId = url.searchParams.get("fileId");
       if (!/^[A-Za-z0-9_-]{8,180}$/.test(fileId || "")) throw problem(400, "Archivo inválido.");
       const { bytes, metadata } = await readPhoto(fileId);

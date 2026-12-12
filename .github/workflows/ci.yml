@@ -67,6 +67,9 @@ jobs:
       - name: Validate framed gallery
         run: npm run validate:gallery
 
+      - name: Test deployment packaging and release revisions
+        run: npm run test:deployment
+
       - name: Build Vercel deployment
         run: npm run build:vercel
 

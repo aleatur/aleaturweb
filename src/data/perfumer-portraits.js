@@ -1,3 +1,5 @@
+import { reviewedImageLookup } from "./reviewed-image.js";
+
 const daliaIzem = { name: "Dalia Izem", file: "dalia-izem.webp" };
 
 // Bind each portrait to a reviewed catalog ID and the published Catálogo → REFERENCIA value.
@@ -29,12 +31,7 @@ const approvedPortraits = [
   }],
 ];
 
-const portraits = new Map(approvedPortraits.map(([id, { name, file, label = "Perfumista", reference, wide = false }]) => [
+export const getPerfumerPortrait = reviewedImageLookup(approvedPortraits.map(([id, { name, file, label = "Perfumista", reference, wide = false }]) => [
   id,
   Object.freeze({ name, label, reference, wide, thumbnail: `/references/portraits/${file}`, thumbnailWidth: wide ? 100 : 48 }),
 ]));
-
-export function getPerfumerPortrait(product) {
-  const portrait = portraits.get(product?.id);
-  return portrait && product.olfactoryReference === portrait.reference ? portrait : null;
-}

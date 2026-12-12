@@ -10,7 +10,7 @@ import { categories, normalizeForSearch, products } from "../src/data/products.j
 import { optionalFields } from "../src/data/catalog-fields.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const publicCatalog = catalog.map(({ priority: _legacy, presentation: _retired, ...row }) => row);
+const publicCatalog = catalog.filter((item) => item.publish).map(({ priority: _legacy, presentation: _retired, ...row }) => row);
 const sample = { id: "ALE-0001", name: "Prueba", brand: "Aleatur", image: "ALE-0001", category: "PERFUMES" };
 
 function csvCell(value) {
@@ -19,7 +19,7 @@ function csvCell(value) {
 }
 
 test("catalog exposes the complete normalized inventory", () => {
-  assert.equal(products.length, catalog.filter((product) => product.publish).length);
+  assert.deepEqual(products.map((product) => product.id).sort(), publicCatalog.map((item) => item.id).sort());
   assert.deepEqual(
     Object.fromEntries(categories.map((category) => [category.code, category.count])),
     Object.fromEntries(categories.map((category) => [category.code, products.filter((product) => product.category === category.code).length])),

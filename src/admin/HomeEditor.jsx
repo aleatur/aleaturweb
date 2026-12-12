@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULT_HOME, LANDING_SECTIONS, validateHome } from "../data/admin-content.js";
-import { categoryOptions, photoUrl } from "./model.js";
+import { categoryOptions, homePreviewProducts } from "./model.js";
 import { Modal } from "./Modal.jsx";
 
 const sectionLabels = { hero: "Presentación principal", categories: "Categorías", featured: "Destacados" };
@@ -15,7 +15,7 @@ function moveItem(items, index, direction) {
   return next;
 }
 
-export function HomeEditor({ config, products, projectionError, photos = [], busy, onSave, onDirty }) {
+export function HomeEditor({ config, products, liveProducts = [], projectionError, photos = [], busy, onSave, onDirty }) {
   const [value, setValue] = useState(() => structuredClone(config ?? DEFAULT_HOME));
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
@@ -33,10 +33,7 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
     setValue((current) => ({ ...current, sections: moveItem(current.sections, from, to - from) }));
     setSaved(false);
   };
-  const previewProducts = products.filter((product) => product.publish).map((product) => {
-    const photo = photos.find((item) => item.id === product.id);
-    return { ...product, avif: `/products/${product.id}.avif`, webp: `/products/${product.id}.webp`, ...(photo ? { previewSrc: photoUrl(photo.fileId) } : {}) };
-  }).sort((left, right) => left.brand.localeCompare(right.brand, "es", { sensitivity: "base" }) || left.name.localeCompare(right.name, "es", { sensitivity: "base" }));
+  const previewProducts = homePreviewProducts(products, photos, liveProducts);
   const previewCategories = categoryOptions.map(([code, label]) => ({ code, label, count: previewProducts.filter((product) => product.category === code).length })).filter((category) => category.count > 0);
   const sendPreview = () => frame.current?.contentWindow?.postMessage({ type: "aleatur-admin-preview", content: { config: value, products: previewProducts, categories: previewCategories, error: projectionError } }, location.origin);
   useEffect(() => {
@@ -44,7 +41,7 @@ export function HomeEditor({ config, products, projectionError, photos = [], bus
     const ready = (event) => { if (event.source === frame.current?.contentWindow && event.origin === location.origin && event.data?.type === "aleatur-admin-preview-ready") sendPreview(); };
     window.addEventListener("message", ready);
     return () => window.removeEventListener("message", ready);
-  }, [preview, value, products, photos]);
+  }, [preview, value, products, photos, liveProducts]);
   const submit = async (event) => {
     event.preventDefault(); setError(""); setSaved(false);
     try {

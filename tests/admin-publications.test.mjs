@@ -144,6 +144,12 @@ test("Postgres serializes draft writers, freezes releases, recovers retries and 
     assert.deepEqual(editorialPayload.products, []);
     assert.deepEqual(editorialPayload.photos, []);
     assert.equal(editorialPayload.home, null);
+    const interrupted = await jobUpdate(editorialJob.release.id, { status: "failed", commit, error: "Callback interrupted after push" });
+    assert.equal(interrupted.phase, "deploying");
+    await assert.rejects(saveDraft(nextVersion, blankDraft(), actor), { status: 409 });
+    assert.equal((await queueRelease({ actor, id: editorialJob.release.id, action: "retry" })).dispatch, true);
+    assert.equal((await jobPayload(editorialJob.release.id)).previousCommit, commit);
+    await assert.rejects(jobUpdate(editorialJob.release.id, { status: "verifying", commit: base }), { status: 409 });
     await jobUpdate(editorialJob.release.id, { status: "complete", commit });
     const afterEditorial = await state();
     assert.deepEqual(afterEditorial.draft, { ...afterBatches, version: nextVersion + 1 });

@@ -170,7 +170,9 @@ export async function jobUpdate(id, update) {
     if (r.commit_sha && update.commit && r.commit_sha !== update.commit) throw problem(409, "El commit de esta publicación ya está registrado.");
     if (update.status === "complete" && !(r.commit_sha || update.commit)) throw problem(409, "Falta el commit verificado.");
     // Keep the furthest durable phase even when a recovery run repeats validation.
-    const phase = phases[Math.max(phases.indexOf(r.phase), phases.indexOf(update.status))] || "queued";
+    // A push can succeed even if its first callback was lost.
+    const committed = r.commit_sha || update.commit;
+    const phase = phases[Math.max(phases.indexOf(r.phase), phases.indexOf(update.status), committed ? phases.indexOf("deploying") : 0)];
     const archive = update.status === "complete" && Array.isArray(update.archivePending)
       ? [...new Set(update.archivePending)].filter((code) => r.payload.photos.some((photo) => photo.id === code)) : [];
     let receipt = null;

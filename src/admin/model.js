@@ -48,6 +48,16 @@ export function photoUrl(fileId) {
   return `/api/admin?action=photo&fileId=${encodeURIComponent(fileId)}`;
 }
 
+export function homePreviewProducts(products, photos, liveProducts) {
+  const live = new Set(liveProducts.map((product) => product.id));
+  return products.filter((product) => product.publish).map((product) => {
+    const photo = photos.find((item) => item.id === product.id);
+    const previewSrc = photo ? photoUrl(photo.fileId)
+      : !live.has(product.id) ? `/api/admin?action=preview-photo&id=${encodeURIComponent(product.id)}` : null;
+    return { ...product, avif: `/products/${product.id}.avif`, webp: `/products/${product.id}.webp`, ...(previewSrc ? { previewSrc } : {}) };
+  }).sort((left, right) => left.brand.localeCompare(right.brand, "es", { sensitivity: "base" }) || left.name.localeCompare(right.name, "es", { sensitivity: "base" }));
+}
+
 export function filterProducts(products, { query = "", status = "all", category = "all" }, liveProducts, draft, masterProducts = products) {
   const master = new Map(masterProducts.map((product) => [product.id, product.publish]));
   const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
@@ -90,6 +100,16 @@ export const releaseLabels = {
 
 export function releaseRunning(release) {
   return !["complete", "live", "published", "succeeded", "completed", "failed", "error", "cancelled"].includes(release.status);
+}
+
+export function releaseNeedsRecovery(release) {
+  return release.status === "failed" && ["syncing", "deploying", "verifying"].includes(release.phase);
+}
+
+export function canRetryRelease(release, version, now = Date.now()) {
+  if (!release || release.version !== version) return false;
+  if (["failed", "error"].includes(release.status)) return true;
+  return releaseRunning(release) && now - new Date(release.updatedAt ?? release.createdAt).getTime() >= 10 * 60 * 1000;
 }
 
 export function visibilityCandidates(master, liveProducts, draft) {

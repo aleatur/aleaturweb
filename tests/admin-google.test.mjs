@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readEditorial, readHomeStockColumns, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
-import homeRotation from "../api/home-rotation.js";
+import { homeRotation } from "../api/home-rotation.js";
 
 const valueCell = (value) => ({ userEnteredValue: typeof value === "number" ? { numberValue: value } : { stringValue: value } });
 const columns = {
@@ -297,6 +297,7 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
   process.env.VERCEL_ENV = "production";
   process.env.GOOGLE_MOVEMENTS_SPREADSHEET_ID = workbook;
   const ids = ["ALE-0001", "ALE-0002", "ALE-0003", "ALE-0004", "ALE-0005", "ALE-0006"];
+  const snapshot = [...ids, "ALE-0552"].map((id) => ({ id, publish: true }));
   const warnings = t.mock.method(console, "warn", () => {});
   const ranges = [];
   let state = "STOCK";
@@ -337,7 +338,7 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
       status(code) { assert.equal(code, 200); return this; },
       json(body) { return body; },
     };
-    return { body: await homeRotation({ method: "GET" }, response), headers };
+    return { body: await homeRotation({ method: "GET" }, response, snapshot), headers };
   };
   const stocked = await requestRotation();
   assert.deepEqual(stocked.body, { pools: ids.map((id) => [id]), stockIds: ["ALE-0552"], eligibleIds: [...ids, "ALE-0552"] });

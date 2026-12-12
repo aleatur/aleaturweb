@@ -10,7 +10,7 @@ import { promisify } from "node:util";
 import sharp from "sharp";
 import { githubAppJwt, dispatchRelease, getMainCommit } from "../server/admin/github.mjs";
 import { reviewedCrop, prepareReleasePhotos } from "../scripts/admin-release-images.mjs";
-import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles, verifyProduction, assertCurrentMain, assertPhotoValidationScope, publicationPushFailure, publicationValidationArgs } from "../scripts/admin-release.mjs";
+import { allowedReleasePath, releaseOrigins, validateReleaseJob, restorePublicationFiles, verifyProduction, assertCurrentMain, assertPhotoValidationScope, assertRecoverablePublication, publicationPushFailure, publicationValidationArgs } from "../scripts/admin-release.mjs";
 import { prepareVercelBuild } from "../scripts/prepare-vercel-build.mjs";
 import { IMAGE_RECIPE, sha256 } from "../scripts/lib/product-images.mjs";
 import { GALLERY_RECIPE } from "../scripts/lib/gallery-images.mjs";
@@ -180,11 +180,16 @@ test("restoration checks current bytes and recovers only the selected generated 
     await writeFile(path.join(root, introduced), "new variant");
     await writeFile(path.join(root, snapshot), JSON.stringify([previousProduct, { id: "ALE-0999" }]));
     await git("add", "--", original, introduced, snapshot);
-    await git("commit", "--quiet", "-m", "fixture: publish photo");
+    await git("commit", "--quiet", "-m", "fixture: publish photo", "-m", `Aleatur-Release: ${releaseId}`);
     const after = await git("rev-parse", "HEAD");
     await writeFile(path.join(root, "unchanged-code.js"), "export const version = 1;\n");
     await git("add", "--", "unchanged-code.js");
     await git("commit", "--quiet", "-m", "fixture: later code update");
+    const updated = await git("rev-parse", "HEAD");
+    await assertRecoverablePublication(root, releaseId, after, after);
+    await assertRecoverablePublication(root, releaseId, after, updated);
+    await assert.rejects(assertRecoverablePublication(root, releaseId, before, updated), /no pertenece/);
+    await assert.rejects(assertRecoverablePublication(root, releaseId, after, before), /historial/);
     await restorePublicationFiles(root, { restoreCommit: before, restoreFromCommit: after });
     assert.equal(await readFile(path.join(root, original), "utf8"), "before photo");
     assert.deepEqual(JSON.parse(await readFile(path.join(root, snapshot), "utf8")), [previousProduct]);
@@ -192,6 +197,7 @@ test("restoration checks current bytes and recovers only the selected generated 
     assert.equal(await readFile(path.join(root, "unchanged-code.js"), "utf8"), "export const version = 1;\n");
     await git("add", "--", original, introduced);
     await git("commit", "--quiet", "-m", "fixture: later photo publication");
+    await assert.rejects(assertRecoverablePublication(root, releaseId, after, await git("rev-parse", "HEAD")), /cambiaron/);
     await assert.rejects(restorePublicationFiles(root, { restoreCommit: before, restoreFromCommit: after }), /cambios posteriores/);
     await assert.rejects(restorePublicationFiles(root, { restoreCommit: after, restoreFromCommit: await git("rev-parse", "HEAD") }), /application code/);
   } finally { await rm(root, { recursive: true, force: true }); }
@@ -261,7 +267,9 @@ test("Vercel photo publication and undo verify retained images against their act
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     const origin = `http://127.0.0.1:${server.address().port}`;
     const verify = (id) => verifyProduction({ root: f.root, origin, id, photoIds: [product.id], productIds: [product.id], timeoutMs: 1000, intervalMs: 5 });
+    const verifyVisibility = (id) => verifyProduction({ root: f.root, origin, id, visibilityIds: [product.id], timeoutMs: 1000, intervalMs: 5 });
     assert.deepEqual(await verifyProduction({ root: f.root, origin, id: releaseId, productIds: [product.id] }), { products: 1, photos: 0, verifiedFiles: 0 });
+    assert.deepEqual(await verifyVisibility(releaseId), { products: 1, photos: 0, verifiedFiles: 0 });
     assert.deepEqual(await verify(releaseId), { products: 1, photos: 1, verifiedFiles: 4 });
     assert.equal(requested.some((route) => route.startsWith("/products/responsive/")), false);
 
@@ -270,6 +278,8 @@ test("Vercel photo publication and undo verify retained images against their act
     await assert.rejects(verify(releaseId), /Falta la foto/);
     await cp(path.join(f.root, "public", galleryFile), path.join(output, galleryFile));
     const canonical = path.join(output, "products/ALE-0999.webp");
+    await rm(canonical);
+    await assert.rejects(verifyVisibility(releaseId), /Falta la foto webp/);
     await writeFile(canonical, "previous deployment bytes");
     await assert.rejects(verify(releaseId), /otra versión/);
 
@@ -278,12 +288,18 @@ test("Vercel photo publication and undo verify retained images against their act
     assert.equal(sha256(await readFile(path.join(f.root, "public/products/ALE-0999.webp"))), originalHash);
     const restoreId = "d43eb792-d35a-4e9e-a57c-f56ff588c48a";
     await marker(restoreId);
-    assert.equal((await build()).files, 6);
+    assert.equal((await build()).files, 10);
     requested.length = 0;
-    assert.deepEqual(await verify(restoreId), { products: 1, photos: 1, verifiedFiles: 4 });
-    assert.equal(requested.some((route) => route.startsWith("/products/responsive/")), false);
+    assert.deepEqual(await verify(restoreId), { products: 1, photos: 1, verifiedFiles: 0 });
+    assert.equal(requested.some((route) => route.startsWith("/products/")), false);
+    await assert.rejects(readFile(canonical), { code: "ENOENT" });
+    await verifyVisibility(restoreId);
+    await writeFile(canonical, "old photo unexpectedly public");
+    await assert.rejects(verifyVisibility(restoreId), /todavía sigue pública/);
 
     // Older products without a gallery still need every square fallback variant.
+    await save("src/data/catalog.generated.json", [product]);
+    await marker(restoreId);
     await save("src/data/product-gallery.json", {});
     await save("docs/images/gallery-outputs.json", { products: [] });
     assert.equal((await build()).files, 0);

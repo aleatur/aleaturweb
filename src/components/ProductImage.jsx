@@ -1,5 +1,7 @@
+import { useState } from "react";
 import imageWidths from "../data/product-image-widths.json";
 import gallery from "../data/product-gallery.json";
+import { useGallerySize } from "../data/gallery-sizes.js";
 import { productDisplayName } from "../data/product-names.js";
 
 // Lazy images use their rendered width. Fallbacks follow the CSS grids; the
@@ -12,23 +14,31 @@ const imageSizes = {
   zoom: "min(800px, 72vh, calc(100vw - 50px))",
 };
 
+function PrivatePreviewImage({ product, alt, priority, context }) {
+  const [failed, setFailed] = useState(false);
+  const [dimensions, setDimensions] = useState(null);
+  const width = dimensions?.width ?? (Number.isInteger(product.previewWidth) && product.previewWidth > 0 ? product.previewWidth : 800);
+  const height = dimensions?.height ?? (Number.isInteger(product.previewHeight) && product.previewHeight > 0 ? product.previewHeight : 800);
+  const alpha = product.previewAlpha !== false;
+  return (
+    <picture className={`gallery-picture gallery-${context}`} data-alpha={alpha || undefined} style={{ backgroundColor: alpha ? "transparent" : "#ffffff", "--source-width": `${width}px`, "--source-height": `${height}px`, "--detail-height": `${Math.min(500, height)}px` }}>
+      {failed ? <span role="status">No se pudo cargar la foto de {product.id}. Volvé a abrir la vista previa o revisá la foto en el panel.</span>
+        : <img src={product.previewSrc} alt={alt} width={width} height={height} loading={priority ? "eager" : "lazy"} decoding="async"
+          onLoad={(event) => setDimensions({ width: event.currentTarget.naturalWidth, height: event.currentTarget.naturalHeight })} onError={() => setFailed(true)} />}
+    </picture>
+  );
+}
+
 export function ProductImage({ product, priority = false, context = "catalog" }) {
   const alt = `${productDisplayName(product)} de ${product.brand}`;
-  if (typeof product.previewSrc === "string" && /^\/api\/admin\?action=photo&fileId=[A-Za-z0-9_-]{10,128}$/.test(product.previewSrc)) {
-    const width = Number.isInteger(product.previewWidth) && product.previewWidth > 0 ? product.previewWidth : 800;
-    const height = Number.isInteger(product.previewHeight) && product.previewHeight > 0 ? product.previewHeight : 800;
-    const alpha = product.previewAlpha !== false;
-    return (
-      <picture className={`gallery-picture gallery-${context}`} data-alpha={alpha || undefined} style={{ backgroundColor: alpha ? "transparent" : "#ffffff", "--source-width": `${width}px`, "--source-height": `${height}px`, "--detail-height": `${Math.min(500, height)}px` }}>
-        <img src={product.previewSrc} alt={alt} width={width} height={height} loading={priority ? "eager" : "lazy"} decoding="async" />
-      </picture>
-    );
+  if (typeof product.previewSrc === "string" && /^\/api\/admin\?action=(?:photo&fileId=[A-Za-z0-9_-]{10,128}|preview-photo&id=ALE-[0-9]{4})$/.test(product.previewSrc)) {
+    return <PrivatePreviewImage key={product.previewSrc} product={product} alt={alt} priority={priority} context={context} />;
   }
   const slotContext = context === "featured" ? "catalog" : context;
   const image = gallery[product.image];
   if (image) {
     const ratio = image.width / image.height;
-    const [, maximumWidth, maximumHeight] = image.sizes.at(-1);
+    const [maximumEdge, maximumWidth, maximumHeight] = image.sizes.at(-1);
     const catalogInset = image.alpha ? 24 : 6;
     const mobileCatalogInset = image.alpha ? 16 : 6;
     const heroInset = image.alpha ? 36 : 6;
@@ -44,7 +54,8 @@ export function ProductImage({ product, priority = false, context = "catalog" })
     };
     const slot = slots[slotContext] ?? slots.catalog;
     const sizes = priority ? slot : `auto, ${slot}`;
-    const srcSet = (format) => image.sizes.map(([edge, width]) => `/products/gallery/${product.image}-${edge}.${format} ${width}w`).join(", ");
+    const candidates = image.sizes.filter(([edge]) => useGallerySize(edge, maximumEdge));
+    const srcSet = (format) => candidates.map(([edge, width]) => `/products/gallery/${product.image}-${edge}.${format} ${width}w`).join(", ");
     return <picture className={`gallery-picture gallery-${context}`} data-alpha={image.alpha || undefined} style={{ backgroundColor: image.alpha ? "transparent" : image.background ?? "#ffffff", "--source-width": `${maximumWidth}px`, "--source-height": `${maximumHeight}px`, "--detail-height": `${Math.min(500, maximumHeight)}px` }}>
       <source srcSet={srcSet("avif")} sizes={sizes} type="image/avif" />
       <img src={product.webp} srcSet={srcSet("webp")} sizes={sizes} alt={alt} width={image.width} height={image.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />

@@ -19,7 +19,8 @@
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "generate:images": "node scripts/generate-product-images.mjs",
     "validate:images": "node scripts/validate-product-images.mjs",
-    "test:images": "node --test tests/product-images.test.mjs tests/gallery-images.test.mjs tests/acquired-images.test.mjs tests/vercel-build.test.mjs",
+    "test:images": "node --test tests/product-images.test.mjs tests/gallery-images.test.mjs tests/acquired-images.test.mjs",
+    "test:deployment": "node --test tests/vercel-build.test.mjs tests/vercel-ignore.test.mjs tests/deployment-revision.test.mjs",
     "generate:gallery": "node scripts/generate-gallery-images.mjs",
     "validate:gallery": "node scripts/validate-gallery-images.mjs"
   },

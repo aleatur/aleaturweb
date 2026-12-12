@@ -6,11 +6,19 @@ El panel está en [admin.aleaturperfumes.com.ar](https://admin.aleaturperfumes.c
 
 1. En **Catálogo**, buscá por marca, nombre o código. Cada fila muestra el estado del maestro y el estado de la ficha en la web. Para aplicar una diferencia preexistente elegí **Aplicar estado del maestro** para ese producto.
 2. Editá la ficha o creá un producto. En **Fotos**, elegí el original o subilo a Drive, revisá su encuadre y confirmá que corresponde al código. Podés guardar un producto incompleto en el borrador. Su publicación requiere ficha y foto válidas.
-3. En **Portada**, cambiá el texto, la visibilidad u orden de las secciones y elegí los destacados. La prioridad más alta en la selección, con el menor valor de `PRIORIDAD_WEB`, ocupa la portada principal.
+3. En **Portada**, cambiá el texto, la visibilidad o el orden de las secciones. La tienda prioriza el stock de Movimientos y completa la selección con **PRINCIPAL** y **DESTACADO** de **Catálogo → PORTADA**. La vista previa muestra una selección de ejemplo. Si vas a volver a publicar una ficha, el panel puede cargar su foto aprobada desde la revisión desplegada. Una foto nueva del borrador tiene prioridad.
 4. Guardá y revisá los cambios en **Publicaciones**. El borrador se comparte entre las personas autorizadas. Si alguien guardó otra versión, actualizá el panel y revisá las diferencias.
 5. Un administrador confirma la publicación y sigue su avance en el historial. El proceso valida los recursos, actualiza Sheets, prepara el commit y comprueba el resultado en el dominio de Aleatur. El traslado del original desde pendientes se intenta después de verificar la web.
 
-Ante una falla, leé el motivo en el historial. Si la sincronización del maestro pudo haber empezado, recuperá esa publicación con **Reintentar**. Si una verificación detectó cambios externos, revisá la ficha correspondiente en el maestro antes de seguir. Se puede deshacer la última publicación vigente con el borrador vacío. La restauración crea una nueva publicación y conserva el historial.
+### Recuperar una publicación
+
+En **Publicaciones → Historial**, identificá la etapa y la versión del cambio.
+
+- Si la tienda y `main` muestran revisiones distintas antes de sincronizar, revisá el último despliegue. Esperá a que la tienda muestre el contenido correcto antes de reintentar.
+- Si el proceso llegó a Sheets y se interrumpió durante la sincronización, el borrador queda protegido. Revisá la fila del maestro si hubo cambios externos y usá **Reintentar** en esa misma publicación.
+- Si ya hay una versión en GitHub, revisá su estado en Vercel. Si el despliegue falló, resolvé la causa y volvé a desplegar esa versión. Una vez disponible en producción, usá **Reintentar verificación**. Este botón verifica la tienda sin crear otro commit ni repetir la escritura en Sheets.
+
+Si otra publicación cambió el contenido, revisá el historial antes de continuar. **Deshacer esta publicación** requiere un borrador vacío y que la última publicación completa siga siendo la versión desplegada. La restauración crea una nueva publicación y conserva el historial.
 
 ## Configurar el entorno de producción
 
@@ -27,11 +35,11 @@ Desde **Catálogo**, una persona administradora puede marcar fichas individuales
 
 Se usa la visibilidad guardada en el borrador si se editó ese campo; si no, se usa el estado del maestro. No se publican otros campos, fotos ni la configuración de portada. Ocultar una ficha destacada sí la quita de los destacados visibles. Para publicar el contenido editorial completo, usá **Publicar todo el borrador** en **Publicaciones**.
 
-El historial distingue el estado de Sheets del de la web. Si una tanda falla, reintentá la misma desde el historial; no generes otra para recuperarla. Si cambió el maestro o el borrador antes de confirmar, actualizá y revisá la selección. Si una ficha necesita un alta, una foto o preparar otros datos para salir, resolvé eso en el flujo editorial completo.
+El historial distingue el estado de Sheets del de la web. Si una tanda falla, recuperá esa misma tanda desde el historial. Si cambió el maestro o el borrador antes de confirmar, actualizá y revisá la selección. Si una ficha necesita un alta, una foto o preparar otros datos para salir, resolvé eso en el flujo editorial completo.
 
 ### Actualizar las fichas desde Sheets
 
-En **Publicaciones → Fichas desde Sheets**, elegí **Revisar cambios de Sheets**. El panel compara por ID los perfumes que ya están en la tienda con las columnas **ML**, **PÚBLICO**, **FAMILIA**, **REFERENCIA** y **NOTAS** de la pestaña **Catálogo**. La revisión indica el valor en línea y el propuesto. Si vaciás un campo, deja de mostrarse al publicar. Los productos sin fila en Catálogo y las demás categorías maestras no se tocan.
+En **Publicaciones → Fichas desde Sheets**, elegí **Revisar cambios de Sheets**. El panel compara las fichas publicadas por ID con la pestaña **Catálogo**. Para perfumes revisa **ML**, **PÚBLICO**, **FAMILIA**, **REFERENCIA**, **NOTAS** y **CONCENTRACION**. Para body splash revisa **ML**, **PÚBLICO**, **REFERENCIA** y **NOTAS**. El set **ALE-0200** tiene reglas propias. También puede haber cambios de **COLOR** para la búsqueda. La revisión muestra los valores actuales, los propuestos y los campos que quedarán vacíos.
 
 Marcá las fichas que querés actualizar. Podés pasar de página y seguir eligiendo. Con **Revisar fichas elegidas** vas a ver los productos por nombre, marca y código, los valores actuales y propuestos, cuántas fichas quedan pendientes y qué campos desaparecerán de la tienda al estar vacíos en Sheets. Usá **Volver a elegir** para corregir la selección o **Publicar 2 fichas** para confirmar una selección de dos.
 

@@ -3,7 +3,7 @@ import test from "node:test";
 import { catalogUrl, defaultFilters, COMPACT_PAGE_SIZE, queryCatalog, readFilters, safeReturnUrl, suggestProducts } from "../src/data/catalog-query.js";
 import { parseSelection, rememberSelection, restoreSelection, saveSelection, SELECTION_KEY } from "../src/data/selection.js";
 import { createSelectionWhatsAppLinks, createWhatsAppUrl } from "../src/site.js";
-import { products as publishedProducts } from "../src/data/products.js";
+import { storefrontProducts } from "../src/data/products.js";
 import { productDisplayName } from "../src/data/product-names.js";
 
 const fixtures = [
@@ -12,6 +12,18 @@ const fixtures = [
   { id: "ALE-0003", brand: "Afnan", name: "9 PM", category: "PERFUMES" },
   { id: "ALE-0004", brand: "Victoria", name: "Pear Glacé", category: "BODY_MISTS" },
 ];
+// A legitimate publication can remove or rename any of these search examples.
+const publishedProducts = storefrontProducts([
+  ["ALE-0140", "Lattafa", "Badee Al Oud Sublime"],
+  ["ALE-0048", "Armaf", "Club de Nuit Untold"],
+  ["ALE-0556", "Armaf", "CDN INTENSO FUEGO"],
+  ["ALE-0552", "Xerjoff", "ERBA PURA"],
+  ["ALE-0273", "Victoria’s Secret", "Pear Glacé", "BODY_MISTS"],
+  ["ALE-0027", "Al Haramain", "L’AVENTURE FEM", "PERFUMES", "ROSA"],
+  ["ALE-0131", "Lattafa", "Asad", "PERFUMES", "NEGRO"],
+  ["ALE-0029", "Al Haramain", "L’Aventure Rose", "PERFUMES", "", false],
+  ["ALE-0301", "Prueba", "Oculto", "PERFUMES", "", false],
+].map(([id, brand, name, category = "PERFUMES", color = "", publish = true]) => ({ id, image: id, brand, name, category, color, publish })));
 const search = (query) => queryCatalog(fixtures, { ...defaultFilters, query, order: "relevancia" }).items.map((item) => item.id);
 
 test("search recognizes accents, reversed words, compact names and catalog IDs", () => {
@@ -270,15 +282,17 @@ test("Tubbees names do not repeat the brand and their links, search and audience
     ["ALE-0394", "CHERRY LUXE"], ["ALE-0395", "COOKIES Y CREAM"],
     ["ALE-0396", "UNICORN VAINILLA"],
   ]);
-  const items = publishedProducts.filter((product) => product.brand === "Tubbees");
-  assert.equal(items.length, 10);
+  const items = storefrontProducts([...expected].map(([id, name]) => ({
+    id, image: id, brand: "Tubbees", name: "TUBBEES " + name, category: "INFANTIL", audience: "Kids", publish: true,
+  })));
+  assert.equal(items.length, expected.size);
   for (const product of items) {
     assert.doesNotMatch(product.name, /^tubbees\s+/i);
     assert.equal(product.category, "INFANTIL");
     assert.equal(product.audience, "Kids");
     if (expected.has(product.id)) assert.equal(product.name, expected.get(product.id));
   }
-  assert.equal(queryCatalog(publishedProducts, {
+  assert.equal(queryCatalog(items, {
     ...defaultFilters, query: "Tubbees Cherry Luxe", order: "relevancia",
   }).items[0]?.id, "ALE-0394");
 });

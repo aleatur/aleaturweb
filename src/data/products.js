@@ -18,7 +18,7 @@ const sortByBrandAndName = (left, right) => (
   || left.name.localeCompare(right.name, "es", { sensitivity: "base" })
 );
 
-export const products = catalog
+export const storefrontProducts = (rows) => rows
   .filter((product) => product.publish)
   .map(withoutCatalogPresentation)
   .map((product) => {
@@ -34,6 +34,8 @@ export const products = catalog
     };
   })
   .sort(sortByBrandAndName);
+
+export const products = storefrontProducts(catalog);
 
 export const categories = categoryDefinitions.map((category) => ({
   ...category,

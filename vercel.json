@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build:vercel",
+  "ignoreCommand": "node scripts/ignore-vercel-build.mjs",
+  "buildCommand": "npm run validate:catalog && npm run build:vercel && node scripts/check-vercel-build.mjs",
   "outputDirectory": "dist/client",
   "cleanUrls": true,
   "proxy": {

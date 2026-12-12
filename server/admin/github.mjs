@@ -58,6 +58,23 @@ export async function getMainCommit() {
   return data.object.sha;
 }
 
+export async function readPreviewImage({ id, path, revision }) {
+  if (typeof id !== "string" || id.length !== 8 || !/^ALE-[0-9]{4}$/.test(id) || typeof revision !== "string" || revision.length !== 40 || !/^[a-f0-9]{40}$/.test(revision)
+    || typeof path !== "string" || !path.endsWith(".webp") || !(path === `public/products/${id}.webp` || new RegExp(`^public/products/gallery/${id}-[1-9][0-9]{0,3}\\.webp$`).test(path))) {
+    throw Object.assign(new Error("La ruta de la foto aprobada es inválida."), { status: 400 });
+  }
+  const data = await github(`/repos/${repository}/contents/${path}?ref=${revision}`, await githubInstallationToken());
+  if (data.type !== "file" || data.path !== path || data.encoding !== "base64" || !Number.isSafeInteger(data.size) || data.size < 12 || data.size > 1024 * 1024
+    || typeof data.content !== "string" || !/^[A-Za-z0-9+/]*={0,2}$/.test(data.content.replace(/\s/g, ""))) {
+    throw Object.assign(new Error("GitHub no devolvió una foto aprobada válida."), { status: 502 });
+  }
+  const bytes = Buffer.from(data.content, "base64");
+  if (bytes.length !== data.size || bytes.toString("ascii", 0, 4) !== "RIFF" || bytes.toString("ascii", 8, 12) !== "WEBP") {
+    throw Object.assign(new Error("GitHub no devolvió una imagen WebP válida."), { status: 502 });
+  }
+  return bytes;
+}
+
 export async function dispatchRelease(id) {
   if (typeof id !== "string" || id.length !== 36 || !releasePattern.test(id)) throw Object.assign(new Error("Publicación inválida."), { status: 400 });
   await github(`/repos/${repository}/actions/workflows/admin-publish.yml/dispatches`, await githubInstallationToken(), {

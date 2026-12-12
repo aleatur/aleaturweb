@@ -1,3 +1,5 @@
+import { reviewedImageLookup } from "./reviewed-image.js";
+
 function referenceImage(record) {
   return Object.freeze({ ...record, thumbnail: record.image.replace("/references/", "/references/thumbnails/") });
 }
@@ -1678,7 +1680,4 @@ for (const { ids, ...record } of approvedReferences) {
   for (const id of ids) imageByProductId.set(id, image);
 }
 
-export function getOlfactoryReferenceImage(product) {
-  const image = imageByProductId.get(product?.id);
-  return image && product.olfactoryReference === image.reference ? image : null;
-}
+export const getOlfactoryReferenceImage = reviewedImageLookup(imageByProductId);

@@ -2,7 +2,11 @@ import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import { publishedHomeIds, rotationFromColumns, stockFromColumns } from "../src/data/home-rotation.js";
 import { readHomeRotationColumns, readHomeStockColumns } from "../server/admin/google.mjs";
 
-export default async function handler(request, response) {
+export default function handler(request, response) {
+  return homeRotation(request, response, catalog);
+}
+
+export async function homeRotation(request, response, products) {
   if (request.method !== "GET") {
     response.setHeader("Allow", "GET");
     response.setHeader("Cache-Control", "no-store");
@@ -16,7 +20,7 @@ export default async function handler(request, response) {
         return null;
       }),
     ]);
-    const eligibleIds = publishedHomeIds(ids, publish, catalog);
+    const eligibleIds = publishedHomeIds(ids, publish, products);
     let stockIds = null;
     if (stockColumns) {
       try {
@@ -28,7 +32,7 @@ export default async function handler(request, response) {
     }
     let pools = null;
     try {
-      pools = rotationFromColumns(ids, publish, positions, catalog);
+      pools = rotationFromColumns(ids, publish, positions, products);
     } catch {
       console.warn("Homepage editorial positions are invalid");
     }

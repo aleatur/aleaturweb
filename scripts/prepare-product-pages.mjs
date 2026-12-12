@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { deploymentMarker } from "./lib/deployment-revision.mjs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
@@ -12,9 +12,9 @@ import { storeOrigin } from "../src/site.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
 const template = await readFile(path.join(output, "index.html"), "utf8");
-const contentHash = async (file) => createHash("sha256").update(await readFile(new URL(file, import.meta.url))).digest("hex");
-const catalogHash = await contentHash("../src/data/catalog.generated.json");
-const homeHash = await contentHash("../src/data/home.generated.json");
+const marker = await deploymentMarker(fileURLToPath(new URL("../", import.meta.url)));
+const { catalogSha256: catalogHash, homeSha256: homeHash } = marker;
+await writeFile(path.join(output, "admin-release.json"), JSON.stringify(marker, null, 2) + "\n");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const editorialLinks = editorialRoutes.map((route) => `<a href="${route}">${escape(editorialPages[route].heading)}</a>`).join(" · ");
 

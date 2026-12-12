@@ -1,13 +1,42 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { products } from "../src/data/products.js";
+import { productDisplayName } from "../src/data/product-names.js";
+import { confirmedMistNoteGroups, parseNoteGroups } from "../src/data/olfactory-notes.js";
+import { getOlfactoryReferenceImage } from "../src/data/olfactory-reference-images.js";
+import { getPerfumerPortrait } from "../src/data/perfumer-portraits.js";
 import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import { editorialPages, editorialRoutes } from "../src/data/editorial-pages.js";
 
 const read = (file) => readFile(new URL(`../dist/client/${file}`, import.meta.url), "utf8");
 const officialOrigin = "https://www.aleaturperfumes.com.ar";
+const escapeText = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+test("storefront scripts expose only the IDs of published products, including their gallery and credits", async () => {
+  const files = await readdir(new URL("../dist/client/assets/", import.meta.url));
+  const scripts = files.filter((file) => file.endsWith(".js"));
+  const source = (await Promise.all(scripts.map((file) => read("assets/" + file)))).join("\n");
+  // Match ID keys and values, not format examples inside a validation message.
+  const ids = [...source.matchAll(/["'](ALE-\d{4})["']/g)].map((match) => match[1]);
+  assert.deepEqual(new Set(ids), new Set(products.map((product) => product.id)));
+});
+
+test("all product images and reference links in generated pages resolve in the deployed package", async () => {
+  const root = new URL("../dist/client/", import.meta.url);
+  const files = new Set((await readdir(root, { recursive: true })).map((file) => file.replaceAll("\\", "/")));
+  for (const file of files) {
+    if (!file.endsWith(".html")) continue;
+    const html = await read(file);
+    for (const [image] of html.matchAll(/\/(?:products|references)\/[\w./-]+\.(?:webp|avif|png|jpe?g)/g)) {
+      assert.ok(files.has(image.slice(1)), `${file} points to missing image ${image}`);
+    }
+  }
+  for (const { id } of products) {
+    for (const format of ["avif", "webp"]) assert.ok(files.has(`products/${id}.${format}`), id);
+  }
+});
+
 test("every published product has a shareable static page and sitemap entry", async () => {
   const sitemap = await read("sitemap.xml");
   for (const product of products) {
@@ -19,7 +48,19 @@ test("every published product has a shareable static page and sitemap entry", as
     assert.ok(html.includes('<script type="module"'));
     const body = html.split("</head>")[1];
     assert.match(body, /<main id="contenido"[^>]*><section class="product-detail/);
-    assert.match(body, /<h1 id="product-title" class="product-display-name">[^<]+<\/h1>/);
+    const name = productDisplayName(product);
+    assert.ok(body.includes(`<h1 id="product-title" class="product-display-name">${escapeText(name)}</h1>`), product.id);
+    assert.ok(html.includes(`<title>${escapeText(name).replaceAll("&#x27;", "'")} · `), product.id);
+    const illustration = getPerfumerPortrait(product) ?? getOlfactoryReferenceImage(product);
+    assert.equal(body.includes('id="product-reference-title"'), Boolean(illustration), product.id);
+    if (illustration) assert.ok(body.includes(`src="${illustration.thumbnail}"`), product.id);
+    else assert.equal(body.includes("<dt>Referencia olfativa</dt>"), Boolean(product.olfactoryReference), product.id);
+    const groups = product.category === "BODY_MISTS" ? confirmedMistNoteGroups(product.notes) : parseNoteGroups(product.notes);
+    assert.equal(body.includes("NOTAS OLFATIVAS"), Boolean(groups?.length), product.id);
+    for (const [label, value] of groups ?? []) {
+      assert.ok(body.includes(`<dt>${label}</dt>`), product.id);
+      assert.ok(body.toLocaleLowerCase("es").includes(escapeText(value).toLocaleLowerCase("es")), product.id);
+    }
     assert.match(body, /https:\/\/wa\.me\//);
     for (const [field, label] of [["volume", "Volumen"], ["concentration", "Concentración"], ["audience", "Público"], ["olfactoryFamily", "Familia olfativa"]]) {
       assert.equal(body.includes(`<dt>${label}</dt>`), Boolean(product[field]), product.id + " " + label);
@@ -69,9 +110,11 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("admin.html"), /Administración \| Aleatur/);
   assert.match(await read("admin.html"), /name="robots" content="noindex/);
   assert.match(await read("admin.html"), /rel="canonical" href="https:\/\/admin\.aleaturperfumes\.com\.ar\/admin"/);
+  const marker = JSON.parse(await read("admin-release.json"));
   for (const [page, route, name] of [["index.html", "/", "home"], ["catalogo.html", "/catalogo", "catalog"]]) {
-    const source = await readFile(new URL(`../src/data/${name}.generated.json`, import.meta.url));
-    const digest = createHash("sha256").update(source).digest("hex");
+    const source = await readFile(new URL(`../src/data/${name}.generated.json`, import.meta.url), "utf8");
+    const digest = createHash("sha256").update(source.replaceAll("\r\n", "\n")).digest("hex");
+    assert.equal(marker[name + "Sha256"], digest);
     const html = await read(page);
     assert.ok(html.includes(`<meta name="aleatur-${name}-revision" content="${digest}"`));
     assert.ok(html.includes(`<link rel="canonical" href="${officialOrigin}${route}"`));
@@ -83,26 +126,11 @@ test("public routes have distinct titles and private selection is not indexed", 
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/www\.aleaturperfumes\.com\.ar\/sitemap-info.xml/);
 });
 
-test("uppercase is a display style and the source casing is preserved", async () => {
-  const example = products.find((product) => product.name !== product.name.toLocaleUpperCase("es-AR") && /^[A-Za-z0-9 ()]+$/.test(product.name));
-  assert.ok(example);
-  const html = await read(`producto/${example.id}.html`);
-  assert.ok(html.includes(`<h1 id="product-title" class="product-display-name">${example.name}</h1>`));
-  assert.ok(html.includes(`<title>${example.name} · `));
+test("uppercase is a display style even when the published catalog is empty", async () => {
+  const html = await read("catalogo.html");
   const sheets = [...html.matchAll(/href="(\/assets\/[^"]+\.css)"/g)].map((match) => match[1]);
   const styles = (await Promise.all(sheets.map((file) => read(file.slice(1))))).join("\n");
   assert.match(styles, /\.product-display-name\s*\{\s*text-transform:\s*uppercase\s*;?\s*\}/);
-});
-
-test("pilot perfumes and a body splash expose factual content without executing JavaScript", async () => {
-  for (const [id, note] of [["ALE-0408", "Bergamota"], ["ALE-0252", "Jengibre"], ["ALE-0267", "Cereza negra"]]) {
-    const html = await read(`producto/${id}.html`);
-    const body = html.split("</head>")[1];
-    assert.ok(body.includes("NOTAS OLFATIVAS"));
-    assert.ok(body.includes(note));
-    assert.match(body, /Referencia olfativa|REFERENCIA OLFATIVA/);
-    assert.match(body, /Volumen/);
-  }
 });
 
 test("editorial URLs have readable content and only link to products matched in the public catalog", async () => {

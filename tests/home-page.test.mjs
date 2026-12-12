@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import react from "@vitejs/plugin-react";
 import { createServer } from "vite";
 import gallery from "../src/data/product-gallery.json" with { type: "json" };
+import { useGallerySize } from "../src/data/gallery-sizes.js";
 import { DEFAULT_HOME, resolveHomeProducts } from "../src/data/admin-content.js";
 import { pickHomeRotation, pickStockHomeRotation, publishedHomeIds, rotationFromColumns, selectLiveHomeProducts, stockFromColumns } from "../src/data/home-rotation.js";
 
@@ -75,8 +76,9 @@ for (const scenario of ["published", "unpublished"]) {
         const thumbnail = renderToStaticMarkup(createElement(ProductImage, { product, context: "selection" }));
         const image = gallery[product.image];
         for (const [edge, width] of image.sizes) {
-          assert.ok(thumbnail.includes(`/gallery/${product.image}-${edge}.avif ${width}w`));
-          assert.ok(thumbnail.includes(`/gallery/${product.image}-${edge}.webp ${width}w`));
+          const expected = useGallerySize(edge, image.sizes.at(-1)[0]);
+          assert.equal(thumbnail.includes(`/gallery/${product.image}-${edge}.avif ${width}w`), expected);
+          assert.equal(thumbnail.includes(`/gallery/${product.image}-${edge}.webp ${width}w`), expected);
         }
         assert.match(thumbnail, /loading="lazy"/);
         assert.match(thumbnail, /sizes="auto, \(max-width: 820px\)/);
