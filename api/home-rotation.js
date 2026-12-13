@@ -1,6 +1,6 @@
 import catalog from "../src/data/catalog.generated.json" with { type: "json" };
 import { publishedHomeIds, rotationFromColumns, stockFromColumns } from "../src/data/home-rotation.js";
-import { readHomeRotationColumns, readHomeStockColumns } from "../server/admin/google.mjs";
+import { readHomeColumns } from "../server/admin/google.mjs";
 
 export default function handler(request, response) {
   return homeRotation(request, response, catalog);
@@ -13,13 +13,7 @@ export async function homeRotation(request, response, products) {
     return response.status(405).end();
   }
   try {
-    const [[ids, publish, positions], stockColumns] = await Promise.all([
-      readHomeRotationColumns(),
-      readHomeStockColumns().catch((error) => {
-        console.warn("Homepage stock read failed", error.code ?? error.name);
-        return null;
-      }),
-    ]);
+    const [[ids, publish, positions], stockColumns] = await readHomeColumns();
     const eligibleIds = publishedHomeIds(ids, publish, products);
     let stockIds = null;
     if (stockColumns) {

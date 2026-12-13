@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { allowsMeasurement, classifyTraffic, getEventSurface, eventParameters, preferenceKey, sendWhatsAppClick } from "../src/data/whatsapp-measurement.js";
+import { allowsMeasurement, classifyTraffic, disableMeasurement, getEventSurface, eventParameters, preferenceKey, rememberTrafficSource, sendWhatsAppClick } from "../src/data/whatsapp-measurement.js";
 
 const origin = "https://www.aleaturperfumes.com.ar";
 const id = "G-TEST12345";
@@ -17,8 +17,24 @@ function fixture() {
     getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value),
     removeItem: (key) => values.delete(key),
   } };
-  return { window, document, scripts };
+  return { window, document, scripts, values };
 }
+test("a visit keeps its coarse source through catalog navigation before the first click", () => {
+  const { window, document, scripts, values } = fixture();
+  const source = classifyTraffic("https://www.google.com.ar/search?q=private", origin);
+  rememberTrafficSource(window, source, true);
+  const internal = classifyTraffic(origin + "/catalogo?q=private", origin);
+  rememberTrafficSource(window, internal, true);
+  assert.deepEqual([...values.values()], ["buscador"]);
+  assert.equal(window.dataLayer, undefined);
+  assert.deepEqual(scripts, []);
+  sendWhatsAppClick(window, document, "ficha", internal, true, id);
+  assert.equal(window.dataLayer.at(-1)[2].traffic_group, "buscador");
+  disableMeasurement(window);
+  rememberTrafficSource(window, "social", false);
+  rememberTrafficSource(window, "https://example.com/?private", true);
+  assert.equal(values.size, 0);
+});
 test("invalid streams and stored opt-outs do not initialize Google Analytics", () => {
   const { window, document, scripts } = fixture();
   assert.equal(sendWhatsAppClick(window, document, "ficha", "buscador", true, ""), false);

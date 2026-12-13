@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { archivePhoto, getGoogleResources, getPhotoMetadata, listPhotos, readEditorial, readHomeStockColumns, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
+import { archivePhoto, getGoogleResources, getPhotoMetadata, googleApiUrl, listPhotos, readEditorial, readHomeStockColumns, readMaster, readPhoto, startUpload, writeMasterChanges, GOOGLE_RESOURCES } from "../server/admin/google.mjs";
 import { homeRotation } from "../api/home-rotation.js";
 
 const valueCell = (value) => ({ userEnteredValue: typeof value === "number" ? { numberValue: value } : { stringValue: value } });
@@ -35,6 +35,7 @@ function fixture() {
 function installGoogleMock(t, extra = () => undefined) {
   const book = fixture();
   const requests = [];
+  const tokenRequests = [];
   const previous = globalThis.fetch;
   const old = Object.fromEntries(["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN"].map((key) => [key, process.env[key]]));
   process.env.GOOGLE_CLIENT_ID = "client";
@@ -42,7 +43,11 @@ function installGoogleMock(t, extra = () => undefined) {
   process.env.GOOGLE_REFRESH_TOKEN = t.name;
   globalThis.fetch = async (input, options = {}) => {
     const url = new URL(input);
-    if (url.hostname === "oauth2.googleapis.com") return Response.json({ access_token: "private-token", expires_in: 3600 });
+    assert.equal(options.redirect, "error");
+    if (url.hostname === "oauth2.googleapis.com") {
+      tokenRequests.push(options.signal);
+      return Response.json({ access_token: "private-token", expires_in: 3600 });
+    }
     assert.equal(options.headers.Authorization, "Bearer private-token");
     const custom = await extra(url, options);
     if (custom) return custom;
@@ -78,7 +83,7 @@ function installGoogleMock(t, extra = () => undefined) {
       else process.env[key] = value;
     }
   });
-  return { book, requests };
+  return { book, requests, tokenRequests };
 }
 
 test("Google master joins visible values and complete private records without conflating names", async (t) => {
@@ -200,6 +205,18 @@ function mockPhoto(overrides = {}) {
   return { id: "drive_file_0001", name: "ALE-0001 - Photo.png", mimeType: "image/png", size: "4", sha256Checksum: createHash("sha256").update("data").digest("hex"), parents: [GOOGLE_RESOURCES.pendingFolderId], ...overrides };
 }
 
+test("Google destinations are restricted to the approved APIs and upload sessions to Drive uploads", () => {
+  const sheet = "https://sheets.googleapis.com/v4/spreadsheets/fixture";
+  const drive = "https://www.googleapis.com/drive/v3/files";
+  const upload = "https://www.googleapis.com/upload/drive/v3/files?upload_id=opaque";
+  for (const url of [sheet, drive, upload]) assert.equal(googleApiUrl(url), url);
+  assert.equal(googleApiUrl(upload, true), upload);
+  for (const url of [null, "not a URL", "https://example.invalid/", "https://www.googleapis.com/other/", "http://www.googleapis.com/drive/v3/files"]) {
+    assert.throws(() => googleApiUrl(url), { code: "GOOGLE_INVALID_DESTINATION" });
+  }
+  assert.throws(() => googleApiUrl(drive, true), { code: "GOOGLE_INVALID_DESTINATION" });
+});
+
 test("Photo operations reject files outside the allowed library and check the downloaded bytes", async (t) => {
   let outside = true, broken = false;
   installGoogleMock(t, (url) => {
@@ -302,14 +319,16 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
   const ranges = [];
   let state = "STOCK";
   let fail = false;
+  let timeout = false;
   let malformedEditorial = false;
   const columnsResponse = (...columns) => Response.json({ valueRanges: columns.map((column) => ({ values: [column] })) });
-  installGoogleMock(t, (url, options) => {
+  const { tokenRequests } = installGoogleMock(t, (url, options) => {
     assert.equal(options.method, undefined);
     const requestedRanges = url.searchParams.getAll("ranges");
     if (url.pathname.includes(workbook)) {
       assert.equal(url.searchParams.get("majorDimension"), "COLUMNS");
       ranges.push(url.searchParams.getAll("ranges"));
+      if (timeout) throw new DOMException("Timed out", "TimeoutError");
       if (fail) return new Response(null, { status: 403 });
       return columnsResponse(["CÓDIGO", "ALE-0552", "ALE-9999"], ["ESTADO", state, "STOCK"]);
     }
@@ -325,12 +344,6 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
     ]);
   });
 
-  await readHomeStockColumns(new Date("2027-01-01T02:59:59Z"));
-  await readHomeStockColumns(new Date("2027-01-01T03:00:00Z"));
-  assert.deepEqual(ranges, [
-    ["'Nov-Dic 2026'!B2:B", "'Nov-Dic 2026'!I2:I"],
-    ["'Ene-Feb 2027'!B2:B", "'Ene-Feb 2027'!I2:I"],
-  ]);
   const requestRotation = async () => {
     const headers = {};
     const response = {
@@ -341,18 +354,33 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
     return { body: await homeRotation({ method: "GET" }, response, snapshot), headers };
   };
   const stocked = await requestRotation();
+  assert.equal(tokenRequests.length, 1, "a cold homepage shares one Google token across both sheets");
   assert.deepEqual(stocked.body, { pools: ids.map((id) => [id]), stockIds: ["ALE-0552"], eligibleIds: [...ids, "ALE-0552"] });
   assert.match(stocked.headers["Vercel-CDN-Cache-Control"], /s-maxage=120/);
   state = "VENDIDO";
   assert.deepEqual((await requestRotation()).body.stockIds, []);
+  assert.equal(tokenRequests.length, 1, "a warm homepage reuses the token");
   assert.equal(warnings.mock.callCount(), 0);
+  timeout = true;
+  const delayed = await requestRotation();
+  assert.deepEqual(delayed.body, { ...stocked.body, stockIds: [] });
+  assert.match(delayed.headers["Vercel-CDN-Cache-Control"], /s-maxage=15$/);
+  assert.deepEqual(warnings.mock.calls.at(-1).arguments, ["Homepage stock read failed", "TimeoutError"]);
+  timeout = false;
   fail = true;
   const degraded = await requestRotation();
   assert.deepEqual(degraded.body, { pools: stocked.body.pools, stockIds: [], eligibleIds: stocked.body.eligibleIds });
   assert.match(degraded.headers["Vercel-CDN-Cache-Control"], /s-maxage=15$/);
-  assert.deepEqual(warnings.mock.calls[0].arguments, ["Homepage stock read failed", "GOOGLE_HTTP_403"]);
+  assert.deepEqual(warnings.mock.calls.at(-1).arguments, ["Homepage stock read failed", "GOOGLE_HTTP_403"]);
   malformedEditorial = true;
   assert.deepEqual((await requestRotation()).body, { pools: null, stockIds: [], eligibleIds: stocked.body.eligibleIds });
+  fail = false;
+  await readHomeStockColumns(new Date("2027-01-01T02:59:59Z"));
+  await readHomeStockColumns(new Date("2027-01-01T03:00:00Z"));
+  assert.deepEqual(ranges.slice(-2), [
+    ["'Nov-Dic 2026'!B2:B", "'Nov-Dic 2026'!I2:I"],
+    ["'Ene-Feb 2027'!B2:B", "'Ene-Feb 2027'!I2:I"],
+  ]);
   const stockReads = ranges.length;
   process.env.VERCEL_ENV = "preview";
   assert.equal(await readHomeStockColumns(), null);

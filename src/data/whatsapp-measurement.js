@@ -27,7 +27,8 @@ export function classifyTraffic(referrer, origin, hasAdMarker = false) {
   } catch { return "directo_o_desconocido"; }
 }
 
-function recordSource(window, traffic) {
+export function rememberTrafficSource(window, traffic, allowed) {
+  if (!allowed || !trafficValues.has(traffic)) return "directo_o_desconocido";
   try {
     const stored = window.sessionStorage.getItem(originKey);
     if ((traffic === "navegacion_interna" || traffic === "directo_o_desconocido") && trafficValues.has(stored)) return stored;
@@ -70,7 +71,7 @@ export function sendWhatsAppClick(window, document, surface, traffic, allowed, s
   const first = !document.getElementById("aleatur-ga4");
   const queue = window.dataLayer ??= [];
   const tag = function () { queue.push(arguments); };
-  const grouped = recordSource(window, traffic);
+  const grouped = rememberTrafficSource(window, traffic, allowed);
   const parameters = eventParameters(window.location.origin, surface, grouped);
   if (first) {
     tag("set", {

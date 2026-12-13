@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  allowsMeasurement, classifyTraffic, disableMeasurement, enabled, getEventSurface, preferenceKey, sendWhatsAppClick,
+  allowsMeasurement, classifyTraffic, disableMeasurement, enabled, getEventSurface, preferenceKey, rememberTrafficSource, sendWhatsAppClick,
 } from "../data/whatsapp-measurement.js";
 import { storeOrigin } from "../site.js";
 
@@ -22,6 +22,9 @@ export function useWhatsAppMeasurement() {
 
   useEffect(() => {
     if (!available) return;
+    // A product page can be a new document before the first WhatsApp click.
+    // Keep only the coarse source in this tab. GA still loads on click.
+    rememberTrafficSource(window, traffic, decision.current);
     function click(event) {
       if (!decision.current) return;
       const surface = getEventSurface(event);

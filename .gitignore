@@ -4,6 +4,15 @@
 !.env.example
 !.env.*.example
 
+# Local Google OAuth downloads, signing keys and spreadsheet exports
+client_secret*.json
+credentials.json
+*.pem
+*.p12
+*.pfx
+*.csv
+*.xlsx
+
 # Dependencies and build output
 /node_modules/
 /dist/

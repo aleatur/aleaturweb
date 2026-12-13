@@ -27,6 +27,7 @@ function resources() {
 
 const sheetsBase = "https://sheets.googleapis.com/v4/spreadsheets/";
 const driveBase = "https://www.googleapis.com/drive/v3/";
+const uploadBase = "https://www.googleapis.com/upload/drive/";
 const maximumPhotoBytes = 20 * 1024 * 1024;
 const categories = new Set(["PERFUMES", "BODY_MISTS", "INFANTIL", "CUIDADO_CAPILAR", "GIFT SET"]);
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
@@ -70,6 +71,7 @@ async function accessToken(force = false, signal) {
   if (!force && tokenCache?.key === key && tokenCache.expires > Date.now() + 60_000) return tokenCache.token;
   const response = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
+    redirect: "error",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
       client_id: credentials[0], client_secret: credentials[1], refresh_token: credentials[2], grant_type: "refresh_token",
@@ -85,7 +87,19 @@ async function accessToken(force = false, signal) {
   return tokenCache.token;
 }
 
-async function googleRequest(url, options = {}) {
+// Check the final, normalized destination before obtaining or sending a bearer token.
+export function googleApiUrl(value, uploadOnly = false) {
+  let url;
+  try { url = new URL(value); } catch { /* Reject invalid URLs without logging their contents. */ }
+  const allowed = uploadOnly ? [uploadBase] : [sheetsBase, driveBase, uploadBase];
+  if (!url || url.username || url.password || url.hash || !allowed.some((base) => url.href.startsWith(base))) {
+    throw new GoogleIntegrationError("El destino de la solicitud a Google es inválido.", 502, "GOOGLE_INVALID_DESTINATION");
+  }
+  return url.href;
+}
+
+async function googleRequest(value, options = {}) {
+  const url = googleApiUrl(value);
   const request = async (force) => fetch(url, {
     ...options,
     headers: { ...options.headers, Authorization: `Bearer ${await accessToken(force, options.signal)}` },
@@ -212,12 +226,26 @@ async function readWorkbook() {
   return { ...layout, products: ids.map((id) => productFrom(layout, id)) };
 }
 
+export async function readHomeColumns() {
+  // Refresh once before the parallel reads. The stock timeout is only for Sheets.
+  // Leave room for the response before the storefront's seven-second fallback.
+  const signal = AbortSignal.timeout(5_500);
+  await accessToken(false, signal);
+  return Promise.all([
+    readHomeRotationColumns(signal),
+    readHomeStockColumns(new Date(), signal).catch((error) => {
+      console.warn("Homepage stock read failed", typeof error.code === "string" ? error.code : error.name);
+      return null;
+    }),
+  ]);
+}
+
 // Only the three columns needed to determine public, eligible homepage IDs.
-export async function readHomeRotationColumns() {
+export async function readHomeRotationColumns(signal) {
   const base = sheetsBase + resources().spreadsheetId + "/values:batchGet?";
   async function headers(title) {
     const params = new URLSearchParams({ ranges: `'${title}'!1:1`, majorDimension: "ROWS", valueRenderOption: "FORMATTED_VALUE" });
-    return (await googleJson(base + params)).valueRanges?.[0]?.values?.[0]?.map((value) => String(value).trim()) ?? [];
+    return (await googleJson(base + params, { signal })).valueRanges?.[0]?.values?.[0]?.map((value) => String(value).trim()) ?? [];
   }
   const catalogHeaders = await headers("Catálogo");
   const unified = unifiedHeaders.some((header) => catalogHeaders.includes(header));
@@ -231,7 +259,7 @@ export async function readHomeRotationColumns() {
     const column = columnName(index);
     params.append("ranges", `'${title}'!${column}1:${column}`);
   }
-  const data = await googleJson(base + params);
+  const data = await googleJson(base + params, { signal });
   return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
 }
 
@@ -242,7 +270,7 @@ const movementDate = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 
-export async function readHomeStockColumns(date = new Date()) {
+export async function readHomeStockColumns(date = new Date(), deadline) {
   const spreadsheetId = process.env.GOOGLE_MOVEMENTS_SPREADSHEET_ID;
   if (!spreadsheetId || process.env.VERCEL_ENV === "preview") return null;
   if (!/^[\w-]{10,128}$/.test(spreadsheetId)) {
@@ -255,8 +283,9 @@ export async function readHomeStockColumns(date = new Date()) {
   const tab = `'${movementPeriods[Math.floor((month - 1) / 2)]} ${year}'`;
   const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
   for (const column of ["B", "I"]) params.append("ranges", `${tab}!${column}2:${column}`);
+  const timeout = AbortSignal.timeout(2_000);
   const data = await googleJson(sheetsBase + spreadsheetId + "/values:batchGet?" + params, {
-    signal: AbortSignal.timeout(1_100),
+    signal: deadline ? AbortSignal.any([deadline, timeout]) : timeout,
   });
   return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
 }
@@ -574,15 +603,12 @@ export async function startUpload({ id, name, mimeType, bytes }) {
   const reserved = await googleJson(driveBase + "files/generateIds?count=1&space=drive&type=files");
   const reservedId = fileId(reserved.ids?.[0]);
   const filename = `${id} - ${label}${extension}`;
-  const response = await googleRequest("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=" + encodeURIComponent(metadataFields), {
+  const response = await googleRequest(uploadBase + "v3/files?uploadType=resumable&fields=" + encodeURIComponent(metadataFields), {
     ...postBody({ id: reservedId, name: filename, mimeType, parents: [resources().pendingFolderId], appProperties: { aleaturId: id } }),
     headers: { "Content-Type": "application/json", "X-Upload-Content-Type": mimeType, "X-Upload-Content-Length": String(bytes) },
   });
-  const location = response.headers.get("location");
-  let url;
-  try { url = new URL(location); } catch { throw new GoogleIntegrationError("Google no creó la sesión de carga."); }
-  if (url.protocol !== "https:" || url.hostname !== "www.googleapis.com" || !url.pathname.startsWith("/upload/drive/")) throw new GoogleIntegrationError("Google devolvió una sesión de carga inesperada.");
-  return { fileId: reservedId, name: filename, uploadUrl: location, bytes, mimeType };
+  const uploadUrl = googleApiUrl(response.headers.get("location"), true);
+  return { fileId: reservedId, name: filename, uploadUrl, bytes, mimeType };
 }
 
 export async function archivePhoto(id) {

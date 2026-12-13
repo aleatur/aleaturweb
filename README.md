@@ -60,12 +60,12 @@ La hoja maestra de Google Sheets, `Imágenes optimizadas para web` y `Fotos pend
 
 Para actualizar la instantánea desplegable desde la hoja maestra:
 
-1. Preferir el admin para publicar. Para uso técnico, preparar un CSV solo con las columnas públicas permitidas de `Catálogo` (`ID`, `MARCA`, `PRODUCTO`, `PUBLICAR`, `PORTADA` opcional, `IMAGEN`, `CATEGORIA_TIENDA` y `NOMBRE_WEB` opcional), sin exportar datos operativos.
-2. Ejecutar `npm run sync:catalog -- <archivo.csv>`.
+1. Preferir el admin para publicar. Para una importación técnica, incluir `ID`, `MARCA`, `PRODUCTO`, `PUBLICAR`, `IMAGEN`, `CATEGORIA_TIENDA` y los campos públicos opcionales que se deban conservar. El CSV reemplaza la instantánea completa. Omitir un campo como `COLOR`, `NOTAS` o `REFERENCIA` elimina ese dato de la nueva versión. No exportar columnas operativas ni guardar el CSV en el repositorio.
+2. Ejecutar `npm run sync:catalog -- <archivo.csv>`. Para revisar primero el resultado por separado, añadir la ruta de un archivo JSON temporal como segundo argumento.
 3. Revisar el diff generado.
 4. Ejecutar las verificaciones indicadas arriba.
 
-El importador valida encabezados, IDs, publicación, prioridades, categorías y pares de imágenes antes de reemplazar la instantánea.
+El importador valida encabezados, IDs, publicación, categorías, campos opcionales y pares de imágenes. Toma el nombre de `PRODUCTO` e ignora `NOMBRE_WEB`, `PRIORIDAD_WEB` y `PORTADA`.
 
 Un CSV sin productos se rechaza y conserva la instantánea anterior. Una hoja con productos marcados como `PUBLICAR=NO` es válida; si ninguno está publicado, la portada muestra un estado vacío con acceso al contacto.
 
