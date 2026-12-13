@@ -29,6 +29,9 @@ const approvedPortraits = [
     reference: "Fue creada por Jordi Fernández y Gaël Montero",
     wide: true,
   }],
+  ["ALE-0567",{"name":"Dalia Izem","file":"dalia-izem.webp","reference":"Perfumista: Dalia Izem"}],
+  ["ALE-0569",{"name":"Nanako Ogi","file":"nanako-ogi.webp","reference":"Perfumista: Nanako Ogi"}],
+  ["ALE-0574",{"name":"Shinichiro Oba","file":"shinichiro-oba.webp","reference":"Perfumista: Shinichiro Oba"}],
 ];
 
 export const getPerfumerPortrait = reviewedImageLookup(approvedPortraits.map(([id, { name, file, label = "Perfumista", reference, wide = false }]) => [

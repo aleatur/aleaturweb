@@ -20429,6 +20429,500 @@
       },
       "cleanBackground": false,
       "allow1200": true
+    },
+    {
+      "id": "ALE-0566",
+      "collection": "acquired",
+      "file": "admin/5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4.png",
+      "sha256": "5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0566; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 290,
+        "top": 548,
+        "width": 1578,
+        "height": 2744
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0567",
+      "collection": "acquired",
+      "file": "admin/bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c.png",
+      "sha256": "bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0567; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 582,
+        "top": 545,
+        "width": 998,
+        "height": 2747
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0568",
+      "collection": "acquired",
+      "file": "admin/d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e.png",
+      "sha256": "d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0568; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 390,
+        "top": 549,
+        "width": 1380,
+        "height": 2742
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0569",
+      "collection": "acquired",
+      "file": "admin/3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5.png",
+      "sha256": "3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0569; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 66,
+        "top": 580,
+        "width": 2026,
+        "height": 2676
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0570",
+      "collection": "acquired",
+      "file": "admin/384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5.png",
+      "sha256": "384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0570; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 211,
+        "top": 553,
+        "width": 1711,
+        "height": 2731
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0571",
+      "collection": "acquired",
+      "file": "admin/3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff.png",
+      "sha256": "3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0571; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 268,
+        "top": 548,
+        "width": 1622,
+        "height": 2740
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0572",
+      "collection": "acquired",
+      "file": "admin/6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875.png",
+      "sha256": "6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0572; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 298,
+        "top": 552,
+        "width": 1566,
+        "height": 2732
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0573",
+      "collection": "acquired",
+      "file": "admin/8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128.png",
+      "sha256": "8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0573; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 592,
+        "top": 549,
+        "width": 972,
+        "height": 2740
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0574",
+      "collection": "acquired",
+      "file": "admin/3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e.png",
+      "sha256": "3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0574; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 229,
+        "top": 551,
+        "width": 1706,
+        "height": 2738
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0575",
+      "collection": "acquired",
+      "file": "admin/e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f.png",
+      "sha256": "e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f",
+      "width": 1308,
+      "height": 1202,
+      "provenance": {
+        "aleaturDriveSha256": "e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0575; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 26,
+        "top": 3,
+        "width": 1256,
+        "height": 1192
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0576",
+      "collection": "acquired",
+      "file": "admin/c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01.png",
+      "sha256": "c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01",
+      "width": 1377,
+      "height": 1142,
+      "provenance": {
+        "aleaturDriveSha256": "c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0576; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 85,
+        "top": 0,
+        "width": 1236,
+        "height": 1142
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0577",
+      "collection": "acquired",
+      "file": "admin/50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d.png",
+      "sha256": "50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d",
+      "width": 1774,
+      "height": 887,
+      "provenance": {
+        "aleaturDriveSha256": "50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0577; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 49,
+        "top": 0,
+        "width": 1676,
+        "height": 884
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0578",
+      "collection": "acquired",
+      "file": "admin/a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0.png",
+      "sha256": "a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0",
+      "width": 1254,
+      "height": 1254,
+      "provenance": {
+        "aleaturDriveSha256": "a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0578; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 0,
+        "top": 69,
+        "width": 1254,
+        "height": 1116
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0579",
+      "collection": "acquired",
+      "file": "admin/dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905.png",
+      "sha256": "dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0579; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 94,
+        "top": 926,
+        "width": 2041,
+        "height": 1967
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0580",
+      "collection": "acquired",
+      "file": "admin/0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a.png",
+      "sha256": "0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0580; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 406,
+        "top": 546,
+        "width": 1344,
+        "height": 2744
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0581",
+      "collection": "acquired",
+      "file": "admin/fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459.png",
+      "sha256": "fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0581; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 240,
+        "top": 551,
+        "width": 1678,
+        "height": 2741
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0582",
+      "collection": "acquired",
+      "file": "admin/bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a.png",
+      "sha256": "bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0582; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 416,
+        "top": 549,
+        "width": 1324,
+        "height": 2743
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0583",
+      "collection": "acquired",
+      "file": "admin/5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9.png",
+      "sha256": "5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0583; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 543,
+        "top": 552,
+        "width": 1071,
+        "height": 2735
+      },
+      "cleanBackground": false,
+      "allow1200": true
+    },
+    {
+      "id": "ALE-0584",
+      "collection": "acquired",
+      "file": "admin/44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730.png",
+      "sha256": "44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730",
+      "width": 1294,
+      "height": 1216,
+      "provenance": {
+        "aleaturDriveSha256": "44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730",
+        "retrievedAt": "2026-12-13T17:16:29.972Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0584; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "format": "png",
+      "hasAlpha": true,
+      "kind": "supplier-photograph",
+      "crop": {
+        "left": 24,
+        "top": 10,
+        "width": 1265,
+        "height": 1197
+      },
+      "cleanBackground": false,
+      "allow1200": true
     }
   ],
   "collections": {

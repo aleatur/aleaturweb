@@ -527,7 +527,7 @@ const approvedReferences = [
     image: "/references/arabians-tonka.webp",
     width: 300,
     height: 740,
-    ids: ["ALE-0024"],
+    ids: ["ALE-0024", "ALE-0573"],
   },
   {
     reference: "Atomic Rose de Initio",
@@ -662,7 +662,7 @@ const approvedReferences = [
     image: "/references/jean-paul-gaultier-le-beau-le-parfum.webp",
     width: 410,
     height: 878,
-    ids: ["ALE-0254"],
+    ids: ["ALE-0254", "ALE-0583"],
   },
   {
     reference: "Le Beau Paradise Garden de Jean Paul Gaultier",
@@ -1202,7 +1202,7 @@ const approvedReferences = [
     image: "/references/rabanne-million-gold-for-her.webp",
     width: 538,
     height: 902,
-    ids: ["ALE-0055"],
+    ids: ["ALE-0055", "ALE-0566"],
   },
   {
     reference: "Miss Dior Rose N'Roses de Dior",
@@ -1499,7 +1499,7 @@ const approvedReferences = [
     image: "/references/lorenzo-pazzaglia-summer-hammer.webp",
     width: 724,
     height: 1326,
-    ids: ["ALE-0062"],
+    ids: ["ALE-0062", "ALE-0580"],
   },
   {
     reference: "Thank U Next de Ariana Grande",
@@ -1672,6 +1672,12 @@ const approvedReferences = [
     height: 1115,
     ids: ["ALE-0563"],
   },
+  {"reference":"Tuscan Leather de Tom Ford","name":"Tuscan Leather","brand":"Tom Ford","image":"/references/tom-ford-tuscan-leather.webp","width":575,"height":1326,"ids":["ALE-0568"]},
+  {"reference":"La Vie Est Belle de Lancôme","name":"La Vie Est Belle","brand":"Lancôme","image":"/references/lancome-la-vie-est-belle.webp","width":360,"height":479,"ids":["ALE-0570"]},
+  {"reference":"Erba Gold de Xerjoff","name":"Erba Gold","brand":"Xerjoff","image":"/references/xerjoff-erba-gold.webp","width":602,"height":1326,"ids":["ALE-0571"]},
+  {"reference":"Invictus Legend de Rabanne","name":"Invictus Legend","brand":"Rabanne","image":"/references/rabanne-invictus-legend.webp","width":908,"height":1326,"ids":["ALE-0572"]},
+  {"reference":"Absolu Aventus de Creed","name":"Absolu Aventus","brand":"Creed","image":"/references/creed-absolu-aventus.webp","width":725,"height":1326,"ids":["ALE-0581"]},
+  {"reference":"Valentino Uomo Born In Roma Intense de Valentino","name":"Valentino Uomo Born In Roma Intense","brand":"Valentino","image":"/references/valentino-born-in-roma-uomo-intense.webp","width":795,"height":1326,"ids":["ALE-0582"]},
 ];
 const imageByProductId = new Map([...yslMenProducts].map((id) => [id, yslMen]));
 

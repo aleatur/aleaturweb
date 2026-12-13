@@ -22654,6 +22654,595 @@
       },
       "reviewEvidence": "Provided by the Aleatur owner; complete product inspected on charcoal, neutral and light backgrounds.",
       "backgroundReview": "2026-12-10T21:39:53.024Z"
+    },
+    {
+      "id": "ALE-0566",
+      "collection": "acquired",
+      "file": "admin/5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4.png",
+      "sha256": "5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "5bf241b1ff2614ee7d71f3b5e4f04de1d3c77121d93186058bd1b88bf9a512b4",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0566; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 266,
+        "top": 524,
+        "width": 1626,
+        "height": 2792
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0567",
+      "collection": "acquired",
+      "file": "admin/bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c.png",
+      "sha256": "bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "bbd35c69398c84d5705393f159a4fc700aaabcd65393cf553b32582df8a6e38c",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0567; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 558,
+        "top": 521,
+        "width": 1046,
+        "height": 2795
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0568",
+      "collection": "acquired",
+      "file": "admin/d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e.png",
+      "sha256": "d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "d8cea4c61f1a6df4e264f779bd271663486e495a3d69c76991947fcea67aab9e",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0568; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 366,
+        "top": 525,
+        "width": 1428,
+        "height": 2790
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0569",
+      "collection": "acquired",
+      "file": "admin/3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5.png",
+      "sha256": "3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3511e3210565fa3abcfa6056f425562eff57cdf484b4f9e83189637805a329a5",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0569; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 43,
+        "top": 557,
+        "width": 2072,
+        "height": 2722
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0570",
+      "collection": "acquired",
+      "file": "admin/384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5.png",
+      "sha256": "384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "384f614633f8f01e17ecd119350b85af3f935cd533b055567d856e5a484796f5",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0570; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 188,
+        "top": 530,
+        "width": 1757,
+        "height": 2777
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0571",
+      "collection": "acquired",
+      "file": "admin/3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff.png",
+      "sha256": "3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3900b45c11e055ee481d7c64df7f4d9fcb29f1345bcedb767aff3628155dadff",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0571; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 244,
+        "top": 524,
+        "width": 1670,
+        "height": 2787
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0572",
+      "collection": "acquired",
+      "file": "admin/6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875.png",
+      "sha256": "6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "6446f822becdb102ee41a334315b0b32c001abd0d37513964a2563864085c875",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0572; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 275,
+        "top": 528,
+        "width": 1613,
+        "height": 2780
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0573",
+      "collection": "acquired",
+      "file": "admin/8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128.png",
+      "sha256": "8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "8ccfee4831396a0a98b37e54ec91ab11074a23d27738ae3a6adfa6b35106e128",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0573; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 568,
+        "top": 526,
+        "width": 1020,
+        "height": 2786
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0574",
+      "collection": "acquired",
+      "file": "admin/3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e.png",
+      "sha256": "3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "3088063ce3ab99c0c23b9ec478e79e4f6b9092663ded85525350b7fc90be848e",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0574; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 206,
+        "top": 528,
+        "width": 1752,
+        "height": 2785
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0575",
+      "collection": "acquired",
+      "file": "admin/e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f.png",
+      "sha256": "e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f",
+      "width": 1308,
+      "height": 1202,
+      "provenance": {
+        "aleaturDriveSha256": "e5826ba9655883392b5f93638b72e33556e4cbdc547e9085c464272c6747fe2f",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0575; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 13,
+        "top": 0,
+        "width": 1281,
+        "height": 1202
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0576",
+      "collection": "acquired",
+      "file": "admin/c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01.png",
+      "sha256": "c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01",
+      "width": 1377,
+      "height": 1142,
+      "provenance": {
+        "aleaturDriveSha256": "c569290931612ae7199df75713b74c0b740478619dc11cc8932cd767a2845c01",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0576; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 72,
+        "top": 0,
+        "width": 1262,
+        "height": 1142
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0577",
+      "collection": "acquired",
+      "file": "admin/50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d.png",
+      "sha256": "50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d",
+      "width": 1774,
+      "height": 887,
+      "provenance": {
+        "aleaturDriveSha256": "50527a43139573f1e86ebd9edd6ab0cecc3815bfc2c49709ea320f3cdb8f054d",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0577; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 31,
+        "top": 0,
+        "width": 1712,
+        "height": 887
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0578",
+      "collection": "acquired",
+      "file": "admin/a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0.png",
+      "sha256": "a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0",
+      "width": 1254,
+      "height": 1254,
+      "provenance": {
+        "aleaturDriveSha256": "a1358078703920270e415b03788772423db4ba70019efb7fd82b137a9c1059e0",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0578; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 0,
+        "top": 55,
+        "width": 1254,
+        "height": 1144
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0579",
+      "collection": "acquired",
+      "file": "admin/dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905.png",
+      "sha256": "dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "dd213fb84bf6f428b38e103c5afd1ef6f010fba7df3c063e35ad1aa4478c1905",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0579; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 79,
+        "top": 913,
+        "width": 2071,
+        "height": 1997
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0580",
+      "collection": "acquired",
+      "file": "admin/0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a.png",
+      "sha256": "0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "0ad28a96b535864ff4130f0b9132d1c2bb397e303ffc873cac223a48225bb76a",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0580; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 383,
+        "top": 523,
+        "width": 1391,
+        "height": 2791
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0581",
+      "collection": "acquired",
+      "file": "admin/fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459.png",
+      "sha256": "fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "fe488f6f20fcc3cf7a81cf356f63c259cbc5a7c28055350de4646ab2e8d7b459",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0581; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 215,
+        "top": 527,
+        "width": 1727,
+        "height": 2789
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0582",
+      "collection": "acquired",
+      "file": "admin/bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a.png",
+      "sha256": "bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "bc50e1206e61ac7a6d303592f9667ca5793b7ce093b6a34f7d8cccf6e75b279a",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0582; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 392,
+        "top": 525,
+        "width": 1372,
+        "height": 2791
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0583",
+      "collection": "acquired",
+      "file": "admin/5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9.png",
+      "sha256": "5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9",
+      "width": 2160,
+      "height": 3840,
+      "provenance": {
+        "aleaturDriveSha256": "5a22507dba140bf2377c2b867e6aa98f50a976306424ed4e4a9e5ad22cc4a8a9",
+        "retrievedAt": "2026-12-13T17:14:09.477Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0583; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 519,
+        "top": 529,
+        "width": 1119,
+        "height": 2782
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "vertical",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:14:09.477Z"
+    },
+    {
+      "id": "ALE-0584",
+      "collection": "acquired",
+      "file": "admin/44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730.png",
+      "sha256": "44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730",
+      "width": 1294,
+      "height": 1216,
+      "provenance": {
+        "aleaturDriveSha256": "44c5c7f8334d899eb891f9677a3949bfc18345c0c366b88ce6b1edcd96bb1730",
+        "retrievedAt": "2026-12-13T17:16:29.972Z",
+        "decision": "accepted",
+        "usagePermission": "Supplied and approved by an authorized Aleatur administrator for its catalog website.",
+        "match": "Original file explicitly identifies ALE-0584; selection and full-product review recorded by publication catalog-intake-2026-12-13."
+      },
+      "crop": {
+        "left": 10,
+        "top": 0,
+        "width": 1284,
+        "height": 1216
+      },
+      "alpha": true,
+      "reviewed": true,
+      "composition": "horizontal",
+      "quality": "ready",
+      "backgroundTreatment": {
+        "kind": "native",
+        "reason": "Native source transparency and complete product framing approved in Aleatur Admin before publication."
+      },
+      "reviewEvidence": "Aleatur Admin publication catalog-intake-2026-12-13",
+      "backgroundReview": "2026-12-13T17:16:29.972Z"
     }
   ],
   "maskCollection": "04 Media/01 Productos/2026-12-05 mascaras de galeria",
