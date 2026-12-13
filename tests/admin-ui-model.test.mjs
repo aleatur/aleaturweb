@@ -61,3 +61,16 @@ test("catalog filters distinguish publication drift from product or photo drafts
   assert.equal(releaseRunning({ status: "complete" }), false);
   assert.equal(releaseRunning({ status: "verifying" }), true);
 });
+
+
+test("admin catalog keeps abbreviation and previous name searches after normalization", () => {
+  const entries = [
+    { id: "ALE-0553", brand: "Armaf", name: "CLUB DE NUIT PRIVATE KEY TO MY SOUL", publish: true },
+    { id: "ALE-0584", brand: "Lattafa", name: "SET BADEE AL OUD NOBLE BLUSH", publish: true },
+    { id: "ALE-0258", brand: "Rave", name: "RAVE NOW", publish: true },
+    { id: "ALE-0259", brand: "Rave", name: "RAVE NOW WHITE", publish: true },
+  ];
+  for (const [query, id] of [["cdn my soul", "ALE-0553"], ["set bao noble", "ALE-0584"], ["rave now black", "ALE-0258"]]) {
+    assert.deepEqual(filterProducts(entries, { query }, entries, emptyDraft()).map(p => p.id), [id]);
+  }
+});

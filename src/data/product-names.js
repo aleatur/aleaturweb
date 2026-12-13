@@ -1,15 +1,24 @@
 import { catalogColor } from "./catalog-fields.js";
 
+// Historic names and widely used nicknames belong in search, not in product titles.
+const verifiedSearchAliases = new Map([
+  ["ALE-0172", ["lattafa", "MAAHIR", ["Maahir Gold"]]],
+  ["ALE-0184", ["lattafa", "QAED AL FURSAN", ["Qaed Al Fursan Black"]]],
+  ["ALE-0186", ["lattafa", "QAED AL FURSAN UNLIMITED", ["Qaed Al Fursan White"]]],
+  ["ALE-0202", ["lattafa", "YARA TOUS", ["Yara naranja"]]],
+  ["ALE-0258", ["rave", "RAVE NOW", ["Rave Now Black"]]],
+]);
+
 const familyNames = new Map([
   ["lattafa", {
-    shortPrefix: /^bao\s+(?=\S)/i,
-    fullPrefix: /^badee\s+al\s+oud\s+(?=\S)/i,
+    shortPrefix: /^(set\s+)?bao(?=\s|$)/i,
+    fullPrefix: /^(set\s+)?badee\s+al\s+oud(?=\s|$)/i,
     shortName: "BAO",
     fullName: "Badee Al Oud",
   }],
   ["armaf", {
-    shortPrefix: /^cdn\s+(?=\S)/i,
-    fullPrefix: /^club\s+de\s+nuit\s+(?=\S)/i,
+    shortPrefix: /^(set\s+)?cdn(?=\s|$)/i,
+    fullPrefix: /^(set\s+)?club\s+de\s+nuit(?=\s|$)/i,
     shortName: "CDN",
     fullName: "Club de Nuit",
   }],
@@ -32,14 +41,15 @@ export function withoutColorSuffix(name, color) {
 export function productDisplayName({ brand, name, color }) {
   const cleanName = withoutColorSuffix(name, color);
   const family = productFamily(brand);
-  return family ? cleanName.replace(family.shortPrefix, `${family.fullName} `) : cleanName;
+  return family ? cleanName.replace(family.shortPrefix, (_match, setPrefix = "") => setPrefix + family.fullName) : cleanName;
 }
 
 export function productSearchNames(product) {
-  const { brand, name } = product;
-  const family = productFamily(brand);
-  if (!family) return [name];
+  const { id, brand, name } = product;
   const full = productDisplayName(product);
-  const alias = full === name ? name.replace(family.fullPrefix, `${family.shortName} `) : full;
-  return alias === name ? [name] : [name, alias];
+  const family = productFamily(brand);
+  const short = family ? full.replace(family.fullPrefix, (_match, setPrefix = "") => setPrefix + family.shortName) : full;
+  const historic = verifiedSearchAliases.get(id);
+  const aliases = historic && historic[0] === brand.trim().toLowerCase() && historic[1] === full.trim().toUpperCase() ? historic[2] : [];
+  return [...new Set([name, full, short, ...aliases])];
 }

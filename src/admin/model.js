@@ -1,4 +1,5 @@
 import { catalogColor } from "../data/catalog-fields.js";
+import { productSearchNames } from "../data/product-names.js";
 
 export const categoryOptions = [
   ["PERFUMES", "Perfumes"],
@@ -66,7 +67,7 @@ export function filterProducts(products, { query = "", status = "all", category 
   const photos = new Set(draft.photos.map((photo) => photo.id));
   const changed = new Set(draft.products.map((change) => change.id));
   return products.filter((product) => {
-    const text = normalize(`${product.id} ${product.brand} ${product.name} ${product.masterName ?? ""} ${catalogColor(product.color)}`);
+    const text = normalize(`${product.id} ${product.brand} ${productSearchNames(product).join(" ")} ${product.masterName ?? ""} ${catalogColor(product.color)}`);
     if (!words.every((word) => text.includes(word))) return false;
     if (category !== "all" && product.category !== category) return false;
     if (status === "publish" && !product.publish) return false;

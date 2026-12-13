@@ -16,7 +16,7 @@ const fixtures = [
 const publishedProducts = storefrontProducts([
   ["ALE-0140", "Lattafa", "Badee Al Oud Sublime"],
   ["ALE-0048", "Armaf", "Club de Nuit Untold"],
-  ["ALE-0556", "Armaf", "CDN INTENSO FUEGO"],
+  ["ALE-0556", "Armaf", "CLUB DE NUIT INTENSO FUEGO"],
   ["ALE-0552", "Xerjoff", "ERBA PURA"],
   ["ALE-0273", "Victoria’s Secret", "Pear Glacé", "BODY_MISTS"],
   ["ALE-0027", "Al Haramain", "L’AVENTURE FEM", "PERFUMES", "ROSA"],
@@ -313,4 +313,21 @@ test("catalog searches by master color without displaying it in the product name
   assert.equal(publishedProducts.some(({ id }) => id === "ALE-0301"), false);
   assert.equal(productDisplayName({ ...fixtures[0], name: "Khamrah (Negro)", color: "NEGRO" }), "Khamrah");
   assert.equal(productDisplayName({ ...fixtures[0], name: "Khamrah (Reloj)", color: "NEGRO" }), "Khamrah (Reloj)");
+});
+
+test("set family and former labels stay discoverable without changing titles", () => {
+  const entries = [
+    { id: "ALE-0584", brand: "Lattafa", name: "SET BADEE AL OUD NOBLE BLUSH", category: "GIFT SET" },
+    { id: "ALE-0578", brand: "Armaf", name: "SET CLUB DE NUIT", category: "GIFT SET" },
+    { id: "ALE-0258", brand: "Rave", name: "RAVE NOW", category: "PERFUMES" },
+    { id: "ALE-0259", brand: "Rave", name: "RAVE NOW WHITE", category: "PERFUMES" },
+    { id: "ALE-0202", brand: "Lattafa", name: "YARA TOUS", color: "AMARILLO", category: "PERFUMES" },
+  ];
+  for (const [query, id] of [["set bao noble", "ALE-0584"], ["set cdn", "ALE-0578"], ["rave now black", "ALE-0258"], ["yara naranja", "ALE-0202"], ["yara amarillo", "ALE-0202"]]) {
+    assert.deepEqual(queryCatalog(entries, { ...defaultFilters, query }).items.map(p => p.id), [id]);
+  }
+  assert.equal(productDisplayName(entries[0]), "SET BADEE AL OUD NOBLE BLUSH");
+  assert.equal(productDisplayName(entries[2]), "RAVE NOW");
+  assert.equal(productDisplayName({ ...entries[0], name: "SET BAO NOBLE BLUSH" }), "SET Badee Al Oud NOBLE BLUSH");
+  assert.equal(queryCatalog([{ ...entries[2], name: "RAVE NOW SPECIAL" }], { ...defaultFilters, query: "rave now black" }).total, 0);
 });
