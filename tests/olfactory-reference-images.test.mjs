@@ -12,6 +12,8 @@ test("portraits require the approved ID and reference and distinguish collaborat
   const fixtures = [
     ["ALE-0094", "Perfumista Dalia Izem", "Perfumista", "dalia-izem"],
     ["ALE-0562", "La Nariz detrás de esta fragrancia es Dalia Izem", "Perfumista", "dalia-izem"],
+    ["ALE-0567", "Perfumista: Dalia Izem", "Perfumista", "dalia-izem"],
+    ["ALE-0569", "Perfumista: Nanako Ogi", "Perfumista", "nanako-ogi"],
     ["ALE-0555", "Creación original de la marca en colaboración con Ebraheem Alsamadi.", "Colaboración creativa", "ebraheem-alsamadi"],
     ["ALE-0565", "Fue creada por Jordi Fernández y Gaël Montero", "Perfumistas", "jordi-fernandez-gael-montero"],
   ];
@@ -25,7 +27,7 @@ test("portraits require the approved ID and reference and distinguish collaborat
     assert.equal(getOlfactoryReferenceImage(product), null);
     const image = await readFile(new URL(`../public${portrait.thumbnail}`, import.meta.url));
     const { width, height, hasAlpha } = await sharp(image).metadata();
-    assert.deepEqual([width, height, hasAlpha], portrait.wide ? [300, 169, true] : [144, 198, false]);
+    assert.deepEqual([width, height, hasAlpha], portrait.wide ? [300, 169, true] : [144, 198, new Set(["dalia-izem", "nanako-ogi"]).has(file)]);
   }
 });
 
@@ -326,7 +328,7 @@ const approvedBatch = [
   ["Eau Intense Vetiver de Hermes",["ALE-0513"],506,899,"78dc3eeeac4226a7d280e8af4987116dac0c11785e80c348ee38a3cc5ee35ebd",255],
   ["Eden Juicy Apple | 01 de Kayali",["ALE-0140"],474,935,"b5cd5f16c7ac259a837146fcf25669260a4f05119e1803041ef6e8d3c8e1772b",255],
   ["Explorer de Montblanc",["ALE-0469"],422,890,"aaca61794c7a1a7074b7a82b681ef5f73020b7ef3f98b557a865650b7723b186",255],
-  ["La Vie Est Belle de Lancome",["ALE-0249"],360,479,"0f61b72e0709d504761930e53f3e4139454dac602bb265fe4a8452ee4f558510",255],
+  ["La Vie Est Belle de Lancome",["ALE-0249"],1140,1301,"854eafc65c6d624d0cdcde4858e059762c5a10e874b96607484fa6b4368a7aa3",255],
   ["Layton de Parfums de Marly",["ALE-0236"],536,1051,"85d71ba278b675936a82f0c027b23f1a3d99270e90674ae2fc311b04f6ac36c5",255],
   ["L'Homme Ultime de Yves Saint Laurent",["ALE-0056"],666,1060,"7f8e449caf022f16fbba6df10b2a6d299ea47a7c9b90c65ed671a7abbb6b8f94",255],
   ["Libre de Yves Saint Laurent",["ALE-0488"],626,1208,"62b93a9c070abf7cafa3056ae6eb8570c54ca9d30fc4ecb56f6379599b0e1bbd",255],
@@ -536,7 +538,7 @@ const thumbnailHashes = {
   "/references/thumbnails/hermes-terre-eau-intense-vetiver.webp": "29c15b9f3c3672ff574a17cb58a31fa291e77cfb9d9a8c2353418f2ed80b93d0",
   "/references/thumbnails/kayali-eden-juicy-apple.webp": "4de2efcf0c3b9df755bfad0cc7433ce6776d12c87a07c17ae1658087ce08c068",
   "/references/thumbnails/montblanc-explorer.webp": "d65b880374aee3e1e54cd5b1e64cf604785b4870e8096efe1aca83090cadf0b9",
-  "/references/thumbnails/lancome-la-vie-est-belle.webp": "ea52adc5746206496022895d5b0b886d8cf873be7a1b8b769189bbf204fef9d1",
+  "/references/thumbnails/lancome-la-vie-est-belle.webp": "889fd09c53baa0af6f0256624cc5bc678f8f6c78b270f3089fea1423cb6b434e",
   "/references/thumbnails/parfums-de-marly-layton.webp": "98ed7a7888c5f6681e8b4040567d53a3bd70fc5d7f8abcfee6b8bf10425357d6",
   "/references/thumbnails/ysl-lhomme-ultime.webp": "2e15ce4698c2f0b2bcaad59909412c7eecbaa9527bb5961895087db35135a120",
   "/references/thumbnails/ysl-libre.webp": "bcf4d7fa5e05ca79c0b904bbfb36e453dac011a1a9637aa9b268141261a2bae1",
