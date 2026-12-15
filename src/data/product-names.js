@@ -2,6 +2,10 @@ import { catalogColor } from "./catalog-fields.js";
 
 // Historic names and widely used nicknames belong in search, not in product titles.
 const verifiedSearchAliases = new Map([
+  ["ALE-0026", ["al haramain", "L’AVENTURE CIEL", ["L’AVENTURE CIEL MASC"]]],
+  ["ALE-0027", ["al haramain", "L’AVENTURE FEMME", ["L’AVENTURE FEM"]]],
+  ["ALE-0028", ["al haramain", "L’AVENTURE INTENSE", ["L’AVENTURE INTENSE MAS"]]],
+  ["ALE-0201", ["lattafa", "YARA", ["Yara Rosa"]]],
   ["ALE-0172", ["lattafa", "MAAHIR", ["Maahir Gold"]]],
   ["ALE-0184", ["lattafa", "QAED AL FURSAN", ["Qaed Al Fursan Black"]]],
   ["ALE-0186", ["lattafa", "QAED AL FURSAN UNLIMITED", ["Qaed Al Fursan White"]]],

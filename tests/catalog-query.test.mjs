@@ -331,3 +331,25 @@ test("set family and former labels stay discoverable without changing titles", (
   assert.equal(productDisplayName({ ...entries[0], name: "SET BAO NOBLE BLUSH" }), "SET Badee Al Oud NOBLE BLUSH");
   assert.equal(queryCatalog([{ ...entries[2], name: "RAVE NOW SPECIAL" }], { ...defaultFilters, query: "rave now black" }).total, 0);
 });
+
+test("normalized L’Aventure names and Yara still rank for their previous names", () => {
+  const entries = storefrontProducts([
+    ["ALE-0026", "Al Haramain", "L’AVENTURE CIEL", "CELESTE"],
+    ["ALE-0027", "Al Haramain", "L’AVENTURE FEMME", "DORADO"],
+    ["ALE-0028", "Al Haramain", "L’AVENTURE INTENSE", "GRIS"],
+    ["ALE-0178", "Lattafa", "MAYAR", "ROSA"],
+    ["ALE-0201", "Lattafa", "YARA", "ROSA"],
+  ].map(([id, brand, name, color]) => ({ id, brand, name, color, category: "PERFUMES", publish: true, image: id })));
+  for (const [query, id, title] of [
+    ["L’Aventure Ciel masc", "ALE-0026", "L’AVENTURE CIEL"],
+    ["Al Haramain celeste", "ALE-0026", "L’AVENTURE CIEL"],
+    ["Al Haramain L’Aventure Femme", "ALE-0027", "L’AVENTURE FEMME"],
+    ["Al Haramain L\u0027Aventure Fem", "ALE-0027", "L’AVENTURE FEMME"],
+    ["L’Aventure Intense Mas", "ALE-0028", "L’AVENTURE INTENSE"],
+    ["Lattafa Yara rosa", "ALE-0201", "YARA"],
+  ]) {
+    const first = queryCatalog(entries, { ...defaultFilters, query, order: "relevancia" }).items[0];
+    assert.equal(first?.id, id, query);
+    assert.equal(productDisplayName(first), title);
+  }
+});

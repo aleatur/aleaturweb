@@ -61,7 +61,7 @@ export function homePreviewProducts(products, photos, liveProducts) {
 
 export function filterProducts(products, { query = "", status = "all", category = "all" }, liveProducts, draft, masterProducts = products) {
   const master = new Map(masterProducts.map((product) => [product.id, product.publish]));
-  const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("es");
+  const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[\u2018\u2019]/g, "\u0027").toLocaleLowerCase("es");
   const words = normalize(query).trim().split(/\s+/).filter(Boolean);
   const live = new Set(liveProducts.map((product) => product.id));
   const photos = new Set(draft.photos.map((photo) => photo.id));

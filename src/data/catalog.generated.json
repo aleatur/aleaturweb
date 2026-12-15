@@ -240,7 +240,7 @@
   {
     "id": "ALE-0026",
     "brand": "Al Haramain",
-    "name": "L’AVENTURE CIEL MASC",
+    "name": "L’AVENTURE CIEL",
     "publish": true,
     "priority": null,
     "image": "ALE-0026",
@@ -256,7 +256,7 @@
   {
     "id": "ALE-0027",
     "brand": "Al Haramain",
-    "name": "L’AVENTURE FEM",
+    "name": "L’AVENTURE FEMME",
     "publish": true,
     "priority": null,
     "image": "ALE-0027",
@@ -272,7 +272,7 @@
   {
     "id": "ALE-0028",
     "brand": "Al Haramain",
-    "name": "L’AVENTURE INTENSE MAS",
+    "name": "L’AVENTURE INTENSE",
     "publish": true,
     "priority": null,
     "image": "ALE-0028",
@@ -2692,7 +2692,7 @@
   {
     "id": "ALE-0201",
     "brand": "Lattafa",
-    "name": "Yara Rosa",
+    "name": "YARA",
     "publish": true,
     "priority": null,
     "image": "ALE-0201",

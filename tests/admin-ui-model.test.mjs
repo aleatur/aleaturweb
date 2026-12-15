@@ -74,3 +74,18 @@ test("admin catalog keeps abbreviation and previous name searches after normaliz
     assert.deepEqual(filterProducts(entries, { query }, entries, emptyDraft()).map(p => p.id), [id]);
   }
 });
+
+test("admin finds former product names and accepts either apostrophe", () => {
+  const entries = [
+    perfume("ALE-0026", { brand: "Al Haramain", name: "L’AVENTURE CIEL" }),
+    perfume("ALE-0027", { brand: "Al Haramain", name: "L’AVENTURE FEMME" }),
+    perfume("ALE-0028", { brand: "Al Haramain", name: "L’AVENTURE INTENSE" }),
+    perfume("ALE-0201", { brand: "Lattafa", name: "YARA" }),
+  ];
+  for (const [query, id] of [
+    ["L\u0027AVENTURE CIEL MASC", "ALE-0026"],
+    ["L\u0027AVENTURE FEMME", "ALE-0027"],
+    ["L’AVENTURE INTENSE MAS", "ALE-0028"],
+    ["Lattafa Yara Rosa", "ALE-0201"],
+  ]) assert.deepEqual(filterProducts(entries, { query }, entries, emptyDraft()).map(p => p.id), [id]);
+});
