@@ -268,6 +268,9 @@ const movementDate = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/Argentina/Buenos_Aires",
   month: "numeric",
   year: "numeric",
+  day: "numeric",
+  hour: "numeric",
+  hourCycle: "h23",
 });
 
 export async function readHomeStockColumns(date = new Date(), deadline) {
@@ -277,17 +280,31 @@ export async function readHomeStockColumns(date = new Date(), deadline) {
     throw new GoogleIntegrationError("El identificador de Movimientos es inválido.", 503, "GOOGLE_MOVEMENTS_CONFIG");
   }
 
-  const parts = movementDate.formatToParts(date);
-  const month = Number(parts.find(({ type }) => type === "month").value);
-  const year = parts.find(({ type }) => type === "year").value;
-  const tab = `'${movementPeriods[Math.floor((month - 1) / 2)]} ${year}'`;
-  const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
-  for (const column of ["B", "I"]) params.append("ranges", `${tab}!${column}2:${column}`);
+  const parts = Object.fromEntries(movementDate.formatToParts(date).map(({ type, value }) => [type, value]));
+  const month = Number(parts.month), year = Number(parts.year);
+  const index = Math.floor((month - 1) / 2);
+  const title = movementPeriods[index] + " " + year;
+  // Apps Script is hourly. Prefer fresh stock, and allow a short bridge only
+  // on the first morning while the new sheet still has no completion marker.
+  const openingWindow = year >= 2027 && month % 2 === 1 && Number(parts.day) === 1 && Number(parts.hour) < 3;
+  const marker = "ALEATUR_CIERRE_V1 " + year + "-" + String(month).padStart(2, "0") + "-01";
   const timeout = AbortSignal.timeout(2_000);
-  const data = await googleJson(sheetsBase + spreadsheetId + "/values:batchGet?" + params, {
-    signal: deadline ? AbortSignal.any([deadline, timeout]) : timeout,
-  });
-  return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
+  const signal = deadline ? AbortSignal.any([deadline, timeout]) : timeout;
+  async function read(tab, includeMarker = false) {
+    const params = new URLSearchParams({ majorDimension: "COLUMNS", valueRenderOption: "FORMATTED_VALUE" });
+    params.append("ranges", "'" + tab + "'!B2:B");
+    params.append("ranges", "'" + tab + "'!I2:I");
+    if (includeMarker) params.append("ranges", "'" + tab + "'!S1");
+    const data = await googleJson(sheetsBase + spreadsheetId + "/values:batchGet?" + params, { signal });
+    return (data.valueRanges ?? []).map((range) => range.values?.[0] ?? []);
+  }
+  const [codes, states, readiness] = await read(title, openingWindow);
+  const current = [codes, states];
+  if (!openingWindow || readiness?.[0] === marker || !Array.isArray(codes) || !Array.isArray(states)) return current;
+  if (codes.some((code, row) => row > 0 && /^ALE-\d{4}$/i.test(String(code).trim()) && String(states[row]).trim().toUpperCase() === "STOCK")) return current;
+  const previousTitle = movementPeriods[(index + 5) % 6] + " " + (index ? year : year - 1);
+  try { return await read(previousTitle); }
+  catch { return current; }
 }
 
 export async function readMaster() {

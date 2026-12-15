@@ -321,6 +321,7 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
   let fail = false;
   let timeout = false;
   let malformedEditorial = false;
+  let opening = null;
   const columnsResponse = (...columns) => Response.json({ valueRanges: columns.map((column) => ({ values: [column] })) });
   const { tokenRequests } = installGoogleMock(t, (url, options) => {
     assert.equal(options.method, undefined);
@@ -330,6 +331,10 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
       ranges.push(url.searchParams.getAll("ranges"));
       if (timeout) throw new DOMException("Timed out", "TimeoutError");
       if (fail) return new Response(null, { status: 403 });
+      if (opening && requestedRanges[0]?.includes("Ene-Feb 2027")) {
+        const cols = opening.current ? [["CÓDIGO", "ALE-0001"], ["ESTADO", "STOCK"]] : [["CÓDIGO"], ["ESTADO"]];
+        return columnsResponse(...cols, ...(requestedRanges.length > 2 ? [opening.marker ? ["ALEATUR_CIERRE_V1 2027-01-01"] : []] : []));
+      }
       return columnsResponse(["CÓDIGO", "ALE-0552", "ALE-9999"], ["ESTADO", state, "STOCK"]);
     }
     if (requestedRanges.length && requestedRanges.every((range) => /!\D*1:\D*1$/.test(range))) {
@@ -379,8 +384,19 @@ test("Homepage reads the Buenos Aires stock period and recovers independently of
   await readHomeStockColumns(new Date("2027-01-01T03:00:00Z"));
   assert.deepEqual(ranges.slice(-2), [
     ["'Nov-Dic 2026'!B2:B", "'Nov-Dic 2026'!I2:I"],
-    ["'Ene-Feb 2027'!B2:B", "'Ene-Feb 2027'!I2:I"],
+    ["'Ene-Feb 2027'!B2:B", "'Ene-Feb 2027'!I2:I", "'Ene-Feb 2027'!S1"],
   ]);
+  opening = { current: false, marker: false };
+  const midnight = new Date("2027-01-01T03:00:00Z");
+  assert.equal((await readHomeStockColumns(midnight))[0][1], "ALE-0552", "bridges the empty new tab before closing");
+  assert.deepEqual(ranges.at(-1), ["'Nov-Dic 2026'!B2:B", "'Nov-Dic 2026'!I2:I"]);
+  opening.marker = true;
+  assert.deepEqual(await readHomeStockColumns(midnight), [["CÓDIGO"], ["ESTADO"]], "completed period with zero stock stays empty");
+  opening.marker = false;
+  assert.deepEqual(await readHomeStockColumns(new Date("2027-01-01T06:00:00Z")), [["CÓDIGO"], ["ESTADO"]], "do not use stale inventory after the bridge");
+  opening.current = true;
+  assert.equal((await readHomeStockColumns(midnight))[0][1], "ALE-0001", "already entered current stock wins before completion");
+  assert.equal(ranges.at(-1).length, 3, "no previous-period request when current stock is present");
   const stockReads = ranges.length;
   process.env.VERCEL_ENV = "preview";
   assert.equal(await readHomeStockColumns(), null);
