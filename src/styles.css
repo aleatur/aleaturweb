@@ -203,6 +203,14 @@ h1, h2, h3 { font-weight: 500; }
   .footer-grid { gap: 16px 12px; }
   .footer-links { gap: 8px 24px; }
 }
+/* Let right-click and long press reach the product link and its native menu. */
+#contenido a[href^="/producto/"] > picture { pointer-events: none; }
+#contenido :is(a[href^="/producto/"], .detail-image, .image-dialog) > picture > img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .product-image .gallery-picture { position: absolute; inset: 0; padding: 3px; width: auto; height: auto; display: flex; justify-content: center; align-items: center; }
 .product-image .gallery-picture img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
 .product-image:has(> [data-alpha]), .hero-media > a:has(> [data-alpha]) { background: var(--color-image-cutout); }

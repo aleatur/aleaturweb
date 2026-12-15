@@ -54,7 +54,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
           {loadingProducts ? (
             <div className="hero-media hero-media-placeholder" aria-hidden="true"><div className="gallery-picture" /></div>
           ) : <figure className="hero-media">
-            <a href={`/producto/${featuredProduct.id}`} aria-label={`Ver ${heroProductName} de ${featuredProduct.brand}`}>
+            <a href={`/producto/${featuredProduct.id}`} draggable={false} aria-label={`Ver ${heroProductName} de ${featuredProduct.brand}`}>
               <ProductImage product={featuredProduct} context="hero" priority />
             </a>
             <figcaption>

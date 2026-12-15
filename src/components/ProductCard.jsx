@@ -13,7 +13,7 @@ export function ProductCard({ product, returnUrl = "/catalogo", imageContext = "
   const portrait = reference ? getPerfumerPortrait(product) : null;
   return (
     <article className={className ? `product-card ${className}` : "product-card"} id={preview ? undefined : `producto-${product.id}`}>
-      {preview ? <div className="product-image">{preview.image}</div> : <a className="product-image" href={href} aria-label={`Ver ${name} de ${product.brand}`} onClick={() => rememberCatalog(product.id)}>
+      {preview ? <div className="product-image">{preview.image}</div> : <a className="product-image" href={href} draggable={false} aria-label={`Ver ${name} de ${product.brand}`} onClick={() => rememberCatalog(product.id)}>
         <ProductImage product={product} context={imageContext} priority={priority} />
       </a>}
       <div className="product-meta">

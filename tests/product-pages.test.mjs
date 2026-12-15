@@ -49,6 +49,11 @@ test("every published product has a shareable static page and sitemap entry", as
     const body = html.split("</head>")[1];
     assert.match(body, /<main id="contenido"[^>]*><section class="product-detail/);
     const name = productDisplayName(product);
+    const photo = body.match(/<picture\b[^>]*>[\s\S]*?(<img\b[^>]*>)/)?.[1] ?? "";
+    assert.ok(photo.includes(`src="${product.webp}"`), product.id);
+    assert.ok(photo.includes(`alt="${escapeText(name + " de " + product.brand)}"`), product.id);
+    assert.match(photo, /srcset="/i, product.id);
+    assert.match(photo, /draggable="false"/, product.id);
     assert.ok(body.includes(`<h1 id="product-title" class="product-display-name">${escapeText(name)}</h1>`), product.id);
     assert.ok(html.includes(`<title>${escapeText(name).replaceAll("&#x27;", "'")} · `), product.id);
     const illustration = getPerfumerPortrait(product) ?? getOlfactoryReferenceImage(product);

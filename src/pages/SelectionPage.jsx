@@ -34,7 +34,7 @@ export function SelectionPage() {
                 const name = productDisplayName(product);
                 return (
                   <li className="selection-item" id={`producto-${product.id}`} data-selection-item key={product.id}>
-                    <a className="selection-image" href={href} aria-label={`Ver ${name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
+                    <a className="selection-image" href={href} draggable={false} aria-label={`Ver ${name} de ${product.brand}`}><ProductImage product={product} context="selection" /></a>
                     <div className="selection-item-copy"><p>{product.brand}</p><h2 className="product-display-name"><a href={href}>{name}</a></h2></div>
                     <button className="selection-remove" type="button" data-selection-remove aria-label={`Quitar ${name} de mi selección`} onClick={(event) => toggle(product.id, name, event.currentTarget)}><X size={20} aria-hidden="true" /></button>
                   </li>

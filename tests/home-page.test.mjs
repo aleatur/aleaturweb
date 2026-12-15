@@ -59,6 +59,13 @@ for (const scenario of ["published", "unpublished"]) {
         assert.match(html, /<small>Aleatur<\/small><span class="product-display-name">Perfume 1<\/span>/);
         const cardIds = [...html.matchAll(/class="product-card" id="producto-(ALE-\d{4})"/g)].map((match) => match[1]);
         assert.deepEqual(cardIds, [catalog[1].id]);
+        const photoLinks = html.match(/<a [^>]+><picture\b/g) ?? [];
+        assert.equal(photoLinks.length, 1 + cardIds.length);
+        for (const link of photoLinks) {
+          assert.match(link, /href="\/producto\/ALE-\d{4}/);
+          assert.match(link, /draggable="false"/);
+          assert.match(link, /aria-label="Ver /);
+        }
         if (cardIds.length) {
           assert.match(html, /<h3 class="product-display-name"><a[^>]+>Perfume 2<\/a><\/h3>/);
           assert.ok(html.indexOf('id="category-title"') < html.indexOf('id="featured-title"'));
@@ -87,10 +94,18 @@ for (const scenario of ["published", "unpublished"]) {
         const missingVariants = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, image: "ALE-9999" } }));
         assert.doesNotMatch(missingVariants, /responsive\/ALE-9999/);
         assert.match(missingVariants, /\/products\/ALE-9999\.avif 800w/);
+        for (const context of ["detail", "zoom"]) {
+          for (const imageId of [product.image, "ALE-9999"]) {
+            const photo = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, image: imageId }, context }));
+            assert.match(photo, /<img [^>]*draggable="false"/);
+            assert.match(photo, /alt="Perfume 1 de Aleatur"/);
+          }
+        }
         const privatePhoto = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, previewSrc: "/api/admin?action=photo&fileId=private_file_id", previewWidth: 600, previewHeight: 1000 } }));
         assert.match(privatePhoto, /src="\/api\/admin\?action=photo&amp;fileId=private_file_id"/);
         assert.match(privatePhoto, /width="600" height="1000"/);
         assert.doesNotMatch(privatePhoto, /srcSet=/);
+        assert.doesNotMatch(privatePhoto, /draggable=/);
         const unsafePhoto = renderToStaticMarkup(createElement(ProductImage, { product: { ...product, previewSrc: "https://example.com/private.png" } }));
         assert.doesNotMatch(unsafePhoto, /example\.com/);
         {

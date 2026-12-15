@@ -14,6 +14,12 @@ const imageSizes = {
   zoom: "min(800px, 72vh, calc(100vw - 50px))",
 };
 
+// Keep the image as the hit target in the zoom dialog so tapping it never dismisses the viewer.
+const detailPhotoProps = {
+  draggable: false,
+  onContextMenu: (event) => event.preventDefault(),
+};
+
 function PrivatePreviewImage({ product, alt, priority, context }) {
   const [failed, setFailed] = useState(false);
   const [dimensions, setDimensions] = useState(null);
@@ -35,6 +41,7 @@ export function ProductImage({ product, priority = false, context = "catalog" })
     return <PrivatePreviewImage key={product.previewSrc} product={product} alt={alt} priority={priority} context={context} />;
   }
   const slotContext = context === "featured" ? "catalog" : context;
+  const photoProps = context === "detail" || context === "zoom" ? detailPhotoProps : undefined;
   const image = gallery[product.image];
   if (image) {
     const ratio = image.width / image.height;
@@ -58,7 +65,7 @@ export function ProductImage({ product, priority = false, context = "catalog" })
     const srcSet = (format) => candidates.map(([edge, width]) => `/products/gallery/${product.image}-${edge}.${format} ${width}w`).join(", ");
     return <picture className={`gallery-picture gallery-${context}`} data-alpha={image.alpha || undefined} style={{ backgroundColor: image.alpha ? "transparent" : image.background ?? "#ffffff", "--source-width": `${maximumWidth}px`, "--source-height": `${maximumHeight}px`, "--detail-height": `${Math.min(500, maximumHeight)}px` }}>
       <source srcSet={srcSet("avif")} sizes={sizes} type="image/avif" />
-      <img src={product.webp} srcSet={srcSet("webp")} sizes={sizes} alt={alt} width={image.width} height={image.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
+      <img src={product.webp} srcSet={srcSet("webp")} sizes={sizes} alt={alt} width={image.width} height={image.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" {...photoProps} />
     </picture>;
   }
   const widths = imageWidths[product.image] ?? [800];
@@ -79,6 +86,7 @@ export function ProductImage({ product, priority = false, context = "catalog" })
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
+        {...photoProps}
       />
     </picture>
   );
