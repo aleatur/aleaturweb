@@ -8,7 +8,7 @@ import { createServer } from "vite";
 import { products } from "../src/data/products.js";
 import { pageMetadata } from "../src/data/page-metadata.js";
 import { bodySplashRoute, editorialPages, editorialRoutes } from "../src/data/editorial-pages.js";
-import { storeOrigin } from "../src/site.js";
+import { facebookPageUrl, instagramUrl, storefrontSummary, storeLogoPath, storeOrigin } from "../src/site.js";
 
 const output = fileURLToPath(new URL("../dist/client/", import.meta.url));
 const template = await readFile(path.join(output, "index.html"), "utf8");
@@ -16,11 +16,21 @@ const marker = await deploymentMarker(fileURLToPath(new URL("../", import.meta.u
 const { catalogSha256: catalogHash, homeSha256: homeHash } = marker;
 await writeFile(path.join(output, "admin-release.json"), JSON.stringify(marker, null, 2) + "\n");
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const onlineStore = {
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "@id": storeOrigin + "/#online-store",
+  name: "Aleatur Perfumes",
+  url: storeOrigin + "/",
+  logo: storeOrigin + storeLogoPath,
+  sameAs: [instagramUrl, facebookPageUrl],
+};
 const editorialLinks = editorialRoutes.map((route) => `<a href="${route}">${escape(editorialPages[route].heading)}</a>`).join(" · ");
 
 async function page(file, { route, title, description, origin: pageOrigin, image, noindex = false }, content) {
   const canonical = `${pageOrigin}${route}`;
   const tags = [
+    ...(route === "/" ? ['<script type="application/ld+json">' + JSON.stringify(onlineStore).replaceAll("<", "\\u003c") + "</script>"] : []),
     ...(route === "/" ? ['<meta name="google-site-verification" content="YLf_tkVVsGsx9e2WfAsliSVGgCj6kjyzLwLc7RhbO2o" />'] : []),
     ...(route === "/" ? [`<meta name="aleatur-home-revision" content="${homeHash}" />`] : []),
     ...(route === "/catalogo" ? [`<meta name="aleatur-catalog-revision" content="${catalogHash}" />`] : []),
@@ -37,7 +47,7 @@ async function page(file, { route, title, description, origin: pageOrigin, image
   ].join("\n    ");
   const fallback = route === "/admin"
     ? `<p>Activá JavaScript para ingresar al panel.</p><a href="${storeOrigin}/">Volver a la tienda</a>`
-    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? `<p><a href="/como-comprar">Cómo comprar</a> · <a href="/privacidad">Política de privacidad</a></p><p>${editorialLinks}</p>` : ""}`;
+    : `<p>Activá JavaScript para buscar y guardar productos.</p><a href="/catalogo">Ver catálogo</a>${route === "/" ? `<p><a href="/como-comprar">${escape(storefrontSummary)}: cómo comprar</a> · <a href="/privacidad">Política de privacidad</a></p><p>${editorialLinks}</p><p><a href="${escape(instagramUrl)}">Aleatur en Instagram</a> · <a href="${escape(facebookPageUrl)}">Página oficial de Aleatur en Facebook</a></p>` : ""}`;
   const html = template.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace("</head>", `    ${tags}\n  </head>`)

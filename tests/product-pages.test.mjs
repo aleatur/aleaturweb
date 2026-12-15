@@ -105,6 +105,25 @@ test("Google information pages expose their complete content and canonical URLs 
     assert.deepEqual([...new Set(locations)], [officialOrigin]);
   }
 });
+test("the homepage identifies the online store and links only to its official accounts", async () => {
+  const home = await read("index.html");
+  const store = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]);
+  assert.equal(store["@type"], "OnlineStore");
+  assert.equal(store.url, officialOrigin + "/");
+  assert.deepEqual(store.sameAs, [
+    "https://www.instagram.com/aleatur.perfumeria/",
+    "https://www.facebook.com/profile.php?id=61597336741636",
+  ]);
+  for (const account of store.sameAs) assert.ok(home.includes('href="' + account + '"'));
+  assert.match(home, /href="\/como-comprar">Perfumería online · Envíos a toda la Argentina/);
+  assert.doesNotMatch(home, /sin retiro|facebook\.com\/aleatur\.perfumeria/i);
+  assert.ok(!Object.hasOwn(store, "address"));
+  const logo = new URL(store.logo);
+  assert.equal(logo.origin, officialOrigin);
+  await access(new URL("../dist/client" + logo.pathname, import.meta.url));
+  assert.doesNotMatch(await read("catalogo.html"), /"@type":"OnlineStore"/);
+});
+
 test("public routes have distinct titles and private selection is not indexed", async () => {
   assert.match(await read("catalogo.html"), /<title>Catálogo de perfumes y body splash \| Aleatur<\/title>/);
   assert.match(await read("admin.html"), /Administración \| Aleatur/);

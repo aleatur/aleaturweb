@@ -1,6 +1,10 @@
 export const contactNumber = "5491140302499";
 export const adminOrigin = "https://admin.aleaturperfumes.com.ar";
 export const storeOrigin = "https://www.aleaturperfumes.com.ar";
+export const instagramUrl = "https://www.instagram.com/aleatur.perfumeria/";
+export const facebookPageUrl = "https://www.facebook.com/profile.php?id=61597336741636";
+export const storefrontSummary = "Perfumería online · Envíos a toda la Argentina";
+export const storeLogoPath = "/brand/aleatur-emblem.png";
 
 export function createWhatsAppUrl(product) {
   const message = product

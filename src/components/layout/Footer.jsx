@@ -1,7 +1,7 @@
-import { InstagramLogo } from "@phosphor-icons/react";
+import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react";
 import { Brand } from "../Brand.jsx";
 import { editorialPages, editorialRoutes } from "../../data/editorial-pages.js";
-import { whatsappUrl } from "../../site.js";
+import { facebookPageUrl, instagramUrl, whatsappUrl } from "../../site.js";
 import vntLogo from "../../assets/vnt/logo-signature-white.svg";
 
 export function Footer() {
@@ -13,13 +13,17 @@ export function Footer() {
           <a href={whatsappUrl} data-whatsapp-surface="contacto" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp al 11 4030-2499">11 4030-2499</a>
           <a
             className="social-link"
-            href="https://www.instagram.com/aleatur.perfumeria/"
+            href={instagramUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Aleatur en Instagram"
           >
             <InstagramLogo size={23} aria-hidden="true" />
             @aleatur.perfumeria
+          </a>
+          <a className="social-link" href={facebookPageUrl} target="_blank" rel="noopener noreferrer" aria-label="Página oficial de Aleatur en Facebook">
+            <FacebookLogo size={23} aria-hidden="true" />
+            Facebook
           </a>
         </div>
         <a

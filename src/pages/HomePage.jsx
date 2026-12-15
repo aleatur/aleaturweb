@@ -4,6 +4,7 @@ import { ProductImage } from "../components/ProductImage.jsx";
 import { categories, products } from "../data/products.js";
 import { productDisplayName } from "../data/product-names.js";
 import home from "../data/home.generated.json";
+import { storefrontSummary } from "../site.js";
 import { LANDING_SECTIONS, resolveHomeProducts, validateHome } from "../data/admin-content.js";
 
 export function HomePage({ config = home, catalogProducts = products, catalogCategories = categories, productSelection, loadingProducts = false } = {}) {
@@ -47,6 +48,7 @@ export function HomePage({ config = home, catalogProducts = products, catalogCat
             <a className="button button-primary hero-button" href={heroHref}>
               {content.hero.buttonLabel}
             </a>
+            <p className="hero-storefront"><a href="/como-comprar" aria-label={storefrontSummary + ". Cómo comprar"}>{storefrontSummary}</a></p>
           </div>
 
           {loadingProducts ? (
