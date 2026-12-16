@@ -34,30 +34,44 @@ export function catalogUrl(filters) {
   return `/catalogo${params.size ? `?${params}` : ""}`;
 }
 
-function containsTokens(text, tokens) {
-  const compact = text.replaceAll(" ", "");
-  return tokens.every((token) => text.includes(token) || compact.includes(token));
+function containsTokens(fields, tokens) {
+  const compact = fields.map((field) => field.replaceAll(" ", "")).join(" ");
+  return tokens.every((token) => compact.includes(token));
+}
+
+function searchNames(product, tokens) {
+  const names = productSearchNames(product);
+  // Only add the category for explicit searches, so "las" does not match every splash.
+  if (product.category === "BODY_MISTS" && tokens.some((token) => ["body", "splash", "bodysplash"].includes(token))) {
+    return names.map((name) => `Body splash ${name}`);
+  }
+  return names;
 }
 
 function score(product, query, tokens) {
   if (!query) return 1;
   const id = normalize(product.id);
-  const names = productSearchNames(product).map((name) => normalize(name));
+  const names = searchNames(product, tokens).map((name) => normalize(name));
   const brand = normalize(product.brand);
-  const texts = names.map((name) => `${brand} ${name} ${id}`.trim());
+  // Brand and name can run together ("lattafakham"). Keep the ID separate
+  // so that the end of "Mayar" followed by "ALE-0178" cannot match "Yara".
+  const fields = names.map((name) => [`${brand} ${name}`, id]);
   const nameScores = names.map((name, index) => {
-    if (!containsTokens(texts[index], tokens)) return 0;
-    return name === query || id === query ? 100 : name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
+    if (name === query || name.replaceAll(" ", "") === query || id === query) return 100;
+    const [identity] = fields[index];
+    if (identity === query || `${name} ${brand}` === query || identity.replaceAll(" ", "") === query) return 90;
+    if (!containsTokens(fields[index], tokens)) return 0;
+    return name.startsWith(query) ? 50 : name.includes(query) ? 20 : 1;
   });
   const bestNameScore = Math.max(...nameScores);
   if (bestNameScore) return bestNameScore;
   const color = normalize(catalogColor(product.color));
-  const searchableTexts = color ? texts.map((text) => `${text} ${color}`) : texts;
-  if (color && searchableTexts.some((text) => containsTokens(text, tokens))) return 0.75;
+  const searchable = color ? fields.map((values) => [...values, color]) : fields;
+  if (color && searchable.some((values) => containsTokens(values, tokens))) return 0.75;
   if (!product.olfactoryReference) return 0;
-  const credit = getPerfumerPortrait(product)?.name ?? "";
-  const reference = normalize(`${product.olfactoryReference} ${credit}`);
-  return searchableTexts.some((text) => containsTokens(`${text} ${reference}`, tokens)) ? REFERENCE_MATCH_SCORE : 0;
+  const credit = normalize(getPerfumerPortrait(product)?.name ?? "");
+  const reference = normalize(product.olfactoryReference);
+  return searchable.some((values) => containsTokens([...values, reference, credit], tokens)) ? REFERENCE_MATCH_SCORE : 0;
 }
 
 export function queryCatalog(products, filters, pageSize = FIVE_COLUMN_PAGE_SIZE) {
@@ -100,7 +114,7 @@ export function suggestProducts(products, filters) {
   const tokens = normalize(filters.query).split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
   return products.filter((product) => (!filters.category || product.category === filters.category) && (!filters.brand || product.brand === filters.brand))
-    .filter((product) => productSearchNames(product).some((name) => {
+    .filter((product) => searchNames(product, tokens).some((name) => {
       const words = normalize(`${product.brand} ${name} ${catalogColor(product.color)}`).split(" ");
       return tokens.every((token) => words.some((word) => word === token || (token.length >= 4 && Math.abs(word.length - token.length) <= 1 && distance(word, token) <= 1)));
     })).slice(0, 3);

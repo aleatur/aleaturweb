@@ -26,7 +26,7 @@ npm run test:metadata
 
 For visual changes, also check the layout at desktop, tablet, and narrow mobile widths. Do not commit credentials, local paths, screenshots, generated reports, caches, or temporary files.
 
-Catalog updates come from a CSV export of the master sheet's `Web` tab. Run `npm run sync:catalog -- <file.csv>`, review the generated diff, and run all checks above. Empty exports must fail without replacing the existing snapshot. When changing publication handling, also verify the home page with no published products.
+Use the [admin panel workflow](docs/admin.md) to publish from the master sheet's `Catálogo` tab. For a technical import, follow the [public column list](README.md) and keep the CSV outside the repository. Run `npm run sync:catalog -- <file.csv>`, review the entire snapshot diff and run the checks above. Empty exports must fail without replacing the existing snapshot. When changing publication handling, also verify the home page with no published products.
 
 CI runs these checks on pushes and pull requests to `main`. Vercel creates pull request previews and deploys production when changes are pushed to `main`.
 

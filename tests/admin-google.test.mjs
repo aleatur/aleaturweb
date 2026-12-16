@@ -231,6 +231,28 @@ test("Photo operations reject files outside the allowed library and check the do
   await assert.rejects(readPhoto("drive_file_0001"), (error) => error.status === 409);
 });
 
+test("photo reads validate the ID before authentication and keep the Drive destination on retry", async (t) => {
+  const calls = [];
+  const { tokenRequests } = installGoogleMock(t, (url) => {
+    assert.equal(url.origin, "https://www.googleapis.com");
+    assert.equal(url.pathname, "/drive/v3/files/drive_file_0001");
+    calls.push(url.href);
+    if (calls.length === 1) return new Response(null, { status: 401 });
+    return url.searchParams.get("alt") === "media" ? new Response("data") : Response.json(mockPhoto());
+  });
+  await assert.rejects(readPhoto("invalid id"), { code: "INVALID_INPUT" });
+  assert.equal(tokenRequests.length, 0);
+  assert.equal(calls.length, 0);
+
+  const photo = await readPhoto("drive_file_0001");
+  assert.equal(photo.bytes.toString(), "data");
+  assert.equal(tokenRequests.length, 2);
+  assert.equal(calls.length, 3);
+  assert.equal(calls[0], calls[1]);
+  assert.ok(new URL(calls[0]).searchParams.has("fields"));
+  assert.equal(new URL(calls[2]).searchParams.get("alt"), "media");
+});
+
 test("Resumable upload returns only the scoped session and reserves a stable file ID", async (t) => {
   const calls = [];
   installGoogleMock(t, (url, options) => {

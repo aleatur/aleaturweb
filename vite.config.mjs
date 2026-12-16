@@ -24,6 +24,9 @@ function storefrontData() {
         return JSON.parse(await readFile(data(name), "utf8"));
       };
       const catalog = (await read("catalog.generated")).filter((item) => item.publish);
+      const aliases = await read("product-search-aliases");
+      const publishedAliases = catalog.filter(({ id }) => aliases[id]).map(({ id }) => [id, aliases[id]]);
+      files.set(data("product-search-aliases"), JSON.stringify(Object.fromEntries(publishedAliases)));
       const images = new Set(catalog.map((item) => item.image));
       const gallery = await read("product-gallery");
       const widths = await read("product-image-widths");

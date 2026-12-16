@@ -2,11 +2,13 @@
 
 ## Routes and state
 
-The home page leads with one product and a category index. Up to five other products can appear below the index. The opening product appears only once, and the highlights section is omitted when there are no other eligible products. Purchase guidance and contact close the page. The complete inventory lives at `/catalogo`.
+The home page leads with one product and a category index. Up to five other products can appear below the index. The opening product appears only once, and the highlights section is omitted when there are no other eligible products. Purchase guidance lives at `/como-comprar` and the complete inventory at `/catalogo`.
 
 The visual system uses restrained dark neutrals, sans-serif headings, natural line breaks and subtle warm accents. The serif is reserved for the brand wordmark. Selection uses compact product rows, an unboxed empty state and one primary consultation action. Routine storage/account/reservation explanations belong in technical documentation; storage failures still receive contextual feedback. Image source improvements are covered in [the image plan](image-optimization-plan.md).
 
-Catalog pages show up to 24 products in the two- and four-column layouts (up to 1312 px) and 25 in the five-column layout. URL parameters are `q`, `categoria`, `marca`, `orden` and `pagina`. Search is submitted with Enter or Buscar, so typing does not create history entries or repeatedly announce result counts. Search handles accents, reversed word order, compact names such as `9pm`, catalog IDs and published olfactory references. Under relevance sorting, direct name, brand and ID matches precede reference matches. A reference match shows the reference from Sheets on its card. Brand/name is the explicit default without a search. Invalid filters are discarded and stale page numbers are clamped. Changing filters resets page 1.
+Catalog pages show up to 24 products in the two- and four-column layouts (up to 1312 px) and 25 in the five-column layout. URL parameters are `q`, `categoria`, `marca`, `orden` and `pagina`. Search updates after a 200 ms typing pause and keeps the current filters in the URL. It handles accents, reversed words, compact names such as `9pm`, catalog IDs, color, “Body splash”, verified aliases and published olfactory references. An alias applies only while the ID, brand and published name match. It never changes the title or WhatsApp text.
+
+Under relevance sorting, direct name, brand and ID matches precede color and reference matches. Each search result shows its recorded reference when available. Brand/name is the default without a search. Invalid filters are discarded and stale page numbers are clamped. Changing filters resets page 1.
 
 Product routes use `/producto/ALE-####`. On mobile, the brand and full name precede the documentary photo, followed by the WhatsApp consultation and secondary actions. The image can be enlarged to the available source detail. The `desde` parameter accepts only internal catalog or selection destinations. Catalog card navigation records the position and focused product in session storage, allowing the return link to restore the same result batch and position. Native history supports back/forward navigation.
 
@@ -16,14 +18,13 @@ Product routes use `/producto/ALE-####`. On mobile, the brand and full name prec
 
 The `Catálogo` sheet is the single editable master. Storefront grouping uses `CATEGORIA_TIENDA`; `PRODUCTO` supplies the single product name. The homepage fills from stock, editorial `PORTADA`, then the eligible published snapshot; it does not use manual priority. Product imagery preserves each existing AVIF/WebP pair by ID.
 
-The 15-column master export is accepted directly; fields are located by header. Publication and homepage roles are adjacent in columns L/M:
+The current 16-column master includes `COLOR` in D and places `PUBLICAR` and `PORTADA` together in M and N. Use the admin panel for publication. For technical imports, select only the public columns described in the [README](../README.md). The importer locates fields by header and replaces the full snapshot. Keep private columns and CSV files out of the repository.
 
-`ID,MARCA,PRODUCTO,CATEGORIA_WEB,ML,PÚBLICO,FAMILIA,REFERENCIA,NOTAS,CODIGO_MARCA,CONCENTRACION,PUBLICAR,PORTADA,IMAGEN,CATEGORIA_TIENDA`
-
-The following editorial columns are optional. The corresponding master headers `ML`, `PÚBLICO`, `FAMILIA` and `REFERENCIA` also work:
+The following editorial columns are optional. The importer also accepts the master headers `ML`, `PÚBLICO`, `FAMILIA` and `REFERENCIA`.
 
 | Column | Snapshot field | Maximum characters |
 | --- | --- | --- |
+| COLOR | color | 80 |
 | CONCENTRACION | concentration | 120 |
 | DESCRIPCION | description | 1200 |
 | FAMILIA_OLFATIVA | olfactoryFamily | 160 |
@@ -64,6 +65,6 @@ Browser acceptance journeys:
 4. At 320, 390, 768 and 1440 px, inspect overflow, readable cards, header, dialogs and 44 px controls. Check 200% text size, keyboard order, Escape, focus return and reduced motion.
 5. Verify direct product URLs, metadata, sitemap, HTTP 404 and production asset loading after deployment.
 
-Use these measurements for subsequent comparisons: catalog total height, first-card position, rendered card count and horizontal overflow. These are local layout metrics, not field Core Web Vitals or conversion measurements. No third-party analytics are introduced.
+For local layout comparisons, measure catalog height, first-card position, rendered card count and horizontal overflow. [WhatsApp measurement](whatsapp-measurement.md) counts clicks separately.
 
 The 2026-09-21 local browser check at 390 x 844 measured a 5,154 px catalog page with 24 cards, versus the previous 13,714 px. The first card moved from 1,009 px to 489 px. The home page measured 5,109 px and category shortcuts started at 1,173 px, previously 4,721 px. Browser checks also covered 320/768/1440 px widths, enlarged text, search/history, detail return with restored focus, selection persistence/removal/undo, unavailable IDs and corrupt storage. Recheck these values when editorial content changes.

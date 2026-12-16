@@ -37,6 +37,71 @@ test("search recognizes accents, reversed words, compact names and catalog IDs",
 });
 test("exact product names rank ahead of partial matches", () => {
   assert.equal(queryCatalog([...fixtures].reverse(), { ...defaultFilters, query: "khamrah", order: "relevancia" }).items[0].id, "ALE-0001");
+  const afnan = [
+    { id: "ALE-0003", brand: "Afnan", name: "9 AM Pink" },
+    { id: "ALE-0001", brand: "Afnan", name: "9 AM" },
+  ];
+  assert.equal(queryCatalog(afnan, { ...defaultFilters, query: "9am", order: "relevancia" }).items[0].id, "ALE-0001");
+});
+
+test("brand and name rank together without matching across the product ID", () => {
+  const products = [
+    { id: "ALE-0178", brand: "Lattafa", name: "Mayar" },
+    { id: "ALE-0201", brand: "Lattafa", name: "Yara" },
+    { id: "ALE-0042", brand: "Armaf", name: "Club de Nuit Lionheart Woman" },
+    { id: "ALE-0050", brand: "Armaf", name: "Club de Nuit Woman" },
+  ];
+  const ids = (query) => queryCatalog(products, { ...defaultFilters, query, order: "relevancia" }).items.map((item) => item.id);
+  assert.deepEqual(ids("Lattafa Yara"), ["ALE-0201"]);
+  assert.deepEqual(ids("Mayar ALE0178"), ["ALE-0178"]);
+  assert.equal(ids("Armaf Club de Nuit Woman")[0], "ALE-0050");
+  assert.equal(ids("Club de Nuit Woman Armaf")[0], "ALE-0050");
+});
+
+test("a compact brand and product prefix still works while typing or adding a color", () => {
+  assert.deepEqual(search("lattafakham"), ["ALE-0001", "ALE-0002"]);
+  assert.deepEqual(search("afnan9"), ["ALE-0003"]);
+  const variants = [
+    { id: "ALE-0201", brand: "Lattafa", name: "Yara", color: "Rosa" },
+    { id: "ALE-0202", brand: "Lattafa", name: "Yara Tous", color: "Naranja" },
+    { id: "ALE-0178", brand: "Lattafa", name: "Mayar", color: "Rosa" },
+  ];
+  const ids = (query) => queryCatalog(variants, { ...defaultFilters, query, order: "relevancia" }).items.map(({ id }) => id);
+  assert.deepEqual(ids("lattafayara"), ["ALE-0201", "ALE-0202"]);
+  assert.deepEqual(ids("lattafayara rosa"), ["ALE-0201"]);
+  assert.deepEqual(ids("lattafayara naranja"), ["ALE-0202"]);
+  const mist = { id: "ALE-0269", brand: "Victoria’s Secret", name: "Bare Vanilla", category: "BODY_MISTS" };
+  for (const query of ["Victoria’sSecretBar", "Victoria's SecretBare", "victorias secretbare"]) {
+    assert.deepEqual(queryCatalog([mist], { ...defaultFilters, query }).items, [mist], query);
+  }
+});
+
+test("Body splash qualifies searches without changing names or matching unrelated fragments", () => {
+  assert.deepEqual(search("body splash"), ["ALE-0004"]);
+  assert.deepEqual(search("body splash pear glace"), ["ALE-0004"]);
+  assert.deepEqual(search("glace victoria bodysplash"), ["ALE-0004"]);
+  assert.deepEqual(search("las"), []);
+  assert.equal(queryCatalog(fixtures, { ...defaultFilters, query: "body splash", category: "PERFUMES" }).total, 0);
+  assert.equal(suggestProducts(fixtures, { ...defaultFilters, query: "body splash pear glce" })[0]?.name, "Pear Glacé");
+});
+
+test("verified master names find the same item without changing its title or WhatsApp inquiry", () => {
+  const examples = [
+    ["ALE-0003", "Afnan", "9 AM Pink", "9AM POUR FEMME"],
+    ["ALE-0225", "Maison Alhambra", "Salvo", "SALVO EDP"],
+    ["ALE-0269", "Victoria’s Secret", "Bare Vanilla", "BODY SPLASH BARE VAINILLA"],
+    ["ALE-0277", "Victoria’s Secret", "Strawberries & Champagne", "BODY SPLASH STRAWBERRY/CHAMP"],
+    ["ALE-0278", "Victoria’s Secret", "Temptation", "BODY SPLASH TEMPLATION"],
+    ["ALE-0364", "Bharara", "Bharara Pharaoh Ramesses I", "BHARARA FARAOM RAMSES I"],
+  ];
+  for (const [id, brand, name, query] of examples) {
+    const product = { id, brand, name, category: query.startsWith("BODY SPLASH") ? "BODY_MISTS" : "PERFUMES" };
+    const filters = { ...defaultFilters, query, order: "relevancia" };
+    const result = queryCatalog([product, { ...product, name: "Otro" }, { ...product, brand: "Otra" }], filters);
+    assert.deepEqual(result.items, [product], query);
+    assert.equal(productDisplayName(product), name);
+    assert.equal(new URL(createWhatsAppUrl(product)).searchParams.get("text"), `Hola, quería consultar por ${name}.`);
+  }
 });
 
 test("published fragrance families are searchable by their full name or abbreviation", () => {
