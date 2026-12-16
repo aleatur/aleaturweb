@@ -39,6 +39,12 @@ function containsTokens(fields, tokens) {
   return tokens.every((token) => compact.includes(token));
 }
 
+function normalizeSearchName(value, timeSeparator = "") {
+  // Keep "9 P.M." together so the 9 can't match an unrelated catalog ID.
+  // Typo suggestions compare individual words and also accept "PM" alone.
+  return normalize(value).replace(/\b(\d{1,2}) ?([ap]) ?m\b/g, `$1${timeSeparator}$2m`);
+}
+
 function searchNames(product, tokens) {
   const names = productSearchNames(product);
   // Only add the category for explicit searches, so "las" does not match every splash.
@@ -51,7 +57,7 @@ function searchNames(product, tokens) {
 function score(product, query, tokens) {
   if (!query) return 1;
   const id = normalize(product.id);
-  const names = searchNames(product, tokens).map((name) => normalize(name));
+  const names = searchNames(product, tokens).map((name) => normalizeSearchName(name));
   const brand = normalize(product.brand);
   // Brand and name can run together ("lattafakham"). Keep the ID separate
   // so that the end of "Mayar" followed by "ALE-0178" cannot match "Yara".
@@ -75,7 +81,7 @@ function score(product, query, tokens) {
 }
 
 export function queryCatalog(products, filters, pageSize = FIVE_COLUMN_PAGE_SIZE) {
-  const query = normalize(filters.query);
+  const query = normalizeSearchName(filters.query);
   const tokens = query.split(" ");
   const compare = (a, b) => a.localeCompare(b, "es", { sensitivity: "base", numeric: true });
   const ranked = products.filter((item) => (!filters.category || item.category === filters.category) && (!filters.brand || item.brand === filters.brand))
@@ -111,11 +117,11 @@ function distance(left, right) {
 }
 
 export function suggestProducts(products, filters) {
-  const tokens = normalize(filters.query).split(/\s+/).filter(Boolean);
+  const tokens = normalizeSearchName(filters.query, " ").split(/\s+/).filter(Boolean);
   if (!tokens.length) return [];
   return products.filter((product) => (!filters.category || product.category === filters.category) && (!filters.brand || product.brand === filters.brand))
     .filter((product) => searchNames(product, tokens).some((name) => {
-      const words = normalize(`${product.brand} ${name} ${catalogColor(product.color)}`).split(" ");
+      const words = normalizeSearchName(`${product.brand} ${name} ${catalogColor(product.color)}`, " ").split(" ");
       return tokens.every((token) => words.some((word) => word === token || (token.length >= 4 && Math.abs(word.length - token.length) <= 1 && distance(word, token) <= 1)));
     })).slice(0, 3);
 }

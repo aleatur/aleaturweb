@@ -35,6 +35,26 @@ test("search recognizes accents, reversed words, compact names and catalog IDs",
   assert.deepEqual(search("ALE-0001"), ["ALE-0001"]);
   assert.deepEqual(search("inexistente"), []);
 });
+test("AM and PM stay with the number across spaces and punctuation, including brand searches", () => {
+  const products = [
+    { id: "ALE-0003", brand: "Afnan", name: "9 AM Pink" },
+    { id: "ALE-0001", brand: "Afnan", name: "9 AM" },
+    { id: "ALE-0005", brand: "Afnan", name: "9 PM Rebel" },
+    { id: "ALE-0004", brand: "Afnan", name: "9 PM" },
+    { id: "ALE-0019", brand: "Test", name: "Shampoo" },
+  ];
+  const ids = (query) => queryCatalog(products, { ...defaultFilters, query, order: "relevancia" }).items.map(({ id }) => id);
+  for (const query of ["9am", "9 AM", "9 a.m.", "Afnan 9 A. M."]) {
+    assert.deepEqual(ids(query), ["ALE-0001", "ALE-0003"], query);
+  }
+  for (const query of ["9pm", "9 PM", "9 p.m.", "9P.M. Afnan"]) {
+    assert.deepEqual(ids(query), ["ALE-0004", "ALE-0005"], query);
+  }
+  for (const query of ["9pm rebbel", "9 P.M. rebbel", "pm rebbel", "9 rebbel"]) {
+    assert.deepEqual(suggestProducts(products, { ...defaultFilters, query }).map(({ id }) => id), ["ALE-0005"], query);
+  }
+  assert.deepEqual(ids("Shampoo ALE-0019"), ["ALE-0019"]);
+});
 test("exact product names rank ahead of partial matches", () => {
   assert.equal(queryCatalog([...fixtures].reverse(), { ...defaultFilters, query: "khamrah", order: "relevancia" }).items[0].id, "ALE-0001");
   const afnan = [
